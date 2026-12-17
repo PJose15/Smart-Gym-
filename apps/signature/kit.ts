@@ -59,7 +59,9 @@ export type Kit = {
     multi?: boolean;
   }>;
 };
+export type ConversationRequest = (url: string, body?: string) => Promise<Response | null>;
 export type Props = {
+  conversation?: ConversationRequest;
   kit: Kit;
   source: Source;
   pending?: (date: string) => Promise<boolean>;

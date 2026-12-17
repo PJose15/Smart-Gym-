@@ -114,7 +114,9 @@ export function Training(props: Props) {
       return;
     }
     const remaining = (r?.sets || []).map((l) =>
-      past ? l : j.targets.find((t) => t.name === l.name) || l,
+      past
+        ? l
+        : j.targets.find((t) => t.name.trim().toLowerCase() === l.name.trim().toLowerCase()) || l,
     );
     change({
       draft: {

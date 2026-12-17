@@ -1,3 +1,4 @@
+import { apiFetch } from '../../src/lib/api';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
@@ -150,6 +151,7 @@ export default function Train() {
         <Training
           key={source.who.gym + source.who.member}
           source={source}
+          conversation={(url, body) => apiFetch(url, body ? { method: 'POST', body } : {})}
           pending={(date) => hasPendingWorkout(source.who.member, source.who.gym, date)}
           unit={unit}
           kit={kit}

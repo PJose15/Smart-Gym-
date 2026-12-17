@@ -107,6 +107,14 @@ export function TrainingWorkspace({ view }: { view?: string }) {
         key={source.who.member + source.who.gym}
         kit={kit}
         source={source}
+        conversation={(url, body) =>
+          fetch(
+            url,
+            body
+              ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }
+              : { cache: 'no-store' },
+          )
+        }
         pending={async (date) =>
           (await getPendingSets()).some(
             (q) =>

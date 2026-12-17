@@ -19,7 +19,7 @@ Open **Train** in the mobile tab bar or visit `/program/train` as a signed-in we
 | 02 | Home, Train, Scan, Progress and You. Community and coaching have Home and Train shortcuts. | Web uses the phone camera’s QR link or the directory. Expo has the in-app camera. |
 | 03 | Express logging, guided steps, repeat last set, personal corrections and equipment switching. | Editing a committed machine record needs a separate correction workflow. |
 | 04 | Progress shows trends and records. Week combines personal highlights with machine history. Recovery has dedicated web and native routes. | Existing progress charts use verified sessions. |
-| 05 | Coach shows the latest debrief, current program, coach notes or check-ins and personal targets. | Live member chat and shared proposal approval are not implemented in the journal. |
+| 05 | Coach connects the latest debrief, current program, check-ins and two-way conversations. | Members reply in existing threads with active staff. Refresh shows up to 100 recent messages. |
 | 06 | Community links group challenges, activity, reactions and optional leaderboard viewing. | No change to gym competition enrollment rules. |
 | 07 | Express and Guided controls, last-set context and existing QR station routes. | A gym must supply equipment instructions. |
 | 08 | You links the member profile, Training DNA, preferences, reminders and goals. | Profile and privacy controls still vary by platform. |
@@ -45,7 +45,7 @@ Open **Train** in the mobile tab bar or visit `/program/train` as a signed-in we
 | 28 | Inline set edits, guided entry, save review, schedule confirmation and two-step destructive actions. | Existing staff forms keep their own validation. |
 | 29 | Search sections, workouts, routines and equipment. Pin shortcuts and filter staff directories. | Search respects each workspace’s data scope. |
 | 30 | Direct entry, equipment guidance and a resumable personal workout. | Verified machine sessions retain their own logging path. |
-| 31 | End-of-session effort, prior-set comparison and accepted personal targets on replay. | Targets are member decisions. They do not represent coach approval. |
+| 31 | Trainers preview and send targets in Messages. Members compare with the last set and opt in before the next personal lineup. | Accepting a proposal only changes the member’s journal. An explicit reply is required to notify a coach. |
 | 32 | Time estimates, manual set removal and scheduling the remaining lineup. | The estimate uses three minutes per set. |
 | 33 | Week shows Monday-based highlights, dated history and a personal training-day goal. | History is bounded by the session query above. |
 | 34 | Program completion summary, progress, coaching and personal next-week scheduling. | No automatic reassignment to a new trainer program. |

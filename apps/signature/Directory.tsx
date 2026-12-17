@@ -1,3 +1,4 @@
+import { Conversation } from './Conversation';
 import React, { useState } from 'react';
 import { type Workout, type Lift, convertLoad } from '../../packages/utils/src/trainingJournal';
 import { display, prescription, type Props, type Page } from './kit';
@@ -24,6 +25,7 @@ export function Directory({
   station,
   open,
   source,
+  conversation,
   unit,
 }: DirectoryProps) {
   const { T, Box, Button, Field } = kit;
@@ -189,6 +191,25 @@ export function Directory({
             <Button onPress={() => go('Program')}>Plan</Button>
           </Box>
         </Box>
+        {conversation && (
+          <Conversation
+            kit={kit}
+            request={conversation}
+            member={source.who.member}
+            targets={j.targets}
+            last={Array.from(latest.values())}
+            accept={(target) =>
+              change({
+                targets: [
+                  ...j.targets.filter(
+                    (t) => t.name.trim().toLowerCase() !== target.name.trim().toLowerCase(),
+                  ),
+                  target,
+                ],
+              })
+            }
+          />
+        )}
         <T kind="sub">Next targets</T>
         <T kind="muted">
           Compare your last set with a personal target. Accepted targets carry into your next
@@ -213,7 +234,14 @@ export function Directory({
                 next.load > 2000
               }
               onPress={() => {
-                change({ targets: [...j.targets.filter((t) => t.name !== next.name), next] });
+                change({
+                  targets: [
+                    ...j.targets.filter(
+                      (t) => t.name.trim().toLowerCase() !== next.name.trim().toLowerCase(),
+                    ),
+                    next,
+                  ],
+                });
                 proposal(undefined);
               }}
             >

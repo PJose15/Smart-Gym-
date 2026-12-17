@@ -1,5 +1,6 @@
 'use client';
 
+import { formatProposal, type Unit } from '../../../../../packages/utils/src/trainingJournal';
 import { useState, FormEvent, CSSProperties } from 'react';
 
 const formStyle: CSSProperties = {
@@ -39,29 +40,105 @@ export function MessageInput({ onSend }: Props) {
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
 
+  const [proposing, setProposing] = useState(false);
+  const [name, exercise] = useState('');
+  const [weight, load] = useState('');
+  const [unit, measure] = useState<Unit>('lbs');
+  const [reps, count] = useState('');
+  const [error, report] = useState('');
+  const target =
+    weight.trim() && formatProposal({ name, unit, load: Number(weight), reps: Number(reps) });
+
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     const trimmed = text.trim();
     if (!trimmed || sending) return;
 
     setSending(true);
-    await onSend(trimmed);
-    setText('');
-    setSending(false);
+    report('');
+    try {
+      await onSend(trimmed);
+      setText('');
+    } catch {
+      report('Delivery unconfirmed. Check the thread before retrying.');
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
-    <form onSubmit={handleSubmit} style={formStyle}>
-      <input
-        type="text"
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        placeholder="Type a message..."
-        style={inputStyle}
-      />
-      <button type="submit" disabled={sending || !text.trim()} style={{ ...sendStyle, opacity: sending ? 0.6 : 1 }}>
-        Send
+    <div>
+      <button
+        type="button"
+        className="signature-control"
+        aria-expanded={proposing}
+        onClick={() => setProposing(!proposing)}
+      >
+        Propose target
       </button>
-    </form>
+      {proposing && (
+        <div className="signature-filter">
+          <input
+            aria-label="Exercise"
+            value={name}
+            placeholder="Exercise"
+            onChange={(e) => exercise(e.target.value)}
+          />
+          <input
+            aria-label="Next weight"
+            type="number"
+            min="0"
+            value={weight}
+            placeholder="Load"
+            onChange={(e) => load(e.target.value)}
+          />
+          <select aria-label="Unit" value={unit} onChange={(e) => measure(e.target.value as Unit)}>
+            <option>lbs</option>
+            <option>kg</option>
+          </select>
+          <input
+            aria-label="Reps"
+            type="number"
+            min="1"
+            max="100"
+            value={reps}
+            placeholder="Reps"
+            onChange={(e) => count(e.target.value)}
+          />
+          <button
+            type="button"
+            className="signature-control"
+            disabled={!target || sending || !!text.trim()}
+            onClick={() => {
+              setText(target);
+              setProposing(false);
+            }}
+          >
+            Preview in message
+          </button>
+          {text.trim() && <span>Finish or clear your draft first.</span>}
+        </div>
+      )}
+      {error && <p role="alert">{error}</p>}
+      <form onSubmit={handleSubmit} style={formStyle}>
+        <input
+          type="text"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          disabled={sending}
+          maxLength={1000}
+          aria-label="Message"
+          placeholder="Type a message..."
+          style={inputStyle}
+        />
+        <button
+          type="submit"
+          disabled={sending || !text.trim()}
+          style={{ ...sendStyle, opacity: sending ? 0.6 : 1 }}
+        >
+          Send
+        </button>
+      </form>
+    </div>
   );
 }

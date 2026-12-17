@@ -140,3 +140,33 @@ it('preserves a dirty journal when the cloud revision changes', async () => {
   expect(saved().dirty).toBe(true);
   expect(saved().revision).toBe(7);
 });
+
+it('compares trainer proposals and requires acceptance without sending a message', async () => {
+  const { view, props, saved } = setup();
+  const base = { text: 'Next target · Row · 90 lbs × 10', at: '2026-12-12T12:00:00Z' };
+  const conversation = jest.fn(
+    async () =>
+      ({
+        ok: true,
+        json: async () => [
+          {
+            name: 'Coach',
+            trainer: 't',
+            messages: [
+              { id: 'a', from: 'trainer', ...base },
+              { id: 'b', from: 'member', ...base },
+            ],
+          },
+        ],
+      }) as Response,
+  );
+  view.rerender(<Training {...props} conversation={conversation} />);
+  await click('Coach');
+  await click('View messages');
+  await click('Compare proposal');
+  expect(saved().document.targets).toHaveLength(0);
+  await click('Use next time');
+  expect(saved().document.targets).toEqual([{ name: 'Row', load: 90, unit: 'lbs', reps: 10 }]);
+  expect(conversation).toHaveBeenCalledTimes(1);
+  expect(conversation).toHaveBeenCalledWith('/api/member/u/conversation');
+});

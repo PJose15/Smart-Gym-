@@ -215,3 +215,23 @@ export function overlaps(a: Workout, b: Workout) {
   const start = (w: Workout) => Date.parse(w.date + 'T' + w.time + ':00Z') / 60000;
   return start(a) < start(b) + (b.minutes || 1) && start(b) < start(a) + (a.minutes || 1);
 }
+
+// Readable in existing message clients. Only trainer-authored messages are eligible.
+export function formatProposal(lift: Lift) {
+  if (!validLift(lift) || lift.reps > 100 || /[\r\n·]/.test(lift.name)) return '';
+  return (
+    'Next target · ' + lift.name.trim() + ' · ' + lift.load + ' ' + lift.unit + ' × ' + lift.reps
+  );
+}
+export function parseProposal(sender: string, text: string): Lift | undefined {
+  if (sender !== 'trainer') return;
+  const parts = /^Next target · ([^·\r\n]+) · (\d+(?:\.\d+)?) (kg|lbs) × (\d+)$/.exec(text);
+  if (!parts) return;
+  const lift = {
+    name: parts[1],
+    load: Number(parts[2]),
+    unit: parts[3] as Unit,
+    reps: Number(parts[4]),
+  };
+  if (formatProposal(lift) === text) return lift;
+}

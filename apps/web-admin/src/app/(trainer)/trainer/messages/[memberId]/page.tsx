@@ -43,10 +43,9 @@ export default function TrainerMessageThreadPage() {
       body: JSON.stringify({ member_id: memberId, message_text: text }),
     });
 
-    if (res.ok) {
-      const newMsg = await res.json();
-      setMessages((prev) => [...prev, newMsg]);
-    }
+    if (!res.ok) throw Error('Message not sent');
+    const newMsg = await res.json();
+    setMessages((prev) => [...prev, newMsg]);
   }
 
   if (loading) return <p style={{ color: 'var(--color-text-muted)' }}>Loading messages...</p>;
