@@ -92,6 +92,8 @@ export async function logSet(
       body: JSON.stringify(input),
     });
     if (!res) return 'unavailable';
+    // A permanent rejection must never be presented as a successfully queued set.
+    if (res.status >= 400 && res.status < 500 && res.status !== 408 && res.status !== 429) return 'unavailable';
     if (!res.ok) throw new Error(`log-set ${res.status}`);
     return (await res.json()) as LogSetResult;
   } catch {

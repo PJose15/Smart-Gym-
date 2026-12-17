@@ -74,18 +74,20 @@ export function usePushNotifications(): UsePushNotificationsReturn {
       }),
     });
 
-    if (res.ok) setIsSubscribed(true);
+    if (!res.ok) throw Error('Could not register push subscription');
+    setIsSubscribed(true);
   }, []);
 
   const unsubscribe = useCallback(async (memberId: string) => {
     const reg = await navigator.serviceWorker.ready;
     const sub = await reg.pushManager.getSubscription();
     if (sub) {
-      await fetch('/api/member/push/unsubscribe', {
+      const response=await fetch('/api/member/push/unsubscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ member_id: memberId, endpoint: sub.endpoint }),
       });
+      if (!response.ok) throw Error('Could not remove push subscription');
       await sub.unsubscribe();
     }
     setIsSubscribed(false);

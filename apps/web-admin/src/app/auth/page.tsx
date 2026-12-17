@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, CSSProperties, FormEvent } from 'react';
+import { useEffect, useState, CSSProperties, FormEvent } from 'react';
 
 const containerStyle: CSSProperties = {
   width: '100%',
@@ -113,6 +113,8 @@ export default function AuthPage() {
   const [loading, setLoading] = useState(false);
 
   // Phone sign-in
+  const [returning,setReturning]=useState(false);
+  useEffect(()=>{try { setReturning(localStorage.getItem('nexera:visited')==='yes') } catch { /* private browsing */ }},[]);
   const [phoneStep, setPhoneStep] = useState<PhoneStep>('enter');
   const [phone, setPhone] = useState('');
   const [code, setCode] = useState('');
@@ -172,6 +174,7 @@ export default function AuthPage() {
         return;
       }
       // Cookie session is set by the response; full nav so MemberContext hydrates.
+      try { localStorage.setItem('nexera:visited','yes') } catch { /* optional */ }
       window.location.href = '/home';
     } catch {
       setError('Network error. Please try again.');
@@ -209,8 +212,10 @@ export default function AuthPage() {
 
   return (
     <div style={containerStyle} className="auth-card-enter">
-      <h1 style={logoStyle}>NEXERA</h1>
-      <p style={subtitleStyle}>Sign in</p>
+      <header className="signature-brand">
+        <h1 style={logoStyle}>NEXERA</h1>
+        <p style={subtitleStyle}>{mode==='phone'?(returning?'Welcome back':'Your training starts here'):'Staff access'}</p>
+      </header>
 
       {error && <div style={errorStyle} className="error-shake">{error}</div>}
 
@@ -321,7 +326,9 @@ export default function AuthPage() {
         )}
       </div>
 
-      <p style={footerStyle}>Nexera v0.1.0</p>
+      <nav style={footerStyle} aria-label="Other sign-in options">
+        <a href="/staff/login" style={toggleLinkStyle}>Trainer or gym owner</a> · <a style={toggleLinkStyle} href="/admin/login">Platform admin</a>
+      </nav>
     </div>
   );
 }

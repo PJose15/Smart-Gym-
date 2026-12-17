@@ -38,7 +38,7 @@ export function AppShell({ children }: AppShellProps) {
   // Everything else → sidebar + AuthGate (existing admin behavior)
   return (
     <AuthGate>
-      <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: 'var(--color-bg-base)' }}>
+      <div className="signature-shell" style={{ display: 'flex', minHeight: '100vh', backgroundColor: 'var(--color-bg-base)' }}>
         <Sidebar />
         <main style={{ flex: 1, padding: 'var(--space-8)', backgroundColor: 'var(--color-bg-base)' }}>
           {children}

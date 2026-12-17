@@ -210,6 +210,7 @@ export function useSessionManager() {
             loading: false,
             error: 'Saved offline — will sync when connected.',
           }));
+          return { queued: true };
         } catch {
           setState((s) => ({
             ...s,

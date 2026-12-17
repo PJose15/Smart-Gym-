@@ -6,7 +6,7 @@ import { CSSProperties } from 'react';
 
 const navItems = [
   { href: '/trainer/today', label: 'Today' },
-  { href: '/trainer/members', label: 'Members' },
+  { href: '/trainer/members', label: 'Client portfolio' },
   { href: '/trainer/messages', label: 'Messages' },
   { href: '/trainer/profile', label: 'Profile' },
 ];
@@ -80,6 +80,7 @@ export function TrainerSidebar() {
             <Link
               key={item.href}
               href={item.href}
+              aria-current={isActive ? 'page' : undefined}
               style={isActive ? activeLinkStyle : linkStyle}
             >
               {item.label}

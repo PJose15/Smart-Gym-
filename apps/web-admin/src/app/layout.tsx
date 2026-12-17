@@ -1,36 +1,46 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono, Playfair_Display } from 'next/font/google';
+import localFont from 'next/font/local';
 import { AppShell } from '@/components/AppShell';
 import '@/styles/tokens.css';
 import '@/styles/animations.css';
 import '@/styles/scan-flow.css';
 import './globals.css';
 
-const inter = Inter({
-  subsets: ['latin'],
+// Use the same pinned font files as Expo. No font service is needed at build time.
+const inter = localFont({
+  src: [
+    { path: '../../node_modules/@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf', weight: '400' },
+    { path: '../../node_modules/@expo-google-fonts/inter/500Medium/Inter_500Medium.ttf', weight: '500' },
+    { path: '../../node_modules/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf', weight: '600' },
+    { path: '../../node_modules/@expo-google-fonts/inter/700Bold/Inter_700Bold.ttf', weight: '700' },
+    { path: '../../node_modules/@expo-google-fonts/inter/800ExtraBold/Inter_800ExtraBold.ttf', weight: '800' },
+  ],
   variable: '--font-inter',
   display: 'swap',
-  weight: ['400', '500', '600', '700', '800'],
+  preload: false,
 });
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
+const jetbrainsMono = localFont({
+  src: [
+    { path: '../../node_modules/@expo-google-fonts/jetbrains-mono/400Regular/JetBrainsMono_400Regular.ttf', weight: '400' },
+    { path: '../../node_modules/@expo-google-fonts/jetbrains-mono/500Medium/JetBrainsMono_500Medium.ttf', weight: '500' },
+    { path: '../../node_modules/@expo-google-fonts/jetbrains-mono/700Bold/JetBrainsMono_700Bold.ttf', weight: '700' },
+  ],
   variable: '--font-mono',
   display: 'swap',
-  weight: ['400', '500', '700'],
+  preload: false,
 });
-
-// Editorial serif (Stitch Red-Luxury design system) — brand moments,
-// hero headlines, and the NEXERA wordmark only.
-const playfair = Playfair_Display({
-  subsets: ['latin'],
+const playfair = localFont({
+  src: [
+    { path: '../../node_modules/@expo-google-fonts/playfair-display/600SemiBold/PlayfairDisplay_600SemiBold.ttf', weight: '600' },
+    { path: '../../node_modules/@expo-google-fonts/playfair-display/700Bold/PlayfairDisplay_700Bold.ttf', weight: '700' },
+  ],
   variable: '--font-playfair',
   display: 'swap',
-  weight: ['600', '700'],
+  preload: false,
 });
 
 export const metadata: Metadata = {
-  title: 'Nexera Admin',
+  title: 'Nexera Fitness',
   description: 'Nexera AI-powered gym fitness platform',
   manifest: '/manifest.json',
 };

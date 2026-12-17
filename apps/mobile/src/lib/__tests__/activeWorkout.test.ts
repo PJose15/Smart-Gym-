@@ -68,14 +68,15 @@ describe('validateSetInput', () => {
     expect(validateSetInput(100, 'lbs', -1)).toMatch(/Reps/);
     expect(validateSetInput(100, 'lbs', 2.5)).toMatch(/Reps/);
     expect(validateSetInput(100, 'lbs', NaN)).toMatch(/Reps/);
-    expect(validateSetInput(100, 'lbs', 1000)).toMatch(/999/);
-    expect(validateSetInput(100, 'lbs', 999)).toBeNull();
+    expect(validateSetInput(100, 'lbs', 101)).toMatch(/100/);
+    expect(validateSetInput(100, 'lbs', 100)).toBeNull();
   });
 
   it('validates rpe range only when provided', () => {
     expect(validateSetInput(100, 'lbs', 8, undefined)).toBeNull();
     expect(validateSetInput(100, 'lbs', 8, null)).toBeNull();
-    expect(validateSetInput(100, 'lbs', 8, 1)).toBeNull();
+    expect(validateSetInput(100, 'lbs', 8, 6)).toBeNull();
+    expect(validateSetInput(100, 'lbs', 8, 5)).toMatch(/RPE/);
     expect(validateSetInput(100, 'lbs', 8, 10)).toBeNull();
     expect(validateSetInput(100, 'lbs', 8, 0)).toMatch(/RPE/);
     expect(validateSetInput(100, 'lbs', 8, 11)).toMatch(/RPE/);

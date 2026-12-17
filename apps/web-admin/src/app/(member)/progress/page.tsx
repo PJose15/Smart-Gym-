@@ -205,7 +205,7 @@ export default function ProgressPage() {
   const cutoff = useMemo(() => {
     if (period === 0) return null;
     const d = new Date();
-    d.setDate(d.getDate() - period);
+    d.setDate(d.getDate() - period + 1);
     return d.toLocaleDateString('en-CA'); // device-local YYYY-MM-DD
   }, [period]);
 
@@ -264,6 +264,12 @@ export default function ProgressPage() {
 
   return (
     <SkeletonGate loading={loading} skeleton={<ProgressSkeleton />}>
+      <nav className="signature-shortcuts" aria-label="Personal training">
+        <Link href="/readiness">Recovery</Link>
+        <Link href="/program/train?view=Week">Week</Link>
+        <Link href="/program/train?view=History">History</Link>
+        <Link href="/program/train?view=Coach">Coach</Link>
+      </nav>
       {data && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16, padding: 16, paddingTop: 24 }}>
           {/* Header — uppercase kicker + serif headline + leaderboard link
@@ -336,6 +342,7 @@ export default function ProgressPage() {
             })}
           </div>
 
+          <span style={{fontSize:12,color:'var(--text-secondary)'}}>All-time machine totals · date filters apply to trends and recent results</span>
           {/* Stats overview — 4-across mono stat pills (mobile statsRow) */}
           <div style={{ display: 'flex', gap: 8 }}>
             {[

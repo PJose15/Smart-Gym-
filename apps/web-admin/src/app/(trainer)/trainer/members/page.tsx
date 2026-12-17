@@ -42,6 +42,8 @@ const statusColors: Record<string, string> = {
 export default function TrainerMembersPage() {
   const [members, setMembers] = useState<TrainerMemberListItem[]>([]);
   const [search, setSearch] = useState('');
+  const [status, filter] = useState('');
+  const [preview, select] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -56,27 +58,33 @@ export default function TrainerMembersPage() {
   }, []);
 
   const filtered = members.filter((m) =>
-    m.member_name.toLowerCase().includes(search.toLowerCase())
+    (!status || m.status===status) && m.member_name.toLowerCase().includes(search.toLowerCase())
   );
 
+  const client = filtered.find(m=>m.member_id===preview) || filtered[0];
   if (loading) return <TrainerMemberSkeleton />;
   if (error) return <p style={{ color: 'var(--color-red-light)' }}>{error}</p>;
 
   return (
     <div>
-      <h1 style={{ margin: '0 0 var(--space-5)', fontSize: 'var(--text-xl)', fontWeight: 500, fontFamily: 'var(--font-sans)', letterSpacing: 'var(--tracking-tight)' }}>Members ({members.length})</h1>
+      <h1 style={{ margin: '0 0 var(--space-5)', fontSize: 'var(--text-xl)', fontWeight: 500, fontFamily: 'var(--font-sans)', letterSpacing: 'var(--tracking-tight)' }}>Client portfolio ({filtered.length})</h1>
 
       <input
         type="text"
-        placeholder="Search members..."
+        aria-label="Search clients"
+        placeholder="Search clients..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         style={searchStyle}
       />
 
+      <div className="signature-shortcuts">
+        {['','active','at_risk','inactive'].map(value=><button key={value} aria-pressed={value===status} onClick={()=>filter(value)}>{value.replace('_',' ')||'All clients'}</button>)}
+      </div>
+      <div className="signature-split">
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
         {filtered.map((m) => (
-          <Link key={m.member_id} href={`/trainer/members/${m.member_id}`} style={cardStyle}>
+          <button type="button" key={m.member_id} aria-pressed={client?.member_id===m.member_id} onClick={()=>select(m.member_id)} style={{...cardStyle,cursor:'pointer',textAlign:'left',borderColor:client?.member_id===m.member_id?'#ff627a':'var(--border-default)'}}>
             <MemberAvatar
               src={m.avatar_url}
               name={m.member_name}
@@ -96,7 +104,7 @@ export default function TrainerMembersPage() {
                 borderRadius: 'var(--radius-full)',
                 fontSize: 'var(--text-xs)',
                 fontWeight: 500,
-                backgroundColor: statusColors[m.status] + '22',
+                backgroundColor: 'var(--bg-card)',
                 color: statusColors[m.status],
               }}>
                 {m.status.replace('_', ' ')}
@@ -107,11 +115,23 @@ export default function TrainerMembersPage() {
                 </div>
               )}
             </div>
-          </Link>
+          </button>
         ))}
         {filtered.length === 0 && (
           <p style={{ color: 'var(--color-text-muted)', fontSize: 'var(--text-sm)' }}>No members found.</p>
         )}
+      </div>
+      {client && <section aria-live="polite" className="signature-record">
+        <MemberAvatar src={client.avatar_url} name={client.member_name} size="medium"/>
+        <h2>{client.member_name}</h2>
+        <p>{client.total_sessions} sessions · {client.current_streak} day streak</p>
+        <p>{client.has_program?'Active program':'No program assigned'}</p>
+        {client.last_session_date && <p>Last session · {client.last_session_date}</p>}
+        <div className="signature-shortcuts">
+          <Link href={'/trainer/members/'+client.member_id}>Open coaching journal</Link>
+          <Link href={'/trainer/messages/'+client.member_id}>Message</Link>
+        </div>
+      </section>}
       </div>
     </div>
   );

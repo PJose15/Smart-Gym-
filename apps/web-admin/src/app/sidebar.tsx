@@ -5,12 +5,12 @@ import { usePathname } from 'next/navigation';
 import styles from './sidebar.module.css';
 
 const navItems = [
-  { href: '/', label: 'Dashboard' },
-  { href: '/machines', label: 'Machines' },
-  { href: '/programs', label: 'Programs' },
-  { href: '/members', label: 'Members' },
+  { href: '/', label: 'Today' },
+  { href: '/machines', label: 'Machines & QR' },
+  { href: '/programs', label: 'Program library' },
+  { href: '/members', label: 'Member roster' },
   { href: '/members/discomfort', label: 'Safety Alerts' },
-  { href: '/copilot', label: 'Co-Pilot' },
+  { href: '/copilot', label: 'Copilot inbox' },
   { href: '/assignments', label: 'Assignments' },
   { href: '/analytics', label: 'Analytics' },
   { href: '/gamification/badges', label: 'Badges' },
@@ -37,12 +37,13 @@ export function Sidebar() {
           const isActive =
             item.href === '/'
               ? pathname === '/'
-              : pathname.startsWith(item.href);
+              : (pathname === item.href || (pathname.startsWith(item.href + '/') && !navItems.some(other=>other.href===pathname)));
 
           return (
             <Link
               key={item.href}
               href={item.href}
+              aria-current={isActive?'page':undefined}
               className={`${styles.link} ${isActive ? styles.linkActive : ''}`}
             >
               {item.label}

@@ -150,14 +150,13 @@ test('T3: markRead PATCHes API and optimistically clears hasUnread', async () =>
 
 // ── BottomNav Tests ──────────────────────────────
 
-// T4: Gold dot renders when unreadCheckIn=true (lives on Profile — the
-// Program tab left the bar when the nav aligned with mobile's 5-slot layout)
-test('T4: gold dot renders on Profile tab when unreadCheckIn=true', () => {
+// Unread check-ins are reached through You.
+test('T4: gold dot renders on You tab when unreadCheckIn=true', () => {
   const { container } = render(<BottomNav unreadCheckIn={true} />);
   const goldDot = container.querySelector('[role="presentation"]');
   expect(goldDot).toBeTruthy();
   // Button should have accessible label including unread status
-  const profileBtn = container.querySelector('[aria-label="Profile (unread check-in)"]');
+  const profileBtn = container.querySelector('[aria-label="You (unread check-in)"]');
   expect(profileBtn).toBeTruthy();
 });
 
@@ -167,18 +166,18 @@ test('T5: gold dot hidden when unreadCheckIn=false', () => {
   const goldDot = container.querySelector('[role="presentation"]');
   expect(goldDot).toBeNull();
   // Button should have plain label
-  const profileBtn = container.querySelector('[aria-label="Profile"]');
+  const profileBtn = container.querySelector('[aria-label="You"]');
   expect(profileBtn).toBeTruthy();
 });
 
-// T4b: nav exposes the mobile-aligned tab set — Home, Feed, FAB, Progress, Profile
-test('T4b: BottomNav renders Home/Feed/Progress/Profile tabs and the workout FAB', () => {
+// T4b: nav exposes the mobile-aligned tab set — Home, Train, Scan, Progress, You
+test('T4b: BottomNav renders Home/Train/Progress/You tabs and the scan FAB', () => {
   const { container } = render(<BottomNav />);
   expect(container.querySelector('[aria-label="Home"]')).toBeTruthy();
-  expect(container.querySelector('[aria-label="Feed"]')).toBeTruthy();
+  expect(container.querySelector('[aria-label="Train"]')).toBeTruthy();
   expect(container.querySelector('[aria-label="Progress"]')).toBeTruthy();
-  expect(container.querySelector('[aria-label="Profile"]')).toBeTruthy();
-  expect(container.querySelector('[aria-label="Today\'s workout"]')).toBeTruthy();
+  expect(container.querySelector('[aria-label="You"]')).toBeTruthy();
+  expect(container.querySelector('[aria-label="Scan or find equipment"]')).toBeTruthy();
   // Old Program/Gym labeled tabs are gone from the bar
   expect(container.querySelector('[aria-label="Program"]')).toBeNull();
   expect(container.querySelector('[aria-label="Gym"]')).toBeNull();

@@ -172,8 +172,8 @@ export function TodayZone({ program, todaySessions }: TodayZoneProps) {
           </div>
         )}
 
-        <Link href="/program" style={{ ...ctaStyle, marginTop: program.today_exercises.length > 0 ? 0 : 16 }}>
-          Start today&apos;s workout →
+        <Link href="/program/train?view=program" style={{ ...ctaStyle, marginTop: program.today_exercises.length > 0 ? 0 : 16 }}>
+          Review today&apos;s lineup →
         </Link>
         <Link href="/program" style={secondaryLinkStyle} aria-label="View full program">
           View full program →
@@ -219,8 +219,8 @@ export function TodayZone({ program, todaySessions }: TodayZoneProps) {
       }}>
         Scan a machine QR code to start your session. No plan needed.
       </p>
-      <Link href="/program" style={ctaStyle}>
-        View your program →
+      <Link href="/program/train" style={ctaStyle}>
+        Start training →
       </Link>
     </div>
   );

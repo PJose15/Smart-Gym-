@@ -41,7 +41,7 @@ const connectorStyle: CSSProperties = {
 export function WizardProgress({ currentStep }: WizardProgressProps) {
   return (
     <nav aria-label="Onboarding progress">
-      <span className="sr-only">Step {currentStep} of 4</span>
+      <span style={{display:"block",textAlign:"center",fontSize:12,letterSpacing:1.6,color:"var(--text-secondary)",marginBottom:14}}>Step {currentStep} of 4</span>
       <div style={containerStyle}>
         {STEPS.map(({ label, step }, index) => {
           const isActive = step === currentStep;

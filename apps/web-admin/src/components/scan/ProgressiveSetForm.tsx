@@ -136,33 +136,40 @@ export function ProgressiveSetForm({
     }
   }, [suggestion, setNumber, weightUnit, weightIncrement]);
 
-  const handleConfirm = useCallback(async () => {
+  const [guided,setGuided] = useState(false);
+  const saving = useRef(false);
+  const last = previousSets[previousSets.length-1];
+  const handleConfirm = useCallback(async (repeat?:PreviousSet) => {
+    if(loading || saving.current)return;
+    saving.current=true;
     dispatch({ type: 'SUBMITTING' });
     haptics.light();
 
     // Convert display-unit → lbs at the submit boundary. Storage is always lbs.
-    const weightLbs = convertToLbs(state.weight, weightUnit);
+    const weightLbs = repeat?.weight_lbs ?? convertToLbs(state.weight, weightUnit);
 
     try {
       await onSetLogged({
         weight_lbs: weightLbs,
-        reps: state.reps,
-        rpe: state.rpe,
+        reps: repeat?.reps ?? state.reps,
+        rpe: repeat ? null : state.rpe,
       });
 
       // Reset for next set — keep last weight, restore target reps
       dispatch({
         type: 'RESET',
-        nextWeight: state.weight,
-        nextReps: targetReps ?? state.reps,
+        nextWeight: repeat ? lbsToDisplayStep(weightLbs,weightUnit,weightIncrement) : state.weight,
+        nextReps: repeat?.reps ?? targetReps ?? state.reps,
       });
     } catch {
       dispatch({
         type: 'ERROR',
         message: 'Set could not be saved. Try again.',
       });
+    } finally {
+      saving.current=false;
     }
-  }, [onSetLogged, state.weight, state.reps, state.rpe, targetReps, weightUnit]);
+  }, [loading,weightIncrement,onSetLogged, state.weight, state.reps, state.rpe, targetReps, weightUnit]);
 
   // Project the lbs-native suggestion into display-unit space so RollingNumber
   // can highlight the suggested-weight dot correctly.
@@ -180,7 +187,12 @@ export function ProgressiveSetForm({
 
   return (
     <div className="progressive-form">
-      {/* Step indicator */}
+      {state.step==='weight'&&<div className="signature-shortcuts" aria-label="Set entry mode">
+        <button type="button" aria-pressed={!guided} onClick={()=>setGuided(false)}>Express</button>
+        <button type="button" aria-pressed={guided} onClick={()=>setGuided(true)}>Guided</button>
+        {last&&<button type="button" disabled={loading||state.isSubmitting} onClick={()=>void handleConfirm(last)}>Repeat last set</button>}
+      </div>}
+      {guided&&<>
       <div className="step-indicator" role="progressbar" aria-valuenow={stepIndex(state.step)} aria-valuemin={0} aria-valuemax={3} aria-valuetext={stepLabel(state.step)}>
         <StepDot
           active={state.step === 'weight'}
@@ -196,6 +208,7 @@ export function ProgressiveSetForm({
         />
       </div>
 
+      </>}
       {/* Animated step content */}
       <div key={animKey} className="progressive-step-enter">
         {/* STEP 1: WEIGHT */}
@@ -214,7 +227,14 @@ export function ProgressiveSetForm({
               suggestion.reason_code !== 'INSUFFICIENT_DATA' && (
                 <div className="suggestion-hint">{suggestion.reason_text}</div>
               )}
-            <button
+            {!guided ? <>
+              <div className="step-label">Reps</div>
+              <RollingNumber value={state.reps} onChange={reps=>dispatch({type:'SET_REPS',reps})} unit="reps" step={1} min={1} max={100}/>
+              <button type="button" className="pf-btn pf-btn-primary" disabled={loading||state.isSubmitting||state.weight<=0||state.reps<=0||state.reps>100} onClick={()=>void handleConfirm()}>
+                {state.isSubmitting?'Saving…':'Log set '+setNumber}
+              </button>
+              {state.error&&<p role="alert">{state.error}</p>}
+            </> : <button
               type="button"
               className="pf-btn pf-btn-primary"
               onClick={() => {
@@ -224,7 +244,7 @@ export function ProgressiveSetForm({
               disabled={state.weight <= 0}
             >
               Next
-            </button>
+            </button>}
           </div>
         )}
 
@@ -335,7 +355,7 @@ export function ProgressiveSetForm({
             <button
               type="button"
               className="pf-btn pf-btn-primary"
-              onClick={handleConfirm}
+              onClick={()=>void handleConfirm()}
               disabled={state.isSubmitting || loading}
             >
               {state.isSubmitting ? 'Logging...' : `Log Set ${setNumber}`}

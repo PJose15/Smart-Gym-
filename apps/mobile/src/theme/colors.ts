@@ -1,15 +1,15 @@
 // Nexera color tokens — source of truth: design/stitch (NEXTERA Red-Luxury design system)
-// Canvas hierarchy per design.md: L0 base #0A0A0C, L1 elevated #121214, L2 card #16161A.
-// Chromatic color is reserved for energy/action — crimson #E0142F, glow #FF2740, gold #E8B339.
+// Canvas hierarchy per design.md: L0 base #0A0A0C, L1 elevated #121214, L2 card #19191E.
+// Chromatic color is reserved for energy/action — crimson #D11132, glow #FF5C75, gold #E8B339.
 export const colors = {
   // Backgrounds (tonal layers, no physical shadows)
   background:      '#0A0A0C',
   surface:         '#121214',
-  surfaceElevated: '#16161A',
-  surfaceHighest:  '#201F21',
+  surfaceElevated: '#19191E',
+  surfaceHighest:  '#222227',
   overlay:         'rgba(10, 10, 12, 0.8)',
-  bgInput:         '#16161A',
-  bgInputFocus:    '#201F21',
+  bgInput:         '#19191E',
+  bgInputFocus:    '#222227',
   bgSuccessSubtle: '#0D2818',
   bgWarningSubtle: '#261D0A',
   bgErrorSubtle:   '#260D0D',
@@ -19,21 +19,21 @@ export const colors = {
   // Text
   text:            '#FFFFFF',
   textSecondary:   '#B5B2B8',
-  textMuted:       '#6B6870',
+  textMuted:       '#ABA8B0',
   textDisabled:    '#3A383E',
   textInverse:     '#0A0A0C',
   textOnAccent:    '#FFFFFF',
 
   // Borders (hairline 1px per design system)
-  border:          'rgba(255, 255, 255, 0.07)',
+  border:          'rgba(255, 255, 255, 0.11)',
   borderSubtle:    'rgba(255, 255, 255, 0.04)',
   borderStrong:    'rgba(255, 255, 255, 0.16)',
   borderAccent:    'rgba(224, 20, 47, 0.35)',
 
-  // Primary — Crimson Signature (#E0142F), glow variant for interactive peaks
-  primary:         '#E0142F',
+  // Primary — Crimson Signature (#D11132), glow variant for interactive peaks
+  primary:         '#D11132',
   primaryDark:     '#8A0D1E',
-  primaryLight:    '#FF2740',
+  primaryLight:    '#FF5C75',
   primarySubtle:   'rgba(224, 20, 47, 0.10)',
   accentGlow:      'rgba(224, 20, 47, 0.28)',
 
@@ -59,8 +59,8 @@ export const colors = {
   successSubtle:   'rgba(0, 200, 150, 0.10)',
 
   // Accent alias (legacy purple names — now crimson)
-  purple:          '#E0142F',
-  purpleLight:     '#FF2740',
+  purple:          '#D11132',
+  purpleLight:     '#FF5C75',
   purpleDark:      '#8A0D1E',
   purpleSubtle:    'rgba(224, 20, 47, 0.10)',
 
@@ -75,12 +75,12 @@ export const colors = {
   info:            '#3B82F6',
   infoSubtle:      'rgba(59, 130, 246, 0.10)',
   streak:          '#FF6B35',
-  level:           '#E0142F',
+  level:           '#D11132',
   pr:              '#E8B339',
-  xp:              '#E0142F',
+  xp:              '#D11132',
 
   // Streak tiers
-  streakCold:      '#6B6870',
+  streakCold:      '#ABA8B0',
   streakWarm:      '#FFB020',
   streakHot:       '#FF6B35',
   streakFire:      '#FF3D00',
@@ -89,20 +89,20 @@ export const colors = {
 
   // Readiness zones (ready = brand crimson, rest = softer error red)
   readinessPeak:     '#00C896',
-  readinessReady:    '#E0142F',
+  readinessReady:    '#D11132',
   readinessModerate: '#FFB020',
   readinessRest:     '#FF7A90',
 
   // DNA dimensions
-  dnaPower:        '#FF2740',
+  dnaPower:        '#FF5C75',
   dnaConsistency:  '#00C896',
-  dnaProgression:  '#E0142F',
+  dnaProgression:  '#D11132',
   dnaBalance:      '#3B82F6',
   dnaMindset:      '#FFB020',
 
   // Muscle recovery states
   muscleFresh:      '#00C896',
-  musclePrimed:     '#E0142F',
+  musclePrimed:     '#D11132',
   muscleTrained:    '#3B82F6',
   muscleFatigued:   '#FFB020',
   muscleRecovering: '#FF7A90',

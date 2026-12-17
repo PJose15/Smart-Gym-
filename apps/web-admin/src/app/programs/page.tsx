@@ -1,4 +1,5 @@
 'use client';
+import {useDirectory} from '@/components/DirectoryFilter';
 
 import { useEffect, useState, CSSProperties } from 'react';
 import Link from 'next/link';
@@ -17,6 +18,7 @@ type ProgramWithDays = Program & {
 export default function ProgramsPage() {
   const { authed } = useStaffAuth();
   const [programs, setPrograms] = useState<ProgramWithDays[]>([]);
+  const directory=useDirectory(programs,p=>p.name+' '+(p.description||''),p=>p.program_days.length+' days','Find a program');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -52,12 +54,12 @@ export default function ProgramsPage() {
       <div style={{ padding: '24px' }}>
         <div style={headerStyle}>
           <PageHeader
-            title="Programs"
+            title="Program library"
             description="Create and manage workout programs, assign exercises, and set training schedules."
           />
           <div style={{ display: 'flex', gap: 12 }}>
             <Link href="/programs/generate" style={{ ...createButtonStyle, backgroundColor: 'var(--color-blue-dark)' }} className="btn-primary">
-              Generate with AI
+              Coauthor with AI
             </Link>
             <Link href="/programs/create" style={createButtonStyle} className="btn-primary">
               + Create Program
@@ -65,6 +67,7 @@ export default function ProgramsPage() {
           </div>
         </div>
 
+        {directory.controls}
         {/* Stats strip */}
         {!loading && !error && programs.length > 0 && (() => {
           const totalDays = programs.reduce((s, p) => s + p.program_days.length, 0);
@@ -102,7 +105,7 @@ export default function ProgramsPage() {
           </div>
         ) : (
           <div style={gridStyle}>
-            {programs.map((program, i) => (
+            {directory.visible.map((program, i) => (
               <Link
                 key={program.id}
                 href={`/programs/${program.id}`}

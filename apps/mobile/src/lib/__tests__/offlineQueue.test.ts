@@ -6,6 +6,7 @@ import {
   enqueueEvent,
   flushQueue,
   getQueueSize,
+  hasPendingWorkout,
   clearQueue,
   QUEUE_TTL_MS,
   type QueuedItem,
@@ -96,4 +97,15 @@ describe('flushQueue', () => {
     expect(fn).not.toHaveBeenCalled();
     expect(result).toEqual({ flushed: 0, remaining: 0, dropped: 0 });
   });
+});
+
+test('only active machine sets in the same membership and local date block backfill',async()=>{
+  const payload={gym_id:'gym',member_id:'member',session_date:'2027-02-05'};
+  await seedQueue([item({table:'api:log-set',payload})]);
+  expect(await hasPendingWorkout('member','gym','2027-02-05')).toBe(true);
+  expect(await hasPendingWorkout('other','gym','2027-02-05')).toBe(false);
+  expect(await hasPendingWorkout('member','elsewhere','2027-02-05')).toBe(false);
+  expect(await hasPendingWorkout('member','gym','2027-02-06')).toBe(false);
+  await seedQueue([item({table:'api:log-set',payload,queuedAt:new Date(Date.now()-QUEUE_TTL_MS-10).toISOString()})]);
+  expect(await hasPendingWorkout('member','gym','2027-02-05')).toBe(false);
 });

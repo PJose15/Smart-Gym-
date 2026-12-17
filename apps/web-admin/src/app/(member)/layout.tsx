@@ -35,6 +35,7 @@ function PushSubscriptionMount({ memberId, gymId }: { memberId: string; gymId: s
 
   useEffect(() => {
     if (attempted.current) return;
+    try { if (localStorage.getItem('nexera:push-disabled:'+memberId)) return; } catch { return; }
     if (!isSupported || isSubscribed || !memberId || !gymId) return;
     if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
     attempted.current = true;

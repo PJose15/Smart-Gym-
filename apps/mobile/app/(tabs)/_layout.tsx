@@ -1,3 +1,4 @@
+import { useReducedMotion } from '../../src/hooks/useReducedMotion';
 import { useEffect, useRef } from 'react';
 import { Animated, Platform, TouchableOpacity, View, StyleSheet, Text } from 'react-native';
 import { router, Tabs } from 'expo-router';
@@ -25,11 +26,18 @@ function AnimatedTabIcon({
   size: number;
   focused: boolean;
 }) {
+  const reduced = useReducedMotion();
   const scale = useRef(new Animated.Value(focused ? 1.3 : 1)).current;
   const bgOpacity = useRef(new Animated.Value(focused ? 1 : 0)).current;
   const translateY = useRef(new Animated.Value(focused ? -4 : 0)).current;
 
   useEffect(() => {
+    if (reduced) {
+      scale.setValue(1);
+      translateY.setValue(0);
+      bgOpacity.setValue(focused ? 1 : 0);
+      return;
+    }
     Animated.parallel([
       Animated.spring(scale, {
         toValue: focused ? 1.3 : 1,
@@ -49,7 +57,7 @@ function AnimatedTabIcon({
         useNativeDriver: USE_NATIVE,
       }),
     ]).start();
-  }, [focused]);
+  }, [focused, reduced, scale, translateY, bgOpacity]);
 
   return (
     <View style={tabIconStyles.wrapper}>
@@ -256,9 +264,20 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="train"
+        options={{
+          title: 'Train',
+          tabBarAccessibilityLabel: 'Training journal',
+          tabBarIcon: ({ color, size, focused }) => (
+            <AnimatedTabIcon name="barbell-outline" activeName="barbell" size={size} color={color} focused={focused} />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="feed"
         options={{
           title: 'Feed',
+          href: null,
           tabBarAccessibilityLabel: 'Gym feed tab',
           tabBarBadge:
             unreadFeedCount > 0
@@ -306,7 +325,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="profile"
         options={{
-          title: 'Profile',
+          title: 'You',
           tabBarAccessibilityLabel: 'Profile tab',
           tabBarIcon: ({ color, size, focused }) => (
             <AnimatedTabIcon name="person-outline" activeName="person" size={size} color={color} focused={focused} />

@@ -112,7 +112,7 @@ export default function OwnerLayout({ children }: { children: React.ReactNode })
   }
 
   return (
-    <div style={layoutStyle}>
+    <div className="signature-shell" style={layoutStyle}>
       <aside style={sidebarStyle}>
         <div style={logoStyle}>
           <h1 style={{ margin: 0, fontSize: 'var(--text-md)', fontWeight: 600, fontFamily: 'var(--font-serif)', letterSpacing: 3 }}>
@@ -129,6 +129,7 @@ export default function OwnerLayout({ children }: { children: React.ReactNode })
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={pathname === item.href ? 'page' : undefined}
                 style={isActive ? activeLinkStyle : linkStyle}
               >
                 {item.label}

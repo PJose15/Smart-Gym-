@@ -115,7 +115,13 @@ export default function OwnerDashboardPage() {
 
   return (
     <div style={{ maxWidth: 1100, color: 'var(--color-text-primary)' }}>
-      <h1 style={{ margin: '0 0 24px', fontSize: 22, fontWeight: 700 }}>Owner Dashboard</h1>
+      <header className="signature-brand" id="overview">
+        <h1>Gym overview</h1>
+        <p>{metrics.active_members_7d} active members this week · {metrics.machines_needing_maintenance} machines due for service</p>
+      </header>
+      <nav aria-label="Owner dashboard" className="signature-shortcuts">
+        <a href="#overview">Overview</a><a href="#rhythm">Activity</a><a href="#outreach">Member outreach</a>
+      </nav>
 
       {refreshError && (
         <div style={{
@@ -155,13 +161,13 @@ export default function OwnerDashboardPage() {
 
       {/* Sessions Today — hourly chart */}
       <div style={cardStyle}>
-        <h2 style={sectionTitle}>Sessions Today</h2>
+        <h2 id="rhythm" style={sectionTitle}>Sessions Today</h2>
         <SessionsHourlyChart />
       </div>
 
       {/* At-Risk Members */}
       <div style={cardStyle}>
-        <h2 style={sectionTitle}>At-Risk Members</h2>
+        <h2 id="outreach" style={sectionTitle}>At-Risk Members</h2>
         <AtRiskList />
       </div>
 

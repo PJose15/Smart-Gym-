@@ -172,7 +172,6 @@ export function AchievementUnlock({ achievement, onDismiss }: AchievementUnlockP
 
     return () => timers.forEach(clearTimeout);
     // Re-run only per achievement shown
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [achievement.id, reducedMotion]);
 
   return (

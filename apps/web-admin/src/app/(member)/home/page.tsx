@@ -106,6 +106,13 @@ export default function HomePage() {
             streak={member?.current_streak || 0}
           />
 
+          <nav className="signature-shortcuts" aria-label="Training shortcuts">
+            <Link href="/program/train?view=Agenda">Agenda</Link>
+            <Link href="/program/train?view=Week">Week</Link>
+            <Link href="/program/train?view=Community">Community</Link>
+            <Link href="/program/train?view=Coach">Coach</Link>
+            <Link href="/check-ins/alerts">Alerts</Link>
+          </nav>
           {/* 2. TODAY — what to do today */}
           <TodayZone
             program={data.program}

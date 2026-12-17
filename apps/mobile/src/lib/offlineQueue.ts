@@ -110,3 +110,9 @@ export async function getQueueSize(): Promise<number> {
 export async function clearQueue(): Promise<void> {
   await AsyncStorage.removeItem(QUEUE_KEY);
 }
+
+/** Check pending machine sets before a matching personal visit is backfilled. */
+export async function hasPendingWorkout(member:string,gym:string,date:string):Promise<boolean>{
+  const queue=await readQueue();
+  return queue.some(item=>item.table==='api:log-set'&&!isExpired(item,Date.now())&&item.payload.member_id===member&&item.payload.gym_id===gym&&item.payload.session_date===date);
+}

@@ -7,32 +7,32 @@
      base=--bg-base, raised=--bg-elevated, elevated=--bg-card, highest=--bg-card-hover */
   --color-bg-base:      #0A0A0C;
   --color-bg-raised:    #121214;
-  --color-bg-elevated:  #16161A;
-  --color-bg-highest:   #201F21;
+  --color-bg-elevated:  #19191E;
+  --color-bg-highest:   #222227;
   --color-bg-overlay:   rgba(10, 10, 12, 0.8);
 
   /* DOC_03 spec-named background tokens */
   --bg-base:            #0A0A0C;
   --bg-elevated:        #121214;
-  --bg-card:            #16161A;
-  --bg-card-hover:      #201F21;
+  --bg-card:            #19191E;
+  --bg-card-hover:      #222227;
   --bg-overlay:         rgba(10, 10, 12, 0.8);
-  --bg-input:           #16161A;
-  --bg-input-focus:     #201F21;
+  --bg-input:           #19191E;
+  --bg-input-focus:     #222227;
   --bg-success-subtle:  #0D2818;
   --bg-warning-subtle:  #261D0A;
   --bg-error-subtle:    #260D0D;
-  --bg-skeleton:        #201F21;
+  --bg-skeleton:        #222227;
   --bg-skeleton-shine:  #252528;
 
   /* â”€â”€ BORDER SYSTEM â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
   --color-border-subtle:  rgba(255, 255, 255, 0.04);
-  --color-border-default: rgba(255, 255, 255, 0.07);
+  --color-border-default: rgba(255, 255, 255, 0.11);
   --color-border-strong:  rgba(255, 255, 255, 0.16);
-  --color-border-focus:   #E0142F;
+  --color-border-focus:   #D11132;
 
   --border-subtle:        rgba(255, 255, 255, 0.04);
-  --border-default:       rgba(255, 255, 255, 0.07);
+  --border-default:       rgba(255, 255, 255, 0.11);
   --border-strong:        rgba(255, 255, 255, 0.16);
   --border-accent:        rgba(224, 20, 47, 0.28);
   --border-success:       rgba(0, 200, 150, 0.25);
@@ -41,28 +41,28 @@
   /* â”€â”€ TEXT SYSTEM â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
   --color-text-primary:   #FFFFFF;
   --color-text-secondary: #B5B2B8;
-  --color-text-muted:     #6B6870;
+  --color-text-muted:     #ABA8B0;
   --color-text-disabled:  #3A383E;
   --color-text-inverse:   #0A0A0C;
 
   --text-primary:         #FFFFFF;
   --text-secondary:       #B5B2B8;
-  --text-tertiary:        #6B6870;
+  --text-tertiary:        #ABA8B0;
   --text-disabled:        #3A383E;
   --text-inverse:         #0A0A0C;
   --text-on-accent:       #FFFFFF;
 
   /* â”€â”€ BRAND / ACCENT: NEXERA PURPLE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-  --accent:               #E0142F;
-  --accent-hover:         #FF2740;
+  --accent:               #D11132;
+  --accent-hover:         #FF5C75;
   --accent-pressed:       #8A0D1E;
   --accent-subtle:        rgba(224, 20, 47, 0.10);
   --accent-glow:          rgba(224, 20, 47, 0.28);
 
   /* Legacy "blue" accent â€” repointed to the Nexera Purple brand accent
      (old blue was the primary accent; ~90 files reference these names) */
-  --color-blue:           #E0142F;
-  --color-blue-light:     #FF2740;
+  --color-blue:           #D11132;
+  --color-blue-light:     #FF5C75;
   --color-blue-dark:      #8A0D1E;
   --color-blue-subtle:    rgba(224, 20, 47, 0.10);
 
@@ -85,8 +85,8 @@
   --color-green-subtle:   rgba(0, 200, 150, 0.10);
 
   /* â”€â”€ ACCENT: PURPLE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-  --color-purple:         #E0142F;
-  --color-purple-light:   #FF2740;
+  --color-purple:         #D11132;
+  --color-purple-light:   #FF5C75;
   --color-purple-dark:    #8A0D1E;
   --color-purple-subtle:  rgba(224, 20, 47, 0.10);
 
@@ -119,8 +119,8 @@
   --gold-glow:            rgba(232, 179, 57, 0.25);
   --silver:               #C0C0C0;
   --bronze:               #CD7F32;
-  --xp-color:             #E0142F;
-  --streak-cold:          #6B6870;
+  --xp-color:             #D11132;
+  --streak-cold:          #ABA8B0;
   --streak-warm:          #FFB020;
   --streak-hot:           #FF6B35;
   --streak-fire:          #FF3D00;
@@ -129,20 +129,20 @@
 
   /* â”€â”€ READINESS ZONES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
   --readiness-peak:       #00C896;
-  --readiness-ready:      #E0142F;
+  --readiness-ready:      #D11132;
   --readiness-moderate:   #FFB020;
   --readiness-rest:       #FF7A90;
 
   /* â”€â”€ DNA DIMENSIONS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-  --dna-power:            #FF2740;
+  --dna-power:            #FF5C75;
   --dna-consistency:      #00C896;
-  --dna-progression:      #E0142F;
+  --dna-progression:      #D11132;
   --dna-balance:          #3B82F6;
   --dna-mindset:          #FFB020;
 
   /* â”€â”€ MUSCLE RECOVERY â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
   --muscle-fresh:         #00C896;
-  --muscle-primed:        #E0142F;
+  --muscle-primed:        #D11132;
   --muscle-trained:       #3B82F6;
   --muscle-fatigued:      #FFB020;
   --muscle-recovering:    #FF7A90;
@@ -153,8 +153,8 @@
   --level-color-3:        #00C896;
   --level-color-4:        #3B82F6;
   --level-color-5:        #3B82F6;
-  --level-color-6:        #E0142F;
-  --level-color-7:        #E0142F;
+  --level-color-6:        #D11132;
+  --level-color-7:        #D11132;
   --level-color-8:        #FF6B35;
   --level-color-9:        #FF6B35;
   --level-color-10:       #E8B339;

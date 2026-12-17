@@ -1,4 +1,5 @@
 ﻿'use client';
+import {useDirectory} from '@/components/DirectoryFilter';
 
 import { useEffect, useState, CSSProperties } from 'react';
 import { supabase } from '@/lib/supabase';
@@ -211,6 +212,7 @@ const machineStatsChipStyle: CSSProperties = {
 export default function MachinesPage() {
   const { authed } = useStaffAuth();
   const [machines, setMachines] = useState<MachineRow[]>([]);
+  const directory=useDirectory(machines,m=>[m.name,m.qr_slug,m.gyms?.name,...m.target_muscles].join(' '),m=>m.equipment_type,'Machine, QR code or muscle');
   const [gyms, setGyms] = useState<GymOption[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -390,6 +392,7 @@ export default function MachinesPage() {
         {error && <div style={errorBoxStyle} className="error-shake">{error}</div>}
 
         {/* â”€â”€ Stats strip â”€â”€ */}
+        {directory.controls}
         {machines.length > 0 && (() => {
           const byType = new Map<string, number>();
           const byDiff = new Map<string, number>();
@@ -461,7 +464,7 @@ export default function MachinesPage() {
                 </tr>
               </thead>
               <tbody>
-                {machines.map((m, i) => (
+                {directory.visible.map((m, i) => (
                   <tr key={m.id} className={`row-stagger stagger-${Math.min(i, 19)} table-row-hover`}>
                     <td style={{ ...tdStyle, fontWeight: 600 }}>{m.name}</td>
                     <td style={tdStyle}>{m.gyms?.name ?? '--'}</td>

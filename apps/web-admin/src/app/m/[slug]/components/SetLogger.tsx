@@ -42,6 +42,8 @@ export function SetLogger() {
       throw new Error('Failed to log set');
     }
 
+    if (result.queued) return result;
+
     // Check for PR and decide celebration tier
     if (machine && member) {
       const pr = await prDetection.checkPR({
@@ -91,6 +93,7 @@ export function SetLogger() {
         )}
       </div>
 
+      {session.error && <p role="status">{session.error}</p>}
       {/* Program context banner */}
       {programContext?.machine_in_plan && programContext.target_exercise && (
         <div className="set-logger-program-banner">

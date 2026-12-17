@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState, useCallback, useRef, useMemo } from 'react';
 import {
   View,
@@ -869,6 +870,13 @@ export default function HomeScreen() {
           streak={streak?.currentStreak ?? 0}
         />
 
+        <View style={{ flexDirection:'row', flexWrap:'wrap', gap:8, marginVertical:12 }}>
+          {['Agenda','Week','Community','Coach'].map(view=>(
+            <TouchableOpacity key={view} accessibilityRole="button" onPress={()=>router.push({pathname:'/(tabs)/train',params:{view}})} style={{ minHeight:44,justifyContent:'center',backgroundColor:colors.surfaceElevated,borderRadius:14,paddingHorizontal:12 }}>
+              <Text variant="caption" style={{color:colors.text}}>{view}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
         {/* PR CELEBRATION — if unseen PRs */}
         {unseenPRs.length > 0 && (
           <AnimatedCard index={0} style={styles.prBanner}>

@@ -63,24 +63,29 @@ const navItemBase: CSSProperties = {
 
 const NAV_GROUPS = [
   {
-    label: 'Overview',
+    label: 'Command',
     items: [
       { href: '/admin/overview', label: 'Overview' },
       { href: '/admin/health', label: 'Health' },
     ],
   },
   {
-    label: 'Business',
+    label: 'Directory',
     items: [
       { href: '/admin/gyms', label: 'Gyms' },
-      { href: '/admin/billing', label: 'Billing' },
       { href: '/admin/members', label: 'Members' },
     ],
   },
   {
-    label: 'Platform',
+    label: 'Revenue & AI',
     items: [
-      { href: '/admin/ai-costs', label: 'AI Costs' },
+      { href: '/admin/billing', label: 'Revenue & billing' },
+      { href: '/admin/ai-costs', label: 'AI costs' },
+    ],
+  },
+  {
+    label: 'Operations',
+    items: [
       { href: '/admin/errors', label: 'Errors' },
       { href: '/admin/agents', label: 'Agents' },
     ],
@@ -165,7 +170,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }
 
   return (
-    <div style={shellStyle}>
+    <div className="signature-shell" style={shellStyle}>
       <nav style={sidebarStyle}>
         <div style={{ marginBottom: 24 }}>
           <span style={{ fontSize: 18, fontWeight: 600, color: 'var(--color-text-primary)', fontFamily: 'var(--font-serif)', letterSpacing: 3 }}>NEXERA</span>
@@ -183,6 +188,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <a
                   key={item.href}
                   href={item.href}
+                aria-current={pathname === item.href ? 'page' : undefined}
                   onClick={(e) => {
                     e.preventDefault();
                     router.push(item.href);

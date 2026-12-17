@@ -19,7 +19,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     if (uuidError) return uuidError;
 
     // Auth: verify the caller owns this member_id
-    const authResult = await verifyMember(memberId);
+    const authResult = await verifyMember(memberId, request);
     if (authResult instanceof NextResponse) return authResult;
     const { admin, member_id } = authResult;
 

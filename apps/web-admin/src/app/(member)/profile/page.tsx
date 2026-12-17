@@ -231,6 +231,11 @@ export default function ProfilePage() {
 
   return (
     <SkeletonGate loading={loading} skeleton={<ProfileSkeleton />}>
+      <nav className="signature-shortcuts" aria-label="Personal training">
+        <Link href="/program/train?view=You">You</Link>
+        <Link href="/program/train?view=Community">Community</Link>
+        <Link href="/program/train?view=Sync">Sync</Link>
+      </nav>
       {profile && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16, padding: 16, paddingTop: 16 }}>
           {/* Top bar — serif NEXERA wordmark + settings gear

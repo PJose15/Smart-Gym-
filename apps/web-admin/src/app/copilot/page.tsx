@@ -614,6 +614,19 @@ export default function CopilotInboxPage() {
                 onChange={(e) => setEditTitle(e.target.value)}
               />
 
+              <details style={{marginBottom:16}}>
+                <summary style={{cursor:'pointer',padding:'12px 0'}}>Personalize the draft</summary>
+                <p>Choose an opening for {selectedDraft.member_profile?.display_name||'this member'}. Review the message before sending.</p>
+                <div className="signature-shortcuts">
+                  {['Checking in','Great work','How did training feel?'].map(opening=>(
+                    <button key={opening} type="button" onClick={()=>{
+                      const name=selectedDraft.member_profile?.display_name?.trim().split(/\s+/)[0];
+                      const prefix=(name?'Hi '+name+', ':'')+opening+'\n\n';
+                      setEditBody(body=>body.startsWith(prefix)?body:prefix+body);
+                    }}>{opening}</button>
+                  ))}
+                </div>
+              </details>
               <label style={labelStyle} htmlFor="copilot-draft-body">Body</label>
               <textarea
                 id="copilot-draft-body"

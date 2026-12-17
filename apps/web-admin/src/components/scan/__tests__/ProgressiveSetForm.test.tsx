@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  */
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { ProgressiveSetForm } from '../ProgressiveSetForm';
 
 jest.mock('@/lib/ui/haptics', () => ({
@@ -129,4 +129,16 @@ describe('ProgressiveSetForm — kg refactor', () => {
     );
     expect(screen.getByText(/185\s*lbs/)).toBeTruthy();
   });
+});
+
+test('Express repeats the original pounds once and clears the previous effort',async()=>{
+  const onSetLogged=jest.fn().mockResolvedValue({});
+  render(<ProgressiveSetForm {...baseProps} weightUnit="kg" weightIncrement={2.5} suggestion={null}
+    previousSets={[{set_number:1,weight_lbs:183,reps:8,rpe:9}]} onSetLogged={onSetLogged}/>);
+  const repeat=screen.getByRole('button',{name:'Repeat last set'});
+  await act(async()=>{fireEvent.click(repeat);fireEvent.click(repeat)});
+  expect(onSetLogged).toHaveBeenCalledTimes(1);
+  expect(onSetLogged).toHaveBeenCalledWith({weight_lbs:183,reps:8,rpe:null});
+  fireEvent.click(screen.getByRole('button',{name:'Guided'}));
+  expect(screen.getByRole('progressbar')).toBeInTheDocument();
 });

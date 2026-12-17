@@ -201,6 +201,7 @@ function SuggestionCard({ suggestion, unit, onApply }: SuggestionCardProps) {
 interface AddSetFormProps {
   unit: WeightUnit;
   lastWeightDisplay: number;
+  lastReps?: number;
   onLogSet: (weight: number, reps: number, rpe: number | undefined) => void;
   isLogging: boolean;
   prefillWeight?: number | null;
@@ -210,6 +211,7 @@ interface AddSetFormProps {
 function AddSetForm({
   unit,
   lastWeightDisplay,
+  lastReps,
   onLogSet,
   isLogging,
   prefillWeight,
@@ -238,12 +240,13 @@ function AddSetForm({
   }, [prefillReps]);
 
   const handleLog = () => {
-    const weightNum = weight === '' ? 0 : parseFloat(weight);
-    const repsNum = parseInt(reps, 10);
-    const rpeNum = rpe !== '' ? parseInt(rpe, 10) : undefined;
+    const weightNum = weight === '' ? 0 : Number(weight.replace(',', '.'));
+    const repsNum = Number(reps);
+    const rpeNum = rpe !== '' ? Number(rpe) : undefined;
 
+    const error = validateSetInput(weightNum, unit, repsNum, rpeNum);
+    if (error) { Alert.alert('Check the set', error); return; }
     onLogSet(weightNum, repsNum, rpeNum);
-    setReps('');
     setRpe('');
   };
 
@@ -284,10 +287,15 @@ function AddSetForm({
             value={rpe}
             onChangeText={setRpe}
             maxLength={2}
-            accessibilityLabel="RPE, optional, 1 to 10"
+            accessibilityLabel="RPE, optional, 6 to 10"
           />
         </View>
       </View>
+      {!!lastReps && <TouchableOpacity
+        accessibilityRole="button" disabled={isLogging} style={{minHeight:46,justifyContent:'center'}}
+        onPress={()=>onLogSet(lastWeightDisplay,lastReps,undefined)}>
+        <Text style={{color:colors.text,textAlign:'center'}}>Repeat last · {lastWeightDisplay} {unit} × {lastReps}</Text>
+      </TouchableOpacity>}
       <TouchableOpacity
         style={[styles.logSetButton, isLogging && styles.logSetButtonDisabled]}
         onPress={handleLog}
@@ -547,6 +555,7 @@ function ExerciseCard({
           <AddSetForm
             unit={unit}
             lastWeightDisplay={lastWeightDisplay}
+            lastReps={lastSet?.reps}
             onLogSet={(weight, reps, rpe) => onLogSet(exercise.machineId, weight, reps, rpe)}
             isLogging={loggingMachineId === exercise.machineId}
             prefillWeight={prefillWeight}
@@ -1192,8 +1201,8 @@ export default function TodayWorkoutScreen() {
 
       if (result === 'unavailable') {
         Alert.alert(
-          'Connection Required',
-          'Set logging needs the app server. Check your connection and try again.',
+          'Set not saved',
+          'Check the set, your signed-in account and your connection before trying again.',
         );
         return;
       }

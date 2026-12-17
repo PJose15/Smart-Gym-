@@ -1,4 +1,5 @@
 'use client';
+import {useDirectory} from '@/components/DirectoryFilter';
 
 import { useEffect, useState, CSSProperties, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
@@ -280,6 +281,7 @@ export default function MembersPage() {
   const router = useRouter();
   const { authed } = useStaffAuth();
   const [members, setMembers] = useState<MemberRow[]>([]);
+  const directory=useDirectory(members,m=>[m.display_name,m.email,m.gym_name].join(' '),m=>m.onboarding_status,'Name, email or gym');
   const [programs, setPrograms] = useState<ProgramOption[]>([]);
   const [assignments, setAssignments] = useState<AssignmentRow[]>([]);
 
@@ -427,6 +429,7 @@ export default function MembersPage() {
         {error && <div style={errorBoxStyle} className="error-shake">{error}</div>}
 
         {/* ── Stats strip ── */}
+        {directory.controls}
         {members.length > 0 && (() => {
           const activeCount = members.filter(m => m.onboarding_status === 'active' || m.onboarding_status === 'program_active').length;
           const assignedCount = new Set(assignments.map(a => a.member_id)).size;
@@ -492,7 +495,7 @@ export default function MembersPage() {
                 </tr>
               </thead>
               <tbody>
-                {members.map((m, i) => {
+                {directory.visible.map((m, i) => {
                   const assignment = getAssignment(m.id);
                   const gymPrograms = programsForGym(m.gym_id);
                   const selectedProgramId = pendingAssign[m.id] ?? '';

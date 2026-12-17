@@ -37,7 +37,7 @@ export default function TrainerLayout({ children }: { children: React.ReactNode 
         </div>
       }
     >
-      <div style={shellStyle}>
+      <div className="signature-shell" style={shellStyle}>
         <TrainerSidebar />
         <main style={mainStyle}>{children}</main>
       </div>

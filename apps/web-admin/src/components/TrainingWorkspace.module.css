@@ -1,0 +1,138 @@
+.workspace {
+  padding: 20px 16px 52px;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-wrap: anywhere;
+}
+.workspace * {
+  box-sizing: border-box;
+}
+.workspace :is(p, h2, h3) {
+  margin: 0;
+}
+.stack,
+.card,
+.hero,
+.accent {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.card,
+.hero,
+.accent {
+  border-radius: 21px;
+  padding: 19px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+}
+.hero {
+  background:
+    linear-gradient(0deg, #09090cf7 4%, #0a0a0cab 62%, #09090c38),
+    url('/signature-training.webp') center 42% / cover;
+  min-height: 280px;
+  justify-content: flex-end;
+  padding: 24px;
+}
+.accent {
+  background: linear-gradient(115deg, #30141c, #17171d);
+  border-color: #712634;
+}
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.title {
+  font: 600 clamp(32px, 9vw, 42px)/1.1 var(--font-serif);
+  letter-spacing: -0.025em;
+}
+.sub {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.body,
+.muted,
+.notice {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.muted {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+.notice {
+  color: #ffacb9;
+}
+.stat {
+  font: 700 28px/1.2 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+.label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  font-weight: 750;
+  color: #ff8295;
+  text-transform: uppercase;
+}
+.button,
+.active,
+.primary {
+  min-height: 46px;
+  padding: 11px 15px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  font: 600 14px/1.35 var(--font-sans);
+  background: #202026;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background 0.16s,
+    transform 0.16s;
+  max-width: 100%;
+}
+.active {
+  background: #401521;
+  border-color: #ff6079;
+}
+.primary {
+  background: #cf1031;
+  border-color: #ee2746;
+}
+.workspace button:active {
+  transform: scale(0.98);
+}
+.workspace button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.workspace button:hover:enabled {
+  border-color: #ff637c;
+}
+.field {
+  flex: 1 1 100px;
+  min-width: 0;
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #c6c4cd;
+}
+.field input,
+.field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 13px 12px;
+  background: #0b0b0f;
+  color: #fff;
+  font: 500 16px/1.36 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.field input[inputmode='decimal'] {
+  font: 600 24px/1.2 var(--font-mono);
+}

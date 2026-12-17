@@ -97,12 +97,12 @@ export function validateSetInput(
   if (Number.isNaN(reps) || !Number.isInteger(reps) || reps < 1) {
     return 'Reps must be a positive whole number.';
   }
-  if (reps > 999) {
-    return 'Reps cannot exceed 999.';
+  if (reps > 100) {
+    return 'Reps cannot exceed 100.';
   }
   if (rpe != null) {
-    if (Number.isNaN(rpe) || rpe < 1 || rpe > 10) {
-      return 'RPE must be between 1 and 10.';
+    if (Number.isNaN(rpe) || rpe < 6 || rpe > 10) {
+      return 'RPE must be between 6 and 10.';
     }
   }
   return null;

@@ -45,7 +45,13 @@ export default function TrainerTodayPage() {
 
   return (
     <div>
-      <h1 style={headerStyle}>Today</h1>
+      <header className="signature-brand">
+        <h1 style={headerStyle}>Today</h1>
+        <p>{data.members_training_now.length} training now · {data.todays_sessions.length} sessions today</p>
+      </header>
+      <nav className="signature-shortcuts" aria-label="Trainer tools">
+        <a href="/trainer/members">Client portfolio</a><a href="/trainer/messages">Messages</a>
+      </nav>
 
       {data.attention_items.length > 0 && (
         <div style={cardStyle}>

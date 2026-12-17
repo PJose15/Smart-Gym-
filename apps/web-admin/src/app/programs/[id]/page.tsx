@@ -56,6 +56,7 @@ export default function ProgramDetailPage() {
   const [expandedDays, setExpandedDays] = useState<Set<string>>(new Set());
 
   // Inline editing
+  const [review,setReview] = useState(false);
   const [editingName, setEditingName] = useState(false);
   const [nameValue, setNameValue] = useState('');
   const [editingDesc, setEditingDesc] = useState(false);
@@ -217,6 +218,8 @@ export default function ProgramDetailPage() {
 
   async function assignMember() {
     if (!program || !assignMemberId) return;
+    const member = unassignedMembers.find(m=>m.member_id===assignMemberId);
+    if (!member || !window.confirm('Assign '+program.name+' to '+member.name+'?')) return;
     const res = await fetch(`/api/admin/programs/${program.id}/members`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -372,7 +375,11 @@ export default function ProgramDetailPage() {
       {/* ── Days Section ───────────────────────────────── */}
       <div style={{ marginTop: 24 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-          <h2 style={sectionTitleStyle}>Days</h2>
+          <h2 style={sectionTitleStyle}>Training days</h2>
+          <div className="signature-shortcuts">
+            <button type="button" aria-pressed={review} onClick={()=>setReview(!review)}>{review?'Edit days':'Member preview'}</button>
+            {!review&&<button type="button" onClick={()=>setExpandedDays(new Set(expandedDays.size?[]:program.program_days.map(d=>d.id)))}>{expandedDays.size?'Collapse all':'Expand all'}</button>}
+          </div>
         </div>
 
         {program.program_days.length === 0 && (
@@ -382,6 +389,11 @@ export default function ProgramDetailPage() {
         )}
 
         {program.program_days.map((day) => {
+          if(review)return <section className="signature-record" style={{position:'static',marginBottom:12}} key={day.id}>
+            <h3>{day.day_number} · {day.name}</h3>
+            {!day.program_exercises.length&&<p>No exercises yet.</p>}
+            {day.program_exercises.map(ex=><p key={ex.id}>{ex.exercise_name} · {ex.default_sets} × {ex.default_reps} {machineName(ex.machine_id)}</p>)}
+          </section>;
           const isExpanded = expandedDays.has(day.id);
           const form = getExerciseForm(day.id);
 
@@ -390,6 +402,10 @@ export default function ProgramDetailPage() {
               {/* Day header */}
               <div
                 style={dayHeaderStyle}
+                role="button"
+                tabIndex={0}
+                aria-expanded={isExpanded}
+                onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDay(day.id)}}}
                 onClick={() => toggleDay(day.id)}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
