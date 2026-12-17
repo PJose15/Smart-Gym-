@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16 · Member home | Next Era Fitness</title>
+<link rel="stylesheet" href="../review.css">
+<script src="icons.js"></script>
+<script src="../review.js"></script>
+</head>
+<body data-default="Today">
+<header class="reviewHeader">
+  <a href="../index.html#phase-signature-home">← All phases</a>
+  <strong>16 / Member home</strong>
+  <span>Interactive study · Sample data</span>
+</header>
+<main class="reviewStage">
+<p class="decisionText">Today for the next action, Agenda for the week and Momentum for personal goals.</p>
+<nav id="variantMenu" aria-label="Design variations"></nav>
+<details class="options" hidden><summary>Appearance</summary><div id="controls"></div></details>
+<div id="ne-home-16">
+  <div class="viz-row" style="margin-bottom:10px">
+    <div style="flex:1 1 170px;max-width:254px">
+      <select class="form-select" id="hm16-example" aria-label="Starting day for all designs">
+        <option value="planned">Planned workout</option>
+        <option value="resume">Workout in progress</option>
+        <option value="rest">Rest day</option>
+        <option value="free">First visit · No program</option>
+        <option value="unlinked">Machine not linked</option>
+        <option value="pending">Waiting to sync</option>
+        <option value="done">Workout complete</option>
+      </select>
+    </div>
+    <button class="btn btn-ghost" id="hm16-reset" type="button">Restart example</button>
+  </div>
+  <div class="viz-carousel" aria-label="Signature member Home designs">
+    <section data-variant="Today" aria-label="Today, lead with the next action">
+      <div class="hm16" aria-label="Today"></div>
+    </section>
+    <section data-variant="Agenda" aria-label="Agenda, plan the training week" hidden>
+      <div class="hm16" aria-label="Agenda"></div>
+    </section>
+    <section data-variant="Momentum" aria-label="Momentum, work toward a weekly goal" hidden>
+      <div class="hm16" aria-label="Momentum"></div>
+    </section>
+  </div>
+  <div id="hm16-live" class="sr-only" aria-live="polite"></div>
+</div>
+<style>
+#ne-home-16{container:app16 / inline-size}
+.hm16{--black:#0c0c0f;--tile:#19191d;--raised:#25252b;--stroke:#333339;--white:#fbf9f6;--silver:#c1c0c9;--faint:#aaa9b0;--accent:#d71132;--rose:#ff7485;--wine:#43151f;--mint:#86e4bc;--gold:#f3c989;--r:16px;--pace:220ms;--serif:"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--cond:"Avenir Next Condensed","Arial Narrow",Impact,"Helvetica Neue",sans-serif;--mono:Menlo,Consolas,"Liberation Mono",monospace;--editorial:url("../reviews/assets/pull-day.webp");--action:url("../reviews/Signature/assets/kinetic.webp");font:14px/1.35 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;color-scheme:dark;color:var(--white);text-align:left;-webkit-font-smoothing:antialiased}
+.hm16 *{box-sizing:border-box;min-width:0}
+.hm16 :is(p,h1,h2,h3,button){font:inherit;color:inherit;padding:0;margin:0;border:none;background:none;text-align:left;letter-spacing:normal}
+.hm16 :is(p,h1,h2,h3,span,small,button,b,strong){overflow-wrap:anywhere}
+.hm16 h1,.hm16 h2{font:500 clamp(32px,4.4cqw,46px)/1.05 var(--serif);letter-spacing:-1.35px;text-wrap:balance}
+.hm16 h2{font-size:clamp(26px,3.2cqw,34px);letter-spacing:-.85px}
+.hm16 h3{font:620 17px/1.26 var(--sans);letter-spacing:-.2px}
+.hm16 b,.hm16 strong{font-weight:620}
+.hm16 em{font-weight:400}
+.hm16 svg{flex:none;vertical-align:middle}
+.hm16 .cap{font:550 11px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--silver)}
+.hm16 .rose{color:var(--rose)}
+.hm16 .mint{color:var(--mint)}
+.hm16 .fine,.hm16 small{font:400 14px/1.5 var(--sans);color:var(--silver)}
+.hm16 small{display:block;font-size:12.5px}
+.hm16 .fill{flex:1}
+.hm16 .fwd{display:flex;color:#bbb8c0}
+.hm16 .shell{background:var(--black);border-radius:21px;overflow:hidden;display:flex;flex-direction:column;min-height:628px}
+.hm16 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(325px,.98fr);flex:1}
+.hm16 .logo{display:inline-grid;gap:3px;text-align:center;align-self:flex-start;flex:none}
+.hm16 .logo b{font:500 21px/1.14 var(--serif);letter-spacing:3.9px}
+.hm16 .logo span{font:620 9px/1 var(--sans);letter-spacing:5.3px}
+.hm16 .line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.hm16 .group,.hm16 .stack,.hm16 .box,.hm16 .action,.hm16 .choices{display:flex;flex-direction:column;gap:9px}
+.hm16 .group{gap:7px}
+.hm16 .stack{gap:17px}
+.hm16 .action{gap:10px}
+.hm16 .box{background:var(--tile);border-radius:var(--r);padding:17px;gap:12px}
+.hm16 .pair{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.hm16 .pair+.pair{padding-top:10px;border-top:1px solid #ffffff15}
+.hm16 .tag{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border-radius:99px;font:540 12px/1.3 var(--sans);background:#29292f;color:#e3e1eb;max-width:100%}
+.hm16 .tag.rose{background:var(--wine);color:#ffb5be}
+.hm16 .tag.mint{background:#15372e;color:#b4f1d4}
+.hm16 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:570 14px/1.32 var(--sans);min-height:39px;transition:background-color var(--pace),filter var(--pace),transform var(--pace)}
+.hm16 button:focus-visible{outline:2px solid #ffc2ce;outline-offset:3px}
+.hm16 button:disabled{opacity:.43}
+.hm16 :is(.primary,.second){padding:13px 16px;width:100%;min-height:51px;border-radius:calc(var(--r) - 3px);text-align:center;color:#fff;background:var(--accent);font-weight:630;font-size:15px;gap:10px}
+.hm16 .second{background:#2a2a30}
+.hm16 .link{color:#ffa4b2;font-size:13.5px}
+.hm16 .back{gap:3px;color:#d0ced6;font-size:13px;min-height:36px}
+.hm16 .glyph{width:41px;height:41px;display:inline-grid;place-items:center;flex:none;border-radius:calc(var(--r) * .75);background:#36363e;color:#e6e5eb}
+.hm16 .glyph.rose{color:#ff9caa;background:#4b1b27}
+.hm16 .glyph.mint{background:#173d32;color:#a6eaca}
+.hm16 .rowbtn,.hm16 .item,.hm16 .role{display:flex;align-items:center;gap:12px;justify-content:flex-start;width:100%;padding:14px 15px;border-radius:var(--r);text-align:left;background:var(--tile)}
+.hm16 .title{display:block;font:590 15px/1.3 var(--sans)}
+.hm16 .title+small{margin-top:3px}
+.hm16 .rowbtn[aria-pressed=true],.hm16 .role[aria-pressed=true],.hm16 .pill[aria-pressed=true]{background:linear-gradient(105deg,#431a26,#27141d);box-shadow:inset 0 0 0 1px #a9314b}
+.hm16 [aria-pressed=true] .glyph{background:#9e1737;color:white}
+.hm16 [aria-pressed=true]>svg{color:#ff9aae}
+.hm16 .part{width:100%;display:flex;flex-direction:column;justify-content:center;gap:21px;padding:clamp(25px,4cqw,44px);background:#121215}
+.hm16 .banner{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:21px;align-items:flex-start;border-radius:var(--r);overflow:hidden;background:radial-gradient(ellipse at 109% 131%,#ab1635,transparent 68%),linear-gradient(110deg,#29101a,#160b14);padding:20px}
+.hm16 .banner>svg{position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+.hm16 .banner .cap{color:#ffd3d9}
+.hm16 .banner .fine{color:#f9e1e5}
+.hm16 .banner h2{font-size:clamp(27px,3.9cqw,43px);line-height:1.04}
+.hm16 .banner .glyph{background:#5e2332;color:#ffd5dd}
+.hm16 .message{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.48;background:#28282e;padding:13px 14px;border-radius:13px;color:#e5e4eb}
+.hm16 .message svg{margin-top:1px}
+.hm16 .message.warn{color:#ffdcad;background:#3e2d1c}
+.hm16 .message.ok{color:#b4f0d0;background:#15372e}
+.hm16 .pills{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+.hm16 .pill{flex:1 1 auto;background:#27272e;padding:10px 9px;border-radius:12px;min-height:45px;gap:6px;font-size:13px;text-align:center}
+.hm16 .step{border-radius:50%;width:39px;min-height:39px;color:#fff;background:#36363d}
+.hm16 .moving{animation:arrive16 var(--pace) ease-out}
+@keyframes arrive16{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(hover:hover){.hm16 button:enabled:hover{filter:brightness(1.18)}.hm16 .role:hover,.hm16 .rowbtn:hover{background-color:#27272e}}
+@media(prefers-reduced-motion:reduce){.hm16 *{transition:none!important;animation:none!important}}
+.hm16 .banner{padding:16px}
+.hm16 .nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:7px 4px 11px;background:#161619;border-top:1px solid #ffffff19;margin-top:auto}
+.hm16 .nav button{flex-direction:column;gap:5px;font-size:11px;color:var(--silver);font-weight:530;position:relative;min-height:53px}
+.hm16 .nav button[aria-current]{color:var(--rose);font-weight:700}
+.hm16 .nav button[aria-current]:before{content:"";position:absolute;top:-8px;height:3px;width:25px;border-radius:9px;background:var(--rose)}
+.hm16 .nav .scan{margin-top:-15px;gap:3px;color:var(--white)}
+.hm16 .nav .scan:before{display:none}
+.hm16 .nav .scan span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff;background:var(--accent);box-shadow:0 4px 20px #ff0a3036}
+.hm16 .shell{min-height:704px}
+.hm16 .mast{display:flex;align-items:center;gap:17px;padding:12px 23px;background:#111114;border-bottom:1px solid #ffffff12}
+.hm16 .logo{align-self:center}
+.hm16 .logo b{font-size:18px;letter-spacing:3.4px}
+.hm16 .logo span{font-size:8px;letter-spacing:4.5px}
+.hm16 .place{display:flex;align-items:center;gap:9px;padding-left:17px;border-left:1px solid var(--stroke);color:var(--silver);font-weight:520;font-size:13px}
+.hm16 .tools{display:flex;align-items:center;gap:5px;margin-left:auto}
+.hm16 .tools button{width:44px;min-height:44px;position:relative}
+.hm16 .tools .alerted:after{content:"";width:7px;height:7px;border-radius:50%;position:absolute;top:8px;right:8px;background:#ff5068;box-shadow:0 0 0 3px #111114}
+.hm16 .avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(125deg,#623241,#321c28);color:#ffe9ed;font-size:12px;font-weight:650}
+.hm16 .work{display:flex;flex-direction:column;flex:1;gap:17px;padding:21px 23px 25px}
+.hm16 .head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hm16 .head .group{gap:5px}
+.hm16 .head h1{font-size:clamp(34px,4.45cqw,46px)}
+.hm16 .head .link{border-radius:12px;background:#1b1b20;color:#ece9ed;padding:10px 14px;gap:7px;font-size:13px}
+.hm16 .grid{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(300px,1fr);gap:17px;flex:1}
+.hm16 .grid.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hm16 .grid.reverse{grid-template-columns:minmax(300px,1fr) minmax(0,1.22fr)}
+.hm16 .col{display:flex;flex-direction:column;gap:14px}
+.hm16 .box{gap:15px;padding:18px}
+.hm16 .box .rowbtn,.hm16 .box .item{background:#28282f;padding:12px}
+.hm16 .box .action:last-child,.hm16 .push{margin-top:auto}
+.hm16 .grow{flex:1}
+.hm16 .minor{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.hm16 .link{gap:4px;min-height:35px}
+.hm16 .line .link{min-height:32px}
+.hm16 .line .cap{letter-spacing:1px}
+.hm16 .primary,.hm16 .second{min-height:48px;padding:12px;font-size:14px}
+.hm16 .action .link{align-self:center}
+.hm16 .photo{min-height:338px;border-radius:var(--r);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px;position:relative;isolation:isolate;overflow:hidden;background:#23151b;padding:24px}
+.hm16 .photo:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#09080aff 0%,#09080acf 23%,transparent 72%),linear-gradient(110deg,#0b080ac7 0%,transparent 59%),var(--editorial) 63% 29% /cover}
+.hm16 .photo .tag{background:#17141bd9;color:#f9e7eb;padding:7px 11px;gap:7px}
+.hm16 .photo .tag svg{color:#ff97a9}
+.hm16 .photo .cap,.hm16 .photo .fine{color:#f7e6e8}
+.hm16 .photo .fine{font-size:15px}
+.hm16 .photo h2{font:500 clamp(47px,6.2cqw,65px)/1.02 var(--serif);letter-spacing:-2px;text-wrap:balance}
+.hm16 .photo h2 em{color:#ffc4cd}
+.hm16 .photo .group{gap:8px}
+.hm16 .photo .base{width:100%;display:flex;flex-direction:column;gap:21px}
+.hm16 .buttons{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.hm16 .buttons .primary{flex:1.45 1 150px}
+.hm16 .buttons .second{flex:1 1 106px;background:#29292ff5}
+.hm16 .photo.quick{flex:1;min-height:235px;padding:21px}
+.hm16 .photo.quick:before{background:linear-gradient(0deg,#0e090efc,#11091090 32%,transparent 80%),linear-gradient(95deg,#0d070afa,transparent 95%),var(--action) 62% 28% /cover}
+.hm16 .quick h2{font:italic 825 clamp(32px,4.8cqw,49px)/1 var(--cond);text-transform:uppercase;letter-spacing:-1.4px}
+.hm16 .quick .base{gap:13px}
+.hm16 .quick .fine{font-size:14px}
+.hm16 .miniGoal{display:flex;flex-direction:column;gap:12px}
+.hm16 .goalHeading{font:500 31px/1.05 var(--sans);letter-spacing:-1.2px}
+.hm16 .goalHeading i{font-style:normal;font-size:20px;color:var(--silver)}
+.hm16 .segments{display:flex;gap:6px}
+.hm16 .segments i{flex:1;height:8px;background:#3a393f;border-radius:6px}
+.hm16 .segments i.done{background:var(--rose)}
+.hm16 .tags{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.hm16 .plain{display:flex;align-items:center;justify-content:flex-start;gap:11px;text-align:left;width:100%;padding:10px 0}
+.hm16 .plain+.plain{border-top:1px solid var(--stroke)}
+.hm16 .plain .title{font-size:14px}
+.hm16 .daystrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.hm16 .day{background:var(--tile);padding:9px 3px;min-height:77px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.hm16 .day .weekday{color:#c4c3cb;font-size:12px;line-height:1.1}
+.hm16 .day strong{font-size:21px;letter-spacing:-.5px}
+.hm16 .day .point{height:13px;display:flex;align-items:center;justify-content:center;color:#c3c3ce}
+.hm16 .day .point i{display:block;width:6px;height:6px;border-radius:50%;background:#fb7489}
+.hm16 .day[aria-pressed=true]{color:#fff;background:var(--accent);box-shadow:inset 0 -3px #ff8da0}
+.hm16 .day[aria-pressed=true] .point,.hm16 .day[aria-pressed=true] .weekday{color:#fff}
+.hm16 .day[aria-pressed=true] .point i{background:#fff}
+.hm16 .day[aria-pressed=false].now strong{color:#ff8698}
+.hm16 .schedule{gap:10px}
+.hm16 .trackrow{display:flex;align-items:center;gap:11px;min-height:48px}
+.hm16 .trackrow+.trackrow{border-top:1px solid var(--stroke);padding-top:9px}
+.hm16 .trackrow .title{font-size:14px}
+.hm16 .idx{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:11px;background:#303035;color:#dedde3;font:500 12px/1 var(--mono)}
+.hm16 .idx.ok{background:#163a30;color:var(--mint)}
+.hm16 .ringBox{background:radial-gradient(ellipse at 22% 23%,#361520,transparent 68%),#18171d;position:relative;isolation:isolate;overflow:hidden;justify-content:space-between}
+.hm16 .ringBox>svg{position:absolute;right:0;bottom:0;width:85%;height:51%;opacity:.32;z-index:-1}
+.hm16 .ring{position:relative;display:grid;place-items:center;align-self:center;width:min(100%,212px);aspect-ratio:1}
+.hm16 .ring>svg{position:absolute;inset:0;width:100%;height:100%}
+.hm16 .ring .num{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+.hm16 .ring .num strong{font:520 clamp(37px,5.2cqw,54px)/1 var(--sans);letter-spacing:-1.85px}
+.hm16 .ring .num strong i{font-style:normal;color:#cfc3cb;font-size:.59em;letter-spacing:-.6px}
+.hm16 .ring .num small{color:#e8dce1}
+.hm16 .ringBox .group{text-align:center}
+.hm16 .ringBox .group h2{text-align:center;font-size:27px}
+.hm16 .ringBox .second{background:#37262f}
+.hm16 .ringBox.compact{align-items:center;flex-direction:row;justify-content:flex-start;gap:15px;padding:14px}
+.hm16 .compact .ring{width:109px;flex:none}
+.hm16 .compact .ring .num strong{font-size:31px}
+.hm16 .compact .ring .num small{font-size:11px}
+.hm16 .ringBox.compact .group,.hm16 .ringBox.compact .group h2{text-align:left}
+.hm16 .ringBox.compact .group h2{font-size:24px}
+.hm16 .summary{font:530 clamp(32px,4.1cqw,44px)/1.08 var(--sans);letter-spacing:-1.5px}
+.hm16 .summary small{display:inline;font-size:15px;letter-spacing:0}
+.hm16 .statline{display:flex;gap:13px;align-items:center;justify-content:space-between}
+.hm16 .statline .data{display:flex;align-items:center;gap:15px}
+.hm16 .data strong{font:520 31px/1 var(--sans);letter-spacing:-1px}
+.hm16 .step{width:43px;min-height:43px}
+.hm16 .step:enabled:hover{background:#4b4b56}
+.hm16 .bar{height:7px;border-radius:8px;overflow:hidden;background:#35353c}
+.hm16 .bar i{display:block;height:100%;border-radius:8px;background:var(--rose)}
+.hm16 .sublabel{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.hm16 .wrap{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.hm16 .exercise .title{font-size:16px}
+.hm16 .exercise .idx{width:36px;height:36px}
+.hm16 .gold,.hm16 .tag.gold{color:#ffdb96}
+.hm16 .tag.gold{background:#403021}
+.hm16 .quote{font:italic 500 23px/1.35 var(--serif);letter-spacing:-.5px}
+.hm16 .banner{padding:20px;gap:20px}
+.hm16 .nav button{min-height:53px}
+.hm16 .nav button:not(.scan){font-size:12px}
+.hm16 .nav .scan{font-size:12px}
+@container app16 (max-width:850px){
+.hm16 .work{padding:17px 16px 22px;gap:14px}
+.hm16 .mast{padding:10px 17px}
+.hm16 .grid{gap:13px;grid-template-columns:minmax(0,1.25fr) minmax(272px,1fr)}
+.hm16 .grid.reverse{grid-template-columns:minmax(269px,1fr) minmax(0,1.2fr)}
+.hm16 .box{padding:15px;gap:13px}
+.hm16 .photo,.hm16 .photo.quick{padding:17px}
+.hm16 .col{gap:12px}
+.hm16 .item,.hm16 .rowbtn{padding:13px;gap:10px}
+.hm16 .glyph{height:36px;width:36px}
+.hm16 .buttons{gap:8px}
+.hm16 .daystrip{gap:6px}
+.hm16 .ring{width:min(100%,188px)}
+.hm16 .title{font-size:14px}
+.hm16 .shell{min-height:710px}
+}
+@container app16 (max-width:674px){
+.hm16 .shell{min-height:821px}
+.hm16 .grid,.hm16 .grid.reverse,.hm16 .grid.even{display:flex;flex-direction:column;gap:13px}
+.hm16 .work{padding:15px 15px 20px;gap:13px}
+.hm16 .head h1{font-size:32px}
+.hm16 .head .group{gap:4px}
+.hm16 .head .link{padding:9px 10px}
+.hm16 .place{font-size:12px;gap:6px;padding-left:12px}
+.hm16 .mast{gap:12px;padding:8px 15px}
+.hm16 .logo b{font-size:17px}
+.hm16 .photo{min-height:281px}
+.hm16 .photo h2{font-size:46px}
+.hm16 .photo.quick{min-height:215px}
+.hm16 .quick h2{font-size:35px}
+.hm16 .photo .base{gap:14px}
+.hm16 .photo .fine{font-size:14px}
+.hm16 .photo .group{gap:6px}
+.hm16 .photo .cap{font-size:11px}
+.hm16 .primary,.hm16 .second{min-height:46px}
+.hm16 .box{padding:14px;gap:10px}
+.hm16 .col{gap:12px}
+.hm16 .group{gap:5px}
+.hm16 .daystrip{gap:5px}
+.hm16 .day{min-height:66px;padding:7px 2px;gap:3px}
+.hm16 .day strong{font-size:19px}
+.hm16 .day .weekday{font-size:11.5px}
+.hm16 .agendaGrid .schedule .trackrow{min-height:40px;gap:9px}
+.hm16 .agendaGrid .schedule .trackrow+.trackrow{padding-top:7px}
+.hm16 .agendaGrid .schedule .idx{width:29px;height:29px}
+.hm16 .agendaGrid .schedule .trackrow .title+small{margin-top:1px}
+.hm16 .agendaGrid .schedule .link{min-height:31px}
+.hm16 .agendaGrid .schedule .trackrow .title{font-size:13.5px}
+.hm16 .agendaGrid .schedule .trackrow small{font-size:12px}
+.hm16 .agendaGrid .schedule .line{gap:5px}
+.hm16 .shortcutBox{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hm16 .shortcutBox .plain{padding:0;min-height:44px;gap:7px}
+.hm16 .shortcutBox .plain+.plain{border:none}
+.hm16 .shortcutBox .plain .glyph{width:30px;height:30px}
+.hm16 .shortcutBox .fwd,.hm16 .shortcutBox small{display:none}
+.hm16 .ringBox:not(.compact){gap:11px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+.hm16 .ringBox:not(.compact) .ring{grid-row:1/4;width:145px}
+.hm16 .ringBox .group,.hm16 .ringBox .group h2{text-align:left}
+.hm16 .ringBox .group h2{font-size:24px}
+.hm16 .ringBox>.line{gap:2px}
+.hm16 .ringBox>.line .link{min-height:30px}
+.hm16 .ringBox .second{min-height:40px;padding:9px}
+.hm16 .miniGoal{gap:9px}
+.hm16 .goalHeading{font-size:26px}
+.hm16 .ringBox>.line .cap{font-size:11px}
+.hm16 .grow{flex:0 1 auto}
+.hm16 .work .wide{display:none}
+.hm16 .photo.grow{flex:1}
+.hm16 .nav{padding-inline:0}
+.hm16 .nav button:not(.scan),.hm16 .nav .scan{font-size:11px}
+}
+@container app16 (max-width:420px){
+.hm16 .place{display:none}
+.hm16 .mast{padding:7px 12px}
+.hm16 .work{padding:13px 12px 21px}
+.hm16 .head h1{font-size:30px}
+.hm16 .head .link{font-size:12.5px;gap:3px}
+.hm16 .rowbtn,.hm16 .item{padding:12px}
+.hm16 .head .cap{font-size:11px;letter-spacing:.65px}
+.hm16 .ringBox:not(.compact) .ring{width:125px}
+.hm16 .ringBox .group h2{font-size:22px}
+.hm16 .box.ringBox:not(.compact){padding:12px;gap:9px}
+.hm16 .ringBox .fine{font-size:13px}
+.hm16 .daystrip{gap:3px}
+.hm16 .day .weekday{font-size:11px}
+.hm16 .photo,.hm16 .photo.quick{padding:15px}
+.hm16 .buttons{gap:8px}
+.hm16 .buttons .primary,.hm16 .buttons .second{font-size:13.5px;padding-inline:8px;gap:5px}
+.hm16 .title{font-size:14px}
+.hm16 .agendaGrid .schedule .trackrow{min-height:37px}
+.hm16 .data strong{font-size:26px}
+.hm16 .step{width:40px;min-height:40px}
+.hm16 .statline .data{gap:11px}
+}
+@container app16 (max-width:358px){
+.hm16 .tools{gap:0}
+.hm16 .head .link{padding:9px 8px;font-size:12px}
+.hm16 .head .link svg{display:none}
+.hm16 .ringBox:not(.compact) .ring{width:103px}
+.hm16 .ringBox .group h2{font-size:20px}
+.hm16 .buttons .primary{flex-basis:136px}
+.hm16 .buttons .second{flex-basis:95px}
+.hm16 .buttons .primary,.hm16 .buttons .second{font-size:13px}
+.hm16 .box{padding:12px}
+.hm16 .ringBox.compact .ring{width:92px}
+.hm16 .shortcutBox .glyph{display:none}
+.hm16 .nav button:not(.scan){font-size:11px}
+}
+@media(pointer:coarse){
+.hm16 :is(button,.link,.line .link,.back,.agendaGrid .schedule .link,.ringBox>.line .link){min-height:44px}
+.hm16 .step{width:44px}
+.hm16 .daystrip{gap:0}
+.hm16 .day{margin-inline:1px;border-radius:11px}
+}
+</style>
+<script>
+(()=>{
+const ART = window.signatureIcons
+const safe=(n,length)=>Number.isInteger(n)&&n>=0&&n<length
+const icon=(name,n=17)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ART[name]}</svg>`
+const b=(cmd,what,cls="",pressed=null,aria="",off=false)=>`<button class="cursor-interaction ${cls}" type="button" data-do="${cmd}"${aria?` aria-label="${aria}"`:""}${pressed!==null?` aria-pressed="${pressed}"`:""}${off?" disabled":""}>${what}</button>`
+const tag=(str,c="")=>`<span class="tag ${c}">${str}</span>`
+const cap=(str,c="")=>`<span class="cap ${c}">${str}</span>`
+const fine=str=>`<span class="fine">${str}</span>`
+const sm=str=>`<small>${str}</small>`
+const row=(a,z,cls="")=>`<div class="line ${cls}">${a}${z}</div>`
+const pair=(k,v)=>`<div class="pair">${fine(k)}<strong>${v}</strong></div>`
+const group=x=>`<div class="group">${x}</div>`
+const box=(x,c="")=>`<div class="box ${c}">${x}</div>`
+const heading=t=>`<h3>${t}</h3>`
+const titles=(t,desc)=>`<span class="fill"><span class="title">${t}</span>${sm(desc)}</span>`
+const arrow=`<span class="fwd">${icon("ChevronRight",16)}</span>`
+const actRow=(cmd,ic,t,d,c="",cls="rowbtn")=>b(cmd,glyph(ic,c)+titles(t,d)+arrow,cls)
+const link=(cmd,str,ic="ChevronRight")=>b(cmd,str+icon(ic,15),"link")
+const primary=(cmd,str,ic="ArrowRight",off=false)=>b(cmd,str+icon(ic),"primary",null,"",off)
+const second=(cmd,str,ic="")=>b(cmd,(ic?icon(ic):"")+str,"second")
+const back=(cmd,str)=>b(cmd,icon("ChevronLeft",15)+str,"back")
+const ribbons=`<svg aria-hidden="true" viewBox="0 0 500 156" preserveAspectRatio="none" fill="none">${Array.from({length:31},(_,j)=>`<path d="M${150+j*6} 185 C${345+j*5} ${100-j*3} ${250+j*6} ${22+j*4} ${480+j*3} -10" stroke="#ff8395" opacity="${.14+.017*j}" stroke-width="1"/>`).join("")}</svg>`
+const glyph=(name,c="")=>`<span class="glyph ${c}">${icon(name,19)}</span>`
+const list=body=>`<div class="choices">${body}</div>`
+const stack=body=>`<div class="stack">${body}</div>`
+const action=body=>`<div class="action">${body}</div>`
+const item=(ic,a,z,c="")=>`<div class="item">${glyph(ic,c)}${titles(a,z)}</div>`
+const minor=body=>`<div class="minor">${body}</div>`
+const brand=`<div class="logo"><b>NEXTERA</b><span>FITNESS</span></div>`
+const divider=`<div class="divide"></div>`
+const head=(a,z="")=>group(`<h2>${a}</h2>`+(z?fine(z):""))
+const message=(body,c="")=>`<div class="message ${c}"${c==="warn"?' role="alert"':""}>${icon(c==="ok"?"CircleCheck":c==="warn"?"CircleAlert":"Info",18)}<span class="fill">${body}</span></div>`
+const pills=(cmd,labels,v)=>`<div class="pills">${labels.map((l,i)=>b(cmd+":"+i,(v===i?icon("Check",15):"")+l,"pill",v===i)).join("")}</div>`
+const banner=(k,t,d,ic="")=>`<div class="banner">${ribbons}${ic?glyph(ic):cap(k)}${group((ic?cap(k):"")+`<h2>${t}</h2>`+(d?fine(d):""))}</div>`
+const card=(cmd,t,d,ic,on)=>b(cmd,glyph(ic)+titles(t,d)+(on?icon("CircleCheck",18):arrow),"rowbtn",on)
+const moves=[
+ {name:"Lat pulldown",code:"04",reps:10,lb:90,goal:95},
+ {name:"Seated row",code:"12",reps:10,lb:80,goal:80},
+ {name:"Face pull",code:"16",reps:12,lb:35,goal:35},
+ {name:"Cable curl",code:"20",reps:12,lb:25,goal:25}
+]
+const tabs=[["Home","House"],["Train","Dumbbell"],["Scan","ScanLine"],["Progress","ChartNoAxesColumnIncreasing"],["Profile","UserRound"]]
+const root=document.getElementById("ne-home-16"),hosts=Array.from(root.querySelectorAll(".hm16"))
+const el=n=>root.querySelector("#hm16-"+n),live=el("live"),example=el("example"),reset=el("reset")
+const designs=["Today","Agenda","Momentum"],scenes=["planned","resume","rest","free","unlinked","pending","done"]
+const phases=[...scenes,"review"]
+const pages=["home","week","plan","scan","confirm","focus","summary","progress","goal","coach","rally","profile","alerts","recovery","history"]
+const weekdays=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]
+const sessions=[
+ ["Dec 9","Full body","6,420 lb",["Leg press","Chest press","Seated row"]],
+ ["Dec 11","Push day","5,610 lb",["Chest press","Shoulder press","Triceps pushdown"]],
+ ["Dec 14","Lower body","8,160 lb",["Leg press","Leg curl","Calf raise"]]
+]
+const otherPlans={0:sessions[2][3],3:["Leg press","Leg extension","Calf raise"],5:sessions[1][3]}
+const names={home:"Home",week:"Train",plan:"Workout plan",scan:"Scan",confirm:"Station",focus:"Workout",summary:"Session",progress:"Progress",goal:"Weekly goal",coach:"Coach",rally:"Community",profile:"Profile",alerts:"Notifications",recovery:"Recovery",history:"Workout history"}
+const designPace=[430,210,330]
+let scene="planned",states=[]
+const completed=s=>s.phase==="done"
+const waiting=s=>s.phase==="pending"
+const openSession=s=>s.phase==="resume"||s.phase==="review"
+const settled=s=>completed(s)||waiting(s)
+const isPlan=s=>!["rest","free"].includes(scene)
+const free=s=>s.single>=0
+const limit=s=>free(s)?3:12
+const finished=s=>s.logs.length===limit(s)
+const count=(s,j)=>s.logs.filter(l=>l[0]===j).length
+const workoutCount=s=>(scene==="free"?0:3)+(completed(s)?1:0)
+const remaining=s=>Math.max(0,s.goal-workoutCount(s))
+const volume=s=>s.logs.reduce((sum,[,w,r])=>sum+w*r,0)
+const number=n=>n.toLocaleString("en-US")
+const exercise=j=>moves[j].name
+const station=j=>"NE-"+moves[j].code
+const firstTarget=(s,j)=>count(s,j)===0?moves[j].goal:moves[j].lb
+const maxPulldown=s=>Math.max(0,...s.logs.filter(([j,w,r])=>j===0&&r===10).map(([,w])=>w))
+const isRecord=s=>completed(s)&&scene!=="free"&&maxPulldown(s)>90
+const goalText=s=>remaining(s)===0?"Goal reached":waiting(s)&&remaining(s)===1?"Ready to sync":s.phase==="rest"?"Rest day":remaining(s)===1?"One workout left":remaining(s)+" workouts left"
+const goalLabel=s=>workoutCount(s)+" of "+s.goal+" workouts"
+const amount=(n,t)=>n+" "+t+(n===1?"":"s")
+const nameOf=s=>free(s)?"Free workout":"Pull day"
+const col=(a,c="")=>`<div class="col ${c}">${a}</div>`
+const grid=(l,r,cls="")=>`<div class="grid ${cls}">${l}${r}</div>`
+const sub=(k,d)=>`<div class="head">${group(cap(k,"rose")+`<h1>${d}</h1>`)}</div>`
+const buttons=(a,z="")=>`<div class="buttons">${a}${z}</div>`
+const top=(k,d,act="")=>`<div class="head">${group(cap(k,"rose")+`<h1>${d}</h1>`)}${act}</div>`
+const plain=(cmd,ic,a,z,c="")=>actRow(cmd,ic,a,z,c,"plain")
+const bar=(v,max)=>`<div class="bar" aria-hidden="true"><i style="width:${Math.min(100,100*v/max)}%"></i></div>`
+const sumLabel=s=>`${s.logs.length} of ${limit(s)} sets`
+const current=s=>`${exercise(s.index)} · Set ${count(s,s.index)+1} of 3`
+function fresh(){
+ const n=scene==="resume"?4:["pending","done"].includes(scene)?12:0
+ const logs=Array.from({length:n},(_,k)=>{
+  const j=Math.floor(k/3),m=moves[j]
+  return [j,k===0?95:m.lb,m.reps]
+ })
+ return {page:"home",trail:[],day:1,detail:1,phase:scene,logs,index:n===4?1:0,single:-1,linked:scene!=="unlinked",pick:0,goal:4,goalDraft:4,drafts:moves.map(m=>[m.lb,m.reps]),read:false,replied:false,cheer:false,history:2,manual:false}
+}
+function mast(s){
+ return `<div class="mast">${brand}<span class="place">${icon("Building2",16)}Studio Norte</span><div class="tools">${b("rally",icon("Users",20),"",null,"Community")}${b("alerts",icon("Bell",20),!s.read?"alerted":"",null,s.read?"Notifications":"Notifications, one new")}${b("tab:4",'<span class="avatar">AR</span>',"",null,"Alex Rivera, profile")}</div></div>`
+}
+function dock(s){
+ const tab=s.page==="home"?0:["progress","history","recovery","goal"].includes(s.page)?3:["week","plan","focus","summary","coach"].includes(s.page)?1:["scan","confirm"].includes(s.page)?2:s.page==="profile"?4:-1
+ const body=tabs.map(([title,ic],i)=>b("tab:"+i,(i===2?`<span>${icon(ic,24)}</span>`:icon(ic,20))+title,i===2?"scan":"",null,title).replace("button " ,tab===i?'button aria-current="page" ':"button ")).join("")
+ return `<nav class="nav" aria-label="Performance">${body}</nav>`
+}
+function todayInfo(s){
+ const p=s.phase,m=moves[s.index]
+ if(p==="rest")return ["Rest day","Scheduled rest","Next up · Lower body on Thursday","next","See next session","recovery","Recovery","Moon"]
+ if(p==="free")return ["First visit","No program yet","Scan a machine or choose it by name.","scan","Find a machine","learn","Explore training","ScanLine"]
+ if(settled(s))return [nameOf(s),waiting(s)?"Saved offline":"Workout complete",amount(s.logs.length,"set")+" · "+number(volume(s))+" lb"+(waiting(s)?" · Pending sync":""),waiting(s)?"sync":"summary",waiting(s)?"Sync workout":"View summary",waiting(s)?"summary":"progress",waiting(s)?"Summary":"Progress",waiting(s)?"CloudOff":"CircleCheck"]
+ if(p==="review")return [nameOf(s),"Ready to review",sumLabel(s)+" · "+number(volume(s))+" lb","summary","Review workout","plan","View plan","ListChecks"]
+ if(p==="resume")return [nameOf(s),"In progress · "+sumLabel(s),current(s),"start","Resume workout","plan","View plan","Activity"]
+ return ["Pull day","Today’s workout",s.linked?"4 exercises · 12 sets · About 40 min":"4 exercises · Find a lat pulldown station","start",s.linked?"Start workout":"Find station","plan","View plan",s.linked?"Dumbbell":"ScanLine"]
+}
+function dayInfo(s,d){
+ if(d===1)return todayInfo(s)
+ if(scene==="free")return ["Open day","No program","Choose a machine on the day you train.","returnToday","Back to today","learn","Explore training","CalendarDays"]
+ if(d===0)return ["Lower body","Completed · Dec 14","9 sets · 8,160 lb","previous","View workout","returnToday","Today","CircleCheck"]
+ if(d===3||d===5)return [d===3?"Lower body":"Push day","Planned · Dec "+(14+d),"3 exercises · 9 sets · About 30 min","inspect:"+d,"View plan","returnToday","Today","Dumbbell"]
+ return ["Rest day","Dec "+(14+d)+" · Scheduled rest","No session on the calendar.","returnToday","Back to today","recovery","Recovery","Moon"]
+}
+function hero(s,d=1,compact=false){
+ const [title,k,desc,op,label,alt,altLabel,ic]=dayInfo(s,d)
+ const split=title.lastIndexOf(" "),word=title.slice(0,split)+" <em>"+title.slice(split+1)+"</em>"
+ const where=d===1&&s.phase==="resume"?station(s.index)+" / "+s.drafts[s.index].join(" lb × "):d===1&&(s.phase==="planned"||s.phase==="unlinked")?(s.linked?"NE-04 / Lat pulldown":"Station needed"):weekdays[d]+" / Dec "+(14+d)
+ const btn=buttons(primary(op,label,op==="sync"?"RefreshCw":op==="scan"?"ScanLine":"ArrowRight"),second(alt,altLabel))
+ return `<div class="photo${compact?" quick":" grow"}">${tag(icon(ic,15)+k)}<div class="base">${group(cap(where)+`<h2>${word}</h2>`+fine(desc))}${btn}</div></div>`
+}
+function miniGoal(s){
+ const n=workoutCount(s)
+ const meter=`<div class="segments" aria-hidden="true">${Array.from({length:s.goal},(_,i)=>`<i class="${i<n?"done":""}"></i>`).join("")}</div>`
+ return box(row(cap("Last 7 days"),link("progress","Progress"))+row(`<span class="goalHeading">${n} <i>/ ${s.goal}</i></span>`,tag(waiting(s)?"1 pending":goalText(s),waiting(s)?"gold":remaining(s)?"":"mint"))+meter+sm("Confirmed workouts · Dec 9–15"),"miniGoal")
+}
+function shortcuts(s){
+ const coach=scene==="free"?"How to get started":s.replied?"Reply saved":"Saturday’s session"
+ return box(`<div class="shortcutBox">${plain("coach","MessageSquareText",scene==="free"?"First steps":"Coach note",coach,"rose")}${plain("rally","Users","Community","Studio Norte · Rally")}</div>`,"shortcuts")
+}
+function today(s){
+ const boxTitle=waiting(s)?"Pending sync":completed(s)?"Today’s result":openSession(s)?"Your place":s.phase==="rest"?"Up next":s.phase==="free"?"First set":s.linked?"Lat pulldown target":"Station needed"
+ const line=settled(s)?number(volume(s))+" lb · "+amount(s.logs.length,"set"):s.phase==="review"?"All sets logged":s.phase==="rest"?"Lower body · Thu, Dec 17":s.phase==="free"?"Scan or choose by name":s.phase==="resume"?s.drafts[s.index].join(" lb × ")+" reps · Draft":s.linked?"95 lb × 10 · Previous 90 lb":"Find the lat pulldown"
+ const rowAction=settled(s)?"summary":s.phase==="rest"?"next":s.phase==="free"||!s.linked?"scan":s.phase==="resume"?"start":s.phase==="review"?"summary":"plan"
+ const info=actRow(rowAction,settled(s)?"Trophy":s.phase==="rest"?"CalendarDays":"Dumbbell",boxTitle,line,"rose")
+ return top("Tuesday / Dec 15","Hello, <em>Alex.</em>",link("week","My week","CalendarDays"))+
+ grid(hero(s),col(info+miniGoal(s)+shortcuts(s)))
+}
+function calendar(s){
+ return `<div class="daystrip" role="group" aria-label="December 14 through 20">${weekdays.map((d,i)=>{
+  const [title,k]=dayInfo(s,i)
+  const point=(i===0&&scene!=="free")||i===1&&completed(s)?icon("Check",14):i===1&&waiting(s)?icon("CloudOff",14):title==="Rest day"?icon("Moon",12):title==="Open day"?"":'<i></i>'
+  return b("day:"+i,`<span class="weekday">${i===1?"Today":d}</span><strong>${14+i}</strong><span class="point">${point}</span>`,"day"+(i===1?" now":""),s.day===i,d+" Dec "+(14+i)+", "+title+", "+k)
+ }).join("")}</div>`
+}
+function dayExercises(s,d){
+ if(d===1){
+  if(["rest","free"].includes(s.phase))return []
+  return (free(s)?[s.single]:[0,1,2,3]).map(j=>[exercise(j),`${j===0&&!s.linked?"Unlinked":station(j)} · 3 sets × ${moves[j].reps} reps`,count(s,j)])
+ }
+ if(scene==="free"||!otherPlans[d])return []
+ return otherPlans[d].map((name,j)=>[name,"3 sets × "+[10,10,12][j]+" reps",d===0?3:0])
+}
+function exerciseList(s,d){
+ return dayExercises(s,d).map(([t,detail,n],i)=>`<div class="trackrow"><span class="idx${n===3?" ok":""}">${n===3?icon("Check",15):"0"+(i+1)}</span>${titles(t,detail)}${n?tag(n+"/3",n===3?"mint":"rose"):""}</div>`).join("")
+}
+function agenda(s,train=false){
+ const d=s.day,rows=exerciseList(s,d)
+ const hdr=train?row(back("back","Back"),cap("Train / Program")):""
+ const info=rows?list(rows):head(dayInfo(s,d)[0],scene==="free"?"Your week is open. A free workout starts with a machine.":"No workout is scheduled for this day.")
+ const right=box(row(heading(rows?"Exercise order":"Schedule"),link("coach",scene==="free"?"First steps":"Coach","MessageSquareText"))+info,"schedule grow")
+ const jump=d!==1?link("returnToday","Today","RotateCcw"):link("progress","Progress","ChartNoAxesColumnIncreasing")
+ return hdr+top("December 14–20","Your <em>week.</em>",jump)+calendar(s)+grid(hero(s,d,true),right,"agendaGrid")
+}
+function ring(s){
+ const n=workoutCount(s),goal=s.goal
+ const arcs=Array.from({length:goal},(_,i)=>`<circle cx="100" cy="100" r="86" pathLength="100" transform="rotate(${-90+360*i/goal+2.7} 100 100)" stroke-dasharray="${100/goal-1.5} 100" stroke="${i<n?"#ff5d79":"#49313d"}" stroke-width="13" fill="none"/>`).join("")
+ return `<div class="ring" role="img" aria-label="${goalLabel(s)} confirmed from Dec 9 through 15"><svg viewBox="0 0 200 200" aria-hidden="true">${arcs}</svg><div class="num"><strong>${n}<i> / ${goal}</i></strong>${sm("Workouts")}</div></div>`
+}
+function goalBox(s){
+ const caption=waiting(s)?"One workout is waiting to sync.":remaining(s)===0?"You’ve met your seven-day goal.":s.phase==="rest"?"Your next session is Thursday.":"Only finished, synced workouts count."
+ return box(ribbons+row(cap("Dec 9–15"),link("goal","Edit goal","PencilLine"))+ring(s)+head(goalText(s),caption)+second("progress","View progress","ChartNoAxesColumnIncreasing"),"ringBox")
+}
+function momentum(s){
+ const tip=waiting(s)?actRow("summary","CloudOff","Saved on device","Sync to include this workout.","rose"):isRecord(s)?actRow("summary","Trophy","New personal best",maxPulldown(s)+" lb × 10 · Lat pulldown","mint"):completed(s)?actRow("summary","CircleCheck","Today’s workout",number(volume(s))+" lb · Dec 15","mint"):scene==="free"?actRow("learn","ScanLine","Your first workout","How to log a set","rose"):actRow("previous","History","Last workout","Lower body · Dec 14")
+ return top("Tuesday / Dec 15","Your <em>momentum.</em>",link("week","My week","CalendarDays"))+grid(goalBox(s),col(hero(s,1,true)+tip),"reverse")
+}
+function prior(s){
+ const [p]=s.trail.at(-1)||["home"]
+ return row(back("back",names[p]),cap("Studio Norte / Demo"))
+}
+function pageHead(s,t,k){
+ return prior(s)+top(k,t)
+}
+function plan(s){
+ const d=s.detail,info=dayInfo(s,d),rows=exerciseList(s,d)
+ const today=d===1,ready=today&&isPlan(s)&&!openSession(s)&&!settled(s)
+ const details=today&&s.phase==="resume"?message("Your draft stays at "+current(s)+"."):fine(today?"Viewing the plan leaves your session unchanged.":"This is a scheduled workout. It won’t start today.")
+ const ops=today?buttons(primary(info[3],info[4]),second("home","Home")):second("week","See the full week","CalendarDays")
+ const left=box(banner(weekdays[d]+" · Dec "+(14+d),info[0],info[2])+details+(ready?pair("First target","95 lb × 10"):"")+action(ops))
+ const right=box(heading("Exercise order")+(rows?list(rows):fine("No exercises scheduled."))+link("coach","Coach note","MessageSquareText"))
+ return pageHead(s,"Workout <em>plan.</em>",today?"Train / Today":"Train / Preview")+grid(left,right,"even")
+}
+const pickable=(s,j)=>safe(j,4)&&(!s.linked?j===0:free(s)?j===s.single:count(s,j)<3)
+function scan(s){
+ if(settled(s)||finished(s))return pageHead(s,"Session <em>review.</em>","Scan / Studio Norte")+box(head("You’ve finished today’s sets.","This example covers one session per day.")+primary("summary","Open summary"))
+ const restrict=!s.linked
+ const available=moves.flatMap((m,j)=>pickable(s,j)?[j]:[])
+ const choices=available.map(j=>actRow("pick:"+j,"Dumbbell",station(j),exercise(j))).join("")
+ const left=box(banner("Studio Norte",restrict?"Lat pulldown":"Find a machine",restrict?"Confirm the station before starting.":"Simulate a QR scan or choose by name.","ScanLine")+
+ (restrict?message("Your program doesn’t have a station linked to this exercise."):"")+
+ action(primary("sample","Scan sample "+station(available[0]),"ScanLine")+link("manual",s.manual?"Hide station list":"Choose by name or code","ListChecks")))
+ const right=box(heading(s.manual?"Choose a station":"Scan preview")+(s.manual?list(choices):group(item("QrCode",station(available[0]),exercise(available[0]),"rose")+fine("The next screen checks the gym and station before you enter a set."))))
+ return pageHead(s,"Find a <em>station.</em>",openSession(s)?"Flex / Switch station":"Express / Scan")+grid(left,right,"even")
+}
+function confirm(s){
+ const j=s.pick
+ return pageHead(s,"Check <em>station.</em>","Express / Preview")+grid(box(banner("Studio Norte",exercise(j),station(j),"ScanLine")+fine("Confirm the label on your machine. This doesn’t record a set.")),box(heading("Session")+pair("Gym","Studio Norte")+pair("Station",station(j))+pair("Workout",isPlan(s)?"Pull day":"Free workout")+action(primary("confirm",openSession(s)?"Switch to "+station(j):"Open "+station(j))+second("back","Choose again"))),"even")
+}
+function stepper(k,t,v,min,max){
+ return `<div class="statline">${fine(t)}<div class="data">${b(k+":0",icon("Minus"),"step",null,"Decrease "+t,v<=min)}<strong>${v}</strong>${b(k+":1",icon("Plus"),"step",null,"Increase "+t,v>=max)}</div></div>`
+}
+function focus(s){
+ const j=s.index,m=moves[j],[w,r]=s.drafts[j],n=count(s,j),target=firstTarget(s,j)
+ const progress=group(row(cap("Current workout"),tag(sumLabel(s)))+bar(s.logs.length,limit(s)))
+ const last=s.logs.at(-1)
+ const preceding=last?item("CircleCheck",exercise(last[0])+" saved",last[1]+" lb × "+last[2]+" reps","mint"):item("Dumbbell",scene==="free"?"Sample values":"Previous set",m.lb+" lb × "+m.reps+" reps","rose")
+ const left=box(row(heading("Set "+(n+1)+" of 3"),tag(station(j),"rose"))+stepper("weight","Weight (lb)",w,5,400)+stepper("reps","Reps",r,1,40)+
+ (free(s)?sm("Sample values · Adjust before logging."):row(fine("Target · "+target+" lb × "+m.reps),link("target","Use target","ArrowUpRight")))+
+ action(primary("log","Log set","Check")+link("home","Keep draft & return home","House")))
+ const right=box(progress+preceding+(last?link("undo","Undo last set","Undo2"):"")+action((free(s)?"":second("scan","Switch station","ArrowLeftRight"))+(last?second("summary","Review workout","ListChecks"):"")))
+ return sub("Focus / "+nameOf(s),exercise(j))+grid(left,right,"even")
+}
+function breakdown(s){
+ return moves.flatMap((m,j)=>{
+  const logs=s.logs.filter(l=>l[0]===j)
+  return logs.length?[`<div class="trackrow">${titles(m.name,logs.map(([,w,r])=>w+" lb × "+r).join(" · "))}${tag(amount(logs.length,"set"))}</div>`]:[]
+ }).join("")
+}
+function summary(s){
+ const complete=settled(s),label=waiting(s)?"Waiting to sync":completed(s)?"Workout complete":finished(s)?"All sets logged":"Workout in progress"
+ const text=waiting(s)?message("Saved on this device. Sync once to update your goal and records.","warn"):completed(s)?message("Confirmed · "+goalLabel(s)+" in the last 7 days.","ok"):!finished(s)?message("Finishing now leaves "+amount(limit(s)-s.logs.length,"set")+" undone."):fine("Finish the workout to count it toward your goal.")
+ const ops=complete?(waiting(s)?primary("sync","Sync workout","RefreshCw"):primary("progress","View progress"))+second("home","Home","House"):
+ primary("finish",finished(s)?"Finish workout":"Finish early · "+amount(s.logs.length,"set"),"Check")+(finished(s)?second("undo","Undo last set","Undo2"):second("start","Keep training","Dumbbell"))
+ const left=box(cap(label,waiting(s)?"gold":completed(s)?"mint":"rose")+`<div class="summary">${number(volume(s))} <small>lb volume</small></div>`+pair("Sets recorded",s.logs.length)+text+action(ops))
+ const right=box(heading("Session log")+list(breakdown(s))+(isRecord(s)?message("Personal best · Lat pulldown "+maxPulldown(s)+" lb × 10.","ok"):""))
+ return (complete?prior(s):"")+sub("Dec 15 / "+label,nameOf(s))+grid(left,right,"even")
+}
+function progress(s){
+ const n=workoutCount(s)
+ const entries=(settled(s)?plain("summary",waiting(s)?"CloudOff":"CircleCheck",nameOf(s),"Dec 15 · "+(waiting(s)?"Pending sync":number(volume(s))+" lb"),waiting(s)?"rose":"mint"):"")+
+ (scene==="free"?"":sessions.map(([date,t,v],j)=>plain("hist:"+j,"History",t,date+" · "+v)).reverse().join(""))
+ const left=col(box(ring(s)+group(cap("Dec 9–15")+`<h2>${goalText(s)}</h2>`+link("goal","Edit goal","PencilLine")),"ringBox compact")+
+ (isRecord(s)?actRow("summary","Trophy","Personal best",maxPulldown(s)+" lb × 10 · Lat pulldown","mint"):"")+
+ actRow("recovery","Activity","Recovery","Activity by day","rose"))
+ const right=box(row(heading("Last 7 days"),tag(amount(n,"confirmed workout")))+(entries?`<div>${entries}</div>`:fine("Finish your first workout to see it here."))+
+ action(waiting(s)?primary("sync","Sync workout","RefreshCw"):second("home","Home","House")))
+ return pageHead(s,"Your <em>progress.</em>","Trends / Dec 9–15")+grid(left,right,"even")
+}
+function goalView(s){
+ const left=box(head("Weekly workout goal","Count confirmed workouts in the last seven days.")+stepper("change","Workouts",s.goalDraft,1,7)+action(primary("saveGoal","Save goal","Check")+second("back","Cancel")))
+ const right=box(banner("Preview",workoutCount(s)+" of "+s.goalDraft,goalText({...s,goal:s.goalDraft}))+
+ fine("Changing your goal leaves the training schedule as it is."))
+ return pageHead(s,"Weekly <em>goal.</em>","Progress / Milestones")+grid(left,right,"even")
+}
+function history(s){
+ const [day,title,vol,items]=sessions[s.history]
+ return pageHead(s,title,"Confirmed / "+day)+grid(box(banner("Volume",vol,"3 exercises · 9 sets","Dumbbell")+action(second("progress","View progress"))),box(heading("Exercises")+list(items.map((t,i)=>item("Check",t,"3 completed sets","mint")).join(""))),"even")
+}
+function coach(s){
+ const first=scene==="free"
+ const prompt=first?"Start by scanning a station label. You can also choose a machine by its name or code.":"Does Saturday still work for your next Push day?"
+ const left=box(item(first?"ScanLine":"MessageSquareText",first?"Studio Norte":"Sofía Rivera",first?"Express · First workout":"Coach · Dec 15","rose")+`<p class="quote">${prompt}</p>`+
+ (first?fine("Keep your profile private and review each set before saving."):s.replied?message("Sample reply saved · Saturday works for me.","ok"):sm("Demo reply only. No message will be sent.")))
+ const side=box(first?banner("Express","First set","Try a station at Studio Norte.")+action(primary(settled(s)?"summary":openSession(s)?"start":"scan",settled(s)?"View summary":openSession(s)?"Resume workout":"Find a station")):
+ banner("Saturday / Dec 19","Push day","3 exercises · 9 sets")+action((s.replied?"":primary("reply","Saturday works · Demo","Check"))+second("inspect:5","Review Saturday")))
+ return pageHead(s,first?"First <em>steps.</em>":"Coach <em>note.</em>",first?"Training / Start":"Briefing / Coach")+grid(left,side,"even")
+}
+function otherPage(s){
+ if(s.page==="rally")return pageHead(s,"Gym <em>community.</em>","Rally / Studio Norte")+grid(box(banner("Community","December crew","Studio Norte · 24 participants","Users")+sm("Sample community activity · Your workouts stay private.")),box(item("Trophy","Maya Lee","Completed her fourth session this week","rose")+head("Weekly goal reached.")+action(b("cheer",icon("Heart")+(s.cheer?"Cheered · 9":"Cheer · 8"),"second",s.cheer)+link("home","Return home","House"))),"even")
+ if(s.page==="profile")return pageHead(s,"Alex <em>Rivera.</em>","Passport / Profile")+grid(box(banner("Studio Norte","Alex Rivera","Private profile","UserRound")+pair("Workout unit","lb")+pair("Shared workouts","Off")),col(actRow("goal","Target","Weekly goal",amount(s.goal,"workout"))+actRow("progress","Activity","Progress",goalLabel(s))+actRow("rally","Users","Community","Studio Norte")),"even")
+ if(s.page==="alerts")return pageHead(s,"Your <em>updates.</em>","Home / Notifications")+grid(box(heading("Today")+actRow("coach","MessageSquareText",scene==="free"?"Getting started":"Sofía Rivera",scene==="free"?"Log your first set":"Saturday’s Push day","rose")+(waiting(s)?actRow("summary","CloudOff","Pending sync","One workout"):"")),box(heading("Earlier")+(scene==="free"?fine("No earlier activity."):actRow("previous","Dumbbell","Lower body","Dec 14 · 9 sets"))),"even")
+ const days=scene==="free"?[]:["Dec 14 · Lower body","Dec 11 · Push day","Dec 9 · Full body"]
+ if(completed(s))days.unshift("Dec 15 · "+nameOf(s))
+ return pageHead(s,"Recent <em>activity.</em>","Recovery / Last 7 days")+grid(box(heading("Confirmed training")+(days.length?list(days.map(t=>item("Check",t,"Completed","mint")).join("")):fine("No confirmed activity yet."))),box(head("Recovery",s.phase==="rest"?"Your program has a rest day today.":"Review your recent workouts alongside today’s plan.")+fine("No readiness check-in recorded today.")+action(second("week","See schedule","CalendarDays"))),"even")
+}
+const views={home:(s,i)=>[today,agenda,momentum][i](s),week:s=>agenda(s,true),plan,scan,confirm,focus,summary,progress,goal:goalView,coach,history,rally:otherPage,alerts:otherPage,profile:otherPage,recovery:otherPage}
+function act(s,cmd){
+ const [op,v]=cmd.split(":"),n=Number(v),from=s.page
+ function go(page,clear=false){
+  if(clear)s.trail=[]
+  else if(page!==from){
+   s.trail.push([from,s.detail])
+   s.trail=s.trail.slice(-6)
+  }
+  s.page=page
+  if(page==="goal")s.goalDraft=s.goal
+  if(page==="scan")s.manual=false
+  if(page==="coach"||page==="alerts")s.read=true
+ }
+ function home(){s.day=1;go("home",true)}
+ function openAt(j){
+  if(settled(s)||finished(s)||!pickable(s,j))return
+  if(!isPlan(s))s.single=j
+  s.index=j;s.linked=true;s.phase="resume";s.day=1
+  go("focus",true)
+ }
+ function backOne(){
+  const [p,d]=s.trail.pop()||["home",1]
+  s.page=p;s.detail=d
+ }
+ switch(op){
+  case "back":backOne();break
+  case "home":home();break
+  case "tab":
+   if(n===0)home()
+   else if(safe(n,5)){s.day=1;go(["home","week","scan","progress","profile"][n],true)}
+   break
+  case "day":if(safe(n,7))s.day=n;break
+  case "returnToday":s.day=1;break
+  case "week":s.day=1;go("week");break
+  case "plan":go("plan");s.detail=1;break
+  case "next":go("plan");s.detail=3;break
+  case "inspect":if(n===3||n===5){go("plan");s.detail=n}break
+  case "learn":go("coach");break
+  case "previous":s.history=2;go("history");break
+  case "hist":if(safe(n,3)){s.history=n;go("history")}break
+  case "summary":if(s.logs.length)go("summary",openSession(s));break
+  case "coach":case "rally":case "alerts":case "profile":case "recovery":case "progress":case "goal":case "scan":go(op);break
+  case "cheer":s.cheer=!s.cheer;break
+  case "reply":s.replied=true;break
+  case "change":if(safe(n,2))s.goalDraft=Math.max(1,Math.min(7,s.goalDraft+(n?1:-1)));break
+  case "saveGoal":s.goal=s.goalDraft;backOne();break
+  case "start":
+   if(finished(s)||settled(s)){go("summary");break}
+   if(!s.linked||s.phase==="free"||s.phase==="rest"){go("scan");break}
+   openAt(s.index)
+   break
+  case "manual":s.manual=!s.manual;break
+  case "sample":case "pick":{
+   const j=op==="sample"?moves.findIndex((_,k)=>pickable(s,k)):n
+   if(pickable(s,j)){s.pick=j;go("confirm")}
+   break
+  }
+  case "confirm":if(from==="confirm")openAt(s.pick);break
+  case "weight":case "reps":{
+   if(from!=="focus"||!safe(n,2))break
+   const values=s.drafts[s.index],i=op==="weight"?0:1,inc=i?1:5
+   values[i]=Math.max(inc,Math.min(i?40:400,values[i]+(n?inc:-inc)))
+   break
+  }
+  case "target":if(from==="focus")s.drafts[s.index]=[firstTarget(s,s.index),moves[s.index].reps];break
+  case "log":{
+   if(from!=="focus"||s.phase!=="resume"||finished(s))break
+   const j=s.index,[w,r]=s.drafts[j]
+   if(count(s,j)>=3)break
+   s.logs.push([j,w,r])
+   if(finished(s)){s.phase="review";go("summary",true);break}
+   if(count(s,j)===3)s.index=moves.findIndex((_,k)=>count(s,k)<3)
+   break
+  }
+  case "undo":{
+   if(!openSession(s)||!s.logs.length)break
+   const [j,w,r]=s.logs.pop()
+   s.index=j;s.drafts[j]=[w,r];s.phase="resume";go("focus",true)
+   break
+  }
+  case "finish":if(from==="summary"&&openSession(s)&&s.logs.length){s.phase="done";home()}break
+  case "sync":if(waiting(s))s.phase="done";break
+ }
+}
+function draw(i,cmd="",animate=false){
+ const h=hosts[i],s=states[i],focused=h.contains(document.activeElement)
+ h.innerHTML=`<div class="shell">${mast(s)}<div class="work${animate?" moving":""}">${views[s.page](s,i)}</div>${dock(s)}</div>`
+ if(focused){
+  const same=animate?null:h.querySelector(`[data-do="${cmd}"]`)
+  const focus=same&&!same.disabled?same:h.querySelector(".work .primary:enabled, .work .back:enabled, .work .rowbtn:enabled")||h.querySelector(".work button:enabled")
+  focus?.focus({preventScroll:true})
+ }
+ if(cmd){
+  const msg=s.page==="focus"?current(s)+" · "+s.drafts[s.index].join(" lb × "):s.page==="goal"?amount(s.goalDraft,"workout"):s.page==="week"||s.page==="home"&&i===1?weekdays[s.day]+" Dec "+(14+s.day)+" · "+dayInfo(s,s.day)[0]:s.page==="progress"?goalLabel(s):todayInfo(s)[1]
+  live.textContent=names[s.page]+" · "+msg
+ }
+}
+function checked(x){
+ const s=fresh()
+ if(!x||!pages.includes(x.page)||!phases.includes(x.phase)||!Array.isArray(x.logs)||!Array.isArray(x.drafts)||x.drafts.length!==4||!Array.isArray(x.trail))return s
+ for(const [k,len] of Object.entries({day:7,detail:7,index:4,pick:4,goal:8,goalDraft:8,history:3}))if(!safe(x[k],len))return s
+ if(x.goal<1||x.goalDraft<1||x.single!==-1&&!safe(x.single,4))return s
+ const valid=(w,r)=>safe(w,401)&&w>=5&&w%5===0&&safe(r,41)&&r>=1
+ if(!x.drafts.every(a=>Array.isArray(a)&&a.length===2&&valid(...a)))return s
+ if(!x.logs.every(a=>Array.isArray(a)&&a.length===3&&safe(a[0],4)&&valid(a[1],a[2])&&(!free(x)||a[0]===x.single)))return s
+ if(x.logs.length>limit(x)||moves.some((_,j)=>count(x,j)>3))return s
+ if(!x.trail.every(a=>Array.isArray(a)&&a.length===2&&pages.includes(a[0])&&safe(a[1],7)))return s
+ if(![x.page,...x.trail.map(a=>a[0])].every(p=>{
+  if(p==="focus")return x.phase==="resume"&&count(x,x.index)<3
+  if(p==="summary")return x.logs.length>0
+  if(p==="confirm")return pickable(x,x.pick)
+  return true
+ }))return s
+ if(x.phase==="review"&&!finished(x)||settled(x)&&!x.logs.length||x.phase==="resume"&&count(x,x.index)>=3)return s
+ for(const k of Object.keys(s)){
+  if(typeof s[k]==="boolean"&&typeof x[k]!=="boolean")return fresh()
+  s[k]=x[k]
+ }
+ s.trail=s.trail.slice(-6).map(a=>a.slice())
+ s.logs=s.logs.map(a=>a.slice());s.drafts=s.drafts.map(a=>a.slice())
+ return s
+}
+function snapshot(){return {v:16,scene,states}}
+function remember(){
+ const modelContent={phase:"Member Home",example:scene,designs:states.map((s,i)=>({design:designs[i],screen:names[s.page],day:weekdays[s.day],status:s.phase,sets:s.logs.length,weeklyGoal:s.goal,confirmed:workoutCount(s)}))}
+ window.signaturePreview?.setWidgetState?.({modelContent,privateContent:JSON.parse(JSON.stringify(snapshot()))})?.catch(()=>{})
+}
+function restore(value){
+ const p=value?.privateContent
+ const valid=p?.v===16&&scenes.includes(p.scene)&&Array.isArray(p.states)&&p.states.length===3
+ if(valid&&JSON.stringify(p)===JSON.stringify(snapshot()))return
+ scene=valid?p.scene:"planned"
+ states=hosts.map((_,i)=>valid?checked(p.states[i]):fresh())
+ example.value=scene
+ hosts.forEach((_,i)=>draw(i))
+}
+function restart(){
+ scene=scenes.includes(example.value)?example.value:"planned"
+ states=hosts.map(()=>fresh())
+ hosts.forEach((_,i)=>draw(i))
+ live.textContent="All three Home designs restarted."
+ remember()
+}
+hosts.forEach((host,i)=>host.addEventListener("click",e=>{
+ const btn=e.target.closest("button[data-do]")
+ if(!btn||btn.disabled)return
+ const cmd=btn.dataset.do,s=states[i],page=s.page
+ act(s,cmd)
+ draw(i,cmd,page!==s.page)
+ remember()
+}))
+example.addEventListener("change",restart)
+reset.addEventListener("click",restart)
+window.addEventListener("signature:restore",e=>{
+ const g=e.detail?.globals
+ if(g&&"widgetState" in g)restore(g.widgetState)
+})
+restore(window.signaturePreview?.widgetState)
+if(globalThis.Tweak)hosts.forEach((host,i)=>{
+ const opts={radius:16,accent:"#d71132",pace:designPace[i]}
+ const update=()=>{
+  host.style.setProperty("--r",opts.radius+"px")
+  host.style.setProperty("--accent",opts.accent)
+  host.style.setProperty("--pace",opts.pace+"ms")
+ }
+ update()
+ const tweak=new Tweak({container:host,onChange:update})
+ tweak.addSlider(opts,"radius",{label:"Panel corners",min:7,max:24,unit:"px"})
+ tweak.addColorPicker(opts,"accent",{label:"Action color",reference:"--accent"})
+ tweak.addSlider(opts,"pace",{label:"Transition",min:0,max:500,step:10,unit:"ms"})
+})
+// HOME16
+})()
+</script>
+</main>
+</body>
+</html>

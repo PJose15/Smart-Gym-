@@ -1,0 +1,5 @@
+# Pull day
+
+Built-in ImageGen • [Source image](pull-day.png)
+
+Use case: photorealistic-natural. Asset type: full bleed hero photo for a premium strength training mobile app. Wide 3:2 editorial sports photograph. One adult female athlete with a dark ponytail in a black sleeveless performance top, seen close from behind and slightly to her left as she grips a lat pulldown bar overhead in a moody real gym, strong shoulders, defined upper back, head in three-quarter rear profile, face turned slightly to left. Frame cropped at mid back. Her head centered at x=70%, y=40%, body in RIGHT half. Left 40% of image should be almost black negative space for overlay, soft blurry out of focus gym and smoke. Vivid crimson rim light cutting through the dark, a sharply defined bright red diagonal practical light far behind her, silver monochrome key light on skin and arms, deep contrast, fine sweat and fabric texture, sophisticated black and white film with deep red lights as the only color, cinematic luxury athlete campaign shot by a sports photographer. No text, no watermark, no logos, no design or UI, just the photo.

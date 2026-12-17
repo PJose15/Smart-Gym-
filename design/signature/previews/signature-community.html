@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 · Community | Next Era Fitness</title>
+<link rel="stylesheet" href="../review.css">
+<script src="icons.js"></script>
+<script src="../review.js"></script>
+</head>
+<body data-default="Rally">
+<header class="reviewHeader">
+  <a href="../index.html#phase-signature-community">← All phases</a>
+  <strong>06 / Community</strong>
+  <span>Interactive study · Sample data</span>
+</header>
+<main class="reviewStage">
+<p class="decisionText">Rally for participation, Pulse for social activity and League for optional competition.</p>
+<nav id="variantMenu" aria-label="Design variations"></nav>
+<details class="options" hidden><summary>Appearance</summary><div id="controls"></div></details>
+<div id="ne-community">
+  <div class="viz-row" style="margin-bottom:10px;gap:8px">
+    <div style="flex:1 1 144px;max-width:191px">
+      <select class="form-select" id="ng-case" aria-label="Load community example">
+        <option value="active">Active member</option>
+        <option value="new">New member</option>
+        <option value="empty">Empty gym feed</option>
+        <option value="ended">Challenge ended</option>
+        <option value="fail">Send error</option>
+      </select>
+    </div>
+    <div style="flex:1 1 158px;max-width:208px">
+      <select class="form-select" id="ng-explore" aria-label="Compare a community feature">
+        <option value="">Explore community</option>
+        <option value="feed">Gym feed</option>
+        <option value="share">Share a milestone</option>
+        <option value="events">Challenges</option>
+        <option value="event">Challenge details</option>
+        <option value="standings">Challenge standings</option>
+        <option value="board">Gym leaderboard</option>
+        <option value="badges">Badges &amp; rewards</option>
+        <option value="privacy">Privacy &amp; sharing</option>
+        <option value="gym">My gym</option>
+      </select>
+    </div>
+    <button type="button" id="ng-reset" class="btn btn-ghost">Restart example</button>
+  </div>
+  <div class="viz-carousel viz-dotted-background" aria-label="Signature community designs">
+    <section data-variant="Pulse" aria-label="Pulse community feed">
+      <div class="nx6" aria-label="Pulse"></div>
+    </section>
+    <section data-variant="Rally" aria-label="Rally gym challenges" hidden>
+      <div class="nx6" aria-label="Rally"></div>
+    </section>
+    <section data-variant="League" aria-label="League standings" hidden>
+      <div class="nx6" aria-label="League"></div>
+    </section>
+  </div>
+  <div class="sr-only" id="ng-status" aria-live="polite"></div>
+</div>
+<style>
+#ne-community{container:ngstage / inline-size}
+.nx6{--black:#0c0c0f;--tile:#19191d;--raised:#25252b;--stroke:#333339;--white:#fbf9f6;--silver:#c1c0c9;--faint:#aaa9b0;--accent:#d71132;--rose:#ff7485;--wine:#43151f;--mint:#86e4bc;--gold:#f3c989;--r:16px;--pace:220ms;--serif:"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--cond:"Avenir Next Condensed","Arial Narrow",Impact,"Helvetica Neue",sans-serif;--mono:Menlo,Consolas,"Liberation Mono",monospace;--editorial:url("../reviews/assets/pull-day.webp");--action:url("../reviews/Signature/assets/kinetic.webp");font:14px/1.35 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;color-scheme:dark;color:var(--white);text-align:left;-webkit-font-smoothing:antialiased}
+.nx6 *{box-sizing:border-box;min-width:0}
+.nx6 :is(button,textarea){padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:inherit;margin:0;box-shadow:none}
+.nx6 button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:7px;line-height:1.25}
+.nx6 button:disabled{opacity:.44}
+.nx6 :is(h1,h2,h3,p){margin:0;font:inherit;line-height:1.3;color:inherit}
+.nx6 svg{flex:none;vertical-align:middle}
+.nx6 .column,.nx6 .body,.nx6 .bottom{display:flex;flex-direction:column;align-items:stretch;gap:13px}
+.nx6 .body{flex:1;padding:0 19px 19px}
+.nx6 .bottom{margin-top:auto;gap:7px}
+.nx6 .row,.nx6 .apart{display:flex;align-items:center;gap:9px}
+.nx6 .apart{justify-content:space-between}
+.nx6 .fill{flex:1}
+.nx6 .meta,.nx6 .soft{font:400 13px/1.4 var(--sans);color:var(--silver)}
+.nx6 .soft{font-size:12px}
+.nx6 .eyebrow{font:640 11px/1.35 var(--sans);color:var(--silver);text-transform:uppercase;letter-spacing:1.1px}
+.nx6 .mono{font-family:var(--mono);letter-spacing:-.3px}
+.nx6 .rose{color:var(--rose)}
+.nx6 .mint{color:var(--mint)}
+.nx6 .gold{color:var(--gold)}
+.nx6 h1,.nx6 h2{font:500 35px/1.04 var(--serif);letter-spacing:-1.12px}
+.nx6 h2{font-size:24px;letter-spacing:-.6px}
+.nx6 h3{font-size:16px;font-weight:660;letter-spacing:-.27px}
+.nx6 .bar{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;min-height:61px;gap:8px}
+.nx6 .bar .row{gap:4px}
+.nx6 .brand{display:inline-grid;text-align:center;gap:3px;padding-left:4px}
+.nx6 .brand b{font:550 18px/1.05 var(--serif);letter-spacing:3.4px}
+.nx6 .brand small{font:600 8px/1 var(--sans);letter-spacing:4.3px}
+.nx6 .round{width:44px;flex:none;border-radius:50%;position:relative}
+.nx6 .avatar{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:linear-gradient(135deg,#433b43,#232327);border:1px solid #ffffff18;font-size:12px;font-weight:650}
+.nx6 .text{color:var(--rose);font-size:13px;font-weight:630;gap:5px}
+.nx6 .primary,.nx6 .second{padding:12px 11px;min-height:50px;border-radius:var(--r);font-weight:670;font-size:15px;background:var(--accent);color:#fff;width:100%;text-align:center;gap:9px}
+.nx6 .second{background:var(--raised);color:var(--white);font-size:14px}
+.nx6 .nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:7px 4px 11px;background:#161619;border-top:1px solid #ffffff19;margin-top:auto}
+.nx6 .nav button{flex-direction:column;gap:5px;font-size:11px;color:var(--silver);font-weight:530;position:relative;min-height:53px}
+.nx6 .nav button[aria-current]{color:var(--rose);font-weight:700}
+.nx6 .nav button[aria-current]:before{content:"";position:absolute;top:-8px;height:3px;width:25px;border-radius:9px;background:var(--rose)}
+.nx6 .nav .scan{margin-top:-15px;gap:3px;color:var(--white)}
+.nx6 .nav .scan:before{display:none}
+.nx6 .nav .scan span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff;background:var(--accent);box-shadow:0 4px 20px #ff0a3036}
+.nx6 .nav .scan[aria-current] span{box-shadow:0 0 0 2px var(--black),0 0 0 4px var(--rose)}
+.nx6 .bar{padding:10px 14px 8px 19px}
+.nx6 .bar .row{gap:1px}
+.nx6 .column.close{gap:5px}
+.nx6 .column.center{align-items:center;text-align:center}
+.nx6 .surface{border-radius:var(--r);padding:15px;background:var(--tile)}
+.nx6 .bloom{background:radial-gradient(ellipse at 100% -25%,#85132e55,transparent 68%),var(--tile)}
+.nx6 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nx6 .rule{border-top:1px solid var(--stroke);padding-top:10px}
+.nx6 .stack{display:flex;flex-direction:column;gap:0}
+.nx6 .lede{font:620 28px/1.15 var(--sans);letter-spacing:-1.2px}
+.nx6 .fig{font:500 clamp(30px,9.1cqw,40px)/1.1 var(--mono);letter-spacing:-2px}
+.nx6 .smallfig{font:520 22px/1.1 var(--mono);letter-spacing:-1px}
+.nx6 .chip{display:inline-flex;align-items:center;gap:5px;border-radius:90px;background:var(--wine);color:#ffb7bf;padding:5px 9px;font:600 11px var(--sans);white-space:nowrap}
+.nx6 .chip.green{background:#103628;color:var(--mint)}
+.nx6 .chip.gold{background:#342a1d;color:var(--gold)}
+.nx6 .stamp{display:grid;place-items:center;flex:none;width:35px;height:35px;border-radius:11px;background:var(--tile);color:var(--silver)}
+.nx6 .surface .stamp{background:var(--raised)}
+.nx6 .stamp.rose{background:var(--wine);color:var(--rose)}
+.nx6 .entry{min-height:53px;display:flex;width:100%;gap:11px;justify-content:flex-start;text-align:left;padding:8px 0;align-items:center}
+.nx6 .entry+.entry{border-top:1px solid var(--stroke)}
+.nx6 .entry .soft{display:block;margin-top:3px}
+.nx6 .entry strong{font-size:14px;font-weight:595}
+.nx6 .entry .fwd{color:var(--faint);display:flex;align-items:center}
+.nx6 .entry .val{font:500 13px var(--mono);color:var(--silver);max-width:47%;text-align:right;letter-spacing:-.5px}
+.nx6 .entry[aria-current] strong,.nx6 .entry[aria-current] .fwd{color:var(--rose)}
+.nx6 .slim .entry{min-height:47px;padding:6px 0}
+.nx6 .slim .stamp{height:30px;width:30px;border-radius:9px}
+.nx6 .pair{display:flex;align-items:center;gap:6px}
+.nx6 .hero{width:100%;border-radius:var(--r);min-height:180px;display:flex;flex-direction:column;gap:9px;align-items:flex-start;justify-content:flex-end;text-align:left;padding:15px;background:linear-gradient(0deg,#100a0ff7,#110c1166 39%,transparent 78%),linear-gradient(90deg,#0e0b10cf,transparent 92%),var(--editorial) 52% 22% / cover;overflow:hidden}
+.nx6 .hero.alt{background:linear-gradient(0deg,#100a0fe8,#110c1133 58%,transparent),linear-gradient(90deg,#0e0b10cc,transparent 96%),var(--action) 56% 25%/cover}
+.nx6 .hero .eyebrow{display:flex;align-items:center;gap:6px;color:#fff0e5}
+.nx6 .hero .display{font:500 clamp(34px,10.8cqw,45px)/1.04 var(--serif);letter-spacing:-1.45px}
+.nx6 .hero .apart{font-size:13px;width:100%}
+.nx6 .hero.short{min-height:125px;padding:13px}
+.nx6 .hero.short .display{font-size:28px}
+.nx6 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.nx6 .trio>div,.nx6 .trio>button{display:flex;flex-direction:column;gap:5px;min-height:52px;align-items:center;justify-content:center;text-align:center}
+.nx6 .trio>*+*{border-left:1px solid var(--stroke)}
+.nx6 .trio b{font:550 20px/1.2 var(--mono);letter-spacing:-.85px}
+.nx6 .trio .soft{font-size:12px}
+.nx6 .views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:829px;padding:12px 7px;margin:auto;align-items:stretch}
+.nx6 .device{display:flex;flex-direction:column;min-height:759px;background:var(--black);container:ngscreen / inline-size;border-radius:29px;overflow:hidden;box-shadow:0 0 0 1px #8080873b,0 8px 20px #0002;position:relative}
+.nx6 .device .body{flex:1;padding:0 18px 19px;gap:12px}
+.nx6 .device .body.main{gap:10px}
+.nx6 .device .bar{padding:11px 14px 10px 18px;gap:7px;min-height:62px}
+.nx6 .device .bar .eyebrow{font:600 10.5px var(--sans);letter-spacing:1.12px}
+.nx6 .device .bar h1{font-size:32px;margin-top:3px}
+.nx6 .bar .back{margin-left:-6px;color:var(--white);font-weight:560;font-size:13px;gap:3px;min-width:53px}
+.nx6 .device .bar .row{gap:0}
+.nx6 .subhead{font:600 26px/1.1 var(--sans);letter-spacing:-.9px}
+.nx6 .text{gap:5px}
+.nx6 .foot{display:flex;flex-direction:column;gap:7px;margin-top:auto}
+.nx6 .centertext{text-align:center}
+.nx6 .device .write{overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.42}
+.nx6 .device .heading{font:500 31px/1.07 var(--serif);letter-spacing:-.9px}
+.nx6 .switcher{display:flex;align-items:stretch;gap:3px;padding:3px;border-radius:13px;background:var(--tile)}
+.nx6 .switcher button{min-height:38px;font-weight:540;font-size:13px;flex:1;padding:6px 5px;gap:4px;color:var(--silver);border-radius:10px;text-align:center}
+.nx6 .switcher button[aria-pressed=true]{background:#343439;color:var(--white);box-shadow:0 1px 4px #0004;font-weight:650}
+.nx6 .switcher.tight button{font-size:12px}
+.nx6 .sectiontabs{display:flex;gap:17px;align-items:center}
+.nx6 .sectiontabs button{position:relative;font-size:13px;color:var(--silver);font-weight:560;min-height:44px;text-align:center}
+.nx6 .sectiontabs button[aria-pressed=true]{color:var(--white);font-weight:670}
+.nx6 .sectiontabs button[aria-pressed=true]:after{position:absolute;bottom:1px;height:3px;width:100%;background:var(--rose);border-radius:6px;content:""}
+.nx6 .shot{display:flex;flex-direction:column;gap:10px}
+.nx6 .user{display:flex;align-items:center;gap:10px;justify-content:flex-start}
+.nx6 .user .soft,.nx6 .copy .soft{display:block;margin-top:3px}
+.nx6 .user b,.nx6 .copy b{font-size:14px;font-weight:615}
+.nx6 .avatar{background:linear-gradient(155deg,var(--av,#793029),#201f29 100%);font-weight:670;font-size:12px;width:38px;height:38px;color:white}
+.nx6 .avatar.tiny{width:29px;height:29px;font-size:10px}
+.nx6 .avatar.big{width:58px;height:58px;font-size:18px}
+.nx6 .avatarstack{display:flex;padding-left:7px}
+.nx6 .avatarstack .avatar{margin-left:-7px;box-shadow:0 0 0 2px var(--tile)}
+.nx6 .chat{display:flex;gap:10px;align-items:flex-start;padding-block:9px}
+.nx6 .chat+.chat{border-top:1px solid var(--stroke)}
+.nx6 .chat .write{font-size:13px;margin-top:4px}
+.nx6 .reactions{display:flex;gap:5px;align-items:center;justify-content:flex-start;width:100%;flex-wrap:wrap}
+.nx6 .reactions button{padding-inline:10px;background:var(--tile);min-height:41px;color:var(--silver);gap:6px;font:570 12px var(--sans);border-radius:23px}
+.nx6 .reactions button[aria-pressed=true]{background:var(--wine);color:#ff9aa7;box-shadow:inset 0 0 0 1px #ff597144}
+.nx6 .reactions button:last-child{margin-left:auto}
+.nx6 .reactions button[aria-pressed=true] svg{fill:#ff6b7c36}
+.nx6 .body .hero{min-height:197px}
+.nx6 .hero.take{min-height:175px}
+.nx6 .hero .eyebrow{line-height:1.35}
+.nx6 .hero .display{font-size:clamp(33px,10.5cqw,44px)}
+.nx6 .hero.neutral{background:radial-gradient(ellipse at 100% -12%,#86112d 0%,transparent 70%),linear-gradient(125deg,#16161a,#271317)}
+.nx6 .hero .extra{color:#ffced4;font:500 12px var(--mono)}
+.nx6 .wide{width:100%;text-align:left;display:flex;justify-content:flex-start}
+.nx6 .push{margin-left:auto}
+.nx6 .hint{display:flex;gap:9px;align-items:center;line-height:1.42;font-size:13px;padding:12px;background:var(--tile);color:var(--silver);border-radius:13px}
+.nx6 .hint.good{background:#102921;color:var(--mint)}
+.nx6 .hint.bad{background:var(--wine);color:#ffb1bb}
+.nx6 .hint.warn{background:#32251a;color:var(--gold)}
+.nx6 .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.nx6 .actions button{background:var(--tile);min-height:46px;color:var(--white);font-weight:560;font-size:13px;gap:6px;text-align:center;padding:7px;border-radius:12px}
+.nx6 .actions svg{color:var(--rose)}
+.nx6 .author{min-height:44px;display:flex;flex-direction:row;gap:9px;align-items:center}
+.nx6 .author>.fill{overflow-wrap:anywhere}
+.nx6 .tally{font:500 14px var(--mono);letter-spacing:-.55px}
+.nx6 .pagination{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.nx6 .pagination .round{border-radius:13px;background:var(--tile)}
+.nx6 .pagination button:disabled{opacity:.35}
+.nx6 textarea{width:100%;max-width:100%;resize:vertical;min-height:77px;font-size:15px;line-height:1.45;background:var(--tile);padding:11px 13px;border:1px solid var(--stroke);border-radius:13px;color:var(--white)}
+.nx6 textarea::placeholder{color:var(--faint)}
+.nx6 .field{display:flex;flex-direction:column;gap:7px}
+.nx6 .field b{font-size:13px;font-weight:570}
+.nx6 .toggle{display:flex;align-items:center;gap:12px;justify-content:flex-start;text-align:left;padding-block:9px;min-height:48px;width:100%;font-size:14px}
+.nx6 .toggle+.toggle{border-top:1px solid var(--stroke)}
+.nx6 .toggle .soft{display:block;margin-top:3px}
+.nx6 .toggle .knob{display:flex;align-items:center;width:43px;height:25px;background:#49494f;border-radius:15px;padding:3px;flex:none}
+.nx6 .toggle .knob i{display:block;background:white;width:19px;height:19px;border-radius:50%;box-shadow:0 1px 4px #0003}
+.nx6 .toggle[aria-checked=true] .knob{background:var(--accent)}
+.nx6 .toggle[aria-checked=true] .knob i{transform:translateX(18px)}
+.nx6 .toggle strong{font-weight:570}
+.nx6 .goalart{position:relative;isolation:isolate;border-radius:var(--r);background:radial-gradient(ellipse at 90% 21%,#81152e77,transparent 66%),linear-gradient(138deg,#1e181e,#151519);overflow:hidden;width:100%;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;gap:13px;padding:17px}
+.nx6 .glyphs{position:absolute;right:-18px;top:-16px;width:70%;height:211px;z-index:-1;opacity:.37}
+.nx6 .goalart .medal{width:41%;flex:none;max-width:132px}
+.nx6 .goalart .medal svg{width:100%;height:auto;filter:drop-shadow(0 9px 12px #06040977)}
+.nx6 .goalart .display{display:block;font:500 clamp(25px,8.3cqw,34px)/1.08 var(--serif);letter-spacing:-.9px;margin:10px 0 6px}
+.nx6 .goalart .row{gap:0}
+.nx6 .goalart .count{font:580 25px/1.1 var(--mono);letter-spacing:-1.3px}
+.nx6 .goalart .eyebrow{font-size:10px;letter-spacing:1.2px}
+.nx6 .tracks{display:flex;gap:4px;align-items:stretch;width:100%;height:7px}
+.nx6 .tracks i{background:#49353f;border-radius:6px;display:block;flex:1;transform-origin:left}
+.nx6 .tracks i.on{background:var(--accent)}
+.nx6 .meter{height:7px;width:100%;border-radius:7px;background:#473741;overflow:hidden}
+.nx6 .meter i{display:block;height:100%;background:var(--accent);border-radius:inherit;transform-origin:left}
+.nx6 .event{width:100%;min-height:85px;display:flex;justify-content:flex-start;padding:12px;gap:10px;align-items:center;text-align:left;border-radius:var(--r);background:var(--tile)}
+.nx6 .event .miniart{width:51px;flex:none}
+.nx6 .event .miniart svg{width:100%;height:auto}
+.nx6 .event .copy{flex:1}
+.nx6 .event .soft{line-height:1.35}
+.nx6 .goalgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.nx6 .goalgrid .day{border-radius:10px;background:var(--tile);height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--faint);font:500 11px var(--mono)}
+.nx6 .goalgrid .day.done{color:#ffd2da;background:var(--wine)}
+.nx6 .league{position:relative;display:flex;align-items:flex-end;gap:5px;padding:21px 5px 0;background:radial-gradient(ellipse at center bottom,#5a162b80,transparent 75%);isolation:isolate}
+.nx6 .league .glyphs{right:0;top:8px;opacity:.17;width:100%;height:95%}
+.nx6 .winner{flex:1;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:flex-end;text-align:center;position:relative}
+.nx6 .winner .avatar{width:46px;height:46px;box-shadow:0 0 0 2px var(--black),0 0 0 3px var(--metal);font-size:14px;margin-bottom:6px}
+.nx6 .winner.champ .avatar{width:56px;height:56px;font-size:17px}
+.nx6 .winner .crown{color:var(--gold);margin-bottom:4px;transform:rotate(-8deg)}
+.nx6 .winner b{font-size:13px;font-weight:600}
+.nx6 .winner .mono{font-size:11.5px;white-space:nowrap}
+.nx6 .winner .step{display:grid;width:100%;place-items:center;border-radius:10px 10px 0 0;background:linear-gradient(0deg,#1b1b21 0%,#323138 100%);height:var(--step);font:italic 800 28px var(--cond);color:var(--metal);position:relative;overflow:hidden}
+.nx6 .winner.champ .step{background:linear-gradient(0deg,#4a1122,var(--accent));color:white}
+.nx6 .winner .step:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--metal)}
+.nx6 .rankrow{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:51px;text-align:left;width:100%;padding:6px 7px}
+.nx6 .rankrow+.rankrow{border-top:1px solid var(--stroke)}
+.nx6 .rankrow .pos{width:28px;font:550 13px var(--mono);color:var(--silver);letter-spacing:-.6px;flex:none}
+.nx6 .rankrow .score{font:540 13px var(--mono);letter-spacing:-.6px;white-space:nowrap}
+.nx6 .rankrow .avatar{width:32px;height:32px;font-size:11px}
+.nx6 .rankrow .fill{font-size:13px;font-weight:550;overflow-wrap:anywhere}
+.nx6 .rankrow.me{border-radius:12px;background:var(--wine);border-color:transparent}
+.nx6 .rankrow.me .pos,.nx6 .rankrow.me .score{color:#ffb2bc}
+.nx6 .rankrow.me+.rankrow{border-color:transparent}
+.nx6 .ranktile{display:flex;align-items:center;min-height:69px;padding:10px 14px;gap:11px;background:var(--tile);border-radius:var(--r);width:100%;text-align:left;justify-content:flex-start}
+.nx6 .ranktile .num{font:530 28px var(--mono);letter-spacing:-1.3px;color:var(--rose);flex:none}
+.nx6 .ranktile .soft{display:block;margin-top:2px}
+.nx6 .ranktile > .fill{overflow-wrap:anywhere}
+.nx6 .ranktile .tally{text-align:right}
+.nx6 .badgegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nx6 .award{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:8px;padding:12px 9px;border-radius:var(--r);background:var(--tile)}
+.nx6 .award .medal{width:80px}
+.nx6 .award .medal svg{width:100%;height:auto}
+.nx6 .award.lock .medal{filter:grayscale(1);opacity:.52}
+.nx6 .badgegrid b{font-size:14px}
+.nx6 .qr{min-height:171px;display:grid;place-items:center;background:linear-gradient(#06060966,#0606099e),var(--action) center/cover;border-radius:var(--r)}
+.nx6 .qr svg{padding:12px;border-radius:12px;background:#08080cd9;outline:1px solid var(--rose)}
+@container ngstage (max-width:695px){
+ .nx6 .views{display:flex;flex-direction:column;max-width:416px;gap:0;padding:7px 4px;margin:auto}
+ .nx6 .views:not(.opened) .detail,.nx6 .views.opened .overview{display:none}
+ .nx6 .device{min-height:728px}
+}
+@container ngscreen (max-width:345px){
+ .nx6 .device .body{padding-inline:14px;gap:10px}
+ .nx6 .device .bar{padding-inline:13px}
+ .nx6 .device .bar h1{font-size:29px}
+ .nx6 .body .heading{font-size:28px}
+ .nx6 .device .bar .eyebrow{letter-spacing:.72px;font-size:10px}
+ .nx6 .nav button{font-size:10.5px}
+ .nx6 .device .entry{gap:8px}
+ .nx6 .device .entry .val{font-size:12px}
+ .nx6 .sectiontabs{gap:12px}
+ .nx6 .sectiontabs button{font-size:12px}
+ .nx6 .switcher button,.nx6 .switcher.tight button{font-size:12px;padding-inline:3px}
+ .nx6 .rankrow{gap:7px;padding-inline:4px}
+ .nx6 .rankrow .pos{width:24px}
+ .nx6 .rankrow .score{font-size:12px}
+ .nx6 .ranktile{padding:10px;gap:8px}
+ .nx6 .ranktile .num{font-size:25px}
+ .nx6 .ranktile .tally{font-size:13px}
+ .nx6 .goalart{padding:14px;gap:11px}
+ .nx6 .goalart .display{font-size:25px}
+ .nx6 .body .goalart .eyebrow{letter-spacing:.7px}
+ .nx6 .event .miniart{width:43px}
+ .nx6 .event{gap:8px;padding-inline:10px}
+ .nx6 .winner b,.nx6 .actions button{font-size:12px}
+ .nx6 .winner .mono{font-size:11px}
+ .nx6 .reactions button{padding:0 8px}
+ .nx6 .trio b{font-size:18px}
+}
+@media(pointer:coarse){.nx6 .switcher button,.nx6 .reactions button{min-height:44px}.nx6 textarea{font-size:16px}}
+@media(hover:hover){
+ .nx6 .rankrow:hover,.nx6 .entry:hover,.nx6 .round:hover,.nx6 .toggle:hover{background:#ffffff09}
+ .nx6 .rankrow.me:hover{background:#511825}
+ .nx6 .primary:hover,.nx6 .second:hover,.nx6 .event:hover,.nx6 .hero:hover,.nx6 .goalart:hover,.nx6 .winner:hover{filter:brightness(1.14)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .nx6 button,.nx6 .toggle .knob i{transition:background-color var(--pace),transform 140ms}
+ .nx6 button:active{transform:scale(.98)}
+ .nx6 .arrive{animation:ngIn var(--pace) ease-out both}
+ .nx6 .arrive .step,.nx6 .arrive .tracks i.on,.nx6 .arrive .meter i{animation:ngUp var(--pace) ease-out;transform-origin:bottom}
+ .nx6 .pop .reactions button[aria-pressed=true] svg{animation:ngPulse 310ms ease-out}
+ @keyframes ngIn{from{opacity:.6;transform:translateY(5px)}to{opacity:1;transform:none}}
+ @keyframes ngUp{from{transform:scaleY(.5)}to{transform:scaleY(1)}}
+ @keyframes ngPulse{0%{transform:scale(.88)}42%{transform:scale(1.3)}100%{transform:scale(1)}}
+}
+</style>
+<script>
+(()=>{
+const ART = window.signatureIcons
+const root=document.getElementById("ne-community")
+const el=id=>root.querySelector("#ng-"+id)
+const hosts=Array.from(root.querySelectorAll(".nx6")),preset=el("case"),explore=el("explore"),live=el("status")
+const names=["Pulse","Rally","League"]
+const tabs=[["Home","House"],["Train","Dumbbell"],["Scan","ScanLine"],["Progress","ChartNoAxesColumnIncreasing"],["Profile","UserRound"]]
+const screens={menu:"Community",feed:"Gym feed",comments:"Post & replies",share:"Your milestone",review:"Review post",manage:"Your gym post",remove:"Remove post",events:"Challenges",event:"Challenge",join:"Join challenge",standings:"Challenge ranks",board:"Gym leaderboard",points:"My position",member:"Gym member",badges:"Achievements",privacy:"Privacy & sharing",gym:"Studio Norte",workout:"Workout details",updates:"Gym activity",coach:"Train · Coach",recovery:"Recovery"}
+const dayNames=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]
+const people=["Maya Lee","Kai Ortiz","Elena Cruz","Luis Vega","Ana Gil","Alex Rivera","Sam Park","Nina López","Leo Díaz","Zoe Kim","Noah Torres","Isla Flores","Ari Santos","Ivy Chen","Mateo Ruiz","Val Torres"]
+const me=5
+const swatches=["#784b6a","#9b2f41","#35726f","#8d5837","#5f5a91","#a01638","#465e85","#6b5069"]
+const q=x=>String(x??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")
+const icon=(name,size=18)=>`<svg viewBox="0 0 24 24" aria-hidden="true" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ART[name]||ART.Check}</svg>`
+const b=(act,content,cls="",label="",attr="")=>`<button type="button" class="cursor-interaction ${cls}" data-gym="${act}"${label?` aria-label="${q(label)}"`:""} ${attr}>${content}</button>`
+const pressed=on=>`aria-pressed="${!!on}"`
+const next=icon("ChevronRight",16),arrow=icon("ArrowRight",18)
+const circle=(cmd,ico,label,off=false)=>b(cmd,icon(ico,20),"round",label,off?"disabled":"")
+const cta=(cmd,label,ico="ArrowRight",off=false)=>b(cmd,label+icon(ico,18),"primary","",off?"disabled":"")
+const secondary=(cmd,label,ico)=>b(cmd,(ico?icon(ico,17):"")+label,"second")
+const textLink=(cmd,label,ico)=>b(cmd,(ico?icon(ico,15):"")+label,"text")
+const cap=(x,c="")=>`<span class="eyebrow ${c}">${x}</span>`
+const chip=(x,c="")=>`<span class="chip ${c}">${x}</span>`
+const soft=x=>`<span class="soft">${x}</span>`
+const meta=x=>`<span class="meta">${x}</span>`
+const apart=(a,c,cls="")=>`<div class="apart ${cls}">${a}${c}</div>`
+const title=(x,y="")=>`<div class="column close"><h1 class="heading">${x}</h1>${y?meta(y):""}</div>`
+const hint=(x,ico="Info",c="")=>`<div role="status" class="hint ${c}">${icon(ico,17)}<span class="fill">${x}</span></div>`
+const foot=t=>`<div class="foot">${t}</div>`
+const stack=t=>`<div class="stack">${t}</div>`
+const card=(x,cl="")=>`<div class="surface column ${cl}">${x}</div>`
+const entry=(cmd,ico,title,sub="",value="",on=false)=>b(cmd,`<span class="stamp ${on?"rose":""}">${icon(ico,18)}</span><span class="fill"><strong>${title}</strong>${sub?soft(sub):""}</span>${value?`<span class="val">${value}</span>`:""}<span class="fwd">${next}</span>`,"entry")
+const parts=(cmd,values,current,cl="switcher")=>`<div class="${cl}">${values.map(([id,title])=>b(cmd+":"+id,title,"","",pressed(current===id))).join("")}</div>`
+const toggle=(key,name,sub,on)=>b("toggle:"+key,`<span class="fill"><strong>${name}</strong>${sub?soft(sub):""}</span><span class="knob"><i></i></span>`,"toggle",name,`role="switch" aria-checked="${on}"`)
+const fmt=n=>n.toLocaleString("en-US")
+const limit=(n,a,z)=>Math.min(z,Math.max(a,n))
+const valid=(v,n)=>Number.isInteger(v)&&v>=0&&v<n
+const avatar=(id,size="")=>`<span class="avatar ${size}" style="--av:${swatches[id%swatches.length]}">${people[id].split(" ").map(n=>n[0]).join("")}</span>`
+const user=(id,sub)=>`<div class="user">${avatar(id)}<span class="fill"><b>${people[id]}</b>${soft(sub)}</span></div>`
+const actions=(a,c)=>`<div class="actions">${a}${c}</div>`
+const writing=v=>`<div class="write">${q(v)}</div>`
+const picker=(key,label,val,placeholder)=>`<label class="field">${apart(`<b>${label}</b>`, `<span class="soft" data-counter>${val.length}/140</span>`)}<textarea aria-label="${label}" data-draft="${key}" placeholder="${placeholder}" maxlength="140" rows="2">${q(val)}</textarea></label>`
+const pages=(cmd,page,n)=>`<div class="pagination">${circle(cmd+":-1","ChevronLeft","Previous page",page===0)}${soft(`${page+1} of ${n}`)}${circle(cmd+":1","ChevronRight","Next page",page>=n-1)}</div>`
+const eventData=[
+ {name:"12 in December",title:"12 in<br><em>December</em>",goal:12,unit:"workouts",when:"Dec 1 – 31",remaining:"16 days left",reward:"Consistency badge",size:15,kind:"Individual",ico:"Flame",rule:"Complete 12 workouts in December. Each logged session counts once. Sessions from earlier this month count too."},
+ {name:"Stronger together",title:"Stronger<br><em>together</em>",goal:500,unit:"sets",when:"Dec 15 – 21",remaining:"6 days left",reward:"Team badge",size:11,kind:"Team",ico:"Users",rule:"Work together to log 500 sets. Only sets recorded after joining count. Members see the team total."},
+ {name:"First five",title:"First<br><em>five</em>",goal:5,unit:"workouts",when:"Dec 15 – 29",remaining:"14 days left",reward:"Momentum badge",size:8,kind:"Individual",ico:"Zap",rule:"Log five workouts after you join. A completed session counts once."}
+]
+const newProfile=()=>scene==="new"
+const endEvent=j=>scene==="ended"&&j===0
+const dayList=[1,3,5,8,10,12,13,15]
+const scoreEvent=(s,j)=>j===1?364:!s.joined[j]?0:j===0?(newProfile()?0:8):0
+const eventName=j=>endEvent(j)?"12 in November":eventData[j].name
+const rangeText=j=>endEvent(j)?"Nov 1 – 30":eventData[j].when
+const placeCount=(s,j)=>eventData[j].size+Number(s.joined[j])
+const duration=j=>endEvent(j)?"Ended":eventData[j].remaining
+const descEvent=(s,j)=>endEvent(j)?"Ended":s.joined[j]?"Joined":"Available"
+const keyLabels=["feed","events","board"]
+let scene="active"
+function fresh(i){
+ return {section:"community",tab:0,view:[newProfile()?"gym":"share","event","points"][i],opened:false,trail:[],filter:"All",feedPage:0,post:0,commentPage:0,
+  fire:[0,0,0,0],heart:[0,0,0,0],comments:[[],[],[],[]],drafts:["","","",""],caption:"",audience:"private",showWeight:false,showVolume:false,posted:null,
+  joined:[!newProfile(),false,false],event:i===1?1:0,group:"All",ranked:!newProfile(),period:0,metric:"xp",boardPage:0,eventPage:0,member:0,fromEvent:false,failed:"",pending:"",notice:"",award:0}
+}
+let states=names.map((_,i)=>fresh(i))
+function top(s,i){
+ const text=s.section==="community"?"Community":tabs[s.tab][0]
+ return `<div class="bar"><div class="fill">${cap("Studio Norte · "+names[i],"rose")}<h1>${text}</h1></div><div class="row">${circle("share","SquarePen","Share a milestone")}${circle("menu","LayoutGrid","Community menu")}</div></div>`
+}
+const detailTop=s=>`<div class="bar">${b("back",icon("ChevronLeft",18)+"Back","back")}${cap(screens[s.view])}${circle(s.view==="privacy"?"menu":"privacy",s.view==="privacy"?"LayoutGrid":"ShieldCheck",s.view==="privacy"?"Community menu":"Privacy and sharing")}</div>`
+function dock(s){
+ return `<nav class="nav" aria-label="Performance">${tabs.map(([name,ico],k)=>b("tab:"+k,(k===2?`<span>${icon(ico,23)}</span>`:icon(ico,21))+name,k===2?"scan":"",name,k===s.tab?'aria-current="page"':"")).join("")}</nav>`
+}
+function rangeTag(s){return s.period===0?"Dec 9 – 15":"Dec 1 – 15"}
+const progress=(v,max)=>max<=12?`<div class="tracks" aria-label="${v} of ${max}">${Array.from({length:max},(_,j)=>`<i class="${j<v?"on":""}"></i>`).join("")}</div>`:`<div class="meter" aria-label="${v} of ${max}"><i style="width:${limit(100*v/max,0,100)}%"></i></div>`
+const ribbons=`<svg class="glyphs" aria-hidden="true" viewBox="0 0 260 180" fill="none" preserveAspectRatio="none">${Array.from({length:24},(_,k)=>`<path d="M${-130+k*7} 189C${27+k*5} 143 ${80+k*5} ${60+k*1.6} 283 ${-32+k*4}" stroke="#ff5a73" stroke-width=".85"/>`).join("")}</svg>`
+function medal(j,id){
+ const key="ngm"+id
+ const colors=[["#ffbfc4","#e5183a","#4a0917"],["#ffe8b9","#de9e51","#5c3014"],["#fbe8ff","#a494c8","#33274d"],["#e2faff","#76bdb3","#143c3a"]][j%4]
+ const shape=["Flame","Users","Zap","Star"][j%4]
+ const edges=Array.from({length:12},(_,n)=>`<path d="M60 23L60 28" stroke="${colors[0]}" stroke-width="1.6" transform="rotate(${n*30} 60 62)" opacity=".7"/>`).join("")
+ return `<svg viewBox="0 0 120 124" aria-hidden="true"><defs><linearGradient id="${key}m" x1="0%" y1="0%" x2="90%" y2="92%"><stop stop-color="${colors[0]}"/><stop offset=".26" stop-color="${colors[1]}"/><stop offset=".52" stop-color="${colors[2]}"/><stop offset=".82" stop-color="${colors[1]}"/><stop offset="1" stop-color="${colors[0]}"/></linearGradient><linearGradient id="${key}d" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="${colors[2]}"/><stop offset="1" stop-color="#120f16"/></linearGradient></defs><path d="M30 72L10 120L32 113L39 123L58 81M90 72L110 120L88 113L81 123L62 81" fill="url(#${key}m)"/><path d="M60 2L106 24L115 72L86 106L60 116L34 106L5 72L14 24Z" fill="url(#${key}m)" stroke="${colors[0]}" stroke-width=".8"/><path d="M60 10L100 29L107 69L81 100L60 108L39 100L13 69L20 29Z" fill="url(#${key}d)" stroke="#180e16" stroke-width="2"/><circle cx="60" cy="62" r="40" fill="none" stroke="${colors[1]}" opacity=".65"/>${edges}<path d="M60 30L88 46V78L60 94L32 78V46Z" fill="url(#${key}m)" opacity=".52"/><g transform="translate(40,41) scale(1.67)" stroke="${colors[0]}" fill="none" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">${ART[shape]}</g><path d="M16 26L60 3L105 25L58 15Z" fill="white" opacity=".18"/></svg>`
+}
+const posts=[
+ {who:0,type:"Records",when:"12 min ago",cap:"Personal best",title:"125 lb <em>× 8</em>",sub:"Lat pulldown",photo:"",likes:[12,5],notes:[[2,"That last rep was strong!"],[1,"New record. Congrats, Maya!"]]},
+ {who:1,type:"Workouts",when:"42 min ago",cap:"Workout complete",title:"Pull <em>day.</em>",sub:"4 exercises · 12 sets",photo:"alt",likes:[9,3],notes:[[0,"Nice work, Kai!"]]},
+ {who:2,type:"Goals",when:"2 hr ago",cap:"Weekly goal",title:"Four <em>for four.</em>",sub:"4 workouts · Goal reached",photo:"neutral",likes:[7,6],notes:[[6,"Four weeks in a row!"]]}
+]
+function personal(o){
+ return {who:me,type:"Records",when:"Just now",cap:"Personal best",title:o.showWeight?"95 lb <em>× 10</em>":"New <em>record.</em>",sub:"Lat pulldown"+(o.showVolume?" · 7,310 lb session":""),photo:"alt",likes:[0,0],notes:[],caption:o.caption}
+}
+const postData=(s,j)=>j===3?personal(s.posted||s):posts[j]
+const postList=s=>[...(s.posted?[3]:[]),...(scene==="empty"?[]:[0,1,2])].filter(j=>s.filter==="All"||postData(s,j).type===s.filter)
+const comments=(s,j)=>[...postData(s,j).notes,...s.comments[j].map(text=>[me,text])]
+const status=s=>s.pending?hint("Saving in preview…","Clock3"):s.failed?hint("Couldn’t send. Your changes are still here.","CircleAlert","bad"):s.notice?hint(s.notice,"CircleCheck","good"):""
+const actionButton=(s,key,label,ico)=>s.pending?cta(key,"Saving…","Clock3",true):s.failed===key?cta(key,"Retry","RotateCcw"):cta(key,label,ico,key==="comment"&&!s.drafts[s.post].trim())
+function art(p,cmd="",cls=""){
+ const content=`<span class="eyebrow">${icon(p.type==="Records"?"Trophy":p.type==="Goals"?"Target":"Dumbbell",15)} ${p.cap}</span><span class="display">${p.title}</span><span class="apart"><span>${p.sub}</span>${cmd?arrow:""}</span>`
+ const style=`hero ${p.photo} ${cls}`
+ return cmd?b(cmd,content,style):`<div class="${style}">${content}</div>`
+}
+function reactionRow(s,j,sub=false){
+ const p=postData(s,j),n=comments(s,j).length
+ const actions=[["fire","Flame","Fire"],["heart","Heart","Heart"]].map(([name,ico,label],k)=>{
+  const x=s[name][j],sum=p.likes[k]+x
+  return b(name+":"+j,icon(ico,17)+sum,"",`${label}, ${sum}`,pressed(x))
+ }).join("")
+ return `<div class="reactions">${actions}${b((sub?"focus:":"comments:")+j,icon("MessageCircle",17)+`${n} ${n===1?"reply":"replies"}`,"","Open replies")}</div>`
+}
+function postView(s,j,sub=false){
+ const p=postData(s,j)
+ return `<div class="shot">${apart(user(p.who,p.when+" · Studio Norte"),j===3?textLink("manage","Manage"):chip(p.type==="Goals"?"Goal":p.type==="Workouts"?"Workout":"Record"))}${art(p,sub?"":"comments:"+j,sub?"short":"")}${p.caption?writing(p.caption):""}${reactionRow(s,j,sub)}</div>`
+}
+function feed(s,sub=false){
+ const ids=postList(s),j=ids[s.feedPage]
+ const filters=parts("filter",["All","Records","Goals","Workouts"].map(v=>[v,v]),s.filter,"sectiontabs")
+ const content=ids.length?postView(s,j)+(ids.length>1?pages("nextpost",s.feedPage,ids.length):""):card(cap("Studio Norte","rose")+`<h2>${s.filter==="All"?"Be the first to post.":"No "+s.filter.toLowerCase()+" to show."}</h2>`+meta(s.filter==="All"?"Members decide which moments to share. Your workout history stays private.":"Try All to see other posts.")+(s.filter==="All"?secondary("share","Choose a milestone","Trophy"):secondary("filter:All","See all posts")),"bloom")
+ return (sub?title("Gym feed"):"")+filters+content+(s.posted?secondary("manage","Manage my post","SquarePen"):cta("share","Share a milestone","Plus"))+(sub?"":foot(actions(b("events",icon("Flag",16)+"Challenges"),b("board",icon("Trophy",16)+"Leaderboard"))))
+}
+function discussion(s){
+ const j=s.post,list=comments(s,j),count=Math.max(1,Math.ceil(list.length/3)),offset=s.commentPage*3
+ const visible=list.slice(offset,offset+3)
+ const replies=visible.map(([id,content])=>`<div class="chat">${avatar(id,"tiny")}<div class="fill"><b>${people[id]}</b>${writing(content)}</div></div>`).join("")
+ return postView(s,j,true)+`<div class="column close">${cap(`Replies · ${list.length}`)}${list.length?stack(replies):meta("No replies yet.")}${count>1?pages("replyPage",s.commentPage,count):""}</div>`+foot(picker("reply","Your reply",s.drafts[j],"Write a comment…")+apart(textLink("quick","Nice work!","Sparkles"),soft("Visible to Studio Norte"))+status(s)+actionButton(s,"comment","Post reply","Send"))
+}
+function share(s){
+ if(newProfile())return title("Your first milestone","Private by default")+art({cap:"Studio Norte",type:"Workouts",title:"Start <em>here.</em>",sub:"Complete a workout to unlock sharing.",photo:"alt"})+meta("You can support other members and join challenges before your first workout.")+foot(cta("events","Explore challenges")+secondary("feed","See gym feed"))
+ if(s.posted)return manage(s)
+ return title("Share a milestone","Pull day · Dec 15")+art(personal(s),"","take")+cap("Audience")+parts("audience",[["private",icon("LockKeyhole",15)+"Only me"],["gym",icon("Users",16)+"Studio Norte"]],s.audience)+stack(toggle("showWeight","Show weight & reps","95 lb × 10",s.showWeight)+toggle("showVolume","Show session volume","7,310 lb",s.showVolume))+picker("caption","Caption · Optional",s.caption,"What did this mean to you?")+foot(s.audience==="private"?hint("Only you can see this draft.","LockKeyhole")+secondary("keep","Keep private"):cta("review","Review post"))
+}
+function review(s){
+ return title("Review your post","Only Studio Norte members can see this.")+user(me,"Dec 15 · Personal best")+art(personal(s))+(s.caption.trim()?writing(s.caption):"")+hint("Your training notes, readiness score and other sets stay private.","ShieldCheck")+foot(status(s)+actionButton(s,"publish","Share with Studio Norte","Send")+textLink("back","Edit post","PenLine"))
+}
+function manage(s){
+ if(!s.posted)return title("Private milestone")+hint("Your record is saved in Progress. Nothing is on the gym feed.","LockKeyhole")+foot(cta("share","Review sharing options")+secondary("feed","View gym feed"))
+ return title("Your gym post","Shared with Studio Norte")+user(me,"Personal best")+art(personal(s.posted))+(s.posted.caption?writing(s.posted.caption):"")+hint("Removing this post keeps your original workout and record.","LockKeyhole")+foot(status(s)+cta("comments:3","View replies","MessageCircle")+secondary("remove","Remove from feed","Trash2"))
+}
+function privacy(s){
+ return title("Privacy & sharing","Studio Norte · Community")+card(cap("Workouts","rose")+"<h2>Private by default</h2>"+meta("Each new share starts with Only me. Choose the audience and numbers before posting.")+entry(s.posted?"manage":"share","SquarePen",s.posted?"Review my post":"Milestone sharing",s.posted?"Visible to Studio Norte":"No active post"),"bloom")+cap("Rankings")+toggle("ranked","Show me in rankings","Your first name, last initial and score appear on gym and challenge boards.",s.ranked)+hint(s.ranked?"Listed as Alex R. · Only your selected gym sees your rank.":"Your name and score are hidden. You can still track challenges privately.",s.ranked?"Eye":"EyeOff")+meta("Ranking visibility and feed posts are separate. Your coach conversations stay private.")+foot(secondary("board","View leaderboard","Trophy")+textLink("gym","My gym","Building2"))
+}
+function artEvent(s,j,id,link=true){
+ const d=eventData[j],score=scoreEvent(s,j),ended=endEvent(j)
+ const name=ended?"12 in<br><em>November</em>":d.title
+ const label=j===1?"Team sets":s.joined[j]?"Your workouts":"Workout goal"
+ const content=`${ribbons}${apart(chip(descEvent(s,j),s.joined[j]&&!ended?"green":""),soft(duration(j)))}<div class="row"><span class="fill">${cap(d.kind,"rose")}<span class="display">${name}</span>${soft(rangeText(j))}</span><span class="medal">${medal(j,id)}</span></div>${apart(cap(label),`<span class="count">${score}<span class="meta"> / ${d.goal}</span></span>`)}${progress(score,d.goal)}${apart(`<span class="row"><span class="avatarstack">${[0,2,3].map(k=>avatar(k,"tiny")).join("")}</span>${soft(placeCount(s,j)+" members")}</span>`,link?arrow:"")}`
+ return link?b("event:"+j,content,"goalart","View "+eventName(j)):`<div class="goalart">${content}</div>`
+}
+function eventItem(s,j,i,side){
+ const d=eventData[j],status=descEvent(s,j)
+ return b("event:"+j,`<span class="miniart">${medal(j,`${i}${side}e${j}`)}</span><span class="copy"><b>${eventName(j)}</b>${soft(`${d.goal} ${d.unit} · ${duration(j)}`)}${soft(status+" · "+d.kind)}</span>${next}`,"event")
+}
+function challengeList(s,i,sub=false){
+ const filter=parts("group",["All","Joined","Available"].map(v=>[v,v]),s.group)
+ const list=[0,1,2].filter(j=>s.group==="All"||s.group===descEvent(s,j))
+ const side=sub?"b":"a"
+ const first=list[0],rest=list.slice(1)
+ const grid=list.length?artEvent(s,first,i+side+"hero")+(rest.length?`<div class="column close">${rest.map(j=>eventItem(s,j,i,side)).join("")}</div>`:""):card(`<h2>${s.group==="Joined"?"No active challenges.":"You’re all caught up."}</h2>`+meta(s.group==="Joined"?"Find a challenge and review the rules before joining.":"Check back for new events.")+secondary("group:All","See all challenges"),"bloom")
+ return (sub?title("Gym challenges"):"")+filter+grid+foot(sub?secondary("badges","Badges & rewards","Award"):actions(b("feed",icon("Newspaper",16)+"Gym feed"),b("board",icon("Trophy",16)+"Leaderboard")))
+}
+function event(s,i){
+ const j=s.event,d=eventData[j],ended=endEvent(j),joined=s.joined[j]
+ const reason=ended?"This event has closed. Final standings are available.":d.rule
+ const own=joined&&j===0&&!ended?`<div class="column close">${cap("Your sessions · Dec")}<div class="goalgrid">${Array.from({length:12},(_,k)=>k<scoreEvent(s,j)?`<span class="day done">${icon("Check",14)}Dec ${dayList[k]}</span>`:`<span class="day">${String(k+1).padStart(2,"0")}</span>`).join("")}</div></div>`:""
+ const primary=ended?cta("standings","Final standings","ListOrdered"):joined?(j===1?cta("standings","Team progress","Users"):cta("standings","View standings","ListOrdered")):cta("join","Join challenge","Plus")
+ return artEvent(s,j,i+"dev",false)+meta(reason)+own+(j===1&&joined?hint("You’ve joined the team. Your next logged sets will count.","CircleCheck","good"):"")+entry("badges","Award",d.reward,"Reward for meeting the goal")+foot(status(s)+primary+(!joined&&!ended?textLink("standings",j===1?"Team progress":"Preview standings","ListOrdered"):secondary("events","All challenges")))
+}
+function join(s){
+ const j=s.event,d=eventData[j]
+ if(endEvent(j)||s.joined[j])return title(eventName(j))+hint(endEvent(j)?"This challenge has ended.":"You’re already a member of this challenge.")+secondary("event:"+j,"View details")
+ return title("Join "+eventName(j)+"?",rangeText(j)+" · Studio Norte")+card(cap(d.kind+" challenge","rose")+`<div class="fig">${d.goal} <span class="meta">${d.unit}</span></div>`+meta(d.rule),"bloom")+cap("What the gym sees")+hint(j===1?"The team’s total goes up as members train. Individual totals stay private.":s.ranked?"Other participants see Alex R. and your workout count.":"You can track your count privately. Your name stays off the board.",s.ranked?"Users":"LockKeyhole")+entry("privacy","Settings2","Ranking visibility","",s.ranked?"Listed":"Hidden")+meta("Joining won’t publish a feed post.")+foot(status(s)+actionButton(s,"joinNow","Confirm join","Check")+textLink("back","Go back"))
+}
+const baseXP=[[1620,1520,1370,1180,1060,980,950,875,750,705,680,580,510,460,395,350],[3020,3260,2790,2170,2560,1970,2000,1830,1520,1190,1460,1130,1040,890,780,670]]
+const baseSessions=[[7,6,5,5,4,4,4,3,3,3,2,2,2,2,1,1],[13,14,12,10,11,8,9,7,6,7,5,5,4,4,3,2]]
+function ranked(s,ev=false){
+ const eligible=s.ranked&&(ev?s.joined[s.event]:!newProfile())
+ const cap=ev?eventData[s.event].size:15
+ const vals=ev?(s.event===0?[11,10,9,7,6,8,6,5,5,4,4,3,2,2,1,1]:[4,3,3,2,1,0,1,1,0,0,0,0,0,0,0,0]):(s.metric==="xp"?baseXP:baseSessions)[s.period]
+ const ids=people.map((_,k)=>k).filter(k=>k!==me).slice(0,cap)
+ if(eligible)ids.push(me)
+ const sorted=ids.map(id=>({id,value:id===me&&ev?scoreEvent(s,s.event):vals[id]})).sort((a,z)=>z.value-a.value||a.id-z.id)
+ return sorted.map((row,k)=>({...row,rank:sorted.findIndex(v=>v.value===row.value)+1,index:k}))
+}
+const shortName=id=>id===me?"Alex R.":people[id].split(" ")[0]+" "+people[id].split(" ")[1][0]+"."
+const pointsLabel=(s,n,ev=false)=>`${fmt(n)} ${!ev&&s.metric==="xp"?"XP":n===1?"workout":"workouts"}`
+function rankRow(s,v,ev=false){
+ const self=v.id===me
+ return b(self?(ev?"event:"+s.event:"points"):`person:${v.id}:${ev?1:0}`,`<span class="pos">#${v.rank}</span>${avatar(v.id)}<span class="fill">${self?"You":shortName(v.id)}</span><span class="score">${pointsLabel(s,v.value,ev)}</span>${next}`,"rankrow"+(self?" me":""))
+}
+function yourRank(s,ev=false){
+ const board=ranked(s,ev),v=board.find(v=>v.id===me)
+ if(!v){
+  const blocked=ev&&!s.joined[s.event]
+  const noData=!ev&&newProfile()
+  return b(blocked?"event:"+s.event:noData?"gym":"privacy",`<span class="stamp">${icon(blocked?"Flag":noData?"Dumbbell":"EyeOff",19)}</span><span class="fill"><b>${blocked?"Not entered":noData?"Unranked":"Hidden from rankings"}</b>${soft(blocked?"View challenge details":noData?"Log a workout to earn points.":"Review ranking visibility")}</span>${next}`,"ranktile")
+ }
+ return b(ev?"event:"+s.event:"points",`<b class="num">#${v.rank}</b><span class="fill"><b>Your position</b>${soft(board.length+" ranked members")}</span><span class="tally">${pointsLabel(s,v.value,ev)}</span>${next}`,"ranktile")
+}
+function standings(s){
+ const j=s.event,d=eventData[j]
+ if(j===1)return title(d.name,"Team challenge · "+rangeText(j))+card(cap("Team total","rose")+`<strong class="fig">364 / 500</strong>`+progress(364,500)+meta("136 sets to go · "+placeCount(s,j)+" members"),"bloom")+hint("Everyone contributes to one team goal. Individual set counts stay private.","Users")+entry("badges","Award","Team badge","Complete 500 sets together")+foot(cta("event:1","Challenge details"))
+ return title(eventName(j),rangeText(j)+" · "+(endEvent(j)?"Final standings":"Workouts completed"))+yourRank(s,true)+boardList(s,true)+foot(secondary("event:"+j,"Challenge details","Flag"))
+}
+const period=s=>parts("period",[[0,"Week"],[1,"Month"]],s.period)
+const metric=s=>parts("metric",[["xp","XP"],["workouts","Workouts"]],s.metric,"sectiontabs")
+function boardList(s,ev=false){
+ const list=ranked(s,ev),pg=ev?s.eventPage:s.boardPage,items=list.slice(pg*6,pg*6+6)
+ return stack(items.map(v=>rankRow(s,v,ev)).join(""))+pages(ev?"eventPage":"boardPage",pg,Math.ceil(list.length/6))+soft("Equal scores share the same place.")
+}
+function podium(s){
+ const top=ranked(s).slice(0,3)
+ return `<div class="league">${ribbons}${[1,0,2].map(k=>{
+ const v=top[k],name=people[v.id].split(" ")[0]
+ return b("person:"+v.id+":0",`${!k?`<span class="crown">${icon("Crown",23)}</span>`:""}${avatar(v.id)}<b>${name}</b><span class="mono">${pointsLabel(s,v.value)}</span><span class="step">${v.rank}</span>`,"winner"+(!k?" champ":""),`${shortName(v.id)}, position ${v.rank}, ${pointsLabel(s,v.value)}`,`style="--metal:${["#ffcf80","#ced1db","#dd9569"][k]};--step:${[79,57,42][k]}px"`)
+ }).join("")}</div>`
+}
+function league(s){
+ const list=ranked(s)
+ return period(s)+apart(metric(s),soft(rangeTag(s)))+podium(s)+yourRank(s)+apart("<h3>Next positions</h3>",textLink("board","All ranks","ListOrdered"))+stack(list.slice(3,5).map(v=>rankRow(s,v)).join(""))+foot(actions(b("feed",icon("Newspaper",16)+"Gym feed"),b("events",icon("Flag",16)+"Challenges")))
+}
+function leaderboard(s){
+ return title("Gym leaderboard","Studio Norte · "+rangeTag(s))+period(s)+apart(metric(s),textLink("points","My score","CircleHelp"))+yourRank(s)+boardList(s)
+}
+function points(s){
+ const x=s.period===0,week=x?4:8,sessionPoints=week*200,bonus=x?100:210,target=x?80:160
+ if(newProfile())return title("Your first ranking")+hint("No confirmed workouts yet. You can explore gym challenges before you appear on the leaderboard.","Trophy")+entry("privacy","EyeOff","Ranking visibility","",s.ranked?"Listed":"Hidden")+foot(cta("events","Explore challenges"))
+ const list=ranked(s),v=list.find(v=>v.id===me)
+ const amount=s.metric==="xp"?sessionPoints+bonus+target:week
+ const ahead=list.filter(a=>a.value>amount).at(-1)
+ const rows=s.metric==="xp"?[[`${week} workouts × 200`,sessionPoints+" XP"],["Milestones",bonus+" XP"],[x?"Weekly goal":"2 weekly goals",target+" XP"]]:dayList.filter(d=>!x||d>=9).reverse().map((d,j)=>["Dec "+d,j===0?"Pull day":"1 workout"])
+ const detail=rows.slice(0,4).map(([a,x])=>`<div class="entry"><span class="fill">${a}</span><span class="tally">${x}</span></div>`).join("")
+ const gap=ahead?`${pointsLabel(s,ahead.value-amount)} behind ${shortName(ahead.id)}`:"You share the top score."
+ return title("Your standing",rangeTag(s)+" · Studio Norte")+period(s)+apart(metric(s),chip(v?"#"+v.rank+" of "+list.length:"Hidden",v?"green":""))+card(cap(s.metric==="xp"?"Experience points":"Workouts","rose")+`<div class="fig">${pointsLabel(s,amount)}</div>`+(v&&ahead?progress(amount,ahead.value):"")+meta(v?gap:"Your score is private."),"bloom")+cap(s.metric==="xp"?"Where your points came from":x?"Completed sessions":"Latest four sessions")+stack(detail)+foot(cta("board","All gym rankings")+textLink("privacy","Ranking visibility","ShieldCheck"))
+}
+function member(s){
+ const ev=s.fromEvent,v=ranked(s,ev).find(x=>x.id===s.member)
+ if(!v)return hint("This member is no longer listed.")
+ return title("Member standing",ev?eventName(s.event)+" · "+rangeText(s.event):"Studio Norte · "+rangeTag(s))+card(`<div class="column center">${avatar(v.id,"big")}<h2>${shortName(v.id)}</h2>${chip("Rank #"+v.rank,"green")}</div><div class="fig centertext">${pointsLabel(s,v.value,ev)}</div>`,"bloom")+hint("Only the name and score shown on this board are shared here.","ShieldCheck")+foot(cta(ev?"standings":"board","Return to rankings"))
+}
+function badges(s,i){
+ const titles=["Consistency","Team effort","Momentum","New best"]
+ return title("Badge collection","Personal milestones · Studio Norte")+`<div class="badgegrid">${titles.map((t,j)=>{
+  const earned=j===3&&!newProfile(),sub=earned?"Earned Dec 15":j===3?"Log a new best":j===1?"364 / 500 sets":j===0&&endEvent(0)?"Ended":s.joined[j]?`${scoreEvent(s,j)} / ${eventData[j].goal} workouts`:"Available"
+  return b(j===3?newProfile()?"gym":"workout":"event:"+j,`<span class="medal">${medal(j,i+"aw"+j)}</span><b>${t}</b>${soft(sub)}`,"award"+(earned?"":" lock"))
+ }).join("")}</div>`+meta("Open a badge to see its workout or challenge.")+foot(secondary("events","Gym challenges","Flag"))
+}
+function myGym(s){
+ return title("Studio Norte","Your gym · Community")+art({cap:"Next Era Fitness",type:"Goals",title:"Studio <em>Norte.</em>",sub:"Gym members only",photo:""})+stack(entry("feed","Newspaper","Gym feed","Workouts, records and goals")+entry("events","Flag","Challenges","Individual and team events")+entry("board","Trophy","Leaderboard",rangeTag(s))+entry("badges","Award","Badges & rewards")+entry("privacy","LockKeyhole","Privacy & sharing"))+foot(secondary("overview","Back to community"))
+}
+function menu(s){
+ return title("Explore community","Studio Norte · Members only")+stack(entry("feed","Newspaper","Gym feed","React and comment")+entry(s.posted?"manage":"share","SquarePen",s.posted?"Manage post":"Share a milestone",s.posted?"Shared with Studio Norte":"Only you until shared")+entry("events","Flag","Gym challenges",`${s.joined.filter((v,j)=>v&&!endEvent(j)).length} active`)+entry("board","Trophy","Gym leaderboard",rangeTag(s))+entry("badges","Medal","Badges & rewards")+entry("updates","Bell","Notifications")+entry("gym","Building2","My gym")+entry("privacy","ShieldCheck","Privacy & sharing"))+foot(secondary("overview","Close"))
+}
+function personalWorkout(s){
+ if(newProfile())return title("Your workouts")+hint("No saved workouts yet. Your first session will appear here.","Dumbbell")+cta("events","Explore challenges")
+ return title("Pull day","Dec 15 · 12 sets · 7,310 lb")+art(personal({showWeight:true,showVolume:false}))+stack([["Lat pulldown","95, 90, 90 lb × 10"],["Seated row","3 × 80 lb × 10"],["Face pull","3 × 35 lb × 12"],["Cable curl","3 × 25 lb × 12"]].map(([exercise,score])=>`<div class="entry"><b class="fill">${exercise}</b><span class="val">${score}</span></div>`).join(""))+meta("Your full log stays private.")+foot(cta("share",s.posted?"Manage gym post":"Share a milestone"))
+}
+function otherTab(s){
+ if(s.tab===4)return user(me,"Studio Norte · Member")+card(cap("Community profile","rose")+meta(s.ranked?"Rankings enabled":"Rankings hidden")+textLink("privacy","Manage visibility","LockKeyhole"),"bloom")+stack(entry("badges","Award","Badge collection")+entry("points","Trophy","My ranking")+entry("updates","Bell","Notifications")+entry("gym","Building2","My gym"))+foot(cta("overview","Open community"))
+ if(s.tab===3)return title("Trends","Nov 18 – Dec 15 · Last 4 weeks")+card(cap("Training volume","rose")+`<div class="fig">${newProfile()?"0":"92,735"} lb</div>`+meta(newProfile()?"No confirmed workouts yet.":"14 workouts · 138 sets"),"bloom")+stack(entry("workout","Trophy","Milestones",newProfile()?"No records yet":"95 lb × 10 · Lat pulldown")+entry("recovery","Activity","Recovery","Private check-ins")+entry("badges","Award","Badges & rewards"))+foot(cta("overview","Open community"))
+ if(s.tab===2)return `<div class="qr">${icon("QrCode",108)}</div>`+title("Lat pulldown","Station 04 · Demo QR")+stack(entry("workout","History","My workout history")+entry("board","Trophy","Gym rankings")+entry("gym","Building2","Studio Norte"))+foot(secondary("overview","Back to community"))
+ if(s.tab===1)return title("Strength foundations","Week 4 · Dec 16 – 22")+art({cap:"Next session",type:"Workouts",title:"Lower <em>body.</em>",sub:"Dec 17 · 3 exercises",photo:"alt"})+stack(entry("coach","MessageCircle","Coach","Briefing, messages and program")+entry("workout","History","Session log")+entry("events","Flag","My challenges"))+foot(secondary("overview","Open community"))
+ return title("Hello, <em>Alex.</em>","Tue, Dec 15 · Studio Norte")+art({cap:"Strength foundations",type:"Workouts",title:"Pull <em>day.</em>",sub:newProfile()?"4 exercises":"12 sets · 7,310 lb",photo:""},"workout")+cta("overview","Community","Users")+stack(entry("events","Flag","Gym challenges")+entry("board","Trophy","Leaderboard")+entry("updates","Bell","Gym activity"))
+}
+function detailBody(s,i){
+ switch(s.view){
+ case "menu":return menu(s)
+ case "feed":return feed(s,true)
+ case "comments":return discussion(s)
+ case "share":return share(s)
+ case "review":return review(s)
+ case "manage":return manage(s)
+ case "remove":return title("Remove your post?","Studio Norte · Gym feed")+meta("The preview post and its comments will disappear. Your personal best and workout will remain in Progress.")+foot(status(s)+actionButton(s,"unpublish","Remove post","Trash2")+secondary("back","Cancel"))
+ case "events":return challengeList(s,i,true)
+ case "event":return event(s,i)
+ case "join":return join(s)
+ case "standings":return standings(s)
+ case "board":return leaderboard(s)
+ case "points":return points(s)
+ case "member":return member(s)
+ case "badges":return badges(s,i)
+ case "privacy":return privacy(s)
+ case "gym":return myGym(s)
+ case "workout":return personalWorkout(s)
+ case "updates":return title("Gym activity","Your notifications")+stack(entry("event:0","Flag",eventName(0),duration(0))+entry("event:1","Users","Team challenge","Stronger together · 6 days left")+(newProfile()?"":entry("workout","Trophy","New personal best","Dec 15 · Only you"))+entry("privacy","ShieldCheck","Review sharing settings"))
+ case "coach":return title("Coach","Sofía Rivera · Weekly briefing")+hint("Messages, check-in replies and training plans stay out of gym posts.","LockKeyhole")+entry("workout","Dumbbell","Your training record")+secondary("privacy","Privacy & sharing")
+ case "recovery":return title("Recovery","Dec 15 · Personal check-in")+card(cap("Readiness")+`<b class="fig">${newProfile()?"—":"82 / 100"}</b>`+meta("Check-in details are excluded from shared workout posts."),"bloom")+secondary("privacy","Privacy & sharing")
+ }
+}
+function main(s,i){
+ if(s.section!=="community")return otherTab(s)
+ return [()=>feed(s),()=>challengeList(s,i),()=>league(s)][i]()
+}
+function normalize(s){
+ const ids=postList(s)
+ s.feedPage=limit(s.feedPage,0,Math.max(0,ids.length-1))
+ if(!s.posted&&s.post===3){s.post=0;if(s.view==="comments")s.view="feed"}
+ if(scene==="empty"&&s.post!==3&&s.view==="comments")s.view="feed"
+ s.commentPage=limit(s.commentPage,0,Math.max(0,Math.ceil(comments(s,s.post).length/3)-1))
+ s.boardPage=limit(s.boardPage,0,Math.ceil(ranked(s).length/6)-1)
+ s.eventPage=limit(s.eventPage,0,Math.ceil(ranked(s,true).length/6)-1)
+ if(!s.posted&&s.view==="remove")s.view="manage"
+}
+function draw(i,reason=""){
+ const s=states[i],host=hosts[i]
+ normalize(s)
+ const focused=host.contains(document.activeElement)?document.activeElement:null
+ const cmd=focused?.dataset?.gym
+ const little=["filter","group","period","metric","toggle","audience","heart","fire","boardPage","eventPage","replyPage","nextpost","focus","quick","pending"]
+ const move=reason&&!little.includes(reason)
+ const classes=`views${s.opened?" opened":""}${["fire","heart"].includes(reason)?" pop":""}`
+ host.innerHTML=`<div class="${classes}"><div class="device overview" aria-label="${names[i]} overview">${top(s,i)}<div class="body main">${main(s,i)}</div>${dock(s)}</div><div class="device detail" aria-label="${screens[s.view]}">${detailTop(s)}<div class="body${move?" arrive":""}">${detailBody(s,i)}</div></div></div>`
+ if(s.pending){
+  const input=host.querySelector("[data-draft]")
+  if(input)input.readOnly=true
+  host.querySelector(".detail")?.setAttribute("aria-busy","true")
+ }
+ if(cmd&&!move){
+  const origin=focused.closest(".detail")?".detail ":".overview "
+  Array.from(host.querySelectorAll(origin+"button[data-gym]")).find(btn=>btn.dataset.gym===cmd)?.focus({preventScroll:true})
+ }
+ if(reason==="focus"||reason==="quick")host.querySelector('[data-draft="reply"]')?.focus()
+}
+const paint=()=>hosts.forEach((_,i)=>draw(i))
+function start(i,s){
+ s.tab=0;s.section="community";s.trail=[];s.opened=false;s.event=i===1?1:0
+ s.view=[s.posted?"manage":newProfile()?"gym":"share","event","points"][i]
+ s.failed="";s.notice=""
+}
+function go(s,v,inside){
+ if(!Object.hasOwn(screens,v))return
+ if(!inside)s.trail=[]
+ else if(s.view!==v){
+  const k=s.trail.findIndex(a=>a.view===v)
+  if(k>=0)s.trail=s.trail.slice(0,k)
+  else s.trail.push({view:s.view,post:s.post,event:s.event,member:s.member,fromEvent:s.fromEvent})
+ }
+ s.view=v;s.opened=true
+}
+function applyWrite(i,key){
+ const s=states[i],j=s.event,p=s.post
+ if(s.pending)return
+ if(key==="joinNow"&&(s.view!=="join"||endEvent(j)||s.joined[j]))return
+ if(key==="publish"&&(s.view!=="review"||s.posted||s.audience!=="gym"||newProfile()))return
+ if(key==="comment"&&(s.view!=="comments"||!s.drafts[p].trim())){
+  s.notice="Write a reply before posting."
+  draw(i,"focus");return
+ }
+ if(key==="unpublish"&&(!s.posted||s.view!=="remove"))return
+ const fail=scene==="fail"&&s.failed!==key
+ s.pending=key;s.failed="";s.notice=""
+ draw(i,"pending")
+ live.textContent="Saving in preview."
+ setTimeout(()=>{
+  if(states[i]!==s||s.pending!==key)return
+  s.pending=""
+  if(fail){
+   s.failed=key;live.textContent="Couldn’t send. Retry is available.";draw(i);return
+  }
+  if(key==="publish"){
+   s.posted={showWeight:s.showWeight,showVolume:s.showVolume,caption:s.caption.trim()}
+   s.filter="All";s.feedPage=0;s.view="manage";s.trail=[];s.notice="Shared with Studio Norte in this preview."
+  }else if(key==="comment"){
+   s.comments[p].push(s.drafts[p].trim());s.drafts[p]=""
+   s.commentPage=Math.max(0,Math.ceil(comments(s,p).length/3)-1);s.notice="Reply added in this preview."
+  }else if(key==="joinNow"){
+   s.joined[j]=true;s.eventPage=0;s.group="All";s.view="event";s.trail=s.trail.filter(t=>t.view!=="event")
+   s.notice="You joined "+eventName(j)+"."
+  }else if(key==="unpublish"){
+   s.posted=null;s.audience="private";s.caption="";s.showWeight=false;s.showVolume=false
+   s.comments[3]=[];s.drafts[3]="";s.heart[3]=0;s.fire[3]=0;s.view="manage";s.trail=[]
+   s.notice="Removed."
+  }
+  live.textContent=s.notice
+  draw(i,key);remember()
+ },350)
+}
+function act(i,cmd,inside=false){
+ const [key,arg,extra]=cmd.split(":"),n=Number(arg),s=states[i]
+ if(s.pending)return
+ const open=v=>go(s,v,inside)
+ if(["joinNow","publish","comment","unpublish"].includes(key)){applyWrite(i,key);return}
+ if(!["quick","focus","fire","heart"].includes(key))s.failed=""
+ s.notice=""
+ switch(key){
+  case "back":{
+   const prev=s.trail.pop()
+   if(prev)Object.assign(s,prev)
+   else if(s.view==="menu")start(i,s)
+   else{s.opened=false;s.view="menu"}
+   break
+  }
+  case "overview":start(i,s);break
+  case "tab":s.section="tab";s.tab=n;s.opened=false;s.view="menu";s.trail=[];break
+  case "filter":s.filter=arg;s.feedPage=0;break
+  case "group":s.group=arg;break
+  case "nextpost":s.feedPage+=n;break
+  case "fire":case "heart":s[key][n]=1-s[key][n];break
+  case "focus":break
+  case "quick":s.drafts[s.post]="Nice work!";break
+  case "comments":open("comments");s.post=n;s.commentPage=0;break
+  case "replyPage":s.commentPage+=n;break
+  case "toggle":if(["ranked","showWeight","showVolume"].includes(arg))s[arg]=!s[arg];break
+  case "audience":s.audience=arg;break
+  case "review":if(s.audience==="gym"&&!s.posted&&!newProfile())open("review");break
+  case "share":open(s.posted?"manage":"share");break
+  case "keep":s.audience="private";open("manage");break
+  case "event":open("event");s.event=n;s.eventPage=0;break
+  case "join":if(!endEvent(s.event)&&!s.joined[s.event])open("join");break
+  case "period":s.period=n;s.boardPage=0;break
+  case "metric":s.metric=arg;s.boardPage=0;break
+  case "boardPage":s.boardPage+=n;break
+  case "eventPage":s.eventPage+=n;break
+  case "person":open("member");s.member=n;s.fromEvent=extra==="1";break
+  default:open(key)
+ }
+ draw(i,key)
+ live.textContent=`${names[i]} · ${screens[s.view]} · ${s.filter} posts · ${rangeTag(s)}`
+ remember()
+}
+const snapshot=s=>({view:s.view,opened:s.opened,section:s.section,tab:s.tab,filter:s.filter,feedPage:s.feedPage,post:s.post,joined:s.joined.slice(),event:s.event,group:s.group,period:s.period,metric:s.metric,ranked:s.ranked,boardPage:s.boardPage,eventPage:s.eventPage,heart:s.heart.slice(),fire:s.fire.slice(),showWeight:s.showWeight,showVolume:s.showVolume,audience:s.audience,posted:s.posted?{showWeight:s.posted.showWeight,showVolume:s.posted.showVolume}:null})
+let last=""
+function remember(){
+ const privateContent={scene,items:states.map(snapshot)}
+ last=JSON.stringify(privateContent)
+ const modelContent={scenario:scene,designs:states.map((s,i)=>({name:names[i],feature:screens[s.view],events:s.joined.filter(Boolean).length,shared:!!s.posted}))}
+ window.signaturePreview?.setWidgetState?.({modelContent,privateContent})?.catch(()=>{})
+}
+function restore(raw){
+ const data=raw?.privateContent
+ if(!Array.isArray(data?.items)||data.items.length!==3||JSON.stringify(data)===last)return false
+ if(["active","new","fail","empty","ended"].includes(data.scene))scene=data.scene
+ preset.value=scene
+ states=data.items.map((v,i)=>{
+  const s=fresh(i)
+  if(!v||typeof v!=="object")return s
+  if(typeof v.view==="string"&&Object.hasOwn(screens,v.view))s.view=v.view
+  s.opened=!!v.opened
+  if(v.section==="tab")s.section="tab"
+  if(["All","Records","Workouts","Goals"].includes(v.filter))s.filter=v.filter
+  if(["All","Joined","Available"].includes(v.group))s.group=v.group
+  for(const [k,max] of Object.entries({tab:5,feedPage:4,post:4,event:3,period:2,boardPage:3,eventPage:3}))if(valid(v[k],max))s[k]=v[k]
+  if(v.metric==="workouts")s.metric="workouts"
+  if(Array.isArray(v.joined)&&v.joined.length===3)s.joined=v.joined.map(v=>v===true)
+  for(const k of ["heart","fire"])if(Array.isArray(v[k])&&v[k].length===4)s[k]=v[k].map(a=>a===1?1:0)
+  for(const k of ["showWeight","showVolume","ranked"])if(typeof v[k]==="boolean")s[k]=v[k]
+  if(v.audience==="gym")s.audience="gym"
+  if(v.posted&&!newProfile())s.posted={showWeight:!!v.posted.showWeight,showVolume:!!v.posted.showVolume,caption:""}
+  if(s.view==="review")s.view="share"
+  if(s.view==="member")s.view="board"
+  return s
+ })
+ return true
+}
+function reset(){
+ scene=preset.value;states=names.map((_,i)=>fresh(i));explore.value=""
+ paint();remember();live.textContent="All three designs reset."
+}
+function compare(v){
+ if(!Object.hasOwn(screens,v))return
+ states.forEach((s,i)=>{
+  if(s.pending)return
+  s.tab=0;s.section="community";s.trail=[];s.opened=true;s.failed="";s.notice=""
+  if(["standings","event"].includes(v)){s.event=0;s.eventPage=0}
+  s.view=v==="share"&&s.posted?"manage":v
+  draw(i,"compare")
+ })
+ live.textContent=screens[v]+" opened across the designs.";remember()
+}
+preset.addEventListener("change",reset)
+el("reset").addEventListener("click",reset)
+explore.addEventListener("change",()=>{const v=explore.value;explore.value="";compare(v)})
+hosts.forEach((host,i)=>{
+ host.addEventListener("click",e=>{
+  const button=e.target.closest("button[data-gym]")
+  if(!button||button.disabled)return
+  act(i,button.dataset.gym,!!button.closest(".detail"))
+ })
+ host.addEventListener("input",e=>{
+  const t=e.target,k=t.dataset.draft,s=states[i]
+  if(!k||s.pending)return
+  const v=t.value.slice(0,140)
+  if(k==="reply")s.drafts[s.post]=v
+  if(k==="caption")s.caption=v
+  if(k==="reply"){
+   const save=host.querySelector('[data-gym="comment"]')
+   if(save)save.disabled=!v.trim()
+  }
+  const label=t.closest(".field")?.querySelector("[data-counter]")
+  if(label)label.textContent=v.length+"/140"
+ })
+})
+restore(window.signaturePreview?.widgetState)
+paint()
+window.addEventListener("signature:restore",e=>{if(restore(e.detail?.globals?.widgetState))paint()})
+if(globalThis.Tweak){
+ hosts.forEach(host=>{
+  const opts={radius:16,accent:"#d71132",pace:220}
+  const update=()=>{
+   host.style.setProperty("--r",opts.radius+"px")
+   host.style.setProperty("--accent",opts.accent)
+   host.style.setProperty("--pace",opts.pace+"ms")
+  }
+  const tweak=new Tweak({container:host,onChange:update})
+  tweak.addSlider(opts,"radius",{label:"Panel corners",min:3,max:26,unit:"px"})
+  tweak.addColorPicker(opts,"accent",{label:"Action color",reference:"--accent"})
+  tweak.addSlider(opts,"pace",{label:"Transition",min:0,max:400,step:10,unit:"ms"})
+ })
+}
+})()
+</script>
+</main>
+</body>
+</html>

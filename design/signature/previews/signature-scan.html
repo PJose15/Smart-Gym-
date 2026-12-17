@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 · Machine scan | Next Era Fitness</title>
+<link rel="stylesheet" href="../review.css">
+<script src="icons.js"></script>
+<script src="../review.js"></script>
+</head>
+<body data-default="Express">
+<header class="reviewHeader">
+  <a href="../index.html#phase-signature-scan">← All phases</a>
+  <strong>07 / Machine scan</strong>
+  <span>Interactive study · Sample data</span>
+</header>
+<main class="reviewStage">
+<p class="decisionText">Express by default, Guided for unfamiliar machines and Personal after a saved set.</p>
+<nav id="variantMenu" aria-label="Design variations"></nav>
+<details class="options" hidden><summary>Appearance</summary><div id="controls"></div></details>
+<div id="ne-scan">
+  <div class="viz-row" style="margin-bottom:9px">
+    <div style="flex:1 1 161px;max-width:210px">
+      <select class="form-select" id="ns-case" aria-label="Start a new scan example">
+        <option value="first">First visit</option>
+        <option value="camera">Start at scanner</option>
+        <option value="member">Returning member</option>
+        <option value="active">Active workout</option>
+        <option value="denied">Camera unavailable</option>
+        <option value="wrong">Wrong gym</option>
+        <option value="expired">Sign-in expired</option>
+        <option value="code">Expired text code</option>
+      </select>
+    </div>
+    <div style="flex:1 1 143px;max-width:183px">
+      <select class="form-select" id="ns-save" aria-label="Simulate next save">
+        <option value="ready">Normal save</option>
+        <option value="offline">Offline at save</option>
+        <option value="fail">Failed save</option>
+      </select>
+    </div>
+    <button type="button" id="ns-reset" class="btn btn-ghost">Restart example</button>
+  </div>
+  <div class="viz-carousel viz-dotted-background" aria-label="Signature scan and first set designs">
+    <section data-variant="Express" aria-label="Express, log immediately">
+      <div class="nx7" aria-label="Express"></div>
+    </section>
+    <section data-variant="Guided" aria-label="Guided, explore machine setup">
+      <div class="nx7" aria-label="Guided"></div>
+    </section>
+    <section data-variant="Personal" aria-label="Personal, choose preferences">
+      <div class="nx7" aria-label="Personal"></div>
+    </section>
+  </div>
+  <div id="ns-status" class="sr-only" aria-live="polite"></div>
+</div>
+<style>
+#ne-scan{container:nsstage / inline-size}
+.nx7{--black:#0c0c0f;--tile:#19191d;--raised:#25252b;--stroke:#333339;--white:#fbf9f6;--silver:#c1c0c9;--faint:#aaa9b0;--accent:#d71132;--rose:#ff7485;--wine:#43151f;--mint:#86e4bc;--gold:#f3c989;--r:16px;--pace:220ms;--serif:"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--cond:"Avenir Next Condensed","Arial Narrow",Impact,"Helvetica Neue",sans-serif;--mono:Menlo,Consolas,"Liberation Mono",monospace;--editorial:url("../reviews/assets/pull-day.webp");--action:url("../reviews/Signature/assets/kinetic.webp");font:14px/1.35 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;color-scheme:dark;color:var(--white);text-align:left;-webkit-font-smoothing:antialiased}
+.nx7 *{box-sizing:border-box;min-width:0}
+.nx7 :is(button,textarea){padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:inherit;margin:0;box-shadow:none}
+.nx7 button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:7px;line-height:1.25}
+.nx7 button:disabled{opacity:.44}
+.nx7 :is(h1,h2,h3,p){margin:0;font:inherit;line-height:1.3;color:inherit}
+.nx7 svg{flex:none;vertical-align:middle}
+.nx7 .column,.nx7 .body,.nx7 .bottom{display:flex;flex-direction:column;align-items:stretch;gap:13px}
+.nx7 .body{flex:1;padding:0 19px 19px}
+.nx7 .bottom{margin-top:auto;gap:7px}
+.nx7 .row,.nx7 .apart{display:flex;align-items:center;gap:9px}
+.nx7 .apart{justify-content:space-between}
+.nx7 .fill{flex:1}
+.nx7 .meta,.nx7 .soft{font:400 13px/1.4 var(--sans);color:var(--silver)}
+.nx7 .soft{font-size:12px}
+.nx7 .eyebrow{font:640 11px/1.35 var(--sans);color:var(--silver);text-transform:uppercase;letter-spacing:1.1px}
+.nx7 .mono{font-family:var(--mono);letter-spacing:-.3px}
+.nx7 .rose{color:var(--rose)}
+.nx7 .mint{color:var(--mint)}
+.nx7 .gold{color:var(--gold)}
+.nx7 h1,.nx7 h2{font:500 35px/1.04 var(--serif);letter-spacing:-1.12px}
+.nx7 h2{font-size:24px;letter-spacing:-.6px}
+.nx7 h3{font-size:16px;font-weight:660;letter-spacing:-.27px}
+.nx7 .bar{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;min-height:61px;gap:8px}
+.nx7 .bar .row{gap:4px}
+.nx7 .brand{display:inline-grid;text-align:center;gap:3px;padding-left:4px}
+.nx7 .brand b{font:550 18px/1.05 var(--serif);letter-spacing:3.4px}
+.nx7 .brand small{font:600 8px/1 var(--sans);letter-spacing:4.3px}
+.nx7 .round{width:44px;flex:none;border-radius:50%;position:relative}
+.nx7 .avatar{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:linear-gradient(135deg,#433b43,#232327);border:1px solid #ffffff18;font-size:12px;font-weight:650}
+.nx7 .text{color:var(--rose);font-size:13px;font-weight:630;gap:5px}
+.nx7 .primary,.nx7 .second{padding:12px 11px;min-height:50px;border-radius:var(--r);font-weight:670;font-size:15px;background:var(--accent);color:#fff;width:100%;text-align:center;gap:9px}
+.nx7 .second{background:var(--raised);color:var(--white);font-size:14px}
+.nx7 .nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:7px 4px 11px;background:#161619;border-top:1px solid #ffffff19;margin-top:auto}
+.nx7 .nav button{flex-direction:column;gap:5px;font-size:11px;color:var(--silver);font-weight:530;position:relative;min-height:53px}
+.nx7 .nav button[aria-current]{color:var(--rose);font-weight:700}
+.nx7 .nav button[aria-current]:before{content:"";position:absolute;top:-8px;height:3px;width:25px;border-radius:9px;background:var(--rose)}
+.nx7 .nav .scan{margin-top:-15px;gap:3px;color:var(--white)}
+.nx7 .nav .scan:before{display:none}
+.nx7 .nav .scan span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff;background:var(--accent);box-shadow:0 4px 20px #ff0a3036}
+.nx7 .nav .scan[aria-current] span{box-shadow:0 0 0 2px var(--black),0 0 0 4px var(--rose)}
+.nx7 .bar{padding:10px 14px 8px 19px}
+.nx7 .bar .row{gap:1px}
+.nx7 .column.close{gap:5px}
+.nx7 .column.center{align-items:center;text-align:center}
+.nx7 .surface{border-radius:var(--r);padding:15px;background:var(--tile)}
+.nx7 .bloom{background:radial-gradient(ellipse at 100% -25%,#85132e55,transparent 68%),var(--tile)}
+.nx7 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nx7 .rule{border-top:1px solid var(--stroke);padding-top:10px}
+.nx7 .stack{display:flex;flex-direction:column;gap:0}
+.nx7 .lede{font:620 28px/1.15 var(--sans);letter-spacing:-1.2px}
+.nx7 .fig{font:500 clamp(30px,9.1cqw,40px)/1.1 var(--mono);letter-spacing:-2px}
+.nx7 .smallfig{font:520 22px/1.1 var(--mono);letter-spacing:-1px}
+.nx7 .chip{display:inline-flex;align-items:center;gap:5px;border-radius:90px;background:var(--wine);color:#ffb7bf;padding:5px 9px;font:600 11px var(--sans);white-space:nowrap}
+.nx7 .chip.green{background:#103628;color:var(--mint)}
+.nx7 .chip.gold{background:#342a1d;color:var(--gold)}
+.nx7 .stamp{display:grid;place-items:center;flex:none;width:35px;height:35px;border-radius:11px;background:var(--tile);color:var(--silver)}
+.nx7 .surface .stamp{background:var(--raised)}
+.nx7 .stamp.rose{background:var(--wine);color:var(--rose)}
+.nx7 .entry{min-height:53px;display:flex;width:100%;gap:11px;justify-content:flex-start;text-align:left;padding:8px 0;align-items:center}
+.nx7 .entry+.entry{border-top:1px solid var(--stroke)}
+.nx7 .entry .soft{display:block;margin-top:3px}
+.nx7 .entry strong{font-size:14px;font-weight:595}
+.nx7 .entry .fwd{color:var(--faint);display:flex;align-items:center}
+.nx7 .entry .val{font:500 13px var(--mono);color:var(--silver);max-width:47%;text-align:right;letter-spacing:-.5px}
+.nx7 .entry[aria-current] strong,.nx7 .entry[aria-current] .fwd{color:var(--rose)}
+.nx7 .slim .entry{min-height:47px;padding:6px 0}
+.nx7 .slim .stamp{height:30px;width:30px;border-radius:9px}
+.nx7 .pair{display:flex;align-items:center;gap:6px}
+.nx7 .hero{width:100%;border-radius:var(--r);min-height:180px;display:flex;flex-direction:column;gap:9px;align-items:flex-start;justify-content:flex-end;text-align:left;padding:15px;background:linear-gradient(0deg,#100a0ff7,#110c1166 39%,transparent 78%),linear-gradient(90deg,#0e0b10cf,transparent 92%),var(--editorial) 52% 22% / cover;overflow:hidden}
+.nx7 .hero.alt{background:linear-gradient(0deg,#100a0fe8,#110c1133 58%,transparent),linear-gradient(90deg,#0e0b10cc,transparent 96%),var(--action) 56% 25%/cover}
+.nx7 .hero .eyebrow{display:flex;align-items:center;gap:6px;color:#fff0e5}
+.nx7 .hero .display{font:500 clamp(34px,10.8cqw,45px)/1.04 var(--serif);letter-spacing:-1.45px}
+.nx7 .hero .apart{font-size:13px;width:100%}
+.nx7 .hero.short{min-height:125px;padding:13px}
+.nx7 .hero.short .display{font-size:28px}
+.nx7 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.nx7 .trio>div,.nx7 .trio>button{display:flex;flex-direction:column;gap:5px;min-height:52px;align-items:center;justify-content:center;text-align:center}
+.nx7 .trio>*+*{border-left:1px solid var(--stroke)}
+.nx7 .trio b{font:550 20px/1.2 var(--mono);letter-spacing:-.85px}
+.nx7 .trio .soft{font-size:12px}
+.nx7 .views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:829px;padding:12px 7px;margin:auto;align-items:stretch}
+.nx7 .device{display:flex;flex-direction:column;min-height:735px;background:var(--black);container:nsscreen / inline-size;border-radius:29px;overflow:hidden;box-shadow:0 0 0 1px #8080873b,0 8px 20px #0002;position:relative}
+.nx7 .device .body{flex:1;padding:0 18px 19px;gap:12px}
+.nx7 .device .body.main{gap:10px}
+.nx7 .device .bar{padding:11px 14px 10px 18px;gap:7px;min-height:62px}
+.nx7 .device .bar .eyebrow{font:600 10.5px var(--sans);letter-spacing:1.12px}
+.nx7 .device .bar h1{font-size:32px;margin-top:3px}
+.nx7 .bar .back{margin-left:-6px;color:var(--white);font-weight:560;font-size:13px;gap:3px;min-width:53px}
+.nx7 .device .bar .row{gap:0}
+.nx7 .subhead{font:600 26px/1.1 var(--sans);letter-spacing:-.9px}
+.nx7 .text{gap:5px}
+.nx7 .foot{display:flex;flex-direction:column;gap:7px;margin-top:auto}
+.nx7 .centertext{text-align:center}
+.nx7 .device .write{overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.42}
+.nx7 .device .heading{font:500 31px/1.07 var(--serif);letter-spacing:-.9px}
+.nx7 .switcher{display:flex;align-items:stretch;gap:3px;padding:3px;border-radius:13px;background:var(--tile)}
+.nx7 .switcher button{min-height:38px;font-weight:540;font-size:13px;flex:1;padding:6px 5px;gap:4px;color:var(--silver);border-radius:10px;text-align:center}
+.nx7 .switcher button[aria-pressed=true]{background:#343439;color:var(--white);box-shadow:0 1px 4px #0004;font-weight:650}
+.nx7 .switcher.tight button{font-size:12px}
+@container nsstage (max-width:695px){
+ .nx7 .views{display:flex;flex-direction:column;max-width:416px;gap:0;padding:7px 4px;margin:auto}
+ .nx7 .views:not(.opened) .detail,.nx7 .views.opened .overview{display:none}
+ .nx7 .device{min-height:693px}
+}
+.nx7 .hero.poster{min-height:clamp(232px,67cqw,278px);position:relative;padding:17px;gap:5px;flex:1}
+.nx7 .hero.poster .display{font-size:clamp(35px,11.8cqw,47px);line-height:1}
+.nx7 .poster .topline{margin-bottom:auto;display:flex;justify-content:space-between;width:100%;align-items:center;flex-wrap:wrap;gap:8px}
+.nx7 .tag{border-radius:9px;display:inline-flex;align-items:center;gap:6px;padding:7px 9px;background:#121214e8;font:600 12px var(--mono)}
+.nx7 .poster .meta{color:#f0e0e4}
+.nx7 .hero.abstract{background:linear-gradient(20deg,#140d11 5%,transparent 60%),repeating-radial-gradient(ellipse 87% 104% at 106% -19%,transparent 0 13px,#f954665c 14px,transparent 15px),linear-gradient(145deg,#190e14,#920a26 80%)}
+.nx7 .poster .ghostnum{position:absolute;inset:14% 6% auto auto;font:italic 900 32cqw/1 var(--cond);letter-spacing:-.09em;color:#fff2}
+.nx7 .hint,.nx7 .alert{display:flex;align-items:flex-start;gap:9px;border-radius:12px;background:var(--tile);padding:12px;font-size:13px;color:var(--silver);line-height:1.45}
+.nx7 .hint svg,.nx7 .alert svg{margin-top:1px}
+.nx7 .hint.warn,.nx7 .alert{background:#35181f;color:#ffc4cb}
+.nx7 .hint.ok{background:#10291f;color:#a9f4d3}
+.nx7 .station{display:flex;justify-content:flex-start;width:100%;gap:12px;text-align:left;min-height:62px;padding:9px 12px;background:var(--tile);border-radius:var(--r)}
+.nx7 .station .fill{display:grid;gap:3px}
+.nx7 .station strong{font-size:15px}
+.nx7 .station .num{flex:none;display:grid;place-items:center;background:var(--raised);height:41px;width:41px;border-radius:11px;font:500 20px var(--mono);letter-spacing:-1px}
+.nx7 .station svg{color:var(--silver)}
+.nx7 .device .detailrow{margin-top:2px}
+.nx7 .kinetic{font:italic 850 clamp(32px,11cqw,46px)/1 var(--cond);text-transform:uppercase;letter-spacing:-1.6px}
+.nx7 .kinetic em{color:var(--rose)}
+.nx7 .unit{min-height:44px;padding:4px;gap:1px}
+.nx7 .unit button{font-weight:600;font-size:14px;min-width:44px;padding:4px;min-height:36px}
+.nx7 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.nx7 .field{padding:15px 12px 12px;background:var(--tile);border-radius:var(--r);display:grid;gap:6px}
+.nx7 .field label{display:flex;flex-direction:column;gap:4px}
+.nx7 .amount{appearance:textfield;-moz-appearance:textfield;font:italic 830 clamp(43px,14.5cqw,60px)/1.25 var(--cond);letter-spacing:-.055em;background:none;border:0;color:var(--white);margin:0;padding:1px 5px 1px 0;width:100%;border-radius:6px}
+.nx7 .amount.long{font-size:clamp(31px,10cqw,39px)}
+.nx7 .amount::-webkit-inner-spin-button,.nx7 .amount::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.nx7 .field .split{gap:7px}
+.nx7 .step{background:var(--raised);border-radius:11px;min-height:48px}
+.nx7 .step:last-child{background:var(--wine);color:#ff9fa9}
+.nx7 .amount:focus{outline:2px solid var(--rose);outline-offset:1px}
+.nx7 .compact{padding:10px 13px;gap:5px}
+.nx7 .smallnum{font:500 16px/1.3 var(--mono);letter-spacing:-.6px}
+.nx7 .formrow{display:grid;gap:8px}
+.nx7 .effort button{font-size:12px}
+.nx7 .switcher button[aria-pressed=true]{box-shadow:inset 0 -2px var(--rose);background:var(--raised)}
+.nx7 .area{display:grid;gap:9px}
+.nx7 .areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.nx7 .areas button{background:var(--tile);border-radius:13px;font-size:13px;font-weight:580;min-height:80px;flex-direction:column;color:var(--silver);position:relative}
+.nx7 .areas button[aria-pressed=true]{background:var(--wine);box-shadow:inset 0 0 0 1.5px var(--rose);color:#fff4f4}
+.nx7 .areas button[aria-pressed=true]:before{content:"";width:7px;height:7px;position:absolute;border-radius:50%;right:9px;top:9px;background:var(--rose)}
+.nx7 .minihero{min-height:158px;gap:6px}
+.nx7 .minihero h1{font-size:clamp(31px,9.7cqw,40px);max-width:77%}
+.nx7 .plate{border-radius:var(--r);background:radial-gradient(ellipse at 58% 14%,#323137,#18181d 80%);position:relative;overflow:hidden}
+.nx7 .plate .draught{width:100%;display:block;height:auto}
+.nx7 .plate .figlabel{position:absolute;top:13px;left:13px;display:grid;gap:3px}
+.nx7 .plate .figlabel b{font:italic 800 clamp(28px,8.4cqw,43px) var(--cond);letter-spacing:-.03em}
+.nx7 .node{position:absolute;transform:translate(-50%,-50%);width:44px}
+.nx7 .node>span{display:grid;place-items:center;border-radius:50%;width:25px;height:25px;color:#fff;font:600 12px var(--mono);background:#1b1b21;box-shadow:0 0 0 1px #dfdbe28a,0 2px 5px #000a}
+.nx7 .node[aria-pressed=true] span{background:var(--accent);box-shadow:0 0 0 6px #ff314d40,0 0 0 1px #ff9ba7}
+.nx7 .guide{gap:6px}
+.nx7 .guide .meta{min-height:39px}
+.nx7 .scope{display:flex;align-items:center;justify-content:center;position:relative;width:100%;min-height:261px;border-radius:var(--r);background:linear-gradient(#0006,#17080fb3),var(--editorial) 63% 40% /cover}
+.nx7 .look{display:grid;align-content:center;place-items:center;border-radius:17px;width:min(65%,204px);aspect-ratio:1;background:linear-gradient(90deg,var(--white) 3px,transparent 3px calc(100% - 3px),var(--white) calc(100% - 3px)),linear-gradient(var(--white) 3px,transparent 3px calc(100% - 3px),var(--white) calc(100% - 3px));mask:linear-gradient(#000,#000);position:relative;overflow:hidden}
+.nx7 .look:before,.nx7 .look:after{content:"";position:absolute;background:#17171a;left:0;right:0;top:20%;bottom:20%}
+.nx7 .look:after{top:0;bottom:0;left:20%;right:20%}
+.nx7 .look svg{z-index:1;background:var(--white);color:#111116;padding:10px;border-radius:8px}
+.nx7 .sweep{background:var(--rose);width:111%;height:2px;box-shadow:0 0 18px 5px #ff003ca6;z-index:2;position:absolute;top:54%}
+.nx7 .search{display:flex;align-items:center;gap:9px;padding:3px 13px;border-radius:13px;background:var(--tile);color:var(--silver)}
+.nx7 .search input{width:100%;font:400 16px var(--sans);border:0;color:var(--white);background:none;min-height:45px}
+.nx7 .pass{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.nx7 .pass b{display:grid;place-items:center;border-radius:10px;background:var(--tile);height:58px;font:500 23px var(--mono)}
+.nx7 .pip{height:52px;width:52px;border-radius:50%;display:grid;place-items:center;background:var(--wine);color:var(--rose)}
+.nx7 .pip.ok{color:var(--mint);background:#103628}
+.nx7 .metric{font:italic 830 clamp(30px,10.2cqw,43px)/1.1 var(--cond);letter-spacing:-1px}
+.nx7 .metric small{font-size:.58em}
+.nx7 .led{height:5px;display:flex;gap:4px}
+.nx7 .led>i{flex:1;background:var(--raised);border-radius:5px}
+.nx7 .led .done{background:var(--accent)}
+.nx7 .motion{animation:ns7-in var(--pace) ease-out}
+.nx7 button{transition:filter var(--pace),background-color var(--pace),transform var(--pace)}
+.nx7 button:enabled:active{transform:scale(.975)}
+.nx7 button.node:enabled:active{transform:translate(-50%,-50%) scale(.91)}
+@keyframes ns7-in{from{opacity:.38;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(hover:hover){.nx7 button:enabled:hover{filter:brightness(1.23)}.nx7 .entry:enabled:hover{color:var(--rose)}}
+@media(pointer:coarse){.nx7 .switcher button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.nx7 *{transition:none!important;animation:none!important}}
+@container nsscreen (max-width:345px){
+.nx7 .device .body{padding-inline:13px;gap:10px}
+.nx7 .device .bar{padding-inline:12px}
+.nx7 .device .bar .eyebrow{letter-spacing:.65px;font-size:10px}
+.nx7 .surface{padding:12px}
+.nx7 .field{padding:11px 9px 9px}
+.nx7 .device .entry{gap:8px}
+.nx7 .device .entry .val{font-size:12px}
+.nx7 .device .heading{font-size:28px}
+.nx7 .device .bar h1{font-size:29px}
+.nx7 .areas button,.nx7 .switcher.tight button{font-size:12px}
+.nx7 .guide .meta{min-height:54px}
+.nx7 .poster .display{font-size:33px}
+.nx7 .station{gap:8px;padding:8px 9px}
+.nx7 .kinetic{font-size:31px}
+}
+</style>
+<script>
+(()=>{
+const ART = window.signatureIcons
+const icon=(name,size=18)=>`<svg viewBox="0 0 24 24" aria-hidden="true" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ART[name]||ART.Check}</svg>`
+const b=(act,content,cls="",label="",attr="")=>`<button type="button" class="cursor-interaction ${cls}" data-ns="${act}"${label?` aria-label="${q(label)}"`:""} ${attr}>${content}</button>`
+const pressed=on=>`aria-pressed="${!!on}"`
+const next=icon("ChevronRight",16),arrow=icon("ArrowRight",18)
+const circle=(cmd,ico,label,off=false)=>b(cmd,icon(ico,20),"round",label,off?"disabled":"")
+const cta=(cmd,label,ico="ArrowRight",off=false)=>b(cmd,label+icon(ico,18),"primary","",off?"disabled":"")
+const secondary=(cmd,label,ico)=>b(cmd,(ico?icon(ico,17):"")+label,"second")
+const textLink=(cmd,label,ico)=>b(cmd,(ico?icon(ico,15):"")+label,"text")
+const cap=(x,c="")=>`<span class="eyebrow ${c}">${x}</span>`
+const chip=(x,c="")=>`<span class="chip ${c}">${x}</span>`
+const soft=x=>`<span class="soft">${x}</span>`
+const meta=x=>`<span class="meta">${x}</span>`
+const apart=(a,c,cls="")=>`<div class="apart ${cls}">${a}${c}</div>`
+const title=(x,y="")=>`<div class="column close"><h1 class="heading">${x}</h1>${y?meta(y):""}</div>`
+const hint=(x,ico="Info",c="")=>`<div role="status" class="hint ${c}">${icon(ico,17)}<span class="fill">${x}</span></div>`
+const foot=t=>`<div class="foot">${t}</div>`
+const stack=t=>`<div class="stack">${t}</div>`
+const card=(x,cl="")=>`<div class="surface column ${cl}">${x}</div>`
+const entry=(cmd,ico,title,sub="",value="",on=false)=>b(cmd,`<span class="stamp ${on?"rose":""}">${icon(ico,18)}</span><span class="fill"><strong>${title}</strong>${sub?soft(sub):""}</span>${value?`<span class="val">${value}</span>`:""}<span class="fwd">${next}</span>`,"entry")
+const parts=(cmd,values,current,cl="switcher")=>`<div class="${cl}">${values.map(([id,title])=>b(cmd+":"+id,title,"","",pressed(current===id))).join("")}</div>`
+const root=document.getElementById("ne-scan")
+const el=id=>root.querySelector("#ns-"+id)
+const hosts=Array.from(root.querySelectorAll(".nx7")),preset=el("case"),saveTest=el("save"),live=el("status")
+const names=["Express","Guided","Personal"]
+const tabs=[["Home","House"],["Train","Dumbbell"],["Scan","ScanLine"],["Progress","ChartNoAxesColumnIncreasing"],["Profile","UserRound"]]
+const cases=["first","camera","member","active","denied","wrong","expired","code"]
+const channels=["ready","offline","fail"]
+const pages={log:"Focus",guide:"Machine guide",prefs:"Preferences",find:"Find a machine",camera:"Scan",confirm:"Machine details",resume:"Active workout",plan:"Pull day",auth:"Sign in",code:"Verify",result:"Workout",choose:"Scan",history:"Logbook"}
+const machines=[
+ {id:"04",name:"Lat pulldown",type:"Back · Cable machine",w:90,r:10,grip:"Wide bar",support:"Thigh pads",hint:"The wide bar hangs from the upper cable, just above the seat.",seat:"The paired rollers sit above the seat. Look for the adjustment dial beneath them."},
+ {id:"12",name:"Seated row",type:"Back · Cable machine",w:80,r:10,grip:"Row handle",support:"Footplates",hint:"The short handle connects to the cable in front of the bench.",seat:"The angled footplates sit between the front of the bench and the cable stack."},
+ {id:"16",name:"Face pull",type:"Shoulders · Cable machine",w:35,r:12,grip:"Rope grip",support:"Carriage",hint:"Look for the two rope ends on the upper cable attachment.",seat:"The sliding carriage is on the upright beside the weight stack. Its dial marks cable height."},
+ {id:"20",name:"Cable curl",type:"Arms · Cable machine",w:25,r:12,grip:"Curl bar",support:"Low pulley",hint:"The short bar is attached to the lower cable on this station.",seat:"The low pulley sits at the base of the upright, just in front of the stack."}
+]
+const goals=["Strength","Muscle","Fitness"],efforts=["Easy","Steady","Hard"],units=["lb","kg"]
+const q=x=>String(x??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")
+const clamp=(n,min,max)=>Math.min(max,Math.max(min,n))
+const which=(s)=>machines[s.loc],draft=s=>s.drafts[s.loc]
+const mark=s=>s.member?"Alex Rivera":s.signed?"Demo member":"Guest"
+const weight=(w,u)=>Math.round(w*(u==="kg"?.45359237:1)*10)/10
+const pounds=(w,u)=>u==="kg"?w/.45359237:w
+const format=(s,t)=>`${weight(t.w,s.unit)} ${s.unit} × ${t.r}`
+const records=(s,loc=s.loc)=>s.sets.filter(t=>t.loc===loc)
+const latest=(s,loc=s.loc)=>records(s,loc).at(-1)||(s.member?machines[loc]:null)
+const total=s=>s.sets.reduce((sum,t)=>sum+t.w*t.r,0)
+const volume=s=>Math.round(weight(total(s),s.unit)).toLocaleString("en-US")+" "+s.unit
+const stamp=(i,ok=false)=>`<span class="pip${ok?" ok":""}">${icon(i,25)}</span>`
+const progress=(n,t)=>`<div class="led" aria-label="${n} of ${t}">${Array.from({length:t},(_,k)=>`<i class="${n>k?"done":""}"></i>`).join("")}</div>`
+const matched=s=>s.mode==="match"
+const blocked=s=>s.outcome==="queued"||s.outcome==="failed"
+const mainButton=s=>blocked(s)?"Check save":s.view==="result"?"Review set":s.view==="confirm"?"Continue":s.view==="auth"||s.view==="code"?"Continue sign-in":s.view==="resume"?"Resume workout":s.view==="guide"?"Explore setup":s.view==="prefs"?"Set preferences":s.view==="find"||s.view==="camera"||s.view==="plan"||s.view==="history"?"Return to machine":s.edit>=0?"Continue editing":s.sets.length?"Continue workout":"Log first set"
+const stage=(s,i)=>s.visited.includes(s.loc)?"log":s.personal?s.learn?"guide":"log":s.member||s.signed?"log":["log","guide","prefs"][i]
+let scene="first",channel="ready",states=[]
+function fresh(i){
+ const member=["member","active","expired"].includes(scene),active=scene==="active",mode=["camera","denied","wrong"].includes(scene)?scene:"match"
+ const s={mode,member,signed:member&&scene!=="expired",expired:scene==="code",filled:false,resent:false,loc:0,tab:2,opened:mode!=="camera",view:"log",trail:[],visited:[],step:0,goal:0,unit:"lb",learn:true,personal:false,edit:-1,outcome:"",last:-1,used:false,query:"",error:"",sets:active?[{loc:0,w:95,r:10,e:1}]:[],drafts:machines.map((m,k)=>({w:member?m.w+(k===0?5:0):k===0?50:k===1?40:20,r:m.r,e:-1,source:member?"plan":"sample"}))}
+ s.view=active?"resume":mode==="match"?stage(s,i):"find"
+ s.form={goal:s.goal,learn:s.learn,unit:s.unit};s.updated=false;s.keep=null
+ return s
+}
+function dock(s){
+ return `<nav class="nav" aria-label="Performance">${tabs.map(([name,ico],k)=>b("tab:"+k,(k===2?`<span>${icon(ico,23)}</span>`:icon(ico,21))+name,k===2?"scan":"",name,k===s.tab?'aria-current="page"':"")).join("")}</nav>`
+}
+function top(s,i){
+ return `<div class="bar"><div class="fill">${cap("Studio Norte · "+names[i],"rose")}<h1>${tabs[s.tab][0]}</h1></div><div class="row">${circle("find","Search","Find a machine")}${b("tab:4",`<span class="avatar">${s.member?"AR":icon("UserRound",17)}</span>`,"round","Profile")}</div></div>`
+}
+function detailTop(s,i){
+ const hasBack=s.trail.length||!matched(s)||s.view==="auth"||s.view==="code"
+ const right=s.view==="find"?circle("camera","ScanLine","Scan a demo code"):blocked(s)?circle("info","Info","Save status"):s.view==="guide"?circle("find","Search","Find another machine"):s.view==="prefs"?circle("find","Search","Find a machine"):matched(s)?circle("prefs","SlidersHorizontal","Workout preferences"):circle("find","Search","Find a machine")
+ return `<div class="bar">${b("back",icon("ChevronLeft",18)+(hasBack?"Back":"Scan"),"back")}${cap(names[i]+" · "+pages[s.view])}${right}</div>`
+}
+function station(s,cmd="confirm"){
+ const m=which(s)
+ return b(cmd,`<span class="num">${m.id}</span><span class="fill"><strong>${m.name}</strong>${soft("Studio Norte · NE-"+m.id)}</span>${icon(cmd==="find"?"ArrowLeftRight":"ChevronRight",18)}`,"station",cmd==="find"?"Switch from "+m.name:"Open "+m.name+" details")
+}
+function poster(s){
+ const m=which(s)
+ return `<div class="hero poster ${s.loc===1?"alt":s.loc>1?"abstract":""}"><div class="topline"><span class="tag">${icon("QrCode",15)} NE-${m.id}</span>${chip(icon("Check",13)+"Matched","green")}</div>${s.loc>1?`<span class="ghostnum" aria-hidden="true">${m.id}</span>`:""}${cap("Station "+m.id)}<h2 class="display">${m.name}</h2>${meta(m.type)}</div>`
+}
+function stationRows(s){
+ const prev=latest(s)
+ return stack(entry("guide","BookOpen","Machine guide","Setup and equipment labels")+entry("find","ArrowLeftRight","Switch machine","Search by code or name")+(prev?entry("history","History",records(s).length?"This workout":"Last set","View logbook",format(s,prev)):entry("prefs","SlidersHorizontal","Preferences",s.personal?goals[s.goal]+" · "+s.unit:"Goal, experience and units")))
+}
+function scanner(s,small=false){
+ const blockedCamera=s.mode==="denied",wrong=s.mode==="wrong",ico=blockedCamera?"CameraOff":wrong?"MapPinOff":"QrCode"
+ return title(wrong?"Different gym":blockedCamera?"Camera unavailable":"Scan a machine",wrong?"This code belongs to Studio Sur. Your workout is still at Studio Norte.":blockedCamera?"Use the printed station number or machine name at Studio Norte.":"Center the QR code on the machine label.")+
+ `<div class="scope"><div class="look">${icon(ico,small?75:96)}${!wrong&&!blockedCamera?'<span class="sweep"></span>':""}</div></div>`+
+ apart(cap(wrong?"Studio Sur · NE-04":"Studio Norte · NE-04"),chip("Demo only"))+
+ foot(blockedCamera||wrong?cta("find","Find at Studio Norte","Search")+secondary("camera",wrong?"Scan another code":"Try demo camera","ScanLine"):cta("match:0","Scan demo code","ScanLine")+secondary("find","Enter code or name","Keyboard")+(s.member?textLink("recent","Recent machines","History"):""))
+}
+function overview(s,i){
+ if(s.tab!==2)return extra(s)
+ if(!matched(s))return scanner(s)
+ const pending=blocked(s)
+ return poster(s)+ (pending?hint(s.outcome==="failed"?"Save failed. Your draft is safe.":"One set waiting for connection.","CloudOff","warn"):s.sets.length?apart(cap("Pull day · "+s.sets.length+" saved"),textLink("history","Logbook","NotebookText")):apart(cap(s.member?"Strength foundations":"Studio Norte"),textLink("camera","Scan again","ScanLine")))+
+ stationRows(s)+foot(cta("open",mainButton(s))+(s.sets.length?textLink("camera","Scan another code","ScanLine"):smallIdentity(s)))
+}
+function smallIdentity(s){
+ return `<div class="centertext soft">${s.signed?mark(s)+" · Signed in":s.member?"Sign in again to save":"You can try logging before signing in"}</div>`
+}
+function extra(s){
+ const back=cta("open",matched(s)?mainButton(s):"Return to scan","ScanLine")
+ const plan=entry("plan","CalendarDays","Pull day","4 exercises · 12 sets · 40 min")
+ const hist=entry("history","NotebookText","Logbook",s.sets.length?s.sets.length+" sets · "+volume(s):"Your session so far")
+ if(s.tab===4)return title(mark(s),s.signed?"Signed in · Demo account":"Browsing this demo")+card(stack(entry("prefs","SlidersHorizontal","Training preferences",goals[s.goal]+" · "+s.unit)+entry("find","MapPin","Studio Norte","View gym machines")+hist))+foot(back)
+ if(s.tab===3)return title("Trends","Current workout · Studio Norte")+card(apart(cap("Volume"),cap("Sets"))+apart(`<span class="fig">${volume(s)}</span>`,`<span class="fig">${s.sets.length}</span>`)+hist,"bloom")+hint("Only confirmed sets appear in Progress.","ChartNoAxesColumnIncreasing")+foot(back)
+ return `<div class="hero minihero">${cap(s.tab?"Strength foundations":"Next Era Fitness")}<h1>${s.tab?"Pull <em>day</em>":s.member?"Welcome back, <em>Alex</em>":"Start at a <em>station</em>"}</h1></div>`+stack((s.member?plan:"")+entry("find","Search","Find a machine","Studio Norte")+hist+entry("prefs","Settings2","Workout preferences",s.unit))+foot(back)
+}
+function results(s){
+ const val=s.query.toLowerCase().trim().replace(/[\s-]/g,"").replace(/^(ne|station)(?=\d)/,"")
+ const options=machines.map((m,k)=>({m,k})).filter(({m})=>!val||m.id.startsWith(val)||String(+m.id)===val||m.name.toLowerCase().replace(/\s/g,"").includes(val))
+ return options.map(({m,k})=>entry("match:"+k,k===s.loc&&matched(s)?"Check":"Dumbbell",m.name,records(s,k).length?records(s,k).length+" sets this workout":s.member?"Previous · "+format(s,m):m.type,"NE-"+m.id,k===s.loc&&matched(s))).join("")||hint("No matching station at Studio Norte. Try NE-04 or a machine name.","Search","warn")+textLink("clear","Show all machines","ListRestart")
+}
+function find(s){
+ return title("Find a machine","Studio Norte · 4 stations")+(s.mode==="denied"?hint("Camera unavailable. Enter the code printed below the QR symbol.","CameraOff"):s.mode==="wrong"?hint("The scanned code is for Studio Sur. Choose a machine at Studio Norte.","MapPinOff","warn"):"")+
+ `<label class="area">${cap("Station code or name")}<span class="search">${icon("Search",19)}<input type="search" autocomplete="off" placeholder="NE-04 or lat pulldown" aria-label="Search this gym" data-query value="${q(s.query)}"></span></label>`+
+ (s.member?cap("Recent machines · Studio Norte"):cap("This gym"))+`<div class="stack" aria-live="polite" data-results>${results(s)}</div>`+foot((matched(s)?secondary("open","Keep "+which(s).name,"Check"):"")+textLink("camera","Try demo scanner","ScanLine"))
+}
+function machineArt(s,i){
+ const k=s.loc,highlight=s.step,tag="ns"+i+"m"+k
+ const a=k===0,r=k===1,f=k===2,yp=a?64:r?104:f?56:150
+ const pins=a?[[123,74],[164,133],[258,139]]:r?[[116,94],[179,132],[258,139]]:f?[[110,77],[197,52],[258,139]]:[[98,115],[194,159],[258,139]]
+ const steel=`url(#${tag}steel)`,rubber=`url(#${tag}rubber)`
+ const active=(n,t)=>highlight===n?"#ff415d":t
+ const circleAt=(x,y,rad=10)=>`<circle cx="${x}" cy="${y}" r="${rad}" fill="#101014" stroke="#86858b" stroke-width="2"/><circle cx="${x}" cy="${y}" r="3" fill="#a3a2ab"/>`
+ const strut=(d,w=9)=>`<path d="${d}" fill="none" stroke="#0c0c0e" stroke-width="${w+4}"/><path d="${d}" fill="none" stroke="#696a72" stroke-width="${w}"/><path d="${d}" fill="none" stroke="#38383f" stroke-width="${w-2}" transform="translate(1 1)"/>`
+ const bars=a?`<path d="M251 92V23H128Q117 23 117 33V50" stroke="#dedde2" stroke-width="2.3" fill="none"/>${circleAt(128,33)}<path d="M117 49v8M110 57h14" stroke="#b6b5b9" stroke-width="3"/><path d="M59 70L80 57H154L176 70" stroke="${active(0,"#b7b8c3")}" stroke-width="5" fill="none"/><path d="M56 72L79 58M155 58L179 72" stroke="${active(0,"#08080b")}" stroke-width="8"/>`:
+ `${circleAt(199,yp,9)}<path d="M251 92V24H199V${yp}L${r?"137 104":f?"143 56":"117 119"}" stroke="#c3c4ce" stroke-width="2" fill="none"/>`+
+ (r?`<path d="M139 104L116 91V117Z" fill="none" stroke="${active(0,"#adadb6")}" stroke-width="6"/>`:f?`<rect x="186" y="42" width="12" height="27" rx="4" fill="${active(1,"#9999a0")}"/><path d="M100 89Q108 63 143 56L133 94" stroke="${active(0,"#a2a1aa")}" stroke-width="6" fill="none"/><path d="M94 89l11 4M126 94l14 2" stroke="#09090b" stroke-width="8"/>`:`<path d="M100 108L136 130" stroke="${active(0,"#ccccce")}" stroke-width="7"/><path d="M89 101L107 112M132 128L149 138" stroke="${active(0,"#111115")}" stroke-width="10"/><circle cx="199" cy="150" r="13" fill="none" stroke="${active(1,"#73727a")}" stroke-width="4"/>`)
+ const bench=a||r?strut("M72 180H201M121 180V151H199",10)+`<rect x="${a?83:57}" y="141" rx="7" width="${a?77:98}" height="13" fill="${rubber}" stroke="#6e6f78"/>`+
+ (a?strut("M200 119H152V138",6)+`<rect x="136" y="110" rx="9" width="34" height="19" stroke="${active(1,"#92929c")}" fill="${active(1,rubber)}"/><circle cx="145" cy="119" r="6" fill="#25252b"/><circle cx="158" cy="136" r="4.5" fill="${active(1,"#a2a3aa")}"/>`:`<path d="M193 179L173 129" stroke="${active(1,"#a7a7ad")}" stroke-width="9"/><path d="M185 171L170 132" stroke="#1e1e23" stroke-width="3"/>`):""
+ return `<div class="plate"><svg class="draught" viewBox="0 0 350 213" role="img" aria-label="${which(s).name} diagram. ${[which(s).grip,which(s).support,"Weight stack"][highlight]} highlighted.">
+ <defs>
+ <linearGradient id="${tag}steel"><stop stop-color="#323239"/><stop offset=".25" stop-color="#9b9da5"/><stop offset=".57" stop-color="#64666f"/><stop offset="1" stop-color="#28282f"/></linearGradient>
+ <linearGradient id="${tag}rubber" x2="0" y2="1"><stop stop-color="#686971"/><stop offset=".22" stop-color="#36363c"/><stop offset="1" stop-color="#111115"/></linearGradient>
+ <pattern id="${tag}grid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#ffffff20"/></pattern>
+ </defs>
+ <rect width="350" height="213" fill="url(#${tag}grid)"/>
+ <ellipse cx="178" cy="186" rx="135" ry="9" fill="#010103" opacity=".5"/>
+ <g stroke-linejoin="round" stroke-linecap="round">
+ ${strut("M194 181H298M202 180V39Q202 26 215 26H280Q289 26 289 36V181",10)}
+ ${a?strut("M204 76L158 34H113M157 34H221",8):""}
+ <rect x="215" y="33" width="64" height="143" rx="6" fill="#121216" stroke="#54545d"/>
+ ${[229,264].map(x=>`<rect x="${x}" y="39" width="4" height="132" fill="${steel}"/>`).join("")}
+ <rect x="210" y="43" width="7" height="133" fill="${steel}"/>
+ ${Array.from({length:11},(_,n)=>`<rect x="221" y="${86+n*8}" width="53" height="7" rx="2" fill="${n===6?active(2,"#83838c"):rubber}" stroke="#08080a" stroke-width=".85"/><circle cx="247" cy="${89+n*8}" r="1.9" fill="#07070c"/>`).join("")}
+ <rect x="246" y="136" width="25" height="4" rx="2" fill="${active(2,"#cac8c5")}"/>
+ <rect x="270" y="30" width="4" height="50" rx="2" fill="#c41131"/>
+ ${circleAt(242,33,8)}${bars}${bench}
+ <rect x="184" y="179" width="24" height="7" rx="2" fill="#101013"/><rect x="279" y="179" width="25" height="7" rx="2" fill="#101013"/>
+ </g></svg>${pins.map(([x,y],j)=>b("spot:"+j,`<span>${j+1}</span>`,"node",[which(s).grip,which(s).support,"Weight stack"][j],`${pressed(j===highlight)} style="left:${x/3.5}%;top:${y/2.13}%"`)).join("")}</div>`
+}
+function guide(s,i){
+ const m=which(s),n=s.step,areas=[m.grip,m.support,"Weight stack"]
+ return station(s,"find")+apart(`<h1 class="heading">Know your <em>station.</em></h1>`,chip((n+1)+" / 3"))+machineArt(s,i)+parts("spot",areas.map((v,k)=>[k,["Grip","Setup","Weight"][k]]),n,"switcher tight")+
+ `<div class="column guide"><h3>${areas[n]}</h3>${meta([m.hint,m.seat,"The numbered plates show the load. Check the unit on this stack before entering your set."][n])}</div>`+
+ foot(n<2?cta("spot:"+(n+1),"Next · "+areas[n+1])+textLink("log","Skip to set","ArrowRight"):cta("log","Open set logger")+textLink("spot:0","Review setup","RotateCcw"))
+}
+function focusMetric(s){
+ const count=new Set(s.sets.map(x=>x.loc)).size
+ const peak=Math.max(0,...s.sets.map(x=>x.w))
+ return apart(cap(goals[s.goal]+" · "+["Top weight","Total reps","Stations"][s.goal]),'<span class="smallnum">'+[weight(peak,s.unit)+" "+s.unit,s.sets.reduce((tot,x)=>tot+x.r,0),count][s.goal]+'</span>',"rule")
+}
+function prefs(base){
+ const s={...base,...base.form}
+ const after=s.outcome==="saved"&&s.last>=0&&s.trail.includes("result")
+ return (matched(s)?station(s,"find"):"")+`<div class="hero minihero alt">${cap("Training preferences")}<h1>Make it<br><em>your own.</em></h1></div>`+
+ `<div class="area">${cap("Your main goal")}${parts("goal",goals.map((v,k)=>[k,icon(["Dumbbell","BicepsFlexed","Activity"][k],22)+v]),s.goal,"areas")}${soft(["Highlight your heaviest set.","Show total reps across your sets.","Count the stations you visit."][s.goal])}</div>`+
+ `<div class="area">${cap("New to this machine?")}${parts("learn",[[1,"Show me setup"],[0,"I know it"]],+s.learn)}</div>`+
+ apart(cap("Weight unit"),unitPick(s))+
+ foot(cta("apply",after?"Save & return":!matched(s)?"Save preferences":s.learn?"Continue to setup":s.sets.length?"Continue to logger":"Continue to first set")+textLink("skip",after||!matched(s)?"Cancel":"Skip for now"))
+}
+function unitPick(s){return parts("unit",units.map(u=>[u,u]),s.unit,"switcher unit")}
+const sourceName={sample:"Demo values · Editable",plan:"Today’s plan",manual:"Your draft",last:"Last set",edit:"Editing saved set"}
+const errors={w:"Enter a weight above zero, up to 999.9, with at most one decimal place.",r:"Enter a whole number from 1 to 999 for reps."}
+function fields(s){
+ const t=draft(s)
+ return `<div class="fields">${["w","r"].map(k=>{
+ const w=k==="w",label=w?"Weight · "+s.unit:"Reps",n=t[k]===null?"":w?weight(t.w,s.unit):t.r
+ const labelNum=w?"weight":"reps"
+ return `<div class="field"><label>${cap(label)}<input class="amount${String(n).length>3?" long":""}" data-number="${k}" type="number" inputmode="${w?"decimal":"numeric"}" min="${w?.1:1}" max="${w?999.9:999}" step="${w?.1:1}" value="${n}" placeholder="–" aria-label="${label}" aria-invalid="${s.error===k}"></label><div class="split">${[-1,1].map(j=>b("adjust:"+k+":"+j,icon(j===1?"Plus":"Minus",23),"step",(j===1?"Increase ":"Decrease ")+labelNum+" by "+(w?(s.unit==="lb"?"5 lb":"2.5 kg"):"1"))).join("")}</div></div>`
+ }).join("")}</div>`
+}
+function log(s){
+ const prev=latest(s),n=s.edit>=0?s.sets.slice(0,s.edit+1).filter(t=>t.loc===s.loc).length:records(s).length+1
+ const d=draft(s),demo=d.source==="sample"
+ return station(s,"find")+apart(`<h1 class="kinetic">${s.edit>=0?"Edit ":""}Set <em>${String(n).padStart(2,"0")}</em></h1>`,unitPick(s))+
+ (prev?card(apart(`<div class="column close">${cap(records(s).length?"Last logged":"Previous visit")}<strong class="smallnum">${format(s,prev)}</strong></div>`,textLink("again","Use again","RotateCcw")),"compact"):apart(cap(s.personal?goals[s.goal]+" · "+(s.learn?"Setup on":"Quick entry"):"First visit"),textLink("guide","See setup","BookOpen")))+
+ fields(s)+`<div class="apart"><span class="soft" data-source>${sourceName[d.source]}</span>${soft((s.unit==="lb"?"5 lb":"2.5 kg")+" steps")}</div>`+
+ (s.error?`<div class="alert" role="alert">${icon("CircleAlert",16)}${errors[s.error]}</div>`:"")+
+ `<div class="area">${apart(cap("Effort"),soft("Optional"))}${parts("effort",efforts.map((v,k)=>[k,v]),d.e,"switcher effort")}</div>`+
+ (s.member&&!s.signed?hint("Your session expired. Sign in again to save this draft.","LockKeyhole","warn"):s.personal&&prev?meta(goals[s.goal]+" · "+(s.learn?"Setup available":"Quick entry")):"")+
+ foot(cta("save",s.edit>=0?"Save changes":!s.signed?"Sign in & save set":"Save set",s.signed?"Check":"ArrowRight")+(s.edit>=0?textLink("cancelEdit","Cancel edit"):prev?textLink("guide","Machine guide","BookOpen"):`<div class="centertext">${soft(demo?"Sample numbers only. Enter your own set.":"Your draft stays here through sign-in.")}</div>`))
+}
+function summary(s,t,k){
+ return card(apart(cap(k),chip("NE-"+machines[t.loc??s.loc].id))+`<div class="metric">${weight(t.w,s.unit)} <small>${s.unit}</small> × ${t.r} <small>reps</small></div>`+meta(machines[t.loc??s.loc].name+(t.e<0?"":" · "+efforts[t.e])),"bloom")
+}
+function auth(s){
+ const verify=s.view==="code"
+ return station(s)+stamp(verify?"MessageSquareText":"LockKeyhole")+
+ title(verify?"Enter your code":s.member?"Sign in again":"Save your first set",verify?"Demo text to (•••) •••-0142":s.member?"Your session expired. Your set is still here.":"Sign in by phone to keep your workout.")+
+ (verify?`<div class="pass" aria-label="${s.filled?"Demo code entered":"Waiting for demo code"}">${[..."462851"].map(c=>`<b>${s.filled?c:"·"}</b>`).join("")}</div>`+
+ (s.expired?hint("This code expired. Request a new one to continue.","Clock3","warn"):apart(soft(s.resent?"New demo code available":"Demo code available"),textLink("resend","Resend code","RotateCcw"))):
+ card(apart(cap("Demo mobile"),chip("Simulation"))+`<span class="smallnum">+1 (•••) •••-0142</span>`,"compact"))+
+ summary(s,draft(s),"Draft · "+(s.edit>=0?"Editing":"Unsaved"))+
+ foot(verify?(s.expired?cta("resend","Get new demo code","RefreshCw"):s.filled?cta("verify","Verify & save set","Check"):cta("fill","Use demo code","MessageSquareText")):cta("request","Send demo code","MessageSquareText"))+textLink("toDraft","Back to draft","ChevronLeft")
+}
+function result(s){
+ const t=s.outcome==="saved"?s.sets[s.last]:draft(s)
+ const queue=s.outcome==="queued",failure=s.outcome==="failed",done=!failure&&!queue,recordNum=done?s.sets.slice(0,s.last+1).filter(z=>z.loc===s.loc).length:records(s).length+1
+ const action=queue?"Reconnect & sync":failure?"Retry save":"Log next set"
+ return (s.info&&blocked(s)?hint("This demo keeps one pending draft for "+which(s).name+". Resume it here before switching machines.","Info"):"")+apart(stamp(done?"Check":queue?"CloudOff":"CircleAlert",done),chip(done?"Confirmed":queue?"Waiting for sync":"Action needed",done?"green":"gold"))+
+ title(done?(s.updated?"Set updated":"Set saved"):queue?"Queued offline":"Couldn’t save",done?"Studio Norte · "+mark(s):queue?"Your set is waiting on this device. It will count once it syncs.":"Your draft is intact. Check the details or retry once.")+
+ summary(s,t,done?"Set "+String(recordNum).padStart(2,"0"):queue?"One pending set":"Unsaved draft")+
+ card(apart(cap("Confirmed sets"),cap("Session volume"))+apart(`<span class="smallfig">${s.sets.length}</span>`,`<span class="smallfig">${volume(s)}</span>`)+(s.personal&&done?focusMetric(s):"")+(s.member?progress(Math.min(12,s.sets.length),12):""),"compact")+
+ (done?stack(entry("edit","PencilLine","Edit this set")+(s.personal?entry("history","NotebookText","View logbook"):entry("prefs","SlidersHorizontal","Personalize training","Optional · Goal, setup and units"))):hint(queue?"No need to enter it again.":"Nothing has been added to Progress.","Info",queue?"":"warn"))+
+ foot(cta(done?"next":queue?"sync":"retry",action,done?"ArrowRight":queue?"CloudUpload":"RefreshCw")+(done?textLink("find","Switch machine","ArrowLeftRight"):failure?textLink("toDraft","Edit draft","PencilLine"):textLink("discardQueue","Cancel sync & edit draft","PencilLine")))
+}
+function session(s){
+ const plan=s.view==="plan",resume=s.view==="resume"
+ const items=s.sets.map((t,k)=>entry("edit:"+k,"PencilLine",machines[t.loc].name,"Set "+s.sets.slice(0,k+1).filter(x=>x.loc===t.loc).length+(t.e>=0?" · "+efforts[t.e]:""),format(s,t)))
+ return `<div class="hero minihero">${cap(plan?"Week 3 · Day 2":resume?"Workout in progress":"Studio Norte")}<h1>${plan||resume||s.member?"Pull <em>day</em>":"Your <em>logbook</em>"}</h1>${meta(plan?"4 exercises · 12 sets · 40 min":s.sets.length+" confirmed · "+volume(s))}</div>`+
+ (plan?cap("Select a station")+stack(machines.map((m,k)=>entry("match:"+k,"Dumbbell",m.name,"NE-"+m.id+" · 3 sets",format(s,{w:m.w+(k===0?5:0),r:m.r}))).join("")):resume?card(apart(cap("Session progress"),soft(s.sets.length+" / 12 sets"))+progress(s.sets.length,12)+station(s,"find")+meta("Last set · "+format(s,latest(s))),"bloom")+hint("Continue this workout to keep your previous sets together.","History"):items.length?cap("Edit a set")+stack(items.reverse().join("")):hint("No sets saved this workout."))+
+ (s.member&&!plan&&!resume?card(cap("Previous visit")+apart(`<strong>${which(s).name}</strong>`,meta(format(s,which(s)))),"compact"):"")+
+ foot(cta(matched(s)?"log":"find",matched(s)?resume?"Resume at set 02":"Open logger":"Choose station")+(resume?secondary("plan","View plan","CalendarDays"):textLink("find","Find another machine","Search")))
+}
+function detail(s,i){
+ switch(s.view){
+ case "log":return log(s)
+ case "guide":return guide(s,i)
+ case "prefs":return prefs(s)
+ case "find":return find(s)
+ case "auth":case "code":return auth(s)
+ case "result":return result(s)
+ case "camera":return scanner(s,true)
+ case "history":case "resume":case "plan":return session(s)
+ case "confirm":case "choose":return poster(s)+stationRows(s)+foot(cta("open",mainButton(s))+textLink("camera","Scan again","ScanLine"))
+ }
+}
+function copyPrefs(s){return {goal:s.goal,unit:s.unit,learn:s.learn}}
+function enter(s,v,reset=false){
+ if(reset)s.trail=[]
+ else if(v!==s.view)s.trail=[...s.trail,s.view].slice(-8)
+ s.view=v;s.opened=true;s.error=""
+ if(v==="find")s.query=""
+ if(v==="prefs")s.form=copyPrefs(s)
+ if(v==="guide")s.step=0
+}
+function back(s){
+ s.error=""
+ if(s.trail.length){s.view=s.trail.pop();s.opened=true}
+ else s.opened=false
+}
+function endEdit(s){
+ if(s.keep&&s.edit>=0)s.drafts[s.loc]=s.keep
+ s.keep=null;s.edit=-1
+}
+function openStation(s,i,k){
+ const same=matched(s)&&k===s.loc
+ if(same&&!["result","resume","history","plan","find","camera","confirm"].includes(s.view)){s.opened=true;s.tab=2;return}
+ const old=same?[...s.trail].reverse().find(v=>["log","auth","code","guide","prefs","resume"].includes(v)):null
+ if(!same){endEdit(s);s.outcome="";s.last=-1}
+ s.loc=k;s.tab=2;s.mode="match"
+ if(old){s.trail=s.trail.slice(0,s.trail.lastIndexOf(old));s.view=old;s.opened=true}
+ else enter(s,s.edit>=0?"log":stage(s,i),true)
+}
+function logHere(s){
+ if(!matched(s)){enter(s,"find");return}
+ if(!s.visited.includes(s.loc))s.visited.push(s.loc)
+ if(s.view!=="log")enter(s,"log",true)
+ s.opened=true;s.tab=2
+}
+function valueError(s){
+ const d=draft(s)
+ if(!Number.isFinite(d.w)||weight(d.w,s.unit)<.1||weight(d.w,s.unit)>999.9)return "w"
+ if(!Number.isInteger(d.r)||d.r<1||d.r>999)return "r"
+ return ""
+}
+function commit(s,normal=false){
+ if(!s.signed||valueError(s))return
+ const t=draft(s),editing=s.edit>=0
+ if(!normal&&!s.used&&channel!=="ready"){
+  s.outcome=channel==="fail"?"failed":"queued";s.used=true
+ }else{
+  s.updated=editing;s.outcome="saved"
+  const data={loc:s.loc,w:t.w,r:t.r,e:t.e}
+  if(editing){s.sets[s.edit]=data;s.last=s.edit;endEdit(s)}
+  else{
+   s.sets.push(data);s.last=s.sets.length-1
+   s.drafts[s.loc]={w:t.w,r:t.r,e:-1,source:"last"}
+  }
+ }
+ s.info=false;enter(s,"result",true)
+}
+function act(i,cmd,inside){
+ const s=states[i],d=draft(s)
+ const [op,v,j]=cmd.split(":"),k=Number(v)
+ const before=s.view
+ const onResult=s.view==="result"
+ if(blocked(s)&&!["sync","retry","toDraft","discardQueue","info","back","tab","open"].includes(op)){s.view="result";s.opened=true;s.info=true}
+ else switch(op){
+ case "tab":s.tab=k;s.opened=false
+  if(k===2&&matched(s)&&!blocked(s)){enter(s,"camera");s.tab=2}
+  break
+ case "back":back(s);break
+ case "open":
+  if(!matched(s)){s.tab=2;s.opened=false;s.view="find";s.trail=[];break}
+  if(["find","camera","confirm","plan","history"].includes(s.view)){
+   if(s.trail.length)back(s)
+   else openStation(s,i,s.loc)
+  }
+  s.tab=2;s.opened=true;break
+ case "camera":
+  if(!matched(s)){s.mode="camera";s.opened=false;s.tab=2;s.view="find";s.trail=[]}
+  else enter(s,"camera")
+  break
+ case "find":case "recent":enter(s,"find");break
+ case "clear":s.query="";break
+ case "match":openStation(s,i,k);break
+ case "guide":if(matched(s))enter(s,"guide");else enter(s,"find");break
+ case "prefs":case "plan":case "history":case "confirm":enter(s,op);break
+ case "spot":s.step=k;break
+ case "goal":s.form.goal=k;break
+ case "learn":s.form.learn=!!k;break
+ case "unit":
+  if(s.view==="prefs")s.form.unit=v
+  else{s.unit=v;s.error=""}
+  break
+ case "apply":
+  Object.assign(s,s.form);s.personal=true
+  if(s.trail.includes("result")){enter(s,"result",true)}
+  else if(!matched(s))back(s)
+  else if(s.trail.some(p=>["auth","code"].includes(p)))back(s)
+  else if(s.learn)enter(s,"guide",true)
+  else logHere(s)
+  break
+ case "skip":
+  if(s.trail.length||!matched(s))back(s)
+  else logHere(s)
+  break
+ case "log":case "next":logHere(s);break
+ case "again":{
+  const last=latest(s)
+  if(last){d.w=last.w;d.r=last.r;d.source="last";s.error=""}
+  break
+ }
+ case "adjust":{
+  if(before!=="log")return
+  const delta=Number(j)
+  if(v==="w"){
+   const n=(d.w===null?0:weight(d.w,s.unit))+delta*(s.unit==="lb"?5:2.5)
+   d.w=pounds(clamp(Math.round(10*n)/10,.1,999.9),s.unit)
+  }else d.r=clamp((d.r||0)+delta,1,999)
+  s.error="";d.source="manual"
+  break
+ }
+ case "effort":d.e=d.e===k?-1:k;break
+ case "save":
+  if(before!=="log")return
+  s.error=valueError(s)
+  if(s.error)break
+  if(!s.visited.includes(s.loc))s.visited.push(s.loc)
+  if(!s.signed){enter(s,"auth");s.filled=false}
+  else commit(s)
+  break
+ case "request":if(before==="auth"){s.filled=false;enter(s,"code")}break
+ case "fill":if(before==="code"&&!s.expired)s.filled=true;break
+ case "resend":s.expired=false;s.resent=true;s.filled=false;break
+ case "verify":
+  if(before!=="code"||!s.filled||s.expired)return
+  s.signed=true;s.filled=false;commit(s);break
+ case "discardQueue":case "toDraft":
+  if(s.outcome==="queued"&&op!=="discardQueue")return
+  s.outcome="";s.filled=false;logHere(s);break
+ case "sync":case "retry":
+  if(!onResult||s.outcome!==(op==="sync"?"queued":"failed"))return
+  commit(s,true);break
+ case "info":s.info=!s.info;break
+ case "edit":{
+  const index=v===undefined?s.last:k,r=s.sets[index]
+  if(!r||blocked(s))return
+  endEdit(s)
+  s.mode="match";s.loc=r.loc;s.edit=index;s.keep={...draft(s)}
+  s.drafts[r.loc]={w:r.w,r:r.r,e:r.e,source:"edit"}
+  logHere(s);break
+ }
+ case "cancelEdit":
+  endEdit(s)
+  if(s.last>=0&&s.sets[s.last]?.loc===s.loc)enter(s,"result",true)
+  else enter(s,"history",true)
+  break
+ default:return
+ }
+ draw(i,op,inside,before!==s.view||op==="open");remember()
+ live.textContent=names[i]+" · "+(s.error?errors[s.error]:s.view==="result"?s.outcome+" · "+s.sets.length+" confirmed":s.opened?pages[s.view]:tabs[s.tab][0])+(matched(s)?" · "+which(s).name:"")
+}
+function draw(i,reason="",inside=false,animate=false){
+ const s=states[i],host=hosts[i],focused=host.contains(document.activeElement)?document.activeElement:null,cmd=focused?.dataset?.ns
+ const paused=!s.opened&&matched(s)
+ const right=paused?station(s,"find")+title(blocked(s)?"Review your save":"At your station",blocked(s)?"One set needs your attention.":"Studio Norte · "+which(s).type)+
+ (blocked(s)?summary(s,draft(s),"Pending"):s.member&&s.tab===1?entry("plan","CalendarDays","View plan","Strength foundations"):stationRows(s))+
+ foot(cta("open",mainButton(s))+(!blocked(s)?secondary("camera","Scan another code","ScanLine"):"")):detail(s,i)
+ const bar=paused?`<div class="bar">${cap("Studio Norte · "+names[i])}<span class="brand"><b>NEXTERA</b><small>FITNESS</small></span></div>`:detailTop(s,i)
+ host.innerHTML=`<div class="views${s.opened?" opened":""}"><div class="device overview" aria-label="Scan and station">${top(s,i)}<div class="body main">${overview(s,i)}</div>${dock(s)}</div><div class="device detail" aria-label="${pages[s.view]}">${bar}<div class="body${animate?" motion":""}">${right}</div></div></div>`
+ if(cmd&&reason){
+  let nextButton=Array.from(host.querySelectorAll((inside?".detail ":".overview ")+"button[data-ns]")).find(x=>x.dataset.ns===cmd)
+  if(!nextButton||animate||inside!==s.opened)nextButton=host.querySelector(s.opened?(s.view==="log"?".detail .amount":".detail .primary"):".overview .primary")
+  if(nextButton?.getClientRects?.().length)nextButton.focus({preventScroll:true})
+ }
+ if(s.error&&reason==="save")host.querySelector('[data-number="'+s.error+'"]')?.focus({preventScroll:true})
+ if(reason==="clear")host.querySelector("[data-query]")?.focus()
+}
+function paint(){hosts.forEach((_,i)=>draw(i))}
+function restart(){
+ scene=preset.value;channel=saveTest.value
+ states=names.map((_,i)=>fresh(i));paint()
+}
+function remember(){
+ const modelContent={preview:"Signature scan",example:scene,save:channel,designs:names.map((name,i)=>({name,screen:pages[states[i].view],confirmed:states[i].sets.length}))}
+ const privateContent={v:7,scene,channel,states:states.map(s=>({...s,query:"",error:""}))}
+ if(JSON.stringify(privateContent).length>13000)privateContent.states=[]
+ window.signaturePreview?.setWidgetState?.({modelContent,privateContent})?.catch(()=>{})
+}
+function checked(raw,i){
+ const s=fresh(i),index=(n,len)=>Number.isInteger(n)&&n>=0&&n<len
+ const pref=p=>p&&index(p.goal,3)&&typeof p.learn==="boolean"&&units.includes(p.unit)
+ const numbers=(t,nullable=false)=>t&&index(t.e+1,4)&&(nullable&&t.w===null||Number.isFinite(t.w)&&t.w>0&&t.w<2210)&&(nullable&&t.r===null||Number.isInteger(t.r)&&t.r>0&&t.r<=999)
+ const okDraft=t=>numbers(t,true)&&Object.hasOwn(sourceName,t.source)&&typeof t.source==="string"
+ if(!raw||!index(raw.loc,4)||!index(raw.tab,5)||!index(raw.step,3)||!pref(raw)||!pref(raw.form))return s
+ if(!["match","camera","denied","wrong"].includes(raw.mode)||!["","saved","failed","queued"].includes(raw.outcome)||!Object.hasOwn(pages,raw.view))return s
+ if(!Array.isArray(raw.trail)||raw.trail.length>8||!raw.trail.every(v=>typeof v==="string"&&Object.hasOwn(pages,v)))return s
+ if(!Array.isArray(raw.visited)||!raw.visited.every(n=>index(n,4))||!Array.isArray(raw.drafts)||raw.drafts.length!==4||!raw.drafts.every(okDraft))return s
+ if(!Array.isArray(raw.sets)||!raw.sets.every(t=>numbers(t)&&index(t.loc,4))||!index(raw.edit+1,raw.sets.length+1)||!index(raw.last+1,raw.sets.length+1))return s
+ if(raw.edit>=0&&!okDraft(raw.keep)||raw.view==="resume"&&!latest(raw)||[raw.view,...raw.trail].includes("result")&&raw.outcome==="saved"&&raw.last<0)return s
+ if(raw.member!==s.member)return s
+ for(const key of Object.keys(s)){
+  if(typeof s[key]==="boolean"&&typeof raw[key]!=="boolean")return fresh(i)
+  if(!["query","error","form"].includes(key))s[key]=raw[key]
+ }
+ s.form=copyPrefs(raw.form);s.info=raw.info===true
+ return s
+}
+function restore(value){
+ const p=value?.privateContent
+ if(p?.v!==7||!cases.includes(p.scene)||!channels.includes(p.channel)||!Array.isArray(p.states)||p.states.length!==3)return false
+ if(scene===p.scene&&channel===p.channel&&states.length===3&&JSON.stringify(states.map(s=>({...s,error:"",query:""})))===JSON.stringify(p.states))return false
+ scene=p.scene;channel=p.channel
+ preset.value=scene;saveTest.value=channel
+ states=p.states.map(checked)
+ return true
+}
+hosts.forEach((host,i)=>{
+ host.addEventListener("click",e=>{
+  const button=e.target.closest("button[data-ns]")
+  if(button&&!button.disabled)act(i,button.dataset.ns,!!button.closest(".detail"))
+ })
+ host.addEventListener("input",e=>{
+  const input=e.target,s=states[i],d=draft(s)
+  if(input.dataset.query!==undefined){
+   s.query=input.value.slice(0,55)
+   const list=host.querySelector("[data-results]")
+   if(list)list.innerHTML=results(s)
+  }else if(input.dataset.number&&s.view==="log"){
+   const n=input.valueAsNumber,k=input.dataset.number
+   if(k==="w")d.w=Number.isFinite(n)&&n>=.1&&n<=999.9&&Math.abs(n*10-Math.round(n*10))<.000001?pounds(n,s.unit):null
+   if(k==="r")d.r=Number.isInteger(n)&&n>=1&&n<=999?n:null
+   d.source="manual";s.error=""
+   input.classList?.toggle("long",input.value.length>3)
+   input.setAttribute?.("aria-invalid",String(d[k]===null))
+   const label=host.querySelector("[data-source]")
+   if(label)label.textContent=sourceName.manual
+   host.querySelector(".alert")?.remove()
+  }
+ })
+ host.addEventListener("change",e=>{if(e.target.dataset.number)remember()})
+ host.addEventListener("keydown",e=>{
+  if(e.key!=="Enter")return
+  if(e.target.dataset.query!==undefined)host.querySelector("[data-results] .entry")?.click()
+  if(e.target.dataset.number)host.querySelector('[data-ns="save"]')?.click()
+ })
+})
+preset.addEventListener("change",()=>{restart();remember();live.textContent="New example for each design"})
+el("reset").addEventListener("click",()=>{restart();remember();live.textContent="All three designs restarted"})
+saveTest.addEventListener("change",()=>{
+ channel=saveTest.value
+ states.forEach(s=>{s.used=false})
+ remember();live.textContent="Next save updated for each design"
+})
+if(!restore(window.signaturePreview?.widgetState))restart()
+else paint()
+window.addEventListener("signature:restore",e=>{if(restore(e.detail?.globals?.widgetState))paint()})
+if(globalThis.Tweak){
+ hosts.forEach(host=>{
+  const opts={radius:16,accent:"#d71132",pace:220}
+  const update=()=>{
+   host.style.setProperty("--r",opts.radius+"px")
+   host.style.setProperty("--accent",opts.accent)
+   host.style.setProperty("--pace",opts.pace+"ms")
+  }
+  const tweak=new Tweak({container:host,onChange:update})
+  tweak.addSlider(opts,"radius",{label:"Panel corners",min:3,max:26,unit:"px"})
+  tweak.addColorPicker(opts,"accent",{label:"Action color",reference:"--accent"})
+  tweak.addSlider(opts,"pace",{label:"Transition",min:0,max:400,step:10,unit:"ms"})
+ })
+}
+})()
+</script>
+</main>
+</body>
+</html>

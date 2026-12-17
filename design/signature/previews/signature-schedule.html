@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>37 · Routine scheduling | Next Era Fitness</title>
+<link rel="stylesheet" href="../review.css">
+<script src="icons.js"></script>
+<script src="../review.js"></script>
+</head>
+<body data-default="Slot">
+<header class="reviewHeader">
+  <a href="../index.html#phase-signature-schedule">← All phases</a>
+  <strong>37 / Routine scheduling</strong>
+  <span>Interactive study · Sample data</span>
+</header>
+<main class="reviewStage">
+<p class="decisionText">Slot for a visit, Cadence for a series and Detour for a conflict.</p>
+<nav id="variantMenu" aria-label="Design variations"></nav>
+<details class="options" hidden><summary>Appearance</summary><div id="controls"></div></details>
+<div id="ne-schedule-37">
+ <div class="viz-row" style="margin-bottom:12px">
+  <label class="form-label" style="flex:1 1 214px;max-width:304px">
+   <span class="sr-only">Scheduling scenario</span>
+   <select class="form-select" id="rs37-example">
+    <option value="coach">Training with Sofía</option>
+    <option value="solo">Between programs</option>
+    <option value="same">Routine already scheduled</option>
+    <option value="split">Unfinished workout on Friday</option>
+    <option value="late">New conflict at confirmation</option>
+   </select>
+  </label>
+  <button class="btn btn-ghost" type="button" id="rs37-reset">Restart example</button>
+ </div>
+ <div class="viz-carousel" aria-label="Signature routine scheduling designs">
+  <section data-variant="Slot" aria-label="Slot, schedule a single visit">
+   <div class="rs37" aria-label="Slot"></div>
+  </section>
+  <section data-variant="Cadence" aria-label="Cadence, repeat a saved routine across several weeks" hidden>
+   <div class="rs37" aria-label="Cadence"></div>
+  </section>
+  <section data-variant="Detour" aria-label="Detour, resolve a conflict without changing the training program" hidden>
+   <div class="rs37" aria-label="Detour"></div>
+  </section>
+ </div>
+ <div class="sr-only" id="rs37-live" aria-live="polite" aria-atomic="true"></div>
+</div>
+<style>
+#ne-schedule-37{container:app37 / inline-size}
+.rs37{--black:#0c0c0f;--tile:#19191d;--raised:#25252b;--stroke:#333339;--white:#fbf9f6;--silver:#c1c0c9;--faint:#aaa9b0;--accent:#d71132;--rose:#ff7485;--wine:#43151f;--mint:#86e4bc;--gold:#f3c989;--r:16px;--pace:220ms;--serif:"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--cond:"Avenir Next Condensed","Arial Narrow",Impact,"Helvetica Neue",sans-serif;--mono:Menlo,Consolas,"Liberation Mono",monospace;--editorial:url("../reviews/assets/pull-day.webp");--action:url("../reviews/Signature/assets/kinetic.webp");font:14px/1.35 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;color-scheme:dark;color:var(--white);text-align:left;-webkit-font-smoothing:antialiased}
+.rs37 *{box-sizing:border-box;min-width:0}
+.rs37 :is(p,h1,h2,h3,button){font:inherit;color:inherit;padding:0;margin:0;border:none;background:none;text-align:left;letter-spacing:normal}
+.rs37 :is(p,h1,h2,h3,span,small,button,b,strong){overflow-wrap:anywhere}
+.rs37 h1,.rs37 h2{font:500 clamp(32px,4.4cqw,46px)/1.05 var(--serif);letter-spacing:-1.35px;text-wrap:balance}
+.rs37 h2{font-size:clamp(26px,3.2cqw,34px);letter-spacing:-.85px}
+.rs37 h3{font:620 17px/1.26 var(--sans);letter-spacing:-.2px}
+.rs37 b,.rs37 strong{font-weight:620}
+.rs37 em{font-weight:400}
+.rs37 svg{flex:none;vertical-align:middle}
+.rs37 .cap{font:550 11px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--silver)}
+.rs37 .rose{color:var(--rose)}
+.rs37 .mint{color:var(--mint)}
+.rs37 .fine,.rs37 small{font:400 14px/1.5 var(--sans);color:var(--silver)}
+.rs37 small{display:block;font-size:12.5px}
+.rs37 .fill{flex:1}
+.rs37 .fwd{display:flex;color:#bbb8c0}
+.rs37 .shell{background:var(--black);border-radius:21px;overflow:hidden;display:flex;flex-direction:column;min-height:628px}
+.rs37 .logo{display:inline-grid;gap:3px;text-align:center;align-self:flex-start;flex:none}
+.rs37 .logo b{font:500 21px/1.14 var(--serif);letter-spacing:3.9px}
+.rs37 .logo span{font:620 9px/1 var(--sans);letter-spacing:5.3px}
+.rs37 .line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.rs37 .group,.rs37 .stack,.rs37 .box,.rs37 .action,.rs37 .choices{display:flex;flex-direction:column;gap:9px}
+.rs37 .group{gap:7px}
+.rs37 .stack{gap:17px}
+.rs37 .action{gap:10px}
+.rs37 .box{background:var(--tile);border-radius:var(--r);padding:17px;gap:12px}
+.rs37 .pair{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.rs37 .pair+.pair{padding-top:10px;border-top:1px solid #ffffff15}
+.rs37 .tag{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border-radius:99px;font:540 12px/1.3 var(--sans);background:#29292f;color:#e3e1eb;max-width:100%}
+.rs37 .tag.rose{background:var(--wine);color:#ffb5be}
+.rs37 .tag.mint{background:#15372e;color:#b4f1d4}
+.rs37 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:570 14px/1.32 var(--sans);min-height:39px;transition:background-color var(--pace),filter var(--pace),transform var(--pace)}
+.rs37 button:disabled{opacity:.43}
+.rs37 :is(.primary,.second){padding:13px 16px;width:100%;min-height:51px;border-radius:calc(var(--r) - 3px);text-align:center;color:#fff;background:var(--accent);font-weight:630;font-size:15px;gap:10px}
+.rs37 .second{background:#2a2a30}
+.rs37 .link{color:#ffa4b2;font-size:13.5px}
+.rs37 .back{gap:3px;color:#d0ced6;font-size:13px;min-height:36px}
+.rs37 .glyph{width:41px;height:41px;display:inline-grid;place-items:center;flex:none;border-radius:calc(var(--r) * .75);background:#36363e;color:#e6e5eb}
+.rs37 .glyph.rose{color:#ff9caa;background:#4b1b27}
+.rs37 .glyph.mint{background:#173d32;color:#a6eaca}
+.rs37 .rowbtn,.rs37 .item,.rs37 .role{display:flex;align-items:center;gap:12px;justify-content:flex-start;width:100%;padding:14px 15px;border-radius:var(--r);text-align:left;background:var(--tile)}
+.rs37 .title{display:block;font:590 15px/1.3 var(--sans)}
+.rs37 .title+small{margin-top:3px}
+.rs37 .message{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.48;background:#28282e;padding:13px 14px;border-radius:13px;color:#e5e4eb}
+.rs37 .message svg{margin-top:1px}
+.rs37 .message.warn{color:#ffdcad;background:#3e2d1c}
+.rs37 .message.ok{color:#b4f0d0;background:#15372e}
+@media(prefers-reduced-motion:reduce){.rs37 *{transition:none!important;animation:none!important}}
+.rs37 .mast{display:flex;align-items:center;gap:17px;padding:12px 23px;background:#111114;border-bottom:1px solid #ffffff12}
+.rs37 .logo{align-self:center}
+.rs37 .logo b{font-size:18px;letter-spacing:3.4px}
+.rs37 .logo span{font-size:8px;letter-spacing:4.5px}
+.rs37 .place{display:flex;align-items:center;gap:9px;padding-left:17px;border-left:1px solid var(--stroke);color:var(--silver);font-weight:520;font-size:13px}
+.rs37 .avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(125deg,#623241,#321c28);color:#ffe9ed;font-size:12px;font-weight:650}
+.rs37 .work{display:flex;flex-direction:column;flex:1;gap:17px;padding:21px 23px 25px}
+.rs37 .head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rs37 .head .group{gap:5px}
+.rs37 .head h1{font-size:clamp(34px,4.45cqw,46px)}
+.rs37 .head .link{border-radius:12px;background:#1b1b20;color:#ece9ed;padding:10px 14px;gap:7px;font-size:13px}
+.rs37 .grid{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(300px,1fr);gap:17px;flex:1}
+.rs37 .grid.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rs37 .grid.reverse{grid-template-columns:minmax(300px,1fr) minmax(0,1.22fr)}
+.rs37 .col{display:flex;flex-direction:column;gap:14px}
+.rs37 .box .action:last-child,.rs37 .push{margin-top:auto}
+.rs37 .link{gap:4px;min-height:35px}
+.rs37 .primary,.rs37 .second{min-height:48px;padding:12px;font-size:14px}
+.rs37 .action .link{align-self:center}
+.rs37 .photo{min-height:338px;border-radius:var(--r);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px;position:relative;isolation:isolate;overflow:hidden;background:#23151b;padding:24px}
+.rs37 .photo:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#09080aff 0%,#09080acf 23%,transparent 72%),linear-gradient(110deg,#0b080ac7 0%,transparent 59%),var(--editorial) 63% 29% /cover}
+.rs37 .photo .tag{background:#17141bd9;color:#f9e7eb;padding:7px 11px;gap:7px}
+.rs37 .photo .tag svg{color:#ff97a9}
+.rs37 .photo .cap,.rs37 .photo .fine{color:#f7e6e8}
+.rs37 .photo .fine{font-size:15px}
+.rs37 .photo h2 em{color:#ffc4cd}
+.rs37 .photo .group{gap:8px}
+.rs37 .photo .base{width:100%;display:flex;flex-direction:column;gap:21px}
+.rs37 .gold,.rs37 .tag.gold{color:#ffdb96}
+.rs37 .tag.gold{background:#403021}
+.rs37 .choiceBar{display:flex;gap:4px;align-items:stretch;padding:4px;background:#101013;border-radius:12px}
+.rs37 .choiceBar button{flex:1;font-size:13px;color:var(--silver);text-align:center;min-height:36px;padding:7px 9px;border-radius:9px;gap:5px}
+.rs37 .choiceBar button[aria-pressed=true]{background:#37373e;color:#fff}
+.rs37{--gap37:16px;--shade37:.78}
+
+.rs37 .work,.rs37 .grid,.rs37 .col{gap:var(--gap37)}
+.rs37 .grow{flex:1}
+.rs37 .centerbox{justify-content:center;align-items:flex-start;padding:clamp(20px,3.6cqw,36px)}
+.rs37 .centerbox .action{margin-top:9px;width:100%}
+.rs37 .monogram{font:italic 800 18px/1 var(--sans);letter-spacing:-2px;color:#10211a;background:#abe0bd;display:inline-grid;place-items:center;width:24px;height:24px;transform:skewX(-9deg);border-radius:4px;padding-right:2px}
+.rs37 button.lang{background:#242429;min-height:35px;font-size:13px;padding:8px 13px;border-radius:22px}
+.rs37 .photo:before{background:linear-gradient(0deg,#0b0a0cff 0%,rgb(10 8 10 / var(--shade37)) 28%,transparent 85%),linear-gradient(115deg,#0b080aac 0%,transparent 50%),var(--editorial) 62% 25% /cover}
+.rs37 .who{font-size:13px;color:var(--silver)}
+.rs37 .mast{gap:14px}
+.rs37 .mast .lang,.rs37 button.back,.rs37 .pen,.rs37 .cancel{min-height:36px;padding:7px 12px;border-radius:10px;font-size:13px}
+.rs37 .mast .lang{background:var(--raised)}
+.rs37 .back{background:#ffffff0d}
+.rs37 .work{padding:21px 23px 23px}
+.rs37 .nextHero{display:flex;flex-direction:column;justify-content:flex-end;position:relative;isolation:isolate;min-height:204px;flex:.7;border-radius:var(--r);overflow:hidden;background:#241319}
+.rs37 .nextHero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(12 7 10/var(--shade37)) 0%,#0c070a4f 68%,transparent),linear-gradient(0deg,#23070c88,transparent),var(--action) center 42%/cover}
+.rs37 .nextBody{display:flex;align-items:flex-start;flex-direction:column;padding:24px;gap:10px}
+.rs37 .nextBody .cap{color:#ffe2e5}
+.rs37 .nextBody h2{font:italic 500 clamp(43px,5.7cqw,60px)/1.04 var(--serif);letter-spacing:-1.3px}
+.rs37 .nextBody .tag{background:#0d090add;color:#f8e9eb}
+.rs37 .step{display:flex;align-items:center;justify-content:space-between;padding:7px;background:#101013;border-radius:calc(var(--r)*.85);gap:8px}
+.rs37 .step .group{gap:1px;text-align:center}
+.rs37 .step strong{font:640 23px/1.14 var(--sans);letter-spacing:-.5px}
+.rs37 .square{height:46px;width:46px;background:#2d2d34;border-radius:calc(var(--r)*.65)}
+.rs37 button:active:enabled{transform:scale(.985)}
+@media (hover:hover){.rs37 button:enabled:hover{filter:brightness(1.17)}.rs37 .link:hover,.rs37 .drawer:hover{color:var(--white)}}
+.rs37 .work{padding:21px 23px 23px}
+.rs37 .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.rs37 .box{gap:16px;padding:clamp(17px,2.25cqw,24px)}
+.rs37 .mast .avatar{flex:none}
+.rs37 .photo:before{background:linear-gradient(0deg,#08080afe 0%,rgb(12 9 11 / var(--shade37)) 31%,transparent 85%),linear-gradient(115deg,#120b11a8 0%,transparent 65%),var(--editorial) 63% 26%/cover}
+.rs37 .photo h2{font:500 clamp(45px,6.55cqw,68px)/.97 var(--serif);letter-spacing:-.045em}
+.rs37 .photo .base{gap:24px}
+.rs37 .photo .group{gap:11px}
+.rs37 .history{gap:11px}
+.rs37 .drawer{justify-content:space-between;color:#ffacb7;gap:8px;border-top:1px solid var(--stroke);padding:12px 0 0;min-height:34px;font-size:13px}
+.rs37 .choiceBar button{padding-inline:6px}
+.rs37 .choiceBar button svg{color:#ffadbb}
+.rs37 .result{font:620 clamp(26px,3.5cqw,36px)/1.1 var(--sans);letter-spacing:-.04em;overflow-wrap:anywhere}
+.rs37 .opts{display:flex;flex-direction:column;gap:10px;flex:1}
+.rs37 .option{width:100%;background:#24242a;border-radius:calc(var(--r)*.85);display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:9px;text-align:left;padding:15px 18px;flex:1}
+.rs37 .option .group{gap:3px}
+.rs37 .option strong{font:500 clamp(22px,2.7cqw,28px)/1.1 var(--serif);letter-spacing:-.65px}
+.rs37 .option .glyph{width:33px;height:33px;border-radius:10px}
+.rs37 .option .cap{font-size:11px;letter-spacing:.7px}
+.rs37 .hole{width:18px;height:18px;border-radius:50%;border:1px solid #84848a}
+.rs37 .option[aria-pressed=true]{background:#3c1c25;box-shadow:inset 0 0 0 1px #c65269}
+.rs37 .option[aria-pressed=true] .cap,.rs37 .option[aria-pressed=true] svg{color:#ffacb8}
+.rs37 .option[aria-pressed=true] .glyph{background:#69283a}
+@container app37 (max-width:840px){
+ .rs37 .mast{padding:12px 17px;gap:12px}
+ .rs37 .mast .who{display:none}
+ .rs37 .work{padding:18px}
+ .rs37 .box{padding:16px;gap:14px}
+ .rs37 .grid,.rs37 .grid.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rs37 .head h1{font-size:34px}
+ .rs37 .photo{padding:18px}
+ .rs37 .choiceBar button{font-size:12px;gap:4px;padding-inline:4px}
+ .rs37 .option{padding:14px 15px}
+ .rs37 .pair{font-size:13px}
+ .rs37 .pair .fine{font-size:13px}
+ .rs37 .nextBody{padding:18px}
+}
+@container app37 (max-width:665px){
+ .rs37 .mast{padding:11px 16px;gap:9px}
+ .rs37 .mast .place{display:none}
+ .rs37 .mast .who{display:block}
+ .rs37 .work,.rs37 .col,.rs37 .grid{gap:12px}
+ .rs37 .work{padding:16px}
+ .rs37 .grid,.rs37 .grid.even{display:flex;flex-direction:column}
+ .rs37 .photo{min-height:233px;padding:17px;gap:26px}
+ .rs37 .photo .base{gap:15px}
+ .rs37 .photo h2{font-size:45px}
+ .rs37 .photo .group{gap:8px}
+ .rs37 .box{padding:17px}
+ .rs37 .opts{gap:8px}
+ .rs37 .choiceBar button{font-size:13px}
+ .rs37 .nextHero{min-height:171px}
+}
+@container app37 (max-width:464px){
+ .rs37 .mast .who{display:none}
+ .rs37 .mast{padding:11px 14px;gap:8px}
+ .rs37 .work{padding:16px 13px}
+ .rs37 .mast button.lang{padding:7px 10px}
+ .rs37 .box{padding:15px}
+ .rs37 .head h1{font-size:30px}
+ .rs37 .head .tag{font-size:11.5px}
+ .rs37 .photo h2{font-size:42px}
+ .rs37 .choiceBar button{font-size:12px}
+ .rs37 .head{gap:7px}
+ .rs37 .choiceBar button svg{width:13px}
+}
+@container app37 (max-width:365px){
+ .rs37 .mast{gap:6px;padding:11px}
+ .rs37 .mast .avatar{width:29px;height:29px;font-size:11px}
+ .rs37 .logo b{font-size:15px;letter-spacing:2.4px}
+ .rs37 .logo span{font-size:7px;letter-spacing:3.5px}
+ .rs37 .work{padding:13px 10px}
+ .rs37 .box{padding:13px}
+ .rs37 .head h1{font-size:27px}
+ .rs37 .photo h2{font-size:37px}
+ .rs37 .choiceBar button{padding-inline:3px;gap:3px}
+}
+@media(pointer:coarse){
+ .rs37 button:not(:disabled),.rs37 .decision .action .link,.rs37 .choiceBar button,.rs37 button.back,.rs37 .mast button.lang{min-width:44px;min-height:44px}
+}
+.rs37 .shell{min-height:780px}
+.rs37 .list{display:flex;flex-direction:column}
+.rs37 .movement{display:flex;gap:12px;align-items:center;justify-content:flex-start;padding:13px 0;inline-size:100%;text-align:left;color:var(--white)}
+.rs37 .movement+.movement,.rs37 .logline+.logline,.rs37 .itemline+.itemline{border-top:1px solid var(--stroke)}
+.rs37 .movement[aria-pressed=true] .title,.rs37 .movement[aria-pressed=true]>svg,.rs37 .on{color:#ff99a9}
+.rs37 .stamp{display:grid;place-content:center;width:45px;height:45px;flex:none;border-radius:calc(var(--r)*.72);background:#2c2c32;gap:1px;text-align:center;font:600 17px/1.1 var(--mono);color:#f5f5fa}
+.rs37 .stamp small{font:600 10px/1.2 var(--mono);color:#babac3;letter-spacing:1px}
+.rs37 .stamp.check,.rs37 .movement[aria-pressed=true] .stamp{color:#ffb8c1;background:#4a1b27}
+.rs37 .stamp.check small,.rs37 .movement[aria-pressed=true] .stamp small{color:inherit}
+.rs37 .moving{display:flex;align-items:center;gap:7px}
+.rs37 .circle{border-radius:90px;width:30px;height:30px;display:grid;place-items:center;flex:none;background:#303038;color:#ecebf0}
+.rs37 button.movement:hover .title{color:#ffb5bf}
+.rs37 .photo{min-height:375px;flex:1}
+.rs37 .photo .primary{width:100%}
+.rs37 .photo .base{gap:19px}
+.rs37 .photo h2{font-size:clamp(48px,6.85cqw,72px)}
+.rs37 .photo .fine{color:#fce8ee}
+.rs37 .photo .tag{border:1px solid #fff1f01f}
+.rs37 .photo .tag svg{color:#ff91a2}
+.rs37 .group .cap{line-height:1.35}
+.rs37 .fun{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(107deg,#40131f,#601a2c);border-radius:calc(var(--r)*.85);padding:18px;display:grid;gap:5px}
+.rs37 .compact{gap:12px}
+.rs37 .compact .list{margin-block:-4px}
+.rs37 .nextHero{min-height:213px;justify-content:flex-end;flex:1}
+.rs37 .nextBody{gap:9px}
+.rs37 .nextBody h2{text-shadow:0 1px 6px #080305a6}
+.rs37 .nextBody .tag{background:#100d11e8}
+.rs37 .step .field{flex:1;display:grid;text-align:center;gap:2px}
+.rs37 .step input::placeholder{color:var(--faint)}
+.rs37 .invalid{font:500 13px/1.5 var(--sans);color:#ffcb9e}
+.rs37 [hidden]{display:none!important}
+.rs37 .total{font:620 clamp(36px,5cqw,58px)/1 var(--sans);letter-spacing:-.045em}
+.rs37 .sums{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-block:8px}
+.rs37 .doneArt{display:grid;gap:14px}
+.rs37 .inset{background:#101013;border-radius:calc(var(--r)*.85);padding:11px 14px}
+.rs37 .line.sub{justify-content:flex-start;gap:6px}
+.rs37 .end{margin-top:auto}
+.rs37 .muted{color:var(--silver)}
+@container app37 (max-width:840px){
+ .rs37 .shell{min-height:738px}
+ .rs37 .movement{gap:9px}
+ .rs37 .fun{padding:14px}
+ .rs37 .stamp{width:39px;height:41px}
+ .rs37 .mast .lang{padding:8px 10px}
+}
+@container app37 (max-width:665px){
+ .rs37 .shell{min-height:1150px}
+ .rs37 .photo{min-height:300px;gap:36px}
+ .rs37 .photo h2{font-size:44px}
+ .rs37 .work .box{flex:1}
+ .rs37 .nextHero{min-height:160px}
+ .rs37 .movement{padding:11px 0}
+ .rs37 .entry .action,.rs37 .compact .action{margin-top:5px}
+ .rs37 .shell.inner{min-height:0}
+ .rs37 .shell.inner .work .box{flex:0 1 auto}
+}
+@container app37 (max-width:400px){
+ .rs37 .movement .title{font-size:14px}
+ .rs37 .head .tag{font-size:11.5px}
+ .rs37 .nextBody h2{font-size:40px}
+ .rs37 .photo{min-height:274px}
+}
+.rs37 .shell{min-height:785px}
+.rs37 .box{gap:15px}
+.rs37 .head .link{color:#ffa6b3}
+.rs37 .tight{gap:10px}
+.rs37 .tiny{font:530 12px/1.4 var(--sans);color:var(--silver)}
+.rs37 .movement{padding-block:11px;gap:11px}
+.rs37 .movement .right{text-align:right;font-size:13px;font-weight:550;color:#e0dfe6}
+.rs37 .movement[aria-pressed=true] .title{color:var(--white)}
+.rs37 .movement[aria-pressed=false].pick .title,.rs37 .movement[aria-pressed=false].pick .right{color:var(--faint)}
+.rs37 .movement .stamp{width:38px;height:38px;font-size:14px}
+.rs37 .movement[aria-pressed=true] .stamp{color:#ffc1cb}
+.rs37 .movement .title{font-size:15px;letter-spacing:-.15px}
+.rs37 .movement small{font-size:12.5px}
+.rs37 button.pin{width:100%;text-align:left;justify-content:flex-start;color:var(--silver);font-weight:500}
+.rs37 button.pin[aria-pressed=true]{color:#ffb6c1}
+.rs37 .pin .tick{margin-left:auto}
+.rs37 .decision .action{gap:9px}
+.rs37 .rowbtn{background:#24242a;padding:12px;border-radius:calc(var(--r)*.75)}
+.rs37 .thumb{width:69px;height:74px;flex:none;display:grid;place-items:center;background:#28282f;border-radius:10px;overflow:hidden;justify-content:center;color:#ffe0e4}
+.rs37 .art0{background:linear-gradient(10deg,#12030872,transparent),var(--editorial) 72% 45% /cover}
+.rs37 .art1{background:linear-gradient(0deg,#34081840,transparent),var(--action) 73% 46% /cover}
+.rs37 .art2{background:linear-gradient(145deg,#364642,#1f272a);color:#b2e5d0}
+.rs37 .art3{background:linear-gradient(145deg,#7c3242,#34111d)}
+.rs37 .feature{border-radius:var(--r);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:22px;min-height:205px;flex:1;isolation:isolate}
+.rs37 .feature:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(75deg,rgb(13 8 11 / var(--shade37)),transparent 90%),linear-gradient(0deg,#080509e6,transparent 90%)}
+.rs37 .feature>.group{gap:10px}
+.rs37 .feature .cap{color:#f9cdd4}
+.rs37 .feature h2{font:italic 500 clamp(36px,4.5cqw,48px)/1.03 var(--serif);letter-spacing:-1.4px}
+.rs37 .feature .fine{color:#f8e4e6}
+.rs37 .feature>svg{position:absolute;right:0;top:0;z-index:-1;width:98%;height:100%}
+.rs37 .feature.art0{background-position:50% 37%}
+.rs37 .feature.art1{background-position:center 38%}
+.rs37 .travel,.rs37 .tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rs37 .travel button,.rs37 .tools button{min-height:40px;border-radius:10px;padding:8px 11px;font-size:13px;gap:6px;flex:1;background:#2b2b32;text-align:center}
+.rs37 .shell{min-height:765px}
+.rs37 .box{padding:clamp(16px,2.25cqw,24px);gap:16px}
+.rs37 .compact{gap:11px}
+.rs37 .compact .line .link{min-height:30px}
+.rs37 .box .action{margin-top:auto}
+.rs37 .head .link{color:#ffabb8}
+.rs37 .photo{min-height:318px}
+.rs37 .photo .base{gap:13px}
+.rs37 .photo.alt:before{background:linear-gradient(0deg,rgb(12 7 10/var(--shade37)) 12%,transparent),linear-gradient(120deg,#150a109c,transparent),var(--action) center 42%/cover}
+.rs37 .photo.nokit:before{background:radial-gradient(ellipse at top right,#35675b,#122c29 65%,#111016)}
+.rs37 .photo.nokit>svg{position:absolute;width:95%;right:0;top:4%;height:51%;z-index:-1}
+.rs37 .photo .tag{background:#141215e8}
+.rs37 .photo h2{font-size:clamp(41px,5.85cqw,63px);letter-spacing:-.045em}
+.rs37 .photo .fine{font-size:15px}
+.rs37 .photo .base .cap{font-size:11.5px}
+.rs37 .routine{display:flex;width:100%;gap:12px;padding:11px;align-items:center;background:#28282e;text-align:left;border-radius:calc(var(--r)*.8)}
+.rs37 .routine .thumb{width:55px;height:51px}
+.rs37 .routine .title{font-size:16px}
+.rs37 .routine .choose{margin-left:auto;color:#ffabba;font-size:13px}
+.rs37 .routine[aria-pressed=true]{background:#411b26;box-shadow:inset 0 0 0 1px #ba495e}
+.rs37 .routine[aria-pressed=true] small{color:#eadbe0}
+.rs37 .routine[aria-pressed=true] svg{color:#ffb3c2}
+.rs37 .sheet .movement{padding:10px 0}
+.rs37 .movement .right{max-width:42%}
+.rs37 .weeknav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rs37 .weeknav .square{width:39px;height:39px;flex:none;border-radius:12px;background:#2d2d35}
+.rs37 .weeknav h2{font-size:clamp(25px,3.2cqw,32px);text-align:center}
+.rs37 .week,.rs37 .days,.rs37 .month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.rs37 .date{min-height:92px;padding:10px 1px;display:flex;align-items:center;justify-content:space-between;flex-direction:column;gap:7px;background:#28282e;border-radius:12px}
+.rs37 .date b{font:600 20px/1 var(--sans);letter-spacing:-.45px}
+.rs37 .date small,.rs37 .initial{font:550 12px/1.25 var(--sans);color:var(--silver)}
+.rs37 .date .slotIcon{height:16px;display:grid;place-items:center;color:#93e3bf}
+.rs37 .date[aria-pressed=true],.rs37 .days button[aria-pressed=true]{background:var(--accent);color:#fff}
+.rs37 .date[aria-pressed=true] small,.rs37 .date[aria-pressed=true] .slotIcon{color:#fff}
+.rs37 .days button{min-height:52px;flex-direction:column;background:#2b2b32;border-radius:10px;padding:7px 2px;gap:4px;font-size:13px;color:#d3d1db}
+.rs37 .days button .hole{height:14px;width:14px}
+.rs37 .entry{display:flex;align-items:center;gap:11px;background:#24242a;padding:13px;border-radius:12px}
+.rs37 .entry.block{background:#392919}
+.rs37 .entry.block small,.rs37 .entry.block .title{color:#ffe0a7}
+.rs37 .entry .glyph{height:36px;width:36px}
+.rs37 .entry.block .glyph,.rs37 .amber{background:#583b1e;color:#ffda96}
+.rs37 .entry.good{background:#122f28}
+.rs37 .entry.good .title{color:#a9edcf}
+.rs37 .entry.good small{color:#c0ded3}
+.rs37 .entry .title{font-size:14px}
+.rs37 .entry .right{font-size:12px;color:var(--silver)}
+.rs37 .ring{height:22px;width:22px;border-radius:50%;border:1px solid #86838e;flex:none}
+.rs37 .tick{display:inline-grid;place-items:center;height:22px;width:22px;flex:none;border:1px solid #8b8994;border-radius:7px}
+.rs37 .tick.yes{border-color:transparent;background:var(--rose);color:#310510}
+.rs37 button.pin{padding-block:6px;gap:9px;color:var(--white);min-height:46px}
+.rs37 .pin[aria-pressed=true] .title,.rs37 .pin>svg{color:#ffacb9}
+.rs37 .pin .title{font-size:14px}
+.rs37 .pin .tick{margin-left:auto}
+.rs37 .range .cap,.rs37 .time .cap{letter-spacing:.95px}
+.rs37 .month{gap:7px}
+.rs37 .month .initial{padding:3px 0;text-align:center}
+.rs37 .cell{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:55px;background:#25252b;border-radius:10px;gap:6px;font-size:15px;font-weight:550}
+.rs37 .cell .signal{display:flex;align-items:center;gap:3px;min-height:13px}
+.rs37 .cell.book{background:#4b1d2b;color:#ffc0cb}
+.rs37 .cell.busy{background:#49341d;color:#ffdd9f}
+.rs37 .cell.extra{color:#aaa8b2;background:#1f1f25}
+.rs37 .point{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint)}
+.rs37 .point.personal{background:#ff9bad}
+.rs37 .key{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--silver)}
+.rs37 .legend{display:flex;gap:9px 13px;flex-wrap:wrap;padding:6px 0}
+.rs37 .key svg{color:#ffb0bd}
+.rs37 .key:last-child svg{color:#ffd193}
+.rs37 .monthbox{justify-content:space-between}
+.rs37 .monthbox .group h2{font-size:clamp(30px,3.68cqw,39px)}
+.rs37 .cap.sage{color:#97dfbb}
+.rs37 .summary{border-top:1px solid var(--stroke);padding-top:15px;display:grid;gap:8px}
+.rs37 .result{font-size:clamp(23px,2.8cqw,31px);letter-spacing:-.7px}
+.rs37 .summary small{line-height:1.4}
+.rs37 .fun{padding:20px;min-height:132px;align-content:center}
+.rs37 .fun>svg{position:absolute;height:100%;width:90%;right:0;top:0;z-index:-1}
+.rs37 .fun .cap,.rs37 .fun .fine{color:#ffe2e6}
+.rs37 .fun h2{font-size:clamp(30px,3.9cqw,42px);letter-spacing:-1.2px}
+.rs37 .timeline .movement{min-height:72px;padding:11px 7px;gap:12px;border-radius:11px;border:1px solid transparent}
+.rs37 .timeline .movement[aria-pressed=true]{box-shadow:inset 0 0 0 1px #b4485f;background:#351b24}
+.rs37 .timeline .movement[aria-pressed=true] small{color:#ead4dc}
+.rs37 .timeline{gap:4px}
+.rs37 .timeline .tag{font-size:11.5px;padding:6px 9px}
+.rs37 .timeline .stamp{height:47px;width:41px;font-family:var(--sans);font-weight:650;font-size:17px}
+.rs37 .timeline .stamp small{font-size:10px}
+.rs37 .timeline .movement .title{font-size:15px}
+.rs37 .timeline .movement .fill{min-width:80px}
+.rs37 .clash{display:grid;gap:6px}
+.rs37 .clash .entry{padding:12px 13px}
+.rs37 .clash .entry:first-child{background:#352129}
+.rs37 .clash .entry:first-child .title{color:#ffb7c4}
+.rs37 .clash .entry small{font-size:12px}
+.rs37 .choices .route{display:flex;gap:12px;background:#25252c;padding:13px 14px;border-radius:12px;width:100%;line-height:1.28;text-align:left;justify-content:flex-start;min-height:58px}
+.rs37 .choices .route[aria-pressed=true]{box-shadow:inset 0 0 0 1px #dd687b;background:#421c28}
+.rs37 .route[aria-pressed=true] .title,.rs37 .route[aria-pressed=true]>svg{color:#ffc1ca}
+.rs37 .route[aria-pressed=true] small{color:#ead5da}
+.rs37 .route small{font-size:12px;line-height:1.38}
+.rs37 .route .title{font-size:14.5px}
+.rs37 .route .glyph{height:33px;width:33px}
+.rs37 .editCard h2{font-size:clamp(26px,3.25cqw,34px)}
+.rs37 .editCard .group{gap:6px}
+.rs37 .box.tight{gap:13px}
+.rs37 .mini{font-size:12px;color:var(--silver)}
+.rs37 .head .link{min-height:40px}
+.rs37 .editorHint{color:var(--silver);font-size:13px;line-height:1.44}
+.rs37 .stamp b{font-size:17px}
+.rs37 .minor{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rs37 .minor .link{padding:5px 11px;background:#2b2b33;border-radius:9px;min-height:38px}
+.rs37 .minor .link:disabled{opacity:.5}
+.rs37 .notice{display:grid;gap:9px;padding:13px;border-radius:13px;background:#23232a}
+.rs37 .grow{flex:1}
+@container app37 (max-width:840px){
+ .rs37 .shell{min-height:755px}
+ .rs37 .box{gap:13px;padding:16px}
+ .rs37 .date{min-height:82px;gap:6px}
+ .rs37 .date b{font-size:18px}
+ .rs37 .week,.rs37 .month,.rs37 .days{gap:4px}
+ .rs37 .cell{min-height:52px}
+ .rs37 .timeline .tag{font-size:11.5px;padding-inline:6px}
+ .rs37 .timeline .movement{gap:8px}
+ .rs37 .timeline .movement .title{font-size:14px}
+ .rs37 .timeline .stamp{width:35px}
+ .rs37 .weeknav .square{height:36px;width:36px}
+ .rs37 .entry .glyph{height:35px;width:35px}
+ .rs37 .choices .route{padding:11px;gap:9px}
+ .rs37 .routine{padding:10px}
+ .rs37 .fun{min-height:113px;padding:16px}
+ .rs37 .fun .fine{font-size:13px}
+ .rs37 .monthbox .legend{gap:9px}
+ .rs37 .choiceBar button{font-size:12.5px}
+}
+@container app37 (max-width:665px){
+ .rs37 .shell{min-height:1135px}
+ .rs37 .photo{min-height:244px;gap:28px}
+ .rs37 .photo h2{font-size:43px}
+ .rs37 .date{min-height:77px}
+ .rs37 .work .box.sheet,.rs37 .work .box.monthbox,.rs37 .work .box.agenda{flex:0 1 auto}
+ .rs37 .cell{min-height:46px;gap:3px}
+ .rs37 .monthbox .summary{padding-top:11px}
+ .rs37 .box .action{gap:6px}
+ .rs37 .routine .title{font-size:15px}
+ .rs37 .timeline .movement{min-height:64px}
+ .rs37 .date b{font-size:18px}
+ .rs37 .box.tight{gap:11px}
+ .rs37 .choices .route{padding:11px 12px}
+}
+@container app37 (max-width:385px){
+ .rs37 .week,.rs37 .days{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .rs37 .week .date{display:grid;grid-template-columns:auto auto;gap:1px 5px;justify-content:center;align-content:center;min-height:53px;padding:6px 3px}
+ .rs37 .week .date .slotIcon{grid-column:span 2;justify-self:center}
+ .rs37 .week .date b{font-size:16px}
+ .rs37 .date small{font-size:11px}
+ .rs37 .timeline .movement .title{font-size:13px}
+ .rs37 .timeline .movement small,.rs37 .timeline .tag{font-size:11px}
+ .rs37 .timeline .movement{padding:9px 6px}
+ .rs37 .routine .thumb{width:40px;height:46px}
+ .rs37 .entry{padding:10px}
+ .rs37 .calendar .cell{font-size:13px}
+ .rs37 .weeknav h2{font-size:24px}
+ .rs37 .choices .route .glyph{display:none}
+ .rs37 .movement .right{font-size:12px}
+}
+@media(pointer:coarse){
+ .rs37 .choiceBar button:enabled,.rs37 .weeknav button.square:enabled,.rs37 .minor .link,.rs37 .head .link:enabled,.rs37 .action .link:enabled{min-height:44px}
+ @container app37 (min-width:666px) and (max-width:820px){
+  .rs37 .week,.rs37 .days{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .rs37 .week .date{min-height:60px}
+ }
+}
+</style>
+<script>
+(()=>{
+const ART = window.signatureIcons
+const safe=(n,length)=>Number.isInteger(n)&&n>=0&&n<length
+const icon=(name,n=17)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ART[name]}</svg>`
+const b=(cmd,what,cls="",pressed=null,aria="",off=false)=>`<button class="cursor-interaction ${cls}" type="button" data-do="${cmd}"${aria?` aria-label="${aria}"`:""}${pressed!==null?` aria-${cls==="drawer"?"expanded":"pressed"}="${pressed}"`:""}${off?" disabled":""}>${what}</button>`
+const tag=(str,c="")=>`<span class="tag ${c}">${str}</span>`
+const cap=(str,c="")=>`<span class="cap ${c}">${str}</span>`
+const fine=str=>`<span class="fine">${str}</span>`
+const sm=str=>`<small>${str}</small>`
+const row=(a,z,cls="")=>`<div class="line ${cls}">${a}${z}</div>`
+const pair=(k,v)=>`<div class="pair">${fine(k)}<strong>${v}</strong></div>`
+const group=x=>`<div class="group">${x}</div>`
+const box=(x,c="")=>`<div class="box ${c}">${x}</div>`
+const heading=t=>`<h3>${t}</h3>`
+const titles=(t,desc)=>`<span class="fill"><span class="title">${t}</span>${sm(desc)}</span>`
+const arrow=`<span class="fwd">${icon("ChevronRight",16)}</span>`
+const actRow=(cmd,ic,t,d,c="",cls="rowbtn")=>b(cmd,glyph(ic,c)+titles(t,d)+arrow,cls)
+const link=(cmd,str,ic="ChevronRight")=>b(cmd,str+icon(ic,15),"link")
+const primary=(cmd,str,ic="ArrowRight",off=false)=>b(cmd,str+icon(ic),"primary",null,"",off)
+const second=(cmd,str,ic="")=>b(cmd,(ic?icon(ic):"")+str,"second")
+const back=(cmd,str)=>b(cmd,icon("ChevronLeft",15)+str,"back")
+const ribbons=`<svg aria-hidden="true" viewBox="0 0 500 156" preserveAspectRatio="none" fill="none">${Array.from({length:31},(_,j)=>`<path d="M${150+j*6} 185 C${345+j*5} ${100-j*3} ${250+j*6} ${22+j*4} ${480+j*3} -10" stroke="#ff8395" opacity="${.14+.017*j}" stroke-width="1"/>`).join("")}</svg>`
+const glyph=(name,c="")=>`<span class="glyph ${c}">${icon(name,19)}</span>`
+const stack=body=>`<div class="stack">${body}</div>`
+const action=body=>`<div class="action">${body}</div>`
+const brand=`<div class="logo"><b>NEXTERA</b><span>FITNESS</span></div>`
+const message=(body,c="")=>`<div class="message ${c}"${c==="warn"?' role="alert"':""}>${icon(c==="ok"?"CircleCheck":c==="warn"?"CircleAlert":"Info",18)}<span class="fill">${body}</span></div>`
+const col=(a,c="")=>`<div class="col ${c}">${a}</div>`
+const grid=(l,r,cls="")=>`<div class="grid ${cls}">${l}${r}</div>`
+const top=(k,d,act="")=>`<div class="head">${group(cap(k,"rose")+`<h1>${d}</h1>`)}${act}</div>`
+const T=(a,b)=>s.es?b:a
+const esc=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")
+const root=document.getElementById("ne-schedule-37"),hosts=Array.from(root.querySelectorAll(".rs37"))
+const el=n=>root.querySelector("#rs37-"+n),example=el("example"),reset=el("reset"),live=el("live")
+const title=t=>`<h2>${t}</h2>`
+const pull=()=>T("Pull day","Día de tirón"),lat=()=>T("Lat pulldown","Jalón al pecho"),set=k=>T("Set ","Serie ")+k
+const unit=()=>s.kg?"kg":"lb"
+const num=n=>s.kg?String(Math.round(n*.45359237*10)/10):String(n)
+const wt=n=>num(n)+" "+unit()
+const wr=(w,r)=>wt(w)+" × "+r
+const chip=(ic,txt,c="")=>tag(icon(ic,14)+txt,c)
+const choices=(cmd,opts,selected)=>`<div class="choiceBar">${opts.map((txt,j)=>b(`${cmd}:${j}`,(selected===j?icon("Check",14):"")+txt,"",selected===j)).join("")}</div>`
+const smallTitle=(k,t)=>group(cap(k,"rose")+title(t))
+const mast=()=>`<header class="mast">${brand}<div class="place"><span class="monogram">N</span> Studio Norte</div><span class="fill"></span><span class="who">Alex Rivera</span><span class="avatar ">AR</span>${b("unit",unit(),"lang",null,T("Switch to ","Cambiar a ")+(s.kg?"lb":"kg"))}${b("lang",T("ES","EN"),"lang",null,T("Ver en español","View in English"))}</header>`
+const wrap=(cls,v)=>`<div class="${cls}">${v}</div>`
+const number=(v,suffix)=>`<span class="number">${v}<em>${suffix}</em></span>`
+const mini=(cmd,ic,label,off=false)=>b(cmd,icon(ic,19),"square",null,label,off)
+const iconText=(ic,body,cls="")=>`<div class="hgroup ${cls}">${icon(ic,17)}<span>${body}</span></div>`
+const lifts=[
+ ["Lat pulldown","Jalón al pecho","04","Back","Espalda",95,10],
+ ["Seated row","Remo sentado","12","Back","Espalda",80,10],
+ ["Face pull","Jalón a la cara","16","Shoulders","Hombros",35,12],
+ ["Cable curl","Curl en polea","20","Arms","Brazos",25,12],
+ ["Chest press","Press de pecho","03","Chest","Pecho",75,10],
+ ["Leg press","Prensa de piernas","07","Legs","Piernas",150,10],
+ ["Shoulder press","Press de hombros","13","Shoulders","Hombros",45,10],
+ ["Triceps extension","Extensión de tríceps","16","Arms","Brazos",30,12],
+ ["Goblet squat","Sentadilla goblet","","Legs","Piernas",0,0],
+ ["Dumbbell pullover","Pullover con mancuerna","","Back","Espalda",0,0],
+ ["Overhead extension","Extensión sobre la cabeza","","Arms","Brazos",0,0],
+ ["Push-up","Flexión","","Chest","Pecho",0,0],
+ ["Air squat","Sentadilla sin peso","","Legs","Piernas",0,0],
+ ["Glute bridge","Puente de glúteos","","Glutes","Glúteos",0,0],
+ ["Sit-up","Abdominal","","Core","Abdomen",0,0]
+]
+const sections=[[0,1,2,3,4,5,6,7],[8,9,10],[11,12,13,14]]
+const catOf=i=>i>=11?2:i>=8?1:0
+const body=i=>catOf(i)===2
+const label=i=>T(lifts[i][0],lifts[i][1])
+const muscle=i=>T(lifts[i][3],lifts[i][4])
+const station=i=>catOf(i)===0?"NE-"+lifts[i][2]:body(i)?T("Bodyweight","Peso corporal"):T("One dumbbell","Una mancuerna")
+const count=n=>n+(n===1?T(" set"," serie"):T(" sets"," series"))
+const moves=n=>n+(n===1?T(" exercise"," ejercicio"):T(" exercises"," ejercicios"))
+const tally=q=>q.reduce((a,x)=>a+x[1],0)
+const total=q=>moves(q.length)+" · "+count(tally(q))
+const loadText=(i,w,r)=>body(i)?r+" reps":wr(w,r)
+const converted=n=>(s.kg&&n?"≈ ":"")+Number(num(n)).toLocaleString("en-US",{maximumFractionDigits:1})+" "+unit()
+const idMark=i=>catOf(i)===0?'<span class="stamp"><small>NE</small>'+lifts[i][2]+'</span>':glyph(body(i)?"Activity":"Dumbbell")
+const tick=on=>'<span class="tick '+(on?"yes":"")+'">'+(on?icon("Check",15):"")+'</span>'
+const marker=(n,on)=>'<span class="stamp '+(on?"check":"")+'">'+String(n).padStart(2,"0")+'</span>'
+const lineData=(i,n=3,w=lifts[i][5],r=lifts[i][6]||10)=>[i,n,w,r]
+const scenes=["coach","solo","same","split","late"]
+const designs=["Slot","Cadence","Detour"]
+const examples=()=>T(["Training with Sofía","Between programs","Routine already scheduled","Unfinished workout on Friday","New conflict at confirmation"],["Con Sofía","Entre programas","Rutina ya agendada","Rutina pendiente el viernes","Conflicto al confirmar"])
+const pages=["slot","cadence","detour","pick","review","saved","cancel","move","remove"]
+const routines=[
+ {name:"Pull express",q:[lineData(0),lineData(1),lineData(2,2)],art:0},
+ {name:"Back & arms",q:[lineData(0),lineData(1),lineData(3)],art:1},
+ {name:"No equipment",q:[lineData(11,3,0,10),lineData(12,3,0,12),lineData(13,2,0,12)],art:2}
+]
+const days=()=>T(["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"])
+const hours=()=>T(["8 AM","12 PM","6 PM"],["8 a. m.","12 p. m.","6 p. m."])
+const alerts=()=>T(["7:30 AM","11:30 AM","5:30 PM"],["7:30 a. m.","11:30 a. m.","5:30 p. m."])
+const hour=n=>hours()[n]
+const numWeek=d=>Math.floor((d-1)/7)
+const dow=d=>(d-1)%7
+const feb=d=>T("Feb "+d,d+" feb")
+const when=(d,t)=>day(d)+" · "+hour(t)
+const day=d=>days()[dow(d)]+", "+feb(d)
+const nthWeek=n=>T("Week ","Semana ")+(n+1)
+const times=n=>n+(n===1?T(" visit"," visita"):T(" visits"," visitas"))
+const weeks=n=>n+T(" weeks"," semanas")
+const span=(a,z)=>a===z?feb(a):T("Feb "+a+"–"+z,a+"–"+z+" feb")
+const daySet=Array.from({length:28},(_,i)=>i+1)
+const order=(a,b)=>a[1]-b[1]||a[2]-b[2]
+const copy=l=>l.map(x=>x.slice())
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+let s,p
+const routine=()=>routines[p.routine]
+const name=()=>routine().name
+function initial(j,scene){
+ const solo=scene==="solo"
+ return {page:pages[j],repeat:j>0,routine:0,date:5,time:solo?0:2,days:solo?[2,4]:[4],weeks:4,
+  alert:false,detail:false,changes:{},chosen:scene==="coach"?12:5,choice:-1,late:0,lateTime:2,
+  saved:null,undo:null,manage:0,scope:0,inspect:0,block:0,returnPage:"slot"}
+}
+function init(scene,es=false,kg=false){s={scene,es,kg,states:designs.map((v,j)=>initial(j,scene))}}
+const training=()=>s.scene!=="solo"
+function existing(d){
+ if(!training())return null
+ const event=(t,title,source,type="coach")=>({t,title,source,type})
+ if(s.scene==="same"&&d===5)return event(2,"Pull express",T("Already in Agenda","Ya está en Agenda"),"same")
+ if(s.scene==="split"&&d===5)return event(2,T("Pull day · 6 sets left","Tirón · Faltan 6 series"),T("Raincheck follow-up","Continuación de Raincheck"),"split")
+ if(d===p.late)return event(p.lateTime,T("Coach check-in","Consulta con Sofía"),T("Just added by Sofía","Sofía la acaba de añadir"),"late")
+ if(s.scene==="coach"&&d===13)return null
+ const index=d===12&&s.scene==="coach"?5:dow(d)
+ const title=T(["Pull day","Lower body","","Leg day","","Push day",""],["Día de tirón","Tren inferior","","Piernas","","Día de empuje",""])[index]
+ return title?event(2,title,"Sofía · Strength II"):null
+}
+const slots=()=>p.repeat?daySet.filter(d=>numWeek(d)<p.weeks&&p.days.includes(dow(d))):[p.date]
+const original=k=>[k,k,p.time]
+const rowOf=k=>p.changes[k]||original(k)
+const draft=()=>slots().map(rowOf)
+const proposed=()=>draft().filter(r=>r[1]>0).sort(order)
+const atRisk=([k,d,t])=>{
+ if(!d)return false
+ const e=existing(d)
+ return !!(e&&(e.t===t||(e.type==="same"&&p.routine===0)))
+}
+const conflicts=()=>proposed().filter(atRisk)
+const assignedDay=(d,k,rows=proposed())=>rows.some(v=>v[0]!==k&&v[1]===d)
+const manual=k=>!!p.changes[k]
+const changed=()=>Object.keys(p.changes).length
+const active=()=>rowOf(p.chosen)
+const issue=()=>conflicts().length
+const problem=n=>n===1?T("1 conflict","1 conflicto"):n+T(" conflicts"," conflictos")
+const limit=()=>p.repeat?p.weeks*7:28
+const savedItem=()=>p.saved?.find(v=>v[0]===p.manage)
+function alternatives(item,list,maxDay){
+ const [k,d,t]=item
+ const valid=(date,slot)=>!atRisk([k,date,slot])&&!assignedDay(date,k,list)
+ const choices=[]
+ const time=[1,0,2].find(n=>n!==t&&valid(d,n))
+ if(time!==undefined)choices.push({date:d,time,icon:"Clock3",title:T("Change the time","Cambiar la hora"),desc:when(d,time)})
+ const days=daySet.filter(x=>x<=maxDay&&x!==d&&valid(x,t)).sort((a,b)=>Math.abs(a-d)-Math.abs(b-d)||b-a)
+ const d2=days.find(x=>!existing(x))||days[0]
+ if(d2)choices.push({date:d2,time:t,icon:"CalendarDays",title:T("Move to ","Mover al ")+feb(d2),desc:when(d2,t)})
+ if(time===undefined){
+  const other=days.find(x=>x!==d2&&!existing(x))
+  if(other)choices.push({date:other,time:t,icon:"CalendarDays",title:T("Move to ","Mover al ")+feb(other),desc:when(other,t)})
+ }
+ return choices
+}
+function options(){
+ const moving=p.page==="move",e=moving?savedItem():active()
+ if(!e)return []
+ const [k,d,t]=e
+ const list=moving?p.saved:proposed()
+ const opts=d?alternatives(e,list,moving?28:limit()):[]
+ if(!moving&&manual(k)&&!assignedDay(k,k,list))opts.push({date:k,time:p.time,icon:"Undo2",title:T("Reset this date","Restablecer fecha"),desc:when(k,p.time)})
+ if(!moving&&p.repeat&&d&&list.length>1)opts.push({date:0,time:t,icon:"Minus",title:T("Skip this date","Omitir esta fecha"),desc:T("Keep ","Mantener ")+times(list.length-1)})
+ return opts
+}
+const base=()=>p.repeat?"cadence":"slot"
+const entry=(ic,title,desc,c="")=>wrap("entry "+c,glyph(ic,c==="good"?"mint":c==="block"?"amber":"")+titles(title,desc))
+const statusInfo=(list)=>list.length?span(list[0][1],list.at(-1)[1]):T("Choose a weekday","Elige un día")
+const headerLine=(k,t)=>row(cap(k,"rose"),t)
+const capField=(txt,field,cls="")=>wrap("group "+cls,cap(txt)+field)
+const clock=()=>capField(T("Start time · Puerto Rico","Hora de inicio · Puerto Rico"),choices("time",hours(),p.time),"time")
+const reminder=()=>b("alert",icon("Bell",18)+titles(T("In-app reminder","Aviso en la app"),p.alert?alerts()[p.time]+T(" · 30 min before"," · 30 min antes"):T("30 minutes before · Off","30 minutos antes · No"))+tick(p.alert),"pin",p.alert)
+const exercisePreview=q=>wrap("list",q.map(([i,n,w,r],j)=>wrap("movement",marker(j+1,false)+titles(label(i),station(i)+" · "+count(n))+'<span class="right">'+loadText(i,w,r)+'</span>')).join(""))
+function routineBtn(r,i,select=false){
+ const art='<span class="thumb art'+r.art+'">'+(r.art===2?icon("Activity",23):"")+'</span>'
+ const end=select?(p.inspect===i?icon("CircleCheck",19):arrow):'<span class="choose">'+T("Change","Cambiar")+'</span>'
+ return b(select?"routine:"+i:"pick",art+titles(r.name,total(r.q))+end,"routine",select?p.inspect===i:null)
+}
+const routineControl=()=>routineBtn(routine(),p.routine)
+function library(){
+ const q=routines[p.inspect]
+ const list=routines.map((r,i)=>routineBtn(r,i,true)).join("")
+ return grid(box(smallTitle(T("From Shelf","De Shelf"),T("My routines","Mis rutinas"))+group(list)+sm(T("Only this schedule will use your selection.","Tu selección solo afectará este calendario."))),box(smallTitle(T("Starting values","Valores iniciales"),q.name)+exercisePreview(q.q)+action(primary("use",T("Use this routine","Usar esta rutina"),"Check")+back("back",T("Cancel","Cancelar"))),"decision"))
+}
+function hero(){
+ const r=routine()
+ const name=["Pull <em>express</em>","Back <em>&amp; arms</em>","No <em>equipment</em>"][p.routine]
+ const art=wrap("photo "+["","alt","nokit"][p.routine],(r.art===2?ribbons:"")+chip("Pin",T("My routines","Mis rutinas"))+wrap("base",group(cap(T("Personal / One visit","Personal / Una visita"))+title(name)+fine(total(r.q)))))
+ const expand=b("detail",T("View exercises","Ver ejercicios")+icon(p.detail?"ChevronUp":"ChevronDown",16),"drawer",p.detail)
+ const meta=box(row(heading(T("Saved routine","Rutina guardada")),link("pick",T("Change","Cambiar"),"ArrowLeftRight"))+expand+(p.detail?exercisePreview(r.q):""),"sheet compact")
+ return col(art+meta)
+}
+function single(){
+ const week=numWeek(p.date),start=1+7*week
+ const nav=wrap("weeknav",mini("week:-1","ChevronLeft",T("Previous week","Semana anterior"),!week)+title(span(start,start+6))+mini("week:1","ChevronRight",T("Next week","Próxima semana"),week===3))
+ const cal=wrap("week",daySet.slice(start-1,start+6).map(d=>{
+  const e=existing(d),sel=d===p.date
+  const status=e?e.title+" · "+hour(e.t):T("Open","Libre")
+  const signal=sel?icon("Check",15):e?'<span class="point"></span>':""
+  return b("date:"+d,sm(days()[dow(d)])+"<b>"+d+'</b><span class="slotIcon">'+signal+"</span>","date",sel,day(d)+" · "+status)
+ }).join(""))
+ const e=existing(p.date),bad=issue()
+ const detail=e?entry(e.type==="coach"?"UserRound":"CalendarDays",day(p.date)+" · "+e.title,hour(e.t)+" · "+(bad?T("Conflict","Conflicto"):e.source),bad?"block":""):entry("CircleCheck",day(p.date),T("Open in your agenda","Libre en tu agenda"),"good")
+ const cta=primary("review",bad?T("Resolve conflict","Resolver conflicto"):T("Review date","Revisar fecha"))
+ return grid(hero(),box(nav+cal+detail+clock()+reminder()+action(cta+link("repeat",week===0?T("Repeat weekly","Repetir cada semana"):T("Plan repeats from Feb 1","Repetir desde el 1 feb"),"RotateCcw")),"decision"))
+}
+function month(list){
+ const dayRow=days().map(k=>'<span class="initial">'+k+'</span>').join("")
+ const cells=daySet.map(d=>{
+  const evt=existing(d),v=list.find(x=>x[1]===d),conflict=v&&atRisk(v),drawn=v&&manual(v[0])
+  const sym=conflict?icon("CircleAlert",14):v?icon(drawn?"ArrowLeftRight":"Check",14):""
+  const label=day(d)+(evt?" · "+evt.title+" "+hour(evt.t):"")+(v?" · "+name()+" "+hour(v[2]):"")+(conflict?" · "+problem(1):"")
+  const cls=conflict?"busy":v?"book":d>limit()?"extra":""
+  return '<span role="img" class="cell '+cls+'" aria-label="'+label+'"><span>'+d+'</span><span class="signal">'+(evt?'<span class="point"></span>':"")+sym+'</span></span>'
+ }).join("")
+ const key=(sym,txt)=>'<span class="key">'+sym+txt+'</span>'
+ const legend=wrap("legend",key(icon("Check",14),T("Personal","Personal"))+(training()?key('<span class="point"></span>',T("In Agenda","En Agenda")):"")+key(icon("CircleAlert",13),T("Conflict","Conflicto")))
+ const tallyLine=row('<strong class="result">'+times(list.length)+'</strong>',issue()?chip("CircleAlert",problem(issue()),"gold"):chip("CircleCheck",T("No conflicts","Sin conflictos"),"mint"))
+ return box(smallTitle(T("Agenda preview","Vista de Agenda"),T("February 2027","Febrero 2027"))+wrap("month",dayRow+cells)+legend+wrap("summary",tallyLine+sm(statusInfo(list)+" · "+name())),"monthbox calendar")
+}
+function cadence(){
+ const select=wrap("days",days().map((d,i)=>{
+  const selected=p.days.includes(i)
+  return b("day:"+i,d+(selected?icon("Check",14):'<span class="hole"></span>'),"",selected,d)
+ }).join(""))
+ const duration=capField(T("Repeat from Feb 1","Repetir desde el 1 feb"),choices("length",[2,3,4].map(weeks),p.weeks-2),"range")
+ const end=issue()?T("Review ","Revisar ")+problem(issue()):T("Review schedule","Revisar calendario")
+ const actions=primary("review",p.days.length?end:T("Choose a weekday","Elige un día"),"ArrowRight",!p.days.length)+link("once",T("Schedule once instead","Agendar una vez"),"CalendarDays")
+ return grid(month(proposed()),box(routineControl()+capField(T("Every week on","Cada semana"),select)+duration+clock()+reminder()+action(actions),"decision"))
+}
+const describe=(k,d,t)=>!d?T("Skipped","Omitida"):atRisk([k,d,t])?T("Conflict","Conflicto"):d!==k||t!==p.time?T("Moved","Movida"):T("Open","Libre")
+const stamp=d=>'<span class="stamp">'+sm(T("FEB","FEB"))+"<b>"+d+"</b></span>"
+function visits(list,mode){
+ const size=list.length>6?4:6
+ const selectedKey=mode==="saved"?p.manage:mode==="choose"?p.chosen:0
+ const hot=mode==="final"?p.block:Math.floor(list.findIndex(r=>r[0]===selectedKey)/size)
+ const block=Math.max(0,Math.min(hot,Math.ceil(list.length/size)-1))
+ const spanRows=list.slice(block*size,(block+1)*size)
+ const prev=mode==="final"?Math.max(0,block-1):list[Math.max(0,block*size-1)]?.[0]
+ const post=mode==="final"?block+1:list[(block+1)*size]?.[0]||0
+ const cmd=mode==="final"?"block:":mode==="saved"?"manage:":"inspect:"
+ const pager=list.length<=size?"":wrap("weeknav",mini(block?cmd+prev:"noEarlier","ChevronLeft",T("Previous dates","Fechas anteriores"),!block)+tag((block*size+1)+"–"+(block*size+spanRows.length)+" / "+list.length)+mini((block+1)*size<list.length?cmd+post:"noLater","ChevronRight",T("More dates","Más fechas"),(block+1)*size>=list.length))
+ return pager+wrap("list timeline",spanRows.map(([k,d,t])=>{
+  const from=when(k,p.time),sel=k===(mode==="saved"?p.manage:p.chosen)
+  const subtitle=!d?T("Originally ","Antes ")+from:d!==k||t!==p.time?T("Was ","Antes ")+from:!p.alert?name():T("Reminder · ","Aviso · ")+alerts()[t]
+  const bad=atRisk([k,d,t]),title=!d?day(k):days()[dow(d)]+" · "+hour(t)
+  const info=tag(describe(k,d,t),!d?"":bad?"gold":manual(k)?"rose":"mint")
+  const content=stamp(d||k)+titles(title,subtitle)+(mode==="saved"?sel?icon("CircleCheck",19):arrow:info)
+  return mode==="final"?wrap("movement",content):b((mode==="saved"?"manage:":"inspect:")+k,content,"movement",sel)
+ }).join(""))
+}
+function banner(list){
+ return wrap("fun",ribbons+cap(T("Personal / February","Personal / Febrero"))+title(name())+fine(times(list.length)+" · "+statusInfo(list)))
+}
+const chooser=(options)=>wrap("choices",options.map((v,i)=>b("option:"+i,glyph(v.icon)+titles(v.title,v.desc)+(p.choice===i?icon("CircleCheck",19):'<span class="ring"></span>'),"route",p.choice===i)).join(""))
+function detour(){
+ const list=proposed(),left=box(banner(list)+row(heading(T("Your dates","Tus fechas")),issue()?tag(problem(issue()),"gold"):tag(T("Ready","Listo"),"mint"))+visits(draft(),"choose")+action(back("edit",p.repeat?T("Edit weekly plan","Editar calendario"):T("Edit date","Editar fecha"))),"agenda compact")
+ const [k,d,t]=active(),e=existing(d||k),bad=atRisk(active()),opts=options()
+ const warning=e&&(bad||d)?entry(e.type==="coach"?"UserRound":"CalendarDays",e.title+" · "+hour(e.t),e.source+" · "+T("Unchanged","Sin cambios"),bad?"block":""):""
+ const you=entry("Dumbbell",name()+" · "+(d?hour(t):T("Skipped","Omitida")),T("Personal routine","Rutina personal"))
+ const intro=bad?T("Schedule conflict","Conflicto de horario"):T("One date only","Solo esta fecha")
+ const titleBlock=smallTitle(intro,day(d||k))
+ const suggestion=s.scene==="late"&&p.late===d?sm(T("Agenda changed before confirmation. No visits were added.","Agenda cambió antes de confirmar. No se agregó ninguna visita.")):""
+ const pick=opts[p.choice]
+ const text=pick?(pick.date===0?T("Skip ","Omitir ")+feb(k):T("Apply to this visit","Aplicar a esta visita")):T("Choose an option","Elige una opción")
+ let button=primary("apply",text,"Check",!pick)
+ if(!bad&&!pick)button=primary("review",issue()?T("Go to next conflict","Ir al próximo conflicto"):T("Review schedule","Revisar calendario"))
+ const more=!opts.length?sm(T("Edit your schedule to choose another day.","Edita el calendario para elegir otro día.")):""
+ return grid(left,box(titleBlock+suggestion+wrap("clash",you+warning)+chooser(opts)+more+action(button),"decision editCard tight"))
+}
+const planTotals=list=>{
+ const skips=slots().length-list.length
+ const reminder=p.alert?T("30 minutes before","30 min antes"):T("Off","No")
+ return group(pair(T("Personal visits","Visitas personales"),list.length)+(skips?pair(T("Skipped dates","Fechas omitidas"),skips):"")+pair(T("In-app reminder","Aviso en la app"),reminder)+pair(T("Sets logged","Series registradas"),"0"))
+}
+function review(){
+ const list=proposed()
+ const dates=box(row(heading(T("Proposed dates","Fechas propuestas")),chip("CircleCheck",T("Available","Disponibles"),"mint"))+visits(list,"final")+action(link("changes",T("Adjust a date","Ajustar fecha"),"PenLine")),"agenda compact")
+ const confirm=primary("confirm",T("Add to Agenda","Añadir a Agenda"),"CalendarDays",issue()>0||!list.length)
+ return grid(dates,box(smallTitle(T("Before scheduling","Antes de agendar"),name())+fine(total(routine().q)+T(" per visit"," por visita"))+planTotals(list)+message(T("Only your personal agenda changes. The saved routine and any trainer sessions stay intact.","Solo cambia tu agenda personal. Tu rutina guardada y las sesiones con tu entrenadora se conservan."))+action(confirm+back("edit",T("Keep editing","Seguir editando"))),"decision"))
+}
+function saved(){
+ const list=p.saved,v=savedItem()
+ const undo=p.undo?link("undo",T("Undo last change","Deshacer cambio"),"Undo2"):""
+ const listCard=box(banner(list)+row(heading(T("Personal agenda","Agenda personal")),chip("Check",T("Scheduled","Agendada"),"mint"))+visits(list,"saved")+action(undo),"agenda compact")
+ if(!v)return grid(box(glyph("CalendarDays","rose")+title(T("No visits left","Sin visitas pendientes"))+fine(T("The routine is still in My routines.","La rutina se conserva en Mis rutinas."))+action(primary("undo",T("Undo removal","Deshacer eliminación"),"Undo2")+back("restoreDraft",T("Return to planning","Volver al plan"))),"decision centerbox"),hero())
+ const [k,d,t]=v
+ const alert=p.alert?alerts()[t]:T("Off","No")
+ const hasOther=existing(d)
+ const context=hasOther?entry("CalendarDays",hasOther.title+" · "+hour(hasOther.t),T("Also on this date","También este día")):""
+ return grid(listCard,box(smallTitle(T("Scheduled visit","Visita agendada"),day(d))+pair(T("Start time","Hora de inicio"),hour(t))+pair(T("In-app reminder","Aviso en la app"),alert)+context+exercisePreview(routine().q)+sm(T("This visit is still unstarted. No sets have been logged.","No has iniciado la rutina. No hay series registradas."))+action(primary("move",T("Move this visit","Mover esta visita"),"ArrowLeftRight")+link("remove",T("Remove from Agenda","Quitar de Agenda"),"Trash2")),"decision tight"))
+}
+function move(){
+ const [,d,t]=savedItem(),opts=options(),choice=opts[p.choice]
+ const left=box(banner(p.saved)+smallTitle(T("Scheduled","Agendada"),when(d,t))+message(T("The change will affect only this visit. Other dates stay in place.","Solo se moverá esta visita. Las demás fechas no cambian.")),"agenda")
+ return grid(left,box(title(T("Available times","Horarios libres"))+chooser(opts)+(opts.length?"":sm(T("There are no open times in this example.","No hay horarios libres en este ejemplo.")))+action(primary("saveMove",T("Move this visit","Mover esta visita"),"Check",!choice)+back("cancel",T("Cancel","Cancelar"))),"decision"))
+}
+const removing=()=>p.scope?p.saved.slice(p.saved.indexOf(savedItem())):[savedItem()]
+function removeView(){
+ const [,d,t]=savedItem(),list=removing(),hasLater=p.saved.at(-1)!==savedItem()
+ const opts=hasLater?choices("scope",T(["Only this visit","This and later"],["Solo esta","Esta y siguientes"]),p.scope):""
+ const left=box(title(T("Visits to remove","Visitas a quitar"))+visits(list,"final"),"agenda compact")
+ const right=box(smallTitle(T("Remove from Agenda","Quitar de Agenda"),when(d,t))+opts+pair(T("Visits remaining","Visitas restantes"),p.saved.length-list.length)+message(T("Only personal dates and their reminders will be removed. Your saved routine stays available.","Solo se quitarán tus fechas personales y sus avisos. La rutina guardada se conserva."))+action(primary("delete",T("Remove ","Quitar ")+times(list.length),"Trash2")+back("cancel",T("Cancel","Cancelar"))),"decision")
+ return grid(left,right)
+}
+function ask(){
+
+ return grid(box(smallTitle(T("Current draft","Borrador"),name())+visits(proposed(),"final"),"agenda"),box(glyph("RotateCcw","rose")+title(T("Reset date changes?","¿Restablecer los cambios?"))+fine(T("This change resets any visits you moved or skipped in the draft. Your existing agenda stays intact.","Se restablecerán las fechas que moviste u omitiste en este borrador. Tu agenda se conserva."))+action(primary("resetDates",T("Reset and continue","Restablecer y seguir"))+back("back",T("Keep changes","Mantener cambios"))),"decision"))
+}
+const pageLabel=()=>({
+ slot:T("Schedule a routine","Agendar rutina"),cadence:T("Repeat weekly","Repetir cada semana"),
+ detour:issue()?T("Resolve a conflict","Resolver conflicto"):T("Adjust one visit","Ajustar una visita"),
+ review:T("Review schedule","Revisar calendario"),pick:T("Choose a routine","Elegir rutina"),
+ saved:T("My agenda","Mi agenda"),remove:T("Remove visits","Quitar visitas"),move:T("Move a visit","Mover una visita"),cancel:T("Edit schedule","Editar calendario")
+})[p.page]
+function screen(j){
+ p=s.states[j]
+ const main={slot:single,cadence,detour,pick:library,saved,review,move,remove:removeView,cancel:ask}[p.page]()
+ const tagLine=p.page==="saved"||p.page==="remove"||p.page==="move"?T("Home / Agenda","Inicio / Agenda"):T("Train / My routines","Entrenar / Mis rutinas")
+ const badge=p.page==="cadence"&&changed()?link("changes",T("Edit dates","Editar fechas"),"PenLine"):chip("LockKeyhole",T("Private","Privada"))
+ const topArea=top(tagLine,pageLabel(),badge)
+ return '<div class="shell '+(pages.slice(0,3).includes(p.page)?"mainView":"inner")+'" lang="'+T("en","es")+'">'+mast()+'<main class="work">'+topArea+main+'</main></div>'
+}
+function inspect(k){
+ p.chosen=k;p.choice=-1;p.page="detour"
+}
+function next(){
+ if(issue()){inspect(conflicts()[0][0]);return}
+ if(proposed().length){p.page="review";p.block=0}
+}
+function clearDates(){
+ p.changes={};p.choice=-1;p.chosen=slots()[0]||p.date;p.block=0
+}
+const edits=["date","week","repeat","once","length","time","day","use"]
+function tweak(k,n){
+ if(k==="week")p.date+=n*7
+ if(k==="date")p.date=n
+ if(k==="time")p.time=n
+ if(k==="length")p.weeks=n+2
+ if(k==="day"){
+  if(p.days.includes(n))p.days=p.days.filter(x=>x!==n)
+  else p.days.push(n)
+  p.days.sort((x,y)=>x-y)
+ }
+ if(k==="repeat"){
+  p.days=[dow(p.date)];p.repeat=true;p.page="cadence"
+ }
+ if(k==="once"){
+  p.date=slots()[0]||p.date;p.repeat=false;p.page="slot"
+ }
+ if(k==="use"){p.routine=p.inspect;p.page=base()}
+ clearDates()
+}
+function stash(){
+ p.undo={items:copy(p.saved),id:p.manage}
+}
+function update(cmd,j){
+ p=s.states[j]
+ const [k,val]=cmd.split(":"),n=Number(val)
+ if(k==="lang"){s.es=!s.es;return}
+ if(k==="unit"){s.kg=!s.kg;return}
+ if(edits.includes(k)){
+
+  if((k==="use"&&p.routine===p.inspect)||(k==="time"&&n===p.time)||(k==="length"&&n===p.weeks-2)||(k==="date"&&n===p.date)){if(k==="use")p.page=base();return}
+  if(changed()){p.block=0;p.pending=cmd;p.returnPage=p.page;p.page="cancel";return}
+  tweak(k,n);return
+ }
+ switch(k){
+ case "resetDates":{
+  const [key,v]=p.pending.split(":")
+  p.page=p.returnPage;delete p.pending;tweak(key,Number(v));break
+ }
+ case "detail":p.detail=!p.detail;break
+ case "alert":p.alert=!p.alert;break
+ case "pick":p.returnPage=p.page;p.page="pick";p.inspect=p.routine;break
+ case "back":p.page=p.returnPage;delete p.pending;p.returnPage=base();break
+ case "routine":p.inspect=n;break
+ case "review":next();break
+ case "changes":inspect((conflicts()[0]||proposed()[0])[0]);break
+ case "edit":
+  if(!p.repeat&&changed()){
+   const [key,d,t]=proposed()[0];p.date=d;p.time=t;clearDates()
+  }
+  p.page=base();break
+ case "inspect":inspect(n);break
+ case "option":p.choice=n;break
+ case "apply":{
+  const v=options()[p.choice],k=p.chosen
+  if(!v)break
+  if(v.date===k&&v.time===p.time)delete p.changes[k]
+  else p.changes[k]=[k,v.date,v.time]
+  p.choice=-1
+  if(!v.date||!atRisk(rowOf(k)))next()
+  break
+ }
+ case "confirm":{
+  const list=proposed()
+  if(issue()||!list.length){next();break}
+  if(s.scene==="late"&&!p.late){
+   const clash=list.find(a=>!existing(a[1]))
+   if(clash){p.late=clash[1];p.lateTime=clash[2];inspect(clash[0]);break}
+  }
+  p.saved=copy(list);p.manage=list[0][0];p.page="saved";p.undo=null;break
+ }
+ case "block":p.block=n;break
+ case "manage":p.manage=n;break
+ case "move":p.page="move";p.choice=-1;break
+ case "saveMove":{
+  const v=options()[p.choice]
+  if(!v)break
+  stash()
+  const entry=savedItem()
+  entry[1]=v.date;entry[2]=v.time
+  p.saved.sort(order);p.page="saved";p.choice=-1;break
+ }
+ case "remove":p.block=0;p.page="remove";p.scope=0;break
+ case "scope":p.scope=n;p.block=0;break
+ case "cancel":p.page="saved";p.choice=-1;p.scope=0;break
+ case "delete":{
+  stash()
+  const drop=removing()
+  p.saved=p.saved.filter(v=>!drop.includes(v))
+  p.manage=p.saved[0]?.[0]||0
+  p.scope=0;p.page="saved";break
+ }
+ case "undo":{
+  if(p.undo){p.manage=p.undo.id;p.saved=copy(p.undo.items);p.undo=null}
+  break
+ }
+ case "restoreDraft":p.saved=null;p.manage=0;p.undo=null;p.page=base();break
+ }
+}
+const snapshot=()=>({v:37,...s})
+function valid(x){
+ const date=d=>safe(d-1,28)
+ const list=a=>Array.isArray(a)&&a.length<=28&&a.every(r=>Array.isArray(r)&&r.length===3&&date(r[0])&&date(r[1])&&safe(r[2],3))&&new Set(a.map(r=>r[1])).size===a.length
+ if(!x||x.v!==37||!scenes.includes(x.scene)||!Array.isArray(x.states)||x.states.length!==3)return false
+ return x.states.every(v=>{
+  if(!v||!pages.includes(v.page)||!date(v.date)||!safe(v.time,3)||!safe(v.weeks-2,3)||!date(v.chosen)||!safe(v.choice+1,7)||!safe(v.routine,3)||!safe(v.inspect,3))return false
+  if(!["slot","cadence","pick"].includes(v.returnPage)||!safe(v.late,29)||!safe(v.lateTime,3)||!safe(v.scope,2)||!safe(v.block,8))return false
+  if(!Array.isArray(v.days)||v.days.length>7||v.days.some(i=>!safe(i,7))||!v.changes||typeof v.changes!=="object")return false
+  if(!Object.entries(v.changes).every(([k,r])=>Array.isArray(r)&&r.length===3&&r[0]===Number(k)&&date(r[0])&&safe(r[1],29)&&safe(r[2],3)))return false
+  if(v.page==="cancel"&&(!v.pending||!/^(?:time:[012]|day:[0-6]|length:[012]|use|once)$/.test(v.pending)))return false
+  if(["saved","remove","move"].includes(v.page)&&!list(v.saved))return false
+  if(["remove","move"].includes(v.page)&&!v.saved.some(r=>r[0]===v.manage))return false
+  if(v.undo&&!list(v.undo.items))return false
+  return true
+ })
+}
+function record(){
+ if(!window.signaturePreview?.setWidgetState)return
+ const modelContent={phase:37,scenario:s.scene,language:T("English","Español"),designs:s.states.map((v,j)=>{p=v;return {design:designs[j],page:v.page,routine:name(),visits:v.saved?v.saved.length:proposed().length,scheduled:!!v.saved,conflicts:issue(),reminders:v.alert}})}
+ window.signaturePreview.setWidgetState({modelContent,privateContent:snapshot()}).catch(()=>{})
+}
+function draw(j=-1,cmd=""){
+ example.value=s.scene
+ if(example.options)Array.from(example.options).forEach((o,k)=>{o.textContent=examples()[k]})
+ reset.textContent=T("Restart example","Reiniciar ejemplo")
+ hosts.forEach((h,i)=>{if(j<0||j===i||cmd==="lang"||cmd==="unit")h.innerHTML=screen(i)})
+ if(j<0)return
+ p=s.states[j]
+ const h=hosts[j]
+ const target=h.querySelector('[data-do="'+cmd+'"]:not(:disabled)')||h.querySelector(".decision .primary:enabled,.decision .route,.decision button:enabled,.agenda button:enabled")
+ target?.focus({preventScroll:true})
+ const list=p.saved||proposed()
+ live.textContent=pageLabel()+" · "+name()+" · "+times(list.length)+" · "+(issue()?problem(issue()):statusInfo(list))
+ if(window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches){
+  const panel=h.querySelector(cmd.startsWith("day:")||cmd.startsWith("length:")?".monthbox":cmd.startsWith("date:")?".entry":".decision")
+  panel?.animate?.([{transform:"translateY(4px)",opacity:.83},{transform:"translateY(0px)",opacity:1}],{duration:180,easing:"ease-out"})
+ }
+}
+function restore(value){
+ const v=value?.privateContent
+ if(s&&eq(snapshot(),v))return
+ if(valid(v))s={scene:v.scene,es:!!v.es,kg:!!v.kg,states:JSON.parse(JSON.stringify(v.states))}
+ else init("coach")
+ draw()
+}
+function restart(){
+ init(scenes.includes(example.value)?example.value:"coach",s.es,s.kg)
+ draw();live.textContent=example.selectedOptions?.[0]?.textContent||s.scene;record()
+}
+example.addEventListener("change",restart)
+reset.addEventListener("click",restart)
+hosts.forEach((h,j)=>h.addEventListener("click",e=>{
+ const button=e.target.closest("button[data-do]")
+ if(!button||button.disabled)return
+ const cmd=button.dataset.do
+ update(cmd,j);draw(j,cmd);record()
+}))
+restore(window.signaturePreview?.widgetState)
+window.addEventListener("signature:restore",e=>{
+ const g=e.detail?.globals
+ if(g&&"widgetState" in g)restore(g.widgetState)
+})
+// SCHEDULE37
+if(globalThis.Tweak)hosts.forEach((h,j)=>{
+ const opts={radius:16,gap:16,shade:78,accent:"#d71132"}
+ const apply=()=>{
+  h.style.setProperty("--r",opts.radius+"px")
+  h.style.setProperty("--gap37",opts.gap+"px")
+  h.style.setProperty("--shade37",opts.shade/100)
+  h.style.setProperty("--accent",opts.accent)
+ }
+ apply()
+ const tweak=new Tweak({container:h,onChange:apply})
+ tweak.addSlider(opts,"radius",{label:"Panel corners",min:8,max:24,unit:"px"})
+ tweak.addSlider(opts,"gap",{label:"Panel spacing",min:10,max:24,unit:"px"})
+ tweak.addColorPicker(opts,"accent",{label:"Primary action",reference:"--accent"})
+ if(j===0)tweak.addSlider(opts,"shade",{label:"Photo shading",min:62,max:94,unit:"%"})
+})
+
+})()
+</script>
+</main>
+</body>
+</html>

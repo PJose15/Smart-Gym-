@@ -1,0 +1,33 @@
+* { box-sizing: border-box }
+:root { color-scheme: dark; background: #101014; color: #faf8f6; font: 15px/1.45 system-ui, sans-serif; accent-color: #e73453 }
+body { margin: 0 }
+[hidden] { display: none !important }
+input, select, button { font: inherit; color: inherit }
+a { color: inherit; text-decoration: none }
+button, select, summary, .cursor-interaction { cursor: pointer }
+button:disabled { cursor: default }
+:focus-visible { outline: 3px solid #ff98a9; outline-offset: 3px }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.reviewStage, .reviewHeader { max-width: 1160px; width: 100%; margin: auto; padding: clamp(10px, 3vw, 36px) }
+.reviewHeader, #variantMenu, .viz-row, #controls > div:not([hidden]), #controls label { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+.reviewHeader { justify-content: space-between; padding-block: 22px; border-bottom: 1px solid #39383e }
+.reviewHeader a, .catalog small, .cover small { color: #ff9cac }
+.reviewHeader span, .catalog p, .decisionText { color: #c1c0c9 }
+.decisionText { margin-top: 0 }
+.btn, .form-select, #variantMenu button { background: #232328; border: 1px solid #42424b; padding: 10px 15px; min-height: 44px; border-radius: 12px; max-width: 100% }
+.form-select { width: 100% }
+#variantMenu button[aria-pressed=true], .btn-primary { background: #c61232; color: white; border-color: transparent }
+#variantMenu, .options, .viz-row { margin-bottom: 16px }
+.options { font-size: 14px; color: #d1cfd4 }
+#controls label { padding: 8px }
+#controls input { max-width: 110px }
+.viz-row > * { min-width: 0 }
+.catalog { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%,300px),1fr)) }
+.catalog a { background: #1d1c22; padding: 25px; border-radius: 18px }
+.catalog a:hover, .catalog a:target { background: #38202c }
+.cover { padding: clamp(25px,6vw,70px); margin-bottom: 20px; border-radius: 20px; background: linear-gradient(100deg,#100b11,transparent),url('reviews/Signature/assets/kinetic.webp') 60% 36%/cover }
+.cover h1, .catalog h2 { font: 500 31px/1.1 Georgia,serif; letter-spacing: -.035em; margin: 12px 0 }
+.cover h1 { font-size: clamp(42px,8vw,88px); font-style: italic }
+.cover small, .catalog small { font: 600 12px/1.4 monospace; letter-spacing: 1.3px }
+.catalog p, .cover p { margin: 0 }
+@media(max-width:500px) { .reviewStage, .reviewHeader { padding-inline: 8px } #variantMenu button { flex: 1; font-size: 13px; padding-inline: 6px } }

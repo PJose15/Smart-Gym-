@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17 · Workout recap | Next Era Fitness</title>
+<link rel="stylesheet" href="../review.css">
+<script src="icons.js"></script>
+<script src="../review.js"></script>
+</head>
+<body data-default="Encore">
+<header class="reviewHeader">
+  <a href="../index.html#phase-signature-recap">← All phases</a>
+  <strong>17 / Workout recap</strong>
+  <span>Interactive study · Sample data</span>
+</header>
+<main class="reviewStage">
+<p class="decisionText">Encore for completion, Breakdown for results and Spotlight for optional sharing.</p>
+<nav id="variantMenu" aria-label="Design variations"></nav>
+<details class="options" hidden><summary>Appearance</summary><div id="controls"></div></details>
+<div id="ne-recap-17">
+  <div class="viz-row" style="margin-bottom:10px">
+    <div style="flex:1 1 168px;max-width:250px">
+      <select class="form-select" id="rc17-example" aria-label="Workout result for all three designs">
+        <option value="best">Personal best · Pull day</option>
+        <option value="first">First workout</option>
+        <option value="regular">No new record</option>
+        <option value="early">Finished early</option>
+        <option value="offline">Saved offline</option>
+        <option value="retry">Sync fails once</option>
+        <option value="post">Post fails once</option>
+      </select>
+    </div>
+    <button class="btn btn-ghost" type="button" id="rc17-reset">Restart example</button>
+  </div>
+  <div class="viz-carousel" aria-label="Signature workout completion designs">
+    <section data-variant="Encore" aria-label="Encore, personal celebration">
+      <div class="rc17" aria-label="Encore"></div>
+    </section>
+    <section data-variant="Breakdown" aria-label="Breakdown, review exercises and sets" hidden>
+      <div class="rc17" aria-label="Breakdown"></div>
+    </section>
+    <section data-variant="Spotlight" aria-label="Spotlight, optional sharing" hidden>
+      <div class="rc17" aria-label="Spotlight"></div>
+    </section>
+  </div>
+  <div id="rc17-live" class="sr-only" aria-live="polite"></div>
+</div>
+<style>
+#ne-recap-17{container:app17 / inline-size}
+.rc17{--black:#0c0c0f;--tile:#19191d;--raised:#25252b;--stroke:#333339;--white:#fbf9f6;--silver:#c1c0c9;--faint:#aaa9b0;--accent:#d71132;--rose:#ff7485;--wine:#43151f;--mint:#86e4bc;--gold:#f3c989;--r:16px;--pace:220ms;--serif:"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--cond:"Avenir Next Condensed","Arial Narrow",Impact,"Helvetica Neue",sans-serif;--mono:Menlo,Consolas,"Liberation Mono",monospace;--editorial:url("../reviews/assets/pull-day.webp");--action:url("../reviews/Signature/assets/kinetic.webp");font:14px/1.35 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;color-scheme:dark;color:var(--white);text-align:left;-webkit-font-smoothing:antialiased}
+.rc17 *{box-sizing:border-box;min-width:0}
+.rc17 :is(p,h1,h2,h3,button){font:inherit;color:inherit;padding:0;margin:0;border:none;background:none;text-align:left;letter-spacing:normal}
+.rc17 :is(p,h1,h2,h3,span,small,button,b,strong){overflow-wrap:anywhere}
+.rc17 h1,.rc17 h2{font:500 clamp(32px,4.4cqw,46px)/1.05 var(--serif);letter-spacing:-1.35px;text-wrap:balance}
+.rc17 h2{font-size:clamp(26px,3.2cqw,34px);letter-spacing:-.85px}
+.rc17 h3{font:620 17px/1.26 var(--sans);letter-spacing:-.2px}
+.rc17 b,.rc17 strong{font-weight:620}
+.rc17 em{font-weight:400}
+.rc17 svg{flex:none;vertical-align:middle}
+.rc17 .cap{font:550 11px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--silver)}
+.rc17 .rose{color:var(--rose)}
+.rc17 .mint{color:var(--mint)}
+.rc17 .fine,.rc17 small{font:400 14px/1.5 var(--sans);color:var(--silver)}
+.rc17 small{display:block;font-size:12.5px}
+.rc17 .fill{flex:1}
+.rc17 .fwd{display:flex;color:#bbb8c0}
+.rc17 .shell{background:var(--black);border-radius:21px;overflow:hidden;display:flex;flex-direction:column;min-height:628px}
+.rc17 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(325px,.98fr);flex:1}
+.rc17 .logo{display:inline-grid;gap:3px;text-align:center;align-self:flex-start;flex:none}
+.rc17 .logo b{font:500 21px/1.14 var(--serif);letter-spacing:3.9px}
+.rc17 .logo span{font:620 9px/1 var(--sans);letter-spacing:5.3px}
+.rc17 .line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.rc17 .group,.rc17 .stack,.rc17 .box,.rc17 .action,.rc17 .choices{display:flex;flex-direction:column;gap:9px}
+.rc17 .group{gap:7px}
+.rc17 .stack{gap:17px}
+.rc17 .action{gap:10px}
+.rc17 .box{background:var(--tile);border-radius:var(--r);padding:17px;gap:12px}
+.rc17 .pair{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.rc17 .pair+.pair{padding-top:10px;border-top:1px solid #ffffff15}
+.rc17 .tag{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border-radius:99px;font:540 12px/1.3 var(--sans);background:#29292f;color:#e3e1eb;max-width:100%}
+.rc17 .tag.rose{background:var(--wine);color:#ffb5be}
+.rc17 .tag.mint{background:#15372e;color:#b4f1d4}
+.rc17 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:570 14px/1.32 var(--sans);min-height:39px;transition:background-color var(--pace),filter var(--pace),transform var(--pace)}
+.rc17 button:focus-visible{outline:2px solid #ffc2ce;outline-offset:3px}
+.rc17 button:disabled{opacity:.43}
+.rc17 :is(.primary,.second){padding:13px 16px;width:100%;min-height:51px;border-radius:calc(var(--r) - 3px);text-align:center;color:#fff;background:var(--accent);font-weight:630;font-size:15px;gap:10px}
+.rc17 .second{background:#2a2a30}
+.rc17 .link{color:#ffa4b2;font-size:13.5px}
+.rc17 .back{gap:3px;color:#d0ced6;font-size:13px;min-height:36px}
+.rc17 .glyph{width:41px;height:41px;display:inline-grid;place-items:center;flex:none;border-radius:calc(var(--r) * .75);background:#36363e;color:#e6e5eb}
+.rc17 .glyph.rose{color:#ff9caa;background:#4b1b27}
+.rc17 .glyph.mint{background:#173d32;color:#a6eaca}
+.rc17 .rowbtn,.rc17 .item,.rc17 .role{display:flex;align-items:center;gap:12px;justify-content:flex-start;width:100%;padding:14px 15px;border-radius:var(--r);text-align:left;background:var(--tile)}
+.rc17 .title{display:block;font:590 15px/1.3 var(--sans)}
+.rc17 .title+small{margin-top:3px}
+.rc17 .rowbtn[aria-pressed=true],.rc17 .role[aria-pressed=true],.rc17 .pill[aria-pressed=true]{background:linear-gradient(105deg,#431a26,#27141d);box-shadow:inset 0 0 0 1px #a9314b}
+.rc17 [aria-pressed=true] .glyph{background:#9e1737;color:white}
+.rc17 [aria-pressed=true]>svg{color:#ff9aae}
+.rc17 .part{width:100%;display:flex;flex-direction:column;justify-content:center;gap:21px;padding:clamp(25px,4cqw,44px);background:#121215}
+.rc17 .banner{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:21px;align-items:flex-start;border-radius:var(--r);overflow:hidden;background:radial-gradient(ellipse at 109% 131%,#ab1635,transparent 68%),linear-gradient(110deg,#29101a,#160b14);padding:20px}
+.rc17 .banner>svg{position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+.rc17 .banner .cap{color:#ffd3d9}
+.rc17 .banner .fine{color:#f9e1e5}
+.rc17 .banner h2{font-size:clamp(27px,3.9cqw,43px);line-height:1.04}
+.rc17 .banner .glyph{background:#5e2332;color:#ffd5dd}
+.rc17 .message{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.48;background:#28282e;padding:13px 14px;border-radius:13px;color:#e5e4eb}
+.rc17 .message svg{margin-top:1px}
+.rc17 .message.warn{color:#ffdcad;background:#3e2d1c}
+.rc17 .message.ok{color:#b4f0d0;background:#15372e}
+.rc17 .pills{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+.rc17 .pill{flex:1 1 auto;background:#27272e;padding:10px 9px;border-radius:12px;min-height:45px;gap:6px;font-size:13px;text-align:center}
+.rc17 .step{border-radius:50%;width:39px;min-height:39px;color:#fff;background:#36363d}
+.rc17 .moving{animation:arrive17 var(--pace) ease-out}
+@keyframes arrive17{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(hover:hover){.rc17 button:enabled:hover{filter:brightness(1.18)}.rc17 .role:hover,.rc17 .rowbtn:hover{background-color:#27272e}}
+@media(prefers-reduced-motion:reduce){.rc17 *{transition:none!important;animation:none!important}}
+.rc17 .banner{padding:16px}
+.rc17 .mast{display:flex;align-items:center;gap:17px;padding:12px 23px;background:#111114;border-bottom:1px solid #ffffff12}
+.rc17 .logo{align-self:center}
+.rc17 .logo b{font-size:18px;letter-spacing:3.4px}
+.rc17 .logo span{font-size:8px;letter-spacing:4.5px}
+.rc17 .place{display:flex;align-items:center;gap:9px;padding-left:17px;border-left:1px solid var(--stroke);color:var(--silver);font-weight:520;font-size:13px}
+.rc17 .avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(125deg,#623241,#321c28);color:#ffe9ed;font-size:12px;font-weight:650}
+.rc17 .work{display:flex;flex-direction:column;flex:1;gap:17px;padding:21px 23px 25px}
+.rc17 .head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rc17 .head .group{gap:5px}
+.rc17 .head h1{font-size:clamp(34px,4.45cqw,46px)}
+.rc17 .head .link{border-radius:12px;background:#1b1b20;color:#ece9ed;padding:10px 14px;gap:7px;font-size:13px}
+.rc17 .grid{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(300px,1fr);gap:17px;flex:1}
+.rc17 .grid.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rc17 .grid.reverse{grid-template-columns:minmax(300px,1fr) minmax(0,1.22fr)}
+.rc17 .col{display:flex;flex-direction:column;gap:14px}
+.rc17 .box{gap:15px;padding:18px}
+.rc17 .box .rowbtn,.rc17 .box .item{background:#28282f;padding:12px}
+.rc17 .box .action:last-child,.rc17 .push{margin-top:auto}
+.rc17 .grow{flex:1}
+.rc17 .minor{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.rc17 .link{gap:4px;min-height:35px}
+.rc17 .line .link{min-height:32px}
+.rc17 .line .cap{letter-spacing:1px}
+.rc17 .primary,.rc17 .second{min-height:48px;padding:12px;font-size:14px}
+.rc17 .action .link{align-self:center}
+.rc17 .photo{min-height:338px;border-radius:var(--r);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px;position:relative;isolation:isolate;overflow:hidden;background:#23151b;padding:24px}
+.rc17 .photo:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#09080aff 0%,#09080acf 23%,transparent 72%),linear-gradient(110deg,#0b080ac7 0%,transparent 59%),var(--editorial) 63% 29% /cover}
+.rc17 .photo .tag{background:#17141bd9;color:#f9e7eb;padding:7px 11px;gap:7px}
+.rc17 .photo .tag svg{color:#ff97a9}
+.rc17 .photo .cap,.rc17 .photo .fine{color:#f7e6e8}
+.rc17 .photo .fine{font-size:15px}
+.rc17 .photo h2{font:500 clamp(47px,6.2cqw,65px)/1.02 var(--serif);letter-spacing:-2px;text-wrap:balance}
+.rc17 .photo h2 em{color:#ffc4cd}
+.rc17 .photo .group{gap:8px}
+.rc17 .photo .base{width:100%;display:flex;flex-direction:column;gap:21px}
+.rc17 .buttons{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.rc17 .buttons .primary{flex:1.45 1 150px}
+.rc17 .buttons .second{flex:1 1 106px;background:#29292ff5}
+.rc17 .segments{display:flex;gap:6px}
+.rc17 .segments i{flex:1;height:8px;background:#3a393f;border-radius:6px}
+.rc17 .segments i.done{background:var(--rose)}
+.rc17 .tags{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.rc17 .summary{font:530 clamp(32px,4.1cqw,44px)/1.08 var(--sans);letter-spacing:-1.5px}
+.rc17 .summary small{display:inline;font-size:15px;letter-spacing:0}
+.rc17 .statline{display:flex;gap:13px;align-items:center;justify-content:space-between}
+.rc17 .statline .data{display:flex;align-items:center;gap:15px}
+.rc17 .data strong{font:520 31px/1 var(--sans);letter-spacing:-1px}
+.rc17 .step{width:43px;min-height:43px}
+.rc17 .step:enabled:hover{background:#4b4b56}
+.rc17 .bar{height:7px;border-radius:8px;overflow:hidden;background:#35353c}
+.rc17 .bar i{display:block;height:100%;border-radius:8px;background:var(--rose)}
+.rc17 .sublabel{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.rc17 .wrap{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.rc17 .gold,.rc17 .tag.gold{color:#ffdb96}
+.rc17 .tag.gold{background:#403021}
+.rc17 .quote{font:italic 500 23px/1.35 var(--serif);letter-spacing:-.5px}
+.rc17 .banner{padding:20px;gap:20px}
+.rc17 .shell{min-height:690px}
+.rc17 .mast{gap:16px;padding:11px 23px}
+.rc17 .mast .end{margin-left:auto;display:flex;gap:14px;align-items:center}
+.rc17 .mast .end button{border-radius:13px;padding:8px 16px;background:#2b2b32;color:#f9f9fa;min-height:42px;font-size:14px}
+.rc17 .mast .end .link{background:transparent;padding:6px 4px;color:#ffb2bd}
+.rc17 .mast .end .tag{padding:7px 11px}
+.rc17 .head .link{min-height:41px}
+.rc17 .head h1{font-size:clamp(34px,4.4cqw,45px)}
+.rc17 .work{padding:21px 23px 24px;gap:18px}
+.rc17 .work .grid{grid-template-columns:minmax(0,1.23fr) minmax(327px,1fr)}
+.rc17 .work .grid.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rc17 .work .grid.statsGrid{grid-template-columns:minmax(0,1fr) minmax(315px,1.02fr)}
+.rc17 .col{gap:15px}
+.rc17 .box{gap:16px;padding:19px}
+.rc17 .light{color:#ffd4dc}
+.rc17 .photo{padding:23px 24px;min-height:380px}
+.rc17 .photo:before{background:linear-gradient(0deg,#09080bf9 0%,#0d090c96 35%,transparent 73%),linear-gradient(120deg,#0a080b99,transparent 70%),var(--editorial) 67% 29% /cover}
+.rc17 .photo .coverNav{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.rc17 .coverNav .link{color:#fff;background:#101014e6;border-radius:18px;padding:7px 12px;min-height:37px}
+.rc17 .photo .base{gap:14px}
+.rc17 .photo h2{font-size:clamp(45px,5.8cqw,66px)}
+.rc17 .photo .result{font:550 clamp(23px,3.1cqw,33px)/1.16 var(--sans);letter-spacing:-.65px;color:#fff}
+.rc17 .photo .result small{display:inline;color:#f7e8ec;font-size:.63em;font-weight:500;letter-spacing:0}
+.rc17 .photo .fine{font-size:14px}
+.rc17 .stage{position:relative;display:grid;place-items:center;width:clamp(119px,15.8cqw,165px);aspect-ratio:1}
+.rc17 .stage>svg{position:absolute;width:100%;height:100%;inset:0;filter:drop-shadow(0 7px 10px #0006)}
+.rc17 .stage .crest{width:35%;height:35%;position:relative;margin-top:-1%;color:#ffeddd}
+.rc17 .stage .crest svg{width:100%;height:100%;stroke-width:1.45;filter:drop-shadow(0 2px 2px #510814a6)}
+.rc17 .fleck{position:absolute;left:50%;top:50%;display:block;width:5px;height:11px;border-radius:2px;opacity:0;background:#ffa6b2;transform:rotate(var(--a)) translateY(-40px)}
+.rc17 .fleck:nth-child(even){background:#f9d8a6;height:7px}
+.rc17 .fleck:nth-child(3n){background:#ff3659;width:4px}
+.rc17 .play .stage>svg,.rc17 .play .stage>.crest{animation:stamp17 calc(1.9 * var(--pace)) cubic-bezier(.2,.93,.25,1) both}
+.rc17 .play .fleck{animation:spark17 calc(2.1 * var(--pace)) ease-out both;animation-delay:calc(.33 * var(--pace))}
+.rc17 .play .earned{animation:rise17 calc(1.65 * var(--pace)) ease-out both}
+@keyframes stamp17{0%{opacity:.12;transform:scale(.55) rotate(-15deg)}60%{opacity:1;transform:scale(1.08) rotate(2deg)}100%{transform:scale(1)}}
+@keyframes spark17{0%{opacity:0;transform:rotate(var(--a)) translateY(-37px)}24%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(var(--distance)) rotate(50deg)}}
+@keyframes rise17{0%{opacity:.2;transform:translateY(7px)}100%{opacity:1;transform:none}}
+.rc17 .totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:14px 0}
+.rc17 .totals .stat{display:flex;flex-direction:column;gap:4px}
+.rc17 .totals .stat+.stat{border-left:1px solid var(--stroke);padding-left:14px}
+.rc17 .stat strong{font:510 clamp(23px,3.05cqw,32px)/1.08 var(--sans);letter-spacing:-1px}
+.rc17 .stat small{font-size:12.5px}
+.rc17 .impact{display:flex;flex-direction:column;gap:12px}
+.rc17 .impact .segments i{height:9px}
+.rc17 .impact .segments i.done{background:#ff657e}
+.rc17 .impact .title{font-size:15px}
+.rc17 .metric{font:520 clamp(33px,4.6cqw,47px)/1.05 var(--sans);letter-spacing:-1.5px}
+.rc17 .metric small{display:inline;letter-spacing:0;font-size:15px}
+.rc17 .badgeRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rc17 .minor .link{font-size:13px}
+.rc17 .mini{min-height:38px;color:#fea4b2;gap:6px;padding:6px 8px;font-size:13px}
+.rc17 .box .line .link{font-size:13px}
+.rc17 .box .rowbtn{background:#27272e}
+.rc17 .session .action{gap:9px}
+.rc17 .session .action .link{min-height:32px}
+.rc17 .session .totals{padding:4px 0}
+.rc17 .choiceBar{display:flex;gap:4px;align-items:stretch;padding:4px;background:#101013;border-radius:12px}
+.rc17 .choiceBar button{flex:1;font-size:13px;color:var(--silver);text-align:center;min-height:36px;padding:7px 9px;border-radius:9px;gap:5px}
+.rc17 .choiceBar button[aria-pressed=true]{background:#37373e;color:#fff}
+.rc17 .photo .choiceBar{background:#0b0b0fdb;box-shadow:0 0 0 1px #ffffff22;align-self:stretch}
+.rc17 .photo .choiceBar button[aria-pressed=true]{background:#491a26;color:#ffe5e9}
+.rc17 .group.totalsGroup{gap:3px}
+.rc17 .barRow{display:flex;flex-direction:column;padding:13px 14px;gap:11px;align-items:stretch;background:#24242a;border-radius:13px;text-align:left}
+.rc17 .barRow .rowTop{display:flex;align-items:center;gap:10px}
+.rc17 .barRow[aria-pressed=true]{background:#371722;box-shadow:inset 0 0 0 1px #a12e46}
+.rc17 .barRow .title{flex:1;font-size:14px}
+.rc17 .barRow strong{font-size:13.5px;letter-spacing:-.2px}
+.rc17 .barRow svg{color:#c2bfca}
+.rc17 .barRow[aria-pressed=true] svg{color:#ffa6b2}
+.rc17 .barRow .bar{width:100%;display:block;background:#3c3940;height:6px}
+.rc17 .barRow .bar i{background:#ff8596}
+.rc17 .barRow[aria-pressed=true] .bar i{background:#ff506e}
+.rc17 .barRow .pct{font-size:11px;font-weight:500;color:var(--silver)}
+.rc17 .exerciseList .totals{padding-block:3px}
+.rc17 .exerciseList .choices{gap:9px}
+.rc17 .detail{position:relative}
+.rc17 .detail .line .tag{padding-block:6px}
+.rc17 .setLine{display:grid;align-items:center;grid-template-columns:32px minmax(0,1fr) auto 42px;gap:9px;min-height:58px}
+.rc17 .setLine+.setLine{border-top:1px solid #333338}
+.rc17 .setLine .load{font-size:15px;font-weight:590}
+.rc17 .setLine .edit{width:41px;min-height:41px;background:#303037;border-radius:12px}
+.rc17 .setLine .best{font-size:11px;color:#91eac1;font-weight:540;display:block;margin-top:3px}
+.rc17 .change{background:#26262d;border-radius:13px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.rc17 .change .pair strong{font-size:14px}
+.rc17 .change .fine{font-size:13px}
+.rc17 .shot{display:flex;flex-direction:column;justify-content:space-between;gap:40px;position:relative;isolation:isolate;overflow:hidden;min-height:315px;flex:1;padding:23px;border-radius:var(--r);background:#201019}
+.rc17 .shot:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(0deg,#130a12fc,#10081370 44%,transparent 92%),linear-gradient(103deg,#12070df1,transparent 76%),var(--action) 63% 30% /cover}
+.rc17 .shot.lightphoto:before{background:linear-gradient(0deg,#0d0a11fb,#0a080b68 43%,transparent),linear-gradient(112deg,#09090bcc,transparent 62%),var(--editorial) 62% 28% /cover}
+.rc17 .shot.graphic:before{background:radial-gradient(ellipse at 110% 50%,#c51036,transparent 64%),linear-gradient(129deg,#450f25,#120b14 72%)}
+.rc17 .shot.graphic>svg{position:absolute;width:145%;height:100%;right:0;top:0;z-index:-1}
+.rc17 .shot .signature{display:flex;gap:10px;align-items:center}
+.rc17 .shot .signature .avatar{background:#1d151bf2}
+.rc17 .shot .signature .title{font-size:15px}
+.rc17 .shot .signature small,.rc17 .shot .fine{color:#f6e1e6}
+.rc17 .shot .signature .title+small{margin-top:2px}
+.rc17 .shot .signature .mark{margin-left:auto}
+.rc17 .shot h2{font-size:clamp(35px,4.8cqw,53px);letter-spacing:-1.2px;line-height:1.02;color:#fff}
+.rc17 .shot .cap{color:#ffbecb}
+.rc17 .shot .showValues{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px}
+.rc17 .shot .showValues .tag{background:#421c2cf2;color:#fff1f5;font-size:13px;padding:7px 11px}
+.rc17 .shot .signature .tag{background:#180e17df;font-size:11.5px}
+.rc17 .styleRack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.rc17 .styleOption{display:flex;justify-content:flex-start;align-items:center;gap:9px;border-radius:13px;background:var(--tile);min-height:63px;padding:9px;font-size:13px;font-weight:540}
+.rc17 .styleOption[aria-pressed=true]{background:#3a1a25;box-shadow:inset 0 0 0 1px #b53e56}
+.rc17 .styleOption>svg{margin-left:auto}
+.rc17 .swatch{width:39px;height:43px;flex:none;border-radius:8px;background:var(--action) 64% 28% /cover}
+.rc17 .swatch.lightphoto{background:var(--editorial) 63% 28% /cover}
+.rc17 .swatch.graphic{background:repeating-radial-gradient(ellipse at 89% 90%,#bf2544 0 1px,#440d28 2px 6px)}
+.rc17 .switch{display:flex;align-items:center;text-align:left;justify-content:space-between;padding:10px 0;gap:10px;width:100%}
+.rc17 .switch+.switch{border-top:1px solid var(--stroke)}
+.rc17 .switch .title{font-weight:560;font-size:14px}
+.rc17 .switch .title+small{margin-top:1px}
+.rc17 .switch .track{display:flex;align-items:center;width:47px;height:27px;border-radius:50px;background:#595963;padding:4px;flex:none}
+.rc17 .switch .track i{display:block;width:19px;height:19px;background:white;border-radius:50%;transition:transform var(--pace) ease}
+.rc17 .switch[aria-checked=true] .track{background:var(--accent)}
+.rc17 .switch[aria-checked=true] .track i{transform:translateX(20px)}
+.rc17 .switch[aria-checked=true] .title{color:#ffacba}
+.rc17 .shareControls .action{gap:8px}
+.rc17 .shareControls .action .link{min-height:33px}
+.rc17 .switches{display:flex;flex-direction:column}
+.rc17 .story{gap:13px}
+.rc17 .mobileOnly{display:none}
+.rc17 .syncIntro .banner{flex:1;min-height:167px}
+.rc17 .end .tag svg{width:14px;height:14px}
+.rc17 .doneCta{margin-left:auto}
+.rc17 .choiceBar button:focus-visible{outline-offset:1px}
+@container app17 (max-width:880px){
+.rc17 .work{padding:16px;gap:15px}
+.rc17 .mast{padding:10px 16px;gap:12px}
+.rc17 .mast .place{gap:7px;padding-left:12px}
+.rc17 .mast .end{gap:10px}
+.rc17 .work .grid{gap:13px;grid-template-columns:minmax(0,1.18fr) minmax(290px,1fr)}
+.rc17 .work .grid.statsGrid{grid-template-columns:minmax(0,1fr) minmax(295px,1.06fr)}
+.rc17 .box{gap:14px;padding:15px}
+.rc17 .col{gap:12px}
+.rc17 .box .rowbtn{padding:12px;gap:9px}
+.rc17 .rowbtn .glyph{width:36px;height:36px}
+.rc17 .totals .stat+.stat{padding-left:11px}
+.rc17 .stat small{font-size:12px}
+.rc17 .styleRack{gap:7px}
+.rc17 .styleOption{flex-direction:column;min-height:72px;gap:6px;position:relative;padding:7px}
+.rc17 .styleOption>svg{position:absolute;top:8px;right:8px;background:#471523;border-radius:50%}
+.rc17 .styleOption .swatch{width:100%;height:35px}
+.rc17 .photo{padding:18px}
+.rc17 .shot{padding:19px}
+.rc17 .choiceBar button{padding-inline:6px;font-size:12.5px}
+.rc17 .title{font-size:14px}
+.rc17 .barRow .rowTop{gap:7px}
+.rc17 .grid .action .second,.rc17 .grid .action .primary{font-size:13.5px}
+.rc17 .statline .data{gap:10px}
+.rc17 .statline .data strong{font-size:27px}
+.rc17 .barRow .pct{display:none}
+.rc17 .shell{min-height:706px}
+}
+@container app17 (max-width:660px){
+.rc17 .work .grid,.rc17 .work .grid.even,.rc17 .work .grid.statsGrid{display:flex;flex-direction:column;gap:13px}
+.rc17 .work{padding:15px;gap:13px}
+.rc17 .mast{padding:9px 15px}
+.rc17 .logo b{font-size:17px;letter-spacing:3px}
+.rc17 .logo span{font-size:8px;letter-spacing:4px}
+.rc17 .mast .place{display:none}
+.rc17 .mast .end .tag{font-size:11.5px;padding:6px 9px}
+.rc17 .head h1{font-size:31px;letter-spacing:-.95px}
+.rc17 .head .link{font-size:12.5px;padding:9px 11px}
+.rc17 .photo{min-height:284px;gap:13px}
+.rc17 .photo .base{gap:10px}
+.rc17 .photo h2{font-size:43px}
+.rc17 .photo .result{font-size:24px}
+.rc17 .coverNav .link{font-size:12.5px}
+.rc17 .session .totals{padding:3px 0}
+.rc17 .photo .group{gap:5px}
+.rc17 .stage{width:88px}
+.rc17 .photo .fine{font-size:13px}
+.rc17 .shell{min-height:866px}
+.rc17 .box{padding:15px;gap:14px}
+.rc17 .work .grow{flex:0 1 auto}
+.rc17 .mobileOnly{display:flex}
+.rc17 .wide{display:none}
+.rc17 .statsGrid:not(.open) .detail,.rc17 .statsGrid.open .exerciseList{display:none}
+.rc17 .statsGrid .exerciseList{flex:1}
+.rc17 .switch{padding:8px 0}
+.rc17 .shot{min-height:257px;gap:35px;flex:1}
+.rc17 .shareControls .group{gap:6px}
+.rc17 .shareControls{gap:10px}
+.rc17 .styleRack{gap:9px}
+.rc17 .styleOption{min-height:59px;flex-direction:row;padding:7px;gap:8px;align-items:center}
+.rc17 .styleOption .swatch{width:35px;height:39px}
+.rc17 .styleOption>svg{right:4px;top:3px}
+.rc17 .story{gap:10px}
+.rc17 .shareControls .action{margin-top:0}
+.rc17 .stageWrap{display:flex;align-items:center;gap:8px}
+.rc17 .photo .coverNav{align-items:flex-start}
+.rc17 .totals .stat strong{font-size:27px}
+}
+@container app17 (max-width:425px){
+.rc17 .mast{padding:8px 12px}
+.rc17 .mast .logo b{font-size:15.5px;letter-spacing:2.6px}
+.rc17 .mast .logo span{font-size:8px;letter-spacing:3.5px}
+.rc17 .mast .end{gap:8px}
+.rc17 .mast .end button{font-size:13px;padding:8px 12px}
+.rc17 .mast .end .tag{padding:6px 8px;font-size:11px}
+.rc17 .mast .end .tag svg{width:13px;height:13px}
+.rc17 .head h1{font-size:29px}
+.rc17 .head .link{font-size:12px;gap:4px;padding:9px}
+.rc17 .head .link svg{display:none}
+.rc17 .work{padding:13px 12px;gap:12px}
+.rc17 .work .grid{gap:12px}
+.rc17 .photo,.rc17 .shot{padding:15px}
+.rc17 .photo h2{font-size:39px}
+.rc17 .photo .fine{font-size:12.5px}
+.rc17 .shot h2{font-size:35px}
+.rc17 .shot{min-height:219px}
+.rc17 .totals .stat strong{font-size:24px}
+.rc17 .stat small{font-size:12px}
+.rc17 .box{padding:14px;gap:13px}
+.rc17 .styleOption{font-size:12px;min-height:53px}
+.rc17 .styleOption .swatch{width:27px;height:35px}
+.rc17 .styleRack{gap:7px}
+.rc17 .shot .showValues{gap:6px}
+.rc17 .shot .showValues .tag{font-size:12px}
+.rc17 .stage{width:83px}
+.rc17 .step{width:41px;min-height:41px}
+.rc17 .setLine{gap:7px}
+.rc17 .setLine .load{font-size:14px}
+.rc17 .choiceBar button{padding:7px 5px;gap:4px}
+.rc17 .statline .data{gap:9px}
+.rc17 .statline .data strong{font-size:25px}
+.rc17 .stageWrap{gap:6px}
+.rc17 .shell{min-height:878px}
+}
+@container app17 (max-width:365px){
+.rc17 .mast .end{gap:5px}
+.rc17 .mast .end .tag svg,.rc17 .shot .signature .tag{display:none}
+.rc17 .shot .signature .tag{display:inline-flex;font-size:11px;padding:5px 7px}
+.rc17 .styleOption{gap:5px;padding:6px}
+.rc17 .styleOption .swatch{width:19px;height:30px}
+.rc17 .styleRack{gap:6px}
+.rc17 .head h1{font-size:27px}
+.rc17 .head .link{padding:8px}
+.rc17 .totals .stat strong{font-size:22px}
+.rc17 .title{font-size:14px}
+.rc17 .statline .data strong{font-size:24px}
+.rc17 .setLine{grid-template-columns:25px minmax(0,1fr) auto 37px}
+.rc17 .setLine .edit{width:37px}
+.rc17 .photo .tag{font-size:11.5px}
+}
+@media(pointer:coarse){
+.rc17 :is(button,.link,.line .link,.mast .end button,.coverNav .link,.choiceBar button,.head .link,.session .action .link,.setLine .edit,.shareControls .action .link){min-height:44px}
+.rc17 .step,.rc17 .setLine .edit{width:44px}
+.rc17 .setLine{grid-template-columns:25px minmax(0,1fr) auto 44px}
+}
+</style>
+<script>
+(()=>{
+const ART = window.signatureIcons
+const safe=(n,length)=>Number.isInteger(n)&&n>=0&&n<length
+const icon=(name,n=17)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ART[name]}</svg>`
+const b=(cmd,what,cls="",pressed=null,aria="",off=false)=>`<button class="cursor-interaction ${cls}" type="button" data-do="${cmd}"${aria?` aria-label="${aria}"`:""}${pressed!==null?` aria-pressed="${pressed}"`:""}${off?" disabled":""}>${what}</button>`
+const tag=(str,c="")=>`<span class="tag ${c}">${str}</span>`
+const cap=(str,c="")=>`<span class="cap ${c}">${str}</span>`
+const fine=str=>`<span class="fine">${str}</span>`
+const sm=str=>`<small>${str}</small>`
+const row=(a,z,cls="")=>`<div class="line ${cls}">${a}${z}</div>`
+const pair=(k,v)=>`<div class="pair">${fine(k)}<strong>${v}</strong></div>`
+const group=x=>`<div class="group">${x}</div>`
+const box=(x,c="")=>`<div class="box ${c}">${x}</div>`
+const heading=t=>`<h3>${t}</h3>`
+const titles=(t,desc)=>`<span class="fill"><span class="title">${t}</span>${sm(desc)}</span>`
+const arrow=`<span class="fwd">${icon("ChevronRight",16)}</span>`
+const actRow=(cmd,ic,t,d,c="",cls="rowbtn")=>b(cmd,glyph(ic,c)+titles(t,d)+arrow,cls)
+const link=(cmd,str,ic="ChevronRight")=>b(cmd,str+icon(ic,15),"link")
+const primary=(cmd,str,ic="ArrowRight",off=false)=>b(cmd,str+icon(ic),"primary",null,"",off)
+const second=(cmd,str,ic="")=>b(cmd,(ic?icon(ic):"")+str,"second")
+const back=(cmd,str)=>b(cmd,icon("ChevronLeft",15)+str,"back")
+const ribbons=`<svg aria-hidden="true" viewBox="0 0 500 156" preserveAspectRatio="none" fill="none">${Array.from({length:31},(_,j)=>`<path d="M${150+j*6} 185 C${345+j*5} ${100-j*3} ${250+j*6} ${22+j*4} ${480+j*3} -10" stroke="#ff8395" opacity="${.14+.017*j}" stroke-width="1"/>`).join("")}</svg>`
+const glyph=(name,c="")=>`<span class="glyph ${c}">${icon(name,19)}</span>`
+const list=body=>`<div class="choices">${body}</div>`
+const stack=body=>`<div class="stack">${body}</div>`
+const action=body=>`<div class="action">${body}</div>`
+const item=(ic,a,z,c="")=>`<div class="item">${glyph(ic,c)}${titles(a,z)}</div>`
+const minor=body=>`<div class="minor">${body}</div>`
+const brand=`<div class="logo"><b>NEXTERA</b><span>FITNESS</span></div>`
+const divider=`<div class="divide"></div>`
+const head=(a,z="")=>group(`<h2>${a}</h2>`+(z?fine(z):""))
+const message=(body,c="")=>`<div class="message ${c}"${c==="warn"?' role="alert"':""}>${icon(c==="ok"?"CircleCheck":c==="warn"?"CircleAlert":"Info",18)}<span class="fill">${body}</span></div>`
+const pills=(cmd,labels,v)=>`<div class="pills">${labels.map((l,i)=>b(cmd+":"+i,(v===i?icon("Check",15):"")+l,"pill",v===i)).join("")}</div>`
+const banner=(k,t,d,ic="")=>`<div class="banner">${ribbons}${ic?glyph(ic):cap(k)}${group((ic?cap(k):"")+`<h2>${t}</h2>`+(d?fine(d):""))}</div>`
+const card=(cmd,t,d,ic,on)=>b(cmd,glyph(ic)+titles(t,d)+(on?icon("CircleCheck",18):arrow),"rowbtn",on)
+const moves=[
+ {name:"Lat pulldown",code:"04",reps:10,lb:90,goal:95},
+ {name:"Seated row",code:"12",reps:10,lb:80,goal:80},
+ {name:"Face pull",code:"16",reps:12,lb:35,goal:35},
+ {name:"Cable curl",code:"20",reps:12,lb:25,goal:25}
+]
+const volume=s=>s.logs.reduce((sum,[,w,r])=>sum+w*r,0)
+const number=n=>n.toLocaleString("en-US")
+const exercise=j=>moves[j].name
+const station=j=>"NE-"+moves[j].code
+const amount=(n,t)=>n+" "+t+(n===1?"":"s")
+const col=(a,c="")=>`<div class="col ${c}">${a}</div>`
+const grid=(l,r,cls="")=>`<div class="grid ${cls}">${l}${r}</div>`
+const buttons=(a,z="")=>`<div class="buttons">${a}${z}</div>`
+const top=(k,d,act="")=>`<div class="head">${group(cap(k,"rose")+`<h1>${d}</h1>`)}${act}</div>`
+const root=document.getElementById("ne-recap-17"),hosts=Array.from(root.querySelectorAll(".rc17"))
+const el=k=>root.querySelector("#rc17-"+k),example=el("example"),reset=el("reset"),live=el("live")
+const designs=["Encore","Breakdown","Spotlight"],pages=["Celebration","Session log","Share preview","Today"]
+const scenes=["best","first","regular","early","offline","retry","post"]
+const themes=["Crimson","Photo","Lines"],skins=["crimson","lightphoto","graphic"]
+const modes=["","edit","reviewEdit","reviewPost","posted","remove","removed","private"]
+const statusTypes=["synced","pending","failed"]
+const old=[2700,2250,1260,900]
+const toggle=(cmd,a,v)=>`<div class="choiceBar">${a.map((t,i)=>b(cmd+":"+i,(i===v?icon("Check",14):"")+t,"",v===i)).join("")}</div>`
+const mobile=x=>`<div class="mobileOnly">${x}</div>`
+const wide=x=>`<div class="wide">${x}</div>`
+const change=x=>`<div class="change">${x}</div>`
+const countReps=s=>s.logs.reduce((sum,[j,w,r])=>sum+r,0)
+const rows=(s,j)=>s.logs.flatMap((l,i)=>l[0]===j?[i]:[])
+const indices=s=>moves.flatMap((_,j)=>rows(s,j).length?[j]:[])
+const byExercise=(s,j)=>rows(s,j).reduce((sum,i)=>sum+s.logs[i][1]*s.logs[i][2],0)
+const confirmed=s=>s.sync==="synced"
+const before=()=>scene==="first"?0:["regular","early"].includes(scene)?2:3
+const goal=s=>before()+Number(confirmed(s))
+const workout=()=>scene==="first"?"First workout":"Pull day"
+const minutes=()=>scene==="first"?9:scene==="early"?19:42
+const bestIndex=s=>rows(s,0).filter(i=>s.logs[i][2]===10).sort((a,b)=>s.logs[b][1]-s.logs[a][1])[0]??-1
+const best=s=>bestIndex(s)<0?0:s.logs[bestIndex(s)][1]
+const record=s=>confirmed(s)&&scene!=="first"&&best(s)>90
+const shotSet=s=>record(s)?s.logs[bestIndex(s)]:s.logs[0]
+const statusName=s=>confirmed(s)?"Synced":s.sync==="failed"?"Sync failed":"Saved offline"
+let scene="best",states=[]
+function fresh(i){
+ const n=scene==="first"?3:scene==="early"?5:12
+ const logs=Array.from({length:n},(_,k)=>{
+  const j=Math.floor(k/3),m=moves[j]
+  return [j,scene==="first"?60:k===0&&!["regular","early"].includes(scene)?95:m.lb,scene==="first"?8:m.reps]
+ })
+ return {page:i,slide:0,logs,sync:["offline","retry"].includes(scene)?"pending":"synced",mode:"",metric:0,detail:0,opened:false,j:0,edit:0,w:90,r:10,edited:false,theme:0,audience:0,flags:[false,false,false],post:null,postFail:false,failNext:scene==="post",changed:false}
+}
+function mast(s){
+ const type=confirmed(s)?"mint":"gold"
+ const status=tag(icon(confirmed(s)?"CircleCheck":"CloudOff",14)+statusName(s),type)
+ const action=s.page===3?"":b("done","Done","",null,"Done, return to Today")
+ return `<div class="mast">${brand}<span class="place">${icon("Building2",16)}Studio Norte</span><div class="end">${status}${action}</div></div>`
+}
+function stats(s){
+ const fields=[[scene==="early"?s.logs.length+" / 12":s.logs.length,"Sets"],[number(countReps(s)),"Reps"],[minutes()+" min","Duration"]]
+ return `<div class="totals">${fields.map(([v,k])=>`<div class="stat"><strong>${v}</strong>${sm(k)}</div>`).join("")}</div>`
+}
+const segments=s=>`<div class="segments" aria-hidden="true">${[0,1,2,3].map(i=>`<i class="${i<goal(s)?"done":""}"></i>`).join("")}</div>`
+const impact=s=>`<div class="impact">${row(heading("Momentum"),tag(goal(s)+" of 4",goal(s)===4?"mint":""))}${segments(s)}${sm("Confirmed workouts · Dec 9–15")}</div>`
+function syncText(s){
+ return s.sync==="failed"?"Sync failed. All "+s.logs.length+" sets are still on this device.":"Workout saved on this device. Sync to update records and weekly progress."
+}
+function syncAction(s){
+ return primary("sync",s.sync==="failed"?"Retry sync":"Sync workout","RefreshCw")
+}
+function medal(s){
+ const points=Array.from({length:48},(_,j)=>{
+  const r=j%2?83:94,a=j*Math.PI/24
+  return [100+r*Math.sin(a),100-r*Math.cos(a)].map(x=>x.toFixed(2)).join(",")
+ }).join(" ")
+ const rays=Array.from({length:48},(_,j)=>`<path d="M100 26v${j%6===0?11:6}" transform="rotate(${j*7.5} 100 100)" stroke="${j%6===0?"#fff0d6":"#ff8e9c"}" stroke-width="${j%6===0?3:1.3}"/>`).join("")
+ const spark=Array.from({length:20},(_,i)=>`<i class="fleck" style="--a:${i*18}deg;--distance:-${113+(i*23)%62}px"></i>`).join("")
+ const symbol=!confirmed(s)?"CloudOff":s.slide?"Target":record(s)?"Trophy":scene==="first"?"Star":scene==="early"?"Dumbbell":"CheckCheck"
+ return `<div class="stage" aria-hidden="true"><svg viewBox="0 0 200 200"><polygon points="${points}" fill="#770e2e" stroke="#ff9398" stroke-width="2"/><circle cx="100" cy="100" r="79" fill="#330c1a" stroke="#fb576f" stroke-width="2"/>${rays}<circle cx="100" cy="100" r="59" fill="#a80c31" stroke="#ff9a9f" stroke-width="2"/><path d="M43 94A57 57 0 0 1 145 65L65 145A57 57 0 0 1 43 94" fill="#ee3350" opacity=".52"/><path d="M51 100A49 49 0 0 1 149 100" fill="none" stroke="#ff9c9b" opacity=".58"/></svg><div class="crest">${icon(symbol,52)}</div>${spark}</div>`
+}
+function milestone(s){
+ if(s.slide===1)return ["Weekly progress",goal(s)===4?"Goal <em>reached.</em>":"Your <em>week.</em>",goal(s)+" <small>of 4 workouts</small>",confirmed(s)?"Confirmed sessions · Dec 9–15":"One workout still waiting to sync."]
+ if(!confirmed(s))return ["On this device","Sets <em>saved.</em>",number(volume(s))+" <small>lb recorded</small>","Your personal best will be checked after sync."]
+ if(record(s))return ["Personal best","A new <em>best.</em>",best(s)+" <small>lb × 10 reps</small>","Lat pulldown · "+(best(s)-90)+" lb above your previous best"]
+ if(scene==="first")return ["First workout","Your first <em>session.</em>",amount(s.logs.length,"set")+" <small>logged</small>","Your first session sets a baseline for future comparisons."]
+ if(scene==="early")return ["Finished early","Your <em>session.</em>",s.logs.length+" <small>of 12 sets</small>","Your recap includes the sets you finished."]
+ return ["Workout complete","Pull day <em>done.</em>",amount(s.logs.length,"set")+" <small>logged</small>","All four exercises complete."]
+}
+function encore(s,play){
+ const [label,title,value,sub]=milestone(s)
+ const front=`<div class="photo${play?" play":""}"><div class="coverNav">${tag(icon(confirmed(s)?"Award":"CloudOff",15)+label)}${confirmed(s)?link("replay","Replay","RotateCcw"):""}</div>${medal(s)}<div class="base">${group(`<h2 class="earned">${title}</h2><div class="result">${value}</div>`+fine(sub))}${toggle("slide",["Workout","Weekly goal"],s.slide)}</div></div>`
+ const privateState=s.post?tag(icon("Users",13)+"Gym post","rose"):tag(icon("LockKeyhole",13)+"Private")
+ const data=row(heading("Session total"),privateState)+group(`<div class="metric">${number(volume(s))} <small>lb volume</small></div>`+sm(amount(indices(s).length,"exercise")+" · "+(scene==="early"?"Ended early":"Dec 15")))+stats(s)+divider+impact(s)
+ const postButton=second("page:2",s.post?"View gym post":"Create highlight","Share2")
+ const ops=confirmed(s)?action(primary("page:1","Review sets","ListChecks")+postButton):action(syncAction(s)+second("page:1","Review sets","ListChecks"))
+ const right=box(data+(!confirmed(s)?message(syncText(s),s.sync==="failed"?"warn":""):"")+ops,"session")
+ return top("Workout recap / Dec 15",workout()+".")+grid(front,right)
+}
+function totalsBlock(s){
+ return group(row(cap("Workout volume","rose"),tag(amount(indices(s).length,"exercise")))+`<div class="metric">${number(volume(s))} <small>lb</small></div>`+stats(s))
+}
+function exerciseList(s){
+ const js=indices(s),values=js.map(j=>s.metric?rows(s,j).length:byExercise(s,j))
+ const max=Math.max(...values)
+ const options=js.map((j,i)=>{
+  const val=values[i],text=s.metric?amount(val,"set"):number(val)+" lb"
+  const bar=`<span class="bar" aria-hidden="true"><i style="width:${100*val/max}%"></i></span>`
+  return b("exercise:"+j,`<span class="rowTop"><span class="title">${exercise(j)}</span><strong>${text}</strong>${icon(s.j===j?"CircleCheck":"ChevronRight",16)}</span>`+bar,"barRow",s.j===j)
+ }).join("")
+ const foot=mobile(second("exercise:"+s.j,"Open "+exercise(s.j),"Dumbbell"))
+ return box(totalsBlock(s)+toggle("metric",["Volume","Sets"],s.metric)+list(options)+foot+mobile(confirmed(s)?link("page:2",s.post?"View gym post":"Create highlight","Share2"):syncAction(s)),"exerciseList")
+}
+function setLines(s){
+ return `<div>${rows(s,s.j).map((i,k)=>{
+  const [,w,r]=s.logs[i]
+  const pr=record(s)&&bestIndex(s)===i?'<span class="best">Personal best</span>':""
+  return `<div class="setLine">${cap(String(k+1).padStart(2,"0"))}<span class="load">${w} lb × ${r}${pr}</span>${sm(number(w*r)+" lb")}${b("edit:"+i,icon("PencilLine",16),"edit",null,"Edit "+exercise(s.j)+" set "+(k+1))}</div>`
+ }).join("")}</div>`
+}
+function comparisons(s){
+ const j=s.j,n=byExercise(s,j),last=old[j],dif=n-last,full=rows(s,j).length===3
+ const diff=dif===0?"Same volume":(dif>0?"+":"−")+number(Math.abs(dif))+" lb"
+ if(scene==="first")return message("This first workout is your baseline. There’s no earlier session to compare.")
+ return change(pair("Previous · Dec 8",number(last)+" lb")+pair("This workout",number(n)+" lb")+(full?pair("Volume change",diff):sm("Different set counts · "+rows(s,j).length+" today and 3 last time.")))+
+ (j===0&&best(s)>0?change(pair("Previous best · 10 reps","90 lb")+pair("Today · 10 reps",best(s)+" lb")+sm(!confirmed(s)?"Records update after sync.":record(s)?"New personal best at 10 reps.":"No new 10-rep record.")):"")
+}
+function stepper(op,label,value,min,max){
+ return `<div class="statline">${fine(label)}<div class="data">${b(op+":0",icon("Minus"),"step",null,"Decrease "+label,value<=min)}<strong>${value}</strong>${b(op+":1",icon("Plus"),"step",null,"Increase "+label,value>=max)}</div></div>`
+}
+function editView(s){
+ const [j,w,r]=s.logs[s.edit],num=rows(s,j).indexOf(s.edit)+1,identical=w===s.w&&r===s.r
+ const sum=volume(s)-w*r+s.w*s.r
+ const header=group(cap("Logbook / Set "+num,"rose")+`<h2>${exercise(j)}</h2>`)
+ const note=s.post?message("The existing gym post keeps its original values."):""
+ const delta=change(pair("Original",w+" lb × "+r)+pair("Correction",s.w+" lb × "+s.r)+pair("New total",number(sum)+" lb"))
+ if(s.mode==="reviewEdit")return header+delta+note+action(primary("save","Replace set "+num,"Check")+second("adjust","Keep editing")+link("cancel","Cancel","Undo2"))
+ return header+stepper("weight","Weight (lb)",s.w,5,300)+stepper("reps","Reps",s.r,1,40)+change(pair("Original",w+" lb × "+r)+pair("Workout volume",number(sum)+" lb"))+action(primary("reviewEdit","Review correction","ArrowRight",identical)+second("cancel","Cancel"))
+}
+function detailPanel(s){
+ if(s.mode==="edit"||s.mode==="reviewEdit")return editView(s)
+ const j=s.j
+ const title=row(cap("Studio Norte / "+station(j),"rose"),tag(amount(rows(s,j).length,"set")))+`<h2>${exercise(j)}</h2>`
+ const view=s.detail?comparisons(s):setLines(s)+pair("Exercise volume",number(byExercise(s,j))+" lb")
+ return mobile(back("close","All exercises"))+title+toggle("detail",["Sets","Compare"],s.detail)+view+
+ (s.edited?message("Set corrected. The workout still has "+s.logs.length+" sets.","ok"):"")+
+ action(confirmed(s)?primary("page:2",s.post?"View gym post":"Create highlight","Share2"):syncAction(s))
+}
+function breakdown(s){
+ return top(workout()+" / Dec 15","Session <em>log.</em>",link("page:0","Recap","Award"))+grid(exerciseList(s),box(detailPanel(s),"detail"),"statsGrid"+(s.opened?" open":""))
+}
+function currentCard(s){
+ const [,w,r]=shotSet(s)
+ return {theme:s.theme,pr:record(s),weight:s.flags[0]?w:0,reps:s.flags[1]?r:0,volume:s.flags[2]?volume(s):0}
+}
+function poster(card,audience){
+ const {theme,pr,weight,reps,volume:total}=card
+ const title=pr?"New personal <em>best.</em>":scene==="first"?"First <em>workout.</em>":scene==="early"?"Pull day <em>session.</em>":"Pull day <em>complete.</em>"
+ const who=`<div class="signature"><span class="avatar">AR</span>${titles("Alex Rivera","Dec 15")}${tag(audience?"Studio Norte":"Only me")}</div>`
+ const numbers=[weight?weight+" lb":"",reps?amount(reps,"rep"):"",total?number(total)+" lb volume":""].filter(Boolean)
+ const fields=numbers.length?`<div class="showValues">${numbers.map(v=>tag(v)).join("")}</div>`:""
+ return `<div class="shot ${skins[theme]}">${theme===2?ribbons:""}${who}${group(cap("Nextera / Fitness")+`<h2>${title}</h2>`+fine(pr?"Lat pulldown":weight||reps?"Lat pulldown · First set":"Strength training")+fields)}</div>`
+}
+function themePicker(s){
+ const options=themes.map((t,i)=>b("theme:"+i,`<span class="swatch ${skins[i]}"></span>`+t+(i===s.theme?icon("CircleCheck",16):""),"styleOption",i===s.theme)).join("")
+ return `<div class="styleRack" role="group" aria-label="Card design">${options}</div>`
+}
+function switches(s){
+ const [,w,r]=shotSet(s)
+ const labels=[["Weight",w+" lb"],["Reps",amount(r,"rep")],["Workout volume",number(volume(s))+" lb"]]
+ return `<div class="switches">${labels.map(([t,v],i)=>`<button class="cursor-interaction switch" type="button" role="switch" aria-checked="${s.flags[i]}" data-do="field:${i}">${titles(t,v)}<span class="track" aria-hidden="true"><i></i></span></button>`).join("")}</div>`
+}
+function postedPanel(s){
+ if(s.mode==="remove")return head("Remove this post?","It will disappear from the Studio Norte demo feed. Your workout and progress stay intact.")+action(primary("remove","Remove demo post","Trash2")+second("cancel","Keep post"))
+ return group(cap("Pulse / Studio Norte","mint")+`<h2>Shared with <em>your gym.</em></h2>`)+message("Posted in the demo only. No real members were contacted.","ok")+
+ (s.changed?message("Your workout changed after sharing. This card shows the original post."):"")+
+ fine("Your challenge and ranking settings are unchanged.")+
+ action(primary("page:0","Back to recap","Award")+second("askRemove","Remove post","Trash2"))
+}
+function sharePanel(s){
+ if(!confirmed(s))return group(cap("On this device","gold")+`<h2>Private until <em>synced.</em></h2>`)+message(syncText(s),s.sync==="failed"?"warn":"")+
+ impact(s)+action(syncAction(s)+second("page:1","Review sets","ListChecks"))
+ if(s.post)return postedPanel(s)
+ if(s.mode==="reviewPost"){
+  const visible=["Weight","Reps","Volume"].filter((_,i)=>s.flags[i]).join(" · ")||"No workout metrics"
+  return group(cap("Review / Pulse","rose")+`<h2>Post to <em>Studio Norte?</em></h2>`)+
+   change(pair("Audience","Gym members")+pair("Included",visible))+fine("The preview is what gym members would see. This demo won’t publish a real post.")+
+   (s.postFail?message("Post failed. Your choices are saved. Nothing was shared.","warn"):"")+
+   action(primary("publish",s.postFail?"Retry demo post":"Post to Studio Norte · Demo","Send")+second("revise","Edit preview","PencilLine")+link("keep","Keep private","LockKeyhole"))
+ }
+ if(s.mode==="private"||s.mode==="removed"){
+  return group(cap("Only me","mint")+`<h2>${s.mode==="removed"?"Post <em>removed.</em>":"Kept <em>private.</em>"}</h2>`)+
+   message(s.mode==="removed"?"The demo post is gone. Your workout is still in Progress.":"Your highlight is visible only to you.","ok")+impact(s)+action(primary("page:0","Back to recap")+second("revise","Customize again","PencilLine"))
+ }
+ const audience=group(cap("Audience")+toggle("audience",["Only me","Studio Norte"],s.audience))
+ const controls=group(cap(record(s)?"Record details":"Lat pulldown / First set")+switches(s))
+ return audience+controls+sm(s.audience?"Studio Norte members would see this preview. Review before posting.":"Private preview. Turn on only the numbers you want on the card.")+
+  action(s.audience?primary("review","Review post","ArrowRight")+link("keep","Keep private","LockKeyhole"):primary("keep","Keep private","LockKeyhole")+link("page:1","Review sets","ListChecks"))
+}
+function spotlight(s){
+ const editable=confirmed(s)&&!s.post&&s.mode===""
+ const card=s.post||currentCard(s)
+ const story=col(poster(card,!!s.post||!!s.audience)+(editable?themePicker(s):""),"story")
+ const title=s.post?"Gym <em>post.</em>":"Your <em>highlight.</em>"
+ return top("Spotlight / Dec 15",title,link("page:0","Recap","Award"))+grid(story,box(sharePanel(s),"shareControls"),"even")
+}
+function today(s,i){
+ const hero=`<div class="photo"><div class="coverNav">${tag(icon("CircleCheck",15)+"Session ended")}</div><div class="base">${group(cap("Studio Norte / Dec 15")+`<h2>${workout()}.</h2>`+fine(amount(s.logs.length,"set")+" · "+number(volume(s))+" lb · "+minutes()+" min"))}${primary("reopen",["Open workout recap","Reopen session log","Reopen highlight"][i],"ArrowRight")}</div></div>`
+ const info=box(impact(s)+divider+(confirmed(s)?item("CircleCheck","Workout synced",record(s)?"One new personal best":"Included in Progress","mint"):message(syncText(s),s.sync==="failed"?"warn":""))+
+ item(s.post?"Users":"LockKeyhole",s.post?"Studio Norte":"Private workout",s.post?"Highlight shared in demo":"No shared post","rose")+
+ action((confirmed(s)?"":syncAction(s))+second("page:1","Review sets","ListChecks")+second("page:2",s.post?"View gym post":"View highlight","Share2")))
+ return top("Today / Home","Hello, <em>Alex.</em>")+grid(hero,info)
+}
+function act(s,i,cmd){
+ const [op,raw]=cmd.split(":"),n=Number(raw),mode=s.mode
+ function page(p){
+  s.page=p;s.opened=false;s.edited=false
+  s.mode=s.post&&p===2?"posted":""
+  if(p!==2){s.audience=0;s.postFail=false}
+ }
+ function keep(){
+  s.audience=0;s.postFail=false;s.mode="private"
+ }
+ switch(op){
+  case "page":if(safe(n,3))page(n);break
+  case "done":page(3);break
+  case "reopen":page(i);break
+  case "slide":if(safe(n,2))s.slide=n;break
+  case "replay":break
+  case "sync":
+   if(confirmed(s))break
+   s.sync=scene==="retry"&&s.sync==="pending"?"failed":"synced"
+   s.slide=0
+   break
+  case "metric":if(safe(n,2))s.metric=n;break
+  case "exercise":
+   if(indices(s).includes(n)){s.j=n;s.opened=true;s.mode="";s.edited=false}
+   break
+  case "close":s.opened=false;s.edited=false;break
+  case "detail":if(safe(n,2)){s.detail=n;s.edited=false}break
+  case "edit":
+   if(!safe(n,s.logs.length)||s.logs[n][0]!==s.j)break
+   s.edit=n;s.w=s.logs[n][1];s.r=s.logs[n][2];s.mode="edit";s.opened=true;s.edited=false;break
+  case "weight":if(mode==="edit"&&safe(n,2))s.w=Math.max(5,Math.min(300,s.w+(n?5:-5)));break
+  case "reps":if(mode==="edit"&&safe(n,2))s.r=Math.max(1,Math.min(40,s.r+(n?1:-1)));break
+  case "adjust":if(mode==="reviewEdit")s.mode="edit";break
+  case "reviewEdit":if(mode==="edit"&&(s.w!==s.logs[s.edit][1]||s.r!==s.logs[s.edit][2]))s.mode="reviewEdit";break
+  case "save":
+   if(mode!=="reviewEdit")break
+   s.logs[s.edit]=[s.j,s.w,s.r];s.edited=true;s.mode="";s.slide=0
+   if(s.post)s.changed=true
+   break
+  case "cancel":s.mode=s.post&&s.page===2?"posted":"";break
+  case "theme":if(safe(n,3)&&!s.post&&mode==="")s.theme=n;break
+  case "field":if(safe(n,3)&&!s.post&&mode===""&&confirmed(s))s.flags[n]=!s.flags[n];break
+  case "audience":if(safe(n,2)&&confirmed(s)&&!s.post&&mode==="")s.audience=n;break
+  case "review":if(s.audience===1&&confirmed(s)&&!s.post&&mode==="")s.mode="reviewPost";break
+  case "revise":if(!s.post){s.mode="";s.postFail=false}break
+  case "keep":if(!s.post)keep();break
+  case "publish":
+   if(s.post||s.page!==2||s.audience!==1||!confirmed(s)||mode!=="reviewPost")break
+   if(s.failNext){s.failNext=false;s.postFail=true;break}
+   s.post=currentCard(s);s.postFail=false;s.changed=false;s.mode="posted";break
+  case "askRemove":if(s.post)s.mode="remove";break
+  case "remove":
+   if(!s.post||mode!=="remove")break
+   s.post=null;s.audience=0;s.changed=false;s.flags=[false,false,false];s.mode="removed"
+   break
+ }
+}
+function checked(x,i){
+ const f=fresh(i)
+ if(!x||!safe(x.page,4)||!modes.includes(x.mode)||!statusTypes.includes(x.sync)||!Array.isArray(x.logs)||x.logs.length!==f.logs.length)return f
+ if(!x.logs.every((l,k)=>Array.isArray(l)&&l.length===3&&l[0]===f.logs[k][0]&&safe(l[1],301)&&l[1]>=5&&l[1]%5===0&&safe(l[2],41)&&l[2]>0))return f
+ if(!Array.isArray(x.flags)||x.flags.length!==3||!x.flags.every(v=>typeof v==="boolean"))return f
+ for(const [k,max] of Object.entries({slide:2,metric:2,detail:2,j:indices(f).length,edit:x.logs.length,w:301,r:41,theme:3,audience:2}))if(!safe(x[k],max))return f
+ if(!x.w||x.w%5||!x.r)return f
+ if(x.post!==null){
+  const p=x.post
+  if(!confirmed(x)||!p||!safe(p.theme,3)||typeof p.pr!=="boolean"||!safe(p.weight,301)||!safe(p.reps,41)||!safe(p.volume,144001))return f
+ }
+ if(!confirmed(x)&&x.audience||x.page!==2&&x.audience)return f
+ if(["edit","reviewEdit"].includes(x.mode)&&(x.page!==1||x.logs[x.edit][0]!==x.j))return f
+ if(["reviewPost","posted","remove","removed","private"].includes(x.mode)&&x.page!==2)return f
+ if(x.mode==="reviewPost"&&(!x.audience||x.post))return f
+ if(["posted","remove"].includes(x.mode)&&!x.post)return f
+ for(const k of Object.keys(f))if(typeof f[k]==="boolean"&&typeof x[k]!=="boolean")return f
+ for(const k of Object.keys(f))f[k]=x[k]
+ f.flags=f.flags.slice();f.logs=f.logs.map(l=>l.slice())
+ if(f.post){const {theme,pr,weight,reps,volume}=f.post;f.post={theme,pr,weight,reps,volume}}
+ return f
+}
+function draw(i,cmd="",changed=false){
+ const s=states[i],h=hosts[i],wasFocused=h.contains(document.activeElement)
+ const play=confirmed(s)&&(cmd==="replay"||cmd==="sync"&&confirmed(s)||cmd==="slide:0"||cmd==="slide:1")
+ const body=s.page===0?encore(s,play):s.page===1?breakdown(s):s.page===2?spotlight(s):today(s,i)
+ h.innerHTML=`<div class="shell">${mast(s)}<div class="work${changed?" moving":""}">${body}</div></div>`
+ if(wasFocused){
+  const same=changed?null:h.querySelector(`[data-do="${cmd}"]`)
+  const candidates=[same,h.querySelector(".detail .step:enabled"),h.querySelector(".detail .mobileOnly .back"),h.querySelector(".work .primary"),h.querySelector(".work .link"),h.querySelector(".mast button")]
+  candidates.find(f=>f&&!f.disabled&&f.getClientRects().length)?.focus({preventScroll:true})
+ }
+ if(cmd){
+  let result=s.page===2?s.post?"Shared in demo":s.audience?"Gym preview":"Private preview":s.page===1&&s.mode==="edit"?s.w+" lb × "+s.r+" reps":s.page===0?milestone(s)[3]:exercise(s.j)+" · "+number(byExercise(s,s.j))+" lb"
+  live.textContent=[pages[s.page],statusName(s),result].join(" · ")
+ }
+}
+function snapshot(){return {v:17,scene,states}}
+function remember(){
+ const modelContent={phase:"Workout recap",example:scene,designs:states.map((s,i)=>({design:designs[i],view:pages[s.page],sync:statusName(s),volume:volume(s),week:goal(s),record:record(s),theme:themes[s.theme],sharedInDemo:!!s.post}))}
+ window.signaturePreview?.setWidgetState?.({modelContent,privateContent:JSON.parse(JSON.stringify(snapshot()))})?.catch(()=>{})
+}
+function restore(value){
+ const p=value?.privateContent
+ const valid=p?.v===17&&scenes.includes(p.scene)&&Array.isArray(p.states)&&p.states.length===3
+ if(valid&&JSON.stringify(snapshot())===JSON.stringify(p))return
+ scene=valid?p.scene:"best"
+ states=hosts.map((_,i)=>valid?checked(p.states[i],i):fresh(i))
+ example.value=scene
+ hosts.forEach((_,i)=>draw(i))
+}
+function restart(){
+ scene=scenes.includes(example.value)?example.value:"best"
+ states=hosts.map((_,i)=>fresh(i))
+ hosts.forEach((_,i)=>draw(i))
+ live.textContent="All three examples restarted."
+ remember()
+}
+hosts.forEach((h,i)=>h.addEventListener("click",e=>{
+ const btn=e.target.closest("button[data-do]")
+ if(!btn||btn.disabled)return
+ const cmd=btn.dataset.do,s=states[i],prev=s.page,mode=s.mode
+ act(s,i,cmd)
+ draw(i,cmd,prev!==s.page||mode!==s.mode)
+ if(cmd!=="replay")remember()
+}))
+example.addEventListener("change",restart)
+reset.addEventListener("click",restart)
+window.addEventListener("signature:restore",e=>{
+ const g=e.detail?.globals
+ if(g&&"widgetState" in g)restore(g.widgetState)
+})
+restore(window.signaturePreview?.widgetState)
+if(globalThis.Tweak)hosts.forEach((host,i)=>{
+ const opts={radius:16,accent:"#d71132",pace:[430,330,210][i]}
+ const update=()=>{
+  host.style.setProperty("--r",opts.radius+"px")
+  host.style.setProperty("--accent",opts.accent)
+  host.style.setProperty("--pace",opts.pace+"ms")
+ }
+ update()
+ const tweak=new Tweak({container:host,onChange:update})
+ tweak.addSlider(opts,"radius",{label:"Panel corners",min:7,max:24,unit:"px"})
+ tweak.addColorPicker(opts,"accent",{label:"Action color",reference:"--accent"})
+ tweak.addSlider(opts,"pace",{label:"Transition",min:0,max:500,step:10,unit:"ms"})
+})
+// RECAP17
+})()
+</script>
+</main>
+</body>
+</html>

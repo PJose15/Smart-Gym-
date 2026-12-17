@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · Progress | Next Era Fitness</title>
+<link rel="stylesheet" href="../review.css">
+<script src="icons.js"></script>
+<script src="../review.js"></script>
+</head>
+<body data-default="Trends">
+<header class="reviewHeader">
+  <a href="../index.html#phase-signature-progress">← All phases</a>
+  <strong>04 / Progress</strong>
+  <span>Interactive study · Sample data</span>
+</header>
+<main class="reviewStage">
+<p class="decisionText">Trends opens Progress. Milestones and Recovery have their own views.</p>
+<nav id="variantMenu" aria-label="Design variations"></nav>
+<details class="options" hidden><summary>Appearance</summary><div id="controls"></div></details>
+<div id="ne-progress">
+  <div class="viz-row" style="gap:9px;margin-bottom:9px">
+    <div style="flex:1 1 156px;max-width:193px">
+      <select id="np-history" aria-label="Member history example" class="form-select">
+        <option value="regular">Returning member</option>
+        <option value="first">First workout</option>
+        <option value="empty">No workouts yet</option>
+        <option value="pending">Workout offline</option>
+      </select>
+    </div>
+    <div style="flex:1 1 143px;max-width:193px">
+      <select id="np-open" aria-label="Explore progress" class="form-select">
+        <option value="">Explore progress</option>
+        <option value="session">Latest workout</option>
+        <option value="trend">Training volume</option>
+        <option value="records">Personal records</option>
+        <option value="lift">Exercise analytics</option>
+        <option value="calendar">Activity calendar</option>
+        <option value="week">Workout history</option>
+        <option value="goal">Weekly goals</option>
+        <option value="ready">Readiness</option>
+        <option value="map">Body map</option>
+        <option value="muscle">Muscle detail</option>
+      </select>
+    </div>
+    <button id="np-back" class="btn btn-ghost" type="button">Overview</button>
+  </div>
+  <div class="viz-carousel viz-dotted-background" aria-label="Performance progress designs">
+    <section data-variant="Trends" aria-label="Trends" >
+      <div class="nx4" aria-label="Trends dashboard"></div>
+    </section>
+    <section data-variant="Milestones" aria-label="Milestones" hidden>
+      <div class="nx4" aria-label="Milestones dashboard"></div>
+    </section>
+    <section data-variant="Recovery" aria-label="Recovery" hidden>
+      <div class="nx4" aria-label="Recovery dashboard"></div>
+    </section>
+  </div>
+  <span id="np-status" class="sr-only" aria-live="polite"></span>
+</div>
+<style>
+#ne-progress{container:npstage / inline-size}
+.nx4{--black:#0c0c0f;--tile:#18181b;--raised:#242428;--stroke:#343439;--white:#fbf9f6;--silver:#bdbdc5;--faint:#a4a4af;--accent:#d71132;--rose:#ff7183;--wine:#43141f;--mint:#7ee5b9;--gold:#eecc8d;--r:16px;--pace:240ms;--serif:"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--cond:"Avenir Next Condensed","Arial Narrow",Impact,"Helvetica Neue",sans-serif;--mono:Menlo,Consolas,"Liberation Mono",monospace;--editorial:url("../reviews/assets/pull-day.webp");--action:url("../reviews/Signature/assets/kinetic.webp");font:14px/1.35 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;color-scheme:dark;color:var(--white);text-align:left;-webkit-font-smoothing:antialiased}
+.nx4 *{box-sizing:border-box;min-width:0}
+.nx4 :is(button,select){padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:inherit;margin:0;box-shadow:none}
+.nx4 button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:7px;line-height:1.25}
+.nx4 button:disabled{opacity:.44}
+.nx4 :is(h1,h2,h3,p){margin:0;font:inherit;line-height:1.3;color:inherit}
+.nx4 svg{flex:none;vertical-align:middle}
+.nx4 .column,.nx4 .body,.nx4 .bottom{display:flex;flex-direction:column;align-items:stretch;gap:13px}
+.nx4 .body{flex:1;padding:0 19px 19px}
+.nx4 .bottom{margin-top:auto;gap:7px}
+.nx4 .row,.nx4 .apart{display:flex;align-items:center;gap:9px}
+.nx4 .apart{justify-content:space-between}
+.nx4 .fill{flex:1}
+.nx4 .meta,.nx4 .soft{font:400 13px/1.4 var(--sans);color:var(--silver)}
+.nx4 .soft{font-size:12px}
+.nx4 .eyebrow{font:640 11px/1.35 var(--sans);color:var(--silver);text-transform:uppercase;letter-spacing:1.1px}
+.nx4 .mono{font-family:var(--mono);letter-spacing:-.3px}
+.nx4 .rose{color:var(--rose)}
+.nx4 .mint{color:var(--mint)}
+.nx4 .gold{color:var(--gold)}
+.nx4 h1,.nx4 h2{font:500 35px/1.04 var(--serif);letter-spacing:-1.12px}
+.nx4 h2{font-size:24px;letter-spacing:-.6px}
+.nx4 h3{font-size:16px;font-weight:660;letter-spacing:-.27px}
+.nx4 .bar{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;min-height:61px;gap:8px}
+.nx4 .bar .row{gap:4px}
+.nx4 .bar .eyebrow{text-align:center;letter-spacing:1.1px}
+.nx4 .brand{display:inline-grid;text-align:center;gap:3px;padding-left:4px}
+.nx4 .brand b{font:550 18px/1.05 var(--serif);letter-spacing:3.4px}
+.nx4 .brand small{font:600 8px/1 var(--sans);letter-spacing:4.3px}
+.nx4 .round{width:44px;flex:none;border-radius:50%;position:relative}
+.nx4 .avatar{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:linear-gradient(135deg,#433b43,#232327);border:1px solid #ffffff18;font-size:12px;font-weight:650}
+.nx4 .text{color:var(--rose);font-size:13px;font-weight:630;gap:5px}
+.nx4 .primary,.nx4 .second{padding:12px 11px;min-height:50px;border-radius:var(--r);font-weight:670;font-size:15px;background:var(--accent);color:#fff;width:100%;text-align:center;gap:9px}
+.nx4 .second{background:var(--raised);color:var(--white);font-size:14px}
+.nx4 .nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:7px 4px 11px;background:#161619;border-top:1px solid #ffffff19;margin-top:auto}
+.nx4 .nav button{flex-direction:column;gap:5px;font-size:11px;color:var(--silver);font-weight:530;position:relative;min-height:53px}
+.nx4 .nav button[aria-current]{color:var(--rose);font-weight:700}
+.nx4 .nav button[aria-current]:before{content:"";position:absolute;top:-8px;height:3px;width:25px;border-radius:9px;background:var(--rose)}
+.nx4 .nav .scan{margin-top:-15px;gap:3px;color:var(--white)}
+.nx4 .nav .scan:before{display:none}
+.nx4 .nav .scan span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff;background:var(--accent);box-shadow:0 4px 20px #ff0a3036}
+.nx4 .nav .scan[aria-current] span{box-shadow:0 0 0 2px var(--black),0 0 0 4px var(--rose)}
+.nx4 .devices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:822px;margin:auto;padding:11px 7px;align-items:stretch}
+.nx4 .device{display:flex;flex-direction:column;min-height:706px;container:npdevice / inline-size;background:var(--black);border-radius:29px;overflow:hidden;box-shadow:0 0 0 1px #80808944,0 7px 20px #0002;position:relative}
+.nx4 .device .body{gap:12px;padding:0 18px 20px}
+.nx4 .device .body.right{padding-top:2px;gap:14px}
+.nx4 .device .body.neat{gap:9px}
+.nx4 .bar{padding:10px 14px 8px 19px}
+.nx4 .bar.back{padding:8px 15px 6px 9px}
+.nx4 .bar.back .text{color:var(--white);margin-left:7px}
+.nx4 .bar.back .eyebrow{font-size:10px}
+.nx4 .back .unit{font:600 13px var(--mono);border-radius:50%;width:44px;background:var(--tile);color:var(--silver)}
+.nx4 .bar .page{display:flex;flex-direction:column;gap:2px}
+.nx4 .bar h1{font-size:34px}
+.nx4 .bar .row{gap:1px}
+.nx4 .column.close{gap:5px}
+.nx4 .column.center{align-items:center;text-align:center}
+.nx4 .surface{border-radius:var(--r);padding:15px;background:var(--tile)}
+.nx4 .bloom{background:radial-gradient(ellipse at 100% -25%,#85132e55,transparent 68%),var(--tile)}
+.nx4 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nx4 .rule{border-top:1px solid var(--stroke);padding-top:10px}
+.nx4 .stack{display:flex;flex-direction:column;gap:0}
+.nx4 .lede{font:620 28px/1.15 var(--sans);letter-spacing:-1.2px}
+.nx4 .fig{font:500 clamp(30px,9.1cqw,40px)/1.1 var(--mono);letter-spacing:-2px}
+.nx4 .smallfig{font:520 22px/1.1 var(--mono);letter-spacing:-1px}
+.nx4 .chip{display:inline-flex;align-items:center;gap:5px;border-radius:90px;background:var(--wine);color:#ffb7bf;padding:5px 9px;font:600 11px var(--sans);white-space:nowrap}
+.nx4 .chip.green{background:#103628;color:var(--mint)}
+.nx4 .chip.gold{background:#342a1d;color:var(--gold)}
+.nx4 .stamp{display:grid;place-items:center;flex:none;width:35px;height:35px;border-radius:11px;background:var(--tile);color:var(--silver)}
+.nx4 .surface .stamp{background:var(--raised)}
+.nx4 .stamp.rose{background:var(--wine);color:var(--rose)}
+.nx4 .entry{min-height:53px;display:flex;width:100%;gap:11px;justify-content:flex-start;text-align:left;padding:8px 0;align-items:center}
+.nx4 .entry+.entry{border-top:1px solid var(--stroke)}
+.nx4 .entry .soft{display:block;margin-top:3px}
+.nx4 .entry strong{font-size:14px;font-weight:595}
+.nx4 .entry .fwd{color:var(--faint);display:flex;align-items:center}
+.nx4 .entry .val{font:500 13px var(--mono);color:var(--silver);max-width:47%;text-align:right;letter-spacing:-.5px}
+.nx4 .entry[aria-current] strong,.nx4 .entry[aria-current] .fwd{color:var(--rose)}
+.nx4 .slim .entry{min-height:47px;padding:6px 0}
+.nx4 .slim .stamp{height:30px;width:30px;border-radius:9px}
+.nx4 .pair{display:flex;align-items:center;gap:6px}
+.nx4 .range,.nx4 .seg{display:flex;gap:3px;align-items:center}
+.nx4 .seg{padding:3px;background:var(--tile);border-radius:12px}
+.nx4 .seg button,.nx4 .range button{flex:1;min-height:38px;border-radius:9px;padding:6px 9px;font:560 13px var(--sans);color:var(--silver);text-align:center}
+.nx4 .range button{min-height:44px;min-width:44px;font:570 12px var(--mono);padding:0}
+.nx4 .range button span{padding:8px 9px;border-radius:9px}
+.nx4 .range button[aria-pressed=true] span,.nx4 .seg button[aria-pressed=true]{background:var(--raised);color:var(--white);font-weight:680}
+.nx4 .range button[aria-pressed=true] span{background:var(--wine);color:#ff9daa}
+.nx4 .seg button[aria-pressed=true]{box-shadow:0 1px 3px #0004}
+.nx4 .tabs{display:flex;gap:15px}
+.nx4 .tabs button{min-height:44px;color:var(--silver);font-size:13px;font-weight:560;position:relative}
+.nx4 .tabs button[aria-pressed=true]{color:var(--white);font-weight:660}
+.nx4 .tabs button[aria-pressed=true]:after{content:"";position:absolute;bottom:3px;height:3px;border-radius:8px;width:100%;background:var(--rose)}
+.nx4 .chartbox{padding:12px 15px 5px;display:flex;flex-direction:column;gap:6px}
+.nx4 .chartbox .delta{font:540 12px var(--mono)}
+.nx4 .chartbox .apart{flex-wrap:wrap;gap:3px}
+.nx4 .plot{position:relative;display:flex;align-items:stretch;gap:1px;padding-top:8px;min-height:142px}
+.nx4 .plot:before{content:"";position:absolute;inset:8px 0 22px;background:repeating-linear-gradient(to bottom,#ffffff16 0 1px,transparent 1px 33.333%);pointer-events:none}
+.nx4 .plot button{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;position:relative;font:11px var(--mono);color:var(--silver)}
+.nx4 .plot button .barspace{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;height:108px}
+.nx4 .plot button i{display:block;width:72%;max-width:37px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#99505d,#572635);position:relative;transform-origin:bottom}
+.nx4 .plot button[aria-pressed=true] i{background:linear-gradient(180deg,#ff4960,var(--accent));box-shadow:0 3px 20px #ce12332a}
+.nx4 .plot button[aria-pressed=true] i:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;left:50%;transform:translateX(-50%);top:-9px}
+.nx4 .plot button[aria-pressed=true]{color:var(--white);font-weight:700}
+.nx4 .plot button .emptybar{height:2px;background:#6b6269}
+.nx4 .inspect{width:100%;justify-content:space-between;font-size:13px;min-height:45px;border-top:1px solid #ffffff13;margin-top:3px}
+.nx4 .inspect b{font:600 13px var(--mono)}
+.nx4 .statrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-block:2px}
+.nx4 .statrow>button,.nx4 .statrow>div{display:flex;align-items:center;flex-direction:column;text-align:center;gap:5px;min-height:56px;justify-content:center}
+.nx4 .statrow>*+*{border-left:1px solid var(--stroke)}
+.nx4 .statrow .smallfig{font-size:21px}
+.nx4 .statrow .soft{line-height:1.25}
+.nx4 .cover{display:flex;flex-direction:column;text-align:left;align-items:flex-start;justify-content:flex-end;gap:8px;width:100%;border-radius:var(--r);overflow:hidden;padding:15px;min-height:203px;background:linear-gradient(0deg,#100b10 0%,#110c1188 23%,transparent 72%),linear-gradient(90deg,#100b10bd,transparent 95%),var(--editorial) 50% 23%/cover}
+.nx4 .cover.alt{background:linear-gradient(0deg,#100b10 0%,#110c1166 33%,transparent 80%),linear-gradient(90deg,#100b10ca,transparent 93%),var(--action) 50% 20%/cover}
+.nx4 .cover .cap{color:#ffe6e9;letter-spacing:1.4px;text-transform:uppercase;font:650 11px/1.3 var(--sans);display:flex;align-items:center;gap:6px}
+.nx4 .cover .editor{font:500 clamp(34px,10.7cqw,47px)/1.02 var(--serif);letter-spacing:-1.6px}
+.nx4 .cover .apart{width:100%;font-size:13px}
+.nx4 .ring{display:grid;place-items:center;flex:none;position:relative;isolation:isolate;width:67px;height:67px}
+.nx4 .ring>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;transform:rotate(-90deg)}
+.nx4 .ring b{font:540 18px var(--mono);letter-spacing:-.7px}
+.nx4 .ring.large{width:94px;height:94px}
+.nx4 .ring.large b{font-size:27px}
+.nx4 .ring.small{width:54px;height:54px}
+.nx4 .ring.small b{font-size:14px}
+.nx4 .tilelink{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;text-align:left;padding:13px}
+.nx4 .tilelink strong{display:block;font-size:15px;font-weight:630}
+.nx4 .tilelink .soft{display:block;margin-top:4px}
+.nx4 .badge{display:flex;align-items:center;gap:10px;font-size:13px;padding:11px 12px;border-radius:12px;background:#302317;color:var(--gold);text-align:left;width:100%;justify-content:flex-start}
+.nx4 .badge.grey{background:var(--tile);color:var(--silver)}
+.nx4 .bodyview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:12px;align-items:center}
+.nx4 .anatomy{position:relative;height:251px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 41%,#50142177 0%,transparent 69%)}
+.nx4 .anatomy>svg{width:100%;height:100%;max-height:251px;display:block}
+.nx4 .region{justify-content:flex-start;border-bottom:1px solid var(--stroke);font-size:13px;min-height:48px;width:100%;text-align:left;gap:7px}
+.nx4 .region:last-child{border-bottom:0}
+.nx4 .region>i{width:8px;height:8px;border-radius:2px;flex:none;background:var(--sw)}
+.nx4 .region[aria-pressed=true]{color:var(--rose);font-weight:660}
+.nx4 .region[aria-pressed=true] i{outline:1.5px solid var(--white);outline-offset:2px}
+.nx4 .region .mono{font-size:12px}
+.nx4 .mapheading{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.nx4 .mapheading .choice{display:flex;gap:7px;align-items:center}
+.nx4 .mapheading .choice button{font-size:12px;font-weight:580;color:var(--silver);min-width:44px}
+.nx4 .mapheading .choice button[aria-pressed=true]{color:var(--rose);font-weight:700}
+.nx4 .lineplot{display:block;width:100%;height:95px;position:relative}
+.nx4 .lineplot svg{width:100%;height:100%;display:block;overflow:visible}
+.nx4 .lineplot .point{position:absolute;width:22px;height:44px;min-height:44px;transform:translate(-50%,-50%)}
+.nx4 .lineplot .point i{width:9px;height:9px;border-radius:50%;background:var(--tile);border:2px solid var(--rose)}
+.nx4 .lineplot .point[aria-pressed=true] i{background:var(--white);border-color:var(--white);box-shadow:0 0 0 4px #e512394a}
+.nx4 .scrollhead{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.nx4 .scrollhead .round{background:var(--tile)}
+.nx4 .scrollhead .mono{font-size:13px;text-align:center}
+.nx4 .calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.nx4 .calgrid .date,.nx4 .calgrid button{display:grid;place-items:center;position:relative;border-radius:10px;font:500 13px var(--mono);min-height:43px;background:var(--tile)}
+.nx4 .calgrid button{background:var(--wine);color:#ffdce3}
+.nx4 .calgrid button:after{content:"";height:4px;width:4px;border-radius:50%;background:var(--rose);position:absolute;bottom:5px}
+.nx4 .calgrid .date{color:var(--faint)}
+.nx4 .calgrid button[aria-pressed=true]{background:var(--accent);color:#fff;font-weight:650}
+.nx4 .calgrid button[aria-pressed=true]:after{background:white}
+.nx4 .calgrid .dow{font:600 11px var(--sans);color:var(--silver);text-align:center;padding:4px 0}
+.nx4 .strip{display:flex;align-items:center;gap:6px;background:var(--tile);padding:11px 13px;border-radius:var(--r)}
+.nx4 .strip label{font:600 11px var(--sans)}
+.nx4 select{flex:1;max-width:100%;font:580 14px var(--sans);color:var(--white);background:var(--tile);border:1px solid var(--stroke);padding:10px;border-radius:10px;min-height:44px}
+.nx4 .meter{background:var(--stroke);border-radius:5px;height:5px;width:100%;overflow:hidden}
+.nx4 .meter i{height:100%;display:block;background:var(--accent);border-radius:5px;transform-origin:left}
+.nx4 .readout{position:relative;display:grid;place-items:center;height:171px;isolation:isolate}
+.nx4 .readout svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.nx4 .readout .column{padding-top:33px}
+.nx4 .readout .fig{font-size:46px}
+.nx4 .foot{margin-top:auto}
+.nx4 .mutelink{color:var(--silver);font-size:13px}
+.nx4 .sm-only{display:none}
+.nx4 .qr{min-height:183px;border-radius:var(--r);display:grid;place-items:center;position:relative;background:linear-gradient(0deg,#0009,#0004),var(--action) center/cover}
+.nx4 .qr>svg{padding:11px;border:1px solid var(--rose);border-radius:11px;background:#08080cdf}
+.nx4 .qr:after{content:"";position:absolute;width:63%;height:2px;background:var(--rose);box-shadow:0 0 10px #ff0d32}
+@container npstage (max-width:687px){
+ .nx4 .devices{display:flex;flex-direction:column;max-width:410px;gap:0;padding:8px 4px}
+ .nx4 .devices:not(.detail) .detailpane,.nx4 .devices.detail .mainpane{display:none}
+ .nx4 .sm-only{display:inline-flex}
+}
+@container npdevice (max-width:350px){
+ .nx4 .device .body{padding-inline:14px;gap:10px}
+ .nx4 .device .body.right{gap:11px}
+ .nx4 .bar{padding:9px 11px 7px 15px}
+ .nx4 .bar h1{font-size:31px}
+ .nx4 .entry{gap:8px}
+ .nx4 .chartbox{padding:11px 12px 6px}
+ .nx4 .statrow .smallfig{font-size:19px}
+ .nx4 .smallfig{font-size:20px}
+ .nx4 .chip{padding-inline:7px}
+ .nx4 .seg button{font-size:12px;padding-inline:6px}
+ .nx4 .bar.back .eyebrow{letter-spacing:.55px}
+ .nx4 .eyebrow{letter-spacing:.68px}
+ .nx4 .range button{min-width:40px}
+ .nx4 .entry .val{font-size:12px}
+ .nx4 .nav button{font-size:10.5px}
+ .nx4 .surface:not(.tilelink){padding-inline:12px}
+ .nx4 .bodyview{gap:7px}
+ .nx4 .region{font-size:12px;gap:6px}
+ .nx4 .bodyview .anatomy,.nx4 .anatomy>svg{height:227px}
+ .nx4 .pair{gap:4px}
+ .nx4 .seg button{min-height:40px}
+ .nx4 .calgrid{gap:3px}
+}
+@media (pointer:coarse){
+ .nx4 .seg button{min-height:44px}
+ .nx4 select{font-size:16px}
+}
+@media(hover:hover){
+ .nx4 .entry:hover,.nx4 .round:hover,.nx4 .region:hover{background:#ffffff09}
+ .nx4 .plot button:hover i,.nx4 .cover:hover,.nx4 .primary:hover,.nx4 .tilelink:hover{filter:brightness(1.12)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .nx4 button{transition:background-color var(--pace),transform 100ms}
+ .nx4 button:active{transform:scale(.98)}
+ .nx4 .arrive{animation:npIn var(--pace) ease-out both}
+ .nx4 .update .plot i{animation:npBar var(--pace) ease-out}
+ .nx4 .update .meter i{animation:npMeter var(--pace) ease-out}
+ @keyframes npIn{from{opacity:.63;transform:translateY(5px)}to{opacity:1;transform:none}}
+ @keyframes npBar{from{transform:scaleY(.72)}to{transform:scaleY(1)}}
+ @keyframes npMeter{from{transform:scaleX(.5)}to{transform:scaleX(1)}}
+}
+.nx4 .bar .page .eyebrow{text-align:left}
+.nx4 .plot button .barspace.labeled i:after{display:none}
+.nx4 .barspace.labeled i small{position:absolute;left:50%;top:-16px;transform:translateX(-50%);font:500 11px/1.16 var(--mono);letter-spacing:-.4px;color:var(--silver);white-space:nowrap}
+.nx4 .plot button[aria-pressed=true] .barspace.labeled i small{color:var(--white);font-weight:680}
+.nx4 .barspace.labeled i.emptybar small{color:var(--faint)}
+.nx4 .page{flex:1}
+.nx4 .lineplot .point{max-width:44px}
+.nx4 .bar.back .text{min-width:54px}
+.nx4 .bar.back .eyebrow{overflow-wrap:anywhere}
+.nx4 .device .body .statrow > *{padding-inline:2px}
+@container npdevice (max-width:335px){
+ .nx4 .barspace.labeled i small{font-size:10.5px}
+ .nx4 .statrow .smallfig{font-size:17px}
+ .nx4 .device .body .chip{font-size:10.5px}
+ .nx4 .inspect{font-size:12px}
+ .nx4 .inspect b{font-size:12px}
+}
+.nx4 .device{min-height:782px}
+.nx4 .device .body.neat{gap:8px}
+.nx4 .device .body.neat .stack .entry{min-height:48px;padding-block:6px}
+.nx4 .device .body.neat .chartbox{gap:5px}
+.nx4 .device .body.neat .statrow{margin-block:0}
+.nx4 .body.right .foot{margin-top:auto}
+.nx4 .device .body.neat .cover{min-height:223px}
+.nx4 .surface .statrow .soft{font-size:11.5px}
+@container npstage (max-width:687px){
+ .nx4 .device{min-height:748px}
+}
+</style>
+<script>
+(()=>{
+const ART = window.signatureIcons
+const root=document.getElementById("ne-progress")
+const el=id=>root.querySelector("#np-"+id)
+const hosts=Array.from(root.querySelectorAll(".nx4"))
+const picker=el("history"),openPicker=el("open"),say=el("status")
+const TODAY=Date.UTC(2026,11,15),DAY=86400000
+const date=n=>new Date(TODAY-n*DAY)
+const fmtDay=d=>date(d).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"})
+const dateSpan=(old,young)=>fmtDay(old)+" – "+fmtDay(young)
+const fmt=n=>n.toLocaleString("en-US",{maximumFractionDigits:1})
+const limit=(n,min,max)=>Math.max(min,Math.min(n,max))
+const valid=(n,length)=>Number.isInteger(n)&&n>=0&&n<length
+const icon=(k,size=18)=>`<svg aria-hidden="true" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ART[k]||ART.Check}</svg>`
+const b=(key,body,css="",label="",attr="")=>`<button type="button" data-np="${key}" class="cursor-interaction ${css}"${label?` aria-label="${label}"`:""} ${attr}>${body}</button>`
+const active=on=>`aria-pressed="${on}"`
+const navIcon=(key,name,label,disabled=false)=>b(key,icon(name,20),"round",label,disabled?"disabled":"")
+const chevron=icon("ChevronRight",16),arrow=icon("ArrowRight",17)
+const link=(key,str,ico)=>b(key,(ico?icon(ico,16):"")+str,"text")
+const cta=(key,str,secondary=false)=>b(key,str+arrow,secondary?"second":"primary")
+const cap=(str,cl="")=>`<span class="eyebrow ${cl}">${str}</span>`
+const meta=str=>`<span class="meta">${str}</span>`
+const soft=str=>`<span class="soft">${str}</span>`
+const chip=(str,cl="")=>`<span class="chip ${cl}">${str}</span>`
+const apart=(a,c,cl="")=>`<div class="apart ${cl}">${a}${c}</div>`
+const entry=(key,ico,title,sub="",val="",sel=false)=>b(key,`<span class="stamp ${sel?"rose":""}">${icon(ico)}</span><span class="fill"><strong>${title}</strong>${sub?soft(sub):""}</span>${val?`<span class="val">${val}</span>`:""}<span class="fwd">${chevron}</span>`,"entry","",sel?'aria-current="page"':"")
+const items=html=>`<div class="stack">${html}</div>`
+const parts=(cmd,entries,now,cls="seg")=>`<div class="${cls}">${entries.map(([value,title])=>b(cmd+":"+value,title,"","",active(value===now))).join("")}</div>`
+const graphMeter=r=>`<div class="meter"><i style="width:${limit(r*100,0,100)}%"></i></div>`
+const secs=["Trends","Milestones","Recovery"]
+const tabs=[["Home","House"],["Train","Dumbbell"],["Scan","ScanLine"],["Progress","ChartNoAxesColumnIncreasing"],["Profile","UserRound"]]
+const modes={index:"All progress",trend:"Training volume",week:"Workout history",session:"Workout details",records:"Personal records",lift:"Exercise analytics",calendar:"Activity calendar",goal:"Weekly goals",ready:"Readiness",map:"Body map",muscle:"Muscle detail"}
+const groups=["Upper back","Shoulders","Arms","Chest","Core","Legs"]
+const plans=["Pull day","Push day","Lower body","Core & arms"]
+const lifts=[
+ ["Lat pulldown",0,10,90,5],["Seated row",0,10,80,5],["Face pull",1,12,35,2.5],["Cable curl",2,12,25,2.5],
+ ["Chest press",3,10,85,5],["Shoulder press",1,10,40,2.5],["Triceps press",2,12,30,2.5],
+ ["Leg press",5,10,175,10],["Leg curl",5,12,65,5],["Leg extension",5,12,60,5],
+ ["Cable crunch",4,12,55,5],["Pallof press",4,10,20,2.5],["Hammer curl",2,12,25,2.5]
+]
+const blocks=[[0,1,2,3],[4,5,6],[7,8,9],[10,11,12]]
+const cadence=[4,3,4,3,3,2,4,3,2,3,3,2,3,3,2,2,3,1,3,2,2,3,2,2]
+const data=[]
+for(let w=0;w<24;w++){
+ const days=cadence[w]===4?[[0,0],[2,3],[3,1],[5,2]]:cadence[w]===3?[[0,0],[3,1],[5,2]]:cadence[w]===2?[[0,0],[4,w%2?1:2]]:[[0,0]]
+ for(const [before,plan] of days){
+  const exercises=blocks[plan].map(id=>{
+   const [,group,r,base,step]=lifts[id]
+
+   const tops=[95,90,85,90,90,85,80,85,85,80,75,80,75,70,75,70,70,65,70,65,65,65,60,65]
+   const held=[0,6,8,2,7,4,10,1,9,5,7,12,3][id]
+   const gained=w<held?0:1+Math.floor((w-held)/7)
+   const dip=w>0&&(w*3+id*5)%11===1?1:0
+   const weight=id===0?(w===0?90:tops[w]):base-step*Math.min(5,gained+dip)
+   const values=[weight,weight,weight]
+   if(w===0&&id===0)values[0]=95
+   return {id,group,r,values,peak:Math.max(...values),volume:values.reduce((sum,v)=>sum+v*r,0)}
+  })
+  data.push({day:w*7+before,plan,w,exercises,volume:exercises.reduce((n,e)=>n+e.volume,0),sets:3*exercises.length})
+ }
+}
+const fresh=i=>({tab:3,view:["week","lift","muscle"][i],detail:false,weeks:4,metric:"volume",week:0,day:0,muscle:0,face:"back",exercise:0,point:0,page:0,calPage:0,stack:[]})
+let states=secs.map((v,i)=>fresh(i)),example="regular",unit="lb",goal=4
+const mass=n=>unit==="kg"?n*.45359237:n
+const weight=n=>fmt(mass(n))+" "+unit
+const vol=n=>fmt(Math.round(mass(n)))
+const volume=n=>vol(n)+" "+unit
+const rows=()=>example==="empty"?[]:example==="first"?data.slice(0,1):example==="pending"?data.slice(1):data
+const range=s=>rows().filter(d=>d.w<s.weeks)
+const weekAt=(w)=>rows().filter(d=>d.w===w)
+const total=(list,key="volume")=>key==="sessions"?list.length:list.reduce((n,d)=>n+d[key],0)
+const series=(list,id)=>list.filter(d=>d.exercises.some(e=>e.id===id)).map(d=>({...d.exercises.find(e=>e.id===id),day:d.day}))
+const records=s=>{
+ const prior={},res=[]
+ rows().slice().reverse().forEach(d=>d.exercises.forEach(e=>{
+   if(prior[e.id]!==undefined&&e.peak>prior[e.id]&&d.w<s.weeks)res.push({...e,day:d.day,old:prior[e.id]})
+   prior[e.id]=Math.max(prior[e.id]||0,e.peak)
+ }))
+ return res.sort((a,c)=>a.day-c.day||a.id-c.id)
+}
+const assigned=(list,muscle)=>list.flatMap(d=>d.exercises.filter(e=>e.group===muscle).map(e=>({...e,day:d.day})))
+const workouts=s=>range(s).length
+const ready=()=>["regular","pending"].includes(example)
+const currentScore=()=>ready()?82:null
+const needsSync=()=>example==="pending"
+function snap(s){
+ const week=weekAt(0)
+ return {n:week.length,rows:range(s),volume:total(range(s)),top:records(s),sets:total(range(s),"sets")}
+}
+function scope(s){
+ return `<div class="apart">${soft(dateSpan(s.weeks*7-1,0))}<div class="range">${[4,8,12].map(n=>b("weeks:"+n,`<span>${n}W</span>`,"",n+" weeks",active(s.weeks===n))).join("")}</div></div>`
+}
+function stat(values){
+ return `<div class="statrow">${values.map(([v,label,key])=>{
+   const content=`<strong class="smallfig">${v}</strong>${soft(label)}`
+   return key?b(key,content,"",`${label}, ${v}`):`<div>${content}</div>`
+ }).join("")}</div>`
+}
+const ring=(v,max,body,cls="")=>`<span class="ring ${cls}"><svg viewBox="0 0 72 72" fill="none" aria-hidden="true"><circle cx="36" cy="36" r="31" stroke="#39333b" stroke-width="5"/><circle cx="36" cy="36" r="31" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="${limit(v/max*100,0,100)} 100"/></svg><b>${body}</b></span>`
+function pending(){
+ return needsSync()?b("sync",icon("CloudOff",18)+`<span class="fill">Pull day saved offline</span><strong>Sync now</strong>`,"badge"):""
+}
+function dock(s){
+ return `<nav class="nav" aria-label="Performance">${tabs.map(([name,ico],i)=>b("tab:"+i,(i===2?`<span>${icon(ico,24)}</span>`:icon(ico,21))+name,i===2?"scan":"",name,s.tab===i?'aria-current="page"':"")).join("")}</nav>`
+}
+function top(s,i){
+ const title=tabs[s.tab][0]
+ return `<div class="bar"><div class="page">${cap(s.tab===3?secs[i]:"Nextera Fitness","rose")}<h1>${title}</h1></div><div class="row">${navIcon("index","LayoutGrid","All progress")}${b("tab:4",'<span class="avatar">AR</span>',"round","Profile settings")}</div></div>`
+}
+function detailsTop(s){
+ return `<div class="bar back">${b("back",icon("ChevronLeft",20)+" Back","text")}${cap(modes[s.view])}${b("unit",unit,"unit","Switch to "+(unit==="lb"?"kilograms":"pounds"))}</div>`
+}
+function defaultDetail(i,s){
+ s.view=["week","lift","muscle"][i]
+ s.stack=[]
+ s.detail=false
+}
+const chipDelta=(x,y)=>y>0?chip(`${x>=y?"+":"−"}${fmt(Math.round(Math.abs(x-y)/y*100))}%`,x>y?"green":""):""
+function progressChart(s){
+ const label={volume:"Volume",sessions:"Workouts",sets:"Sets"}[s.metric]
+ const n=s.weeks,list=range(s),now=total(list,s.metric),before=total(rows().filter(d=>d.w>=n&&d.w<2*n),s.metric)
+ const values=Array.from({length:n},(_,i)=>total(weekAt(n-1-i),s.metric))
+ const max=Math.max(1,...values)
+ const print=v=>s.metric==="volume"?volume(v):fmt(v)+" "+label.toLowerCase()
+ const high=values[n-1-s.week]
+ const bars=values.map((v,i)=>{
+  const w=n-1-i,start=w*7+6
+  const visible=n<9||i%2===0
+  const axis=n<=4?fmtDay(start):visible?String(date(start).getUTCDate()):"&nbsp;"
+  const number=s.metric==="volume"?vol(v):fmt(v)
+  const tag=n===4?`<small>${number}</small>`:""
+  return b("bar:"+w,`<span class="barspace ${n===4?"labeled":""}"><i class="${v?"":"emptybar"}" style="height:${v?v/max*87+"%":"2px"}">${tag}</i></span><span>${axis}</span>`,"",`${fmtDay(start)}, ${print(v)}`,active(w===s.week))
+ }).join("")
+ const value=s.metric==="volume"?vol(now):fmt(now)
+ const delta=before>0?`<span class="pair">${chipDelta(now,before)} ${soft("vs prior "+n+"W")}</span>`:soft("First period")
+ return `<div class="surface bloom chartbox">${apart(cap("Total "+label),delta)}<div><b class="fig">${value}</b> ${meta(s.metric==="volume"?unit:label.toLowerCase())}</div><div class="plot" aria-label="Weekly ${label.toLowerCase()} by start date">${bars}</div>${b("week",`<span>${fmtDay(s.week*7+6)} – ${fmtDay(s.week*7)}</span><span class="pair"><b>${print(high)}</b>${chevron}</span>`,"inspect")}</div>`
+}
+const metricTabs=s=>parts("metric",[["volume","Volume"],["sets","Sets"],["sessions","Workouts"]],s.metric)
+const recentLabel=s=>workouts(s)===1?"1 workout":workouts(s)+" workouts"
+function trends(s){
+ const stats=snap(s)
+ return scope(s)+metricTabs(s)+progressChart(s)+stat([[stats.rows.length,"Workouts","week"],[stats.sets,"Sets","trend"],[stats.top.length,"New bests","records"]])+items(entry("session","History","Latest workout",range(s).length?plans[range(s)[0].plan]+" · "+fmtDay(range(s)[0].day):"No saved sessions",range(s).length?volume(range(s)[0].volume):"")+entry("calendar","CalendarDays","Activity calendar","",recentLabel(s))+entry("ready","Activity","Readiness","Today · Dec 15",ready()?"82 / 100":"No score"))
+}
+function goalLink(){
+ const n=weekAt(0).length
+ return b("goal",ring(n,goal,n+"/"+goal,"small")+`<span class="fill"><strong>${n>=goal?"Weekly goal met":"Weekly goal"}</strong>${soft(`Dec 9 – 15 · ${n} of ${goal} workouts`)}</span>`+chevron,"surface tilelink")
+}
+function milestone(s){
+ const topRecord=records(s)[0]
+ const hero=topRecord?b("best:"+topRecord.id+":"+topRecord.day,`<span class="cap">${icon("Trophy",16)} Personal best · ${fmtDay(topRecord.day)}</span><span class="editor">${weight(topRecord.peak)} <em>× ${topRecord.r}</em></span><span class="apart"><span>${lifts[topRecord.id][0]} &nbsp;·&nbsp; +${weight(topRecord.peak-topRecord.old)}</span>${arrow}</span>`,"cover"):b("session",`<span class="cap">${icon("Flag",16)} First workout</span><span class="editor">First <em>steps.</em></span><span class="apart"><span>12 sets · ${volume(data[0].volume)}</span>${arrow}</span>`,"cover")
+ return scope(s)+hero+goalLink()+items(entry("records","Trophy","Personal records","",records(s).length+" new")+entry("calendar","CalendarDays","Activity calendar","",recentLabel(s))+entry("trend","ChartNoAxesCombined","Training volume","",volume(total(range(s))))+entry("ready","Activity","Readiness today","",ready()?"82 / 100":"No score"))
+}
+const gCounts=s=>groups.map((_,j)=>assigned(range(s),j).length*3)
+function mapTint(v,max){
+ return !v?"#414049":v/max>=.79?"#ea2846":v/max>=.59?"#bf364d":v/max>=.39?"#8e3547":"#693744"
+}
+function anatomy(s){
+ const rear=s.face==="back",counts=gCounts(s),max=Math.max(1,...counts)
+ const shape=(id,d)=>`<path data-np="muscle:${id}" class="cursor-interaction" d="${d}" fill="${mapTint(counts[id],max)}" stroke="${s.muscle===id?"#ffccd1":"#150e17"}" stroke-width="${s.muscle===id?1.15:.85}" stroke-linejoin="round"/>`
+ const plain=(d,fill="#37353e")=>`<path d="${d}" fill="${fill}" stroke="#17151c" stroke-width=".9" stroke-linejoin="round"/>`
+ const upper=rear?
+  shape(0,"M79 34 L73 34 Q71 43 63 46 L45 54 Q58 60 65 72 L79 89 Z")+
+  shape(0,"M49 61 Q58 65 64 76 L78 93 L72 115 Q56 101 45 80 Z")+
+  shape(0,"M45 83 Q56 99 68 113 L75 125 L62 119 Q55 112 53 103 Z")+
+  shape(4,"M79 96 L75 113 L78 129 L56 140 L55 122 L53 110 Q61 118 66 119 Z"):
+  shape(3,"M78 59 Q59 51 45 61 L45 81 Q55 90 69 88 Q76 88 78 81 Z")+
+  shape(1,"M51 53 L68 45 L73 36 L79 55 Z")+
+  shape(4,"M47 86 Q52 102 55 121 L63 133 L67 124 L61 92 Z")+
+  shape(4,"M64 92 L78 90 L78 103 L65 102 Z M65 105 L78 105 L78 117 L66 116 Z M66 119 L78 119 L78 143 L65 134 Z")
+ const shoulder=shape(1,rear?"M45 54 Q31 55 29 70 L27 82 Q39 75 49 76 L54 64 Z":"M46 54 Q31 55 29 70 L27 82 Q37 81 47 71 L53 57 Z")
+ const arm=shape(2,rear?"M29 83 L42 77 Q51 87 39 104 L32 114 L26 105 Z M26 109 L37 113 L24 143 L16 153 L13 149 L18 125 Z":"M33 81 L45 75 Q45 97 33 110 L27 101 L27 87 Z M27 105 L35 114 L26 135 L17 153 L12 150 L18 124 Z")+
+ shape(2,"M40 105 L45 94 L45 105 L37 118 L24 145 L22 141 L34 113 Z")+
+ plain("M13 151 L20 154 L20 165 L15 170 L12 177 L8 177 L5 169 L7 160 Z")
+ const pelvis=rear?
+  shape(5,"M55 135 L78 128 L79 155 Q74 169 54 165 L48 161 L51 146 Z"):
+  plain("M55 129 L78 149 L79 162 L72 158 L51 139 Z","#25232b")
+ const leg=rear?
+  shape(5,"M48 164 Q50 194 58 226 L65 222 L63 194 L71 168 Q59 171 48 164 Z M73 167 L65 192 L68 218 L74 224 L76 189 L79 161 Z")+
+  shape(5,"M60 231 Q52 243 56 261 L61 278 L67 268 L70 240 L65 230 Z M71 232 L76 245 L74 262 L68 276 L69 251 Z"):
+  shape(5,"M51 142 Q43 170 52 192 L57 217 L63 222 L64 203 L57 164 Z M55 148 L66 160 L72 189 L66 213 L59 182 Z M69 160 L79 165 L75 197 L73 221 L67 219 L73 187 Z")+
+  shape(5,"M57 232 L61 230 L68 267 L66 291 L62 282 L55 257 Z M69 230 L76 238 L74 266 L69 281 L69 252 Z")
+ const base=plain("M80 20 L72 35 L68 42 L45 53 L31 60 L26 81 L25 105 L16 124 L11 151 L19 155 L37 124 L45 103 L47 91 L54 116 L53 133 L47 158 L49 182 L56 220 L57 231 L54 251 L61 285 L61 302 L70 302 L75 257 L77 244 L74 224 L78 192 L80 161 Z","#2b2932")
+ const detail=plain("M58 223 L65 226 L73 222 L72 230 L66 235 L60 230 Z M61 294 L70 294 L72 309 L70 316 L49 316 L48 312 L59 304 Z")
+ const half=base+upper+shoulder+arm+pelvis+leg+detail
+ const head=plain("M66 16 Q67 3 80 3 Q93 3 94 16 L93 22 L95 19 L94 28 L91 30 Q88 41 80 42 Q72 41 69 30 L66 28 L65 19 L67 22 Z","#4c4952")
+ return `<div class="anatomy"><svg viewBox="0 0 160 324" aria-hidden="true">${head}${half}<g transform="translate(160 0) scale(-1 1)">${half}</g>${rear?"":plain("M70 26 L73 33 L80 39 L87 33 L90 26 L80 32 Z","#3c3943")}</svg></div>`
+}
+function bodyMap(s){
+ const counts=gCounts(s),max=Math.max(...counts)
+ const visible=s.face==="back"?[0,1,2,5]:[3,1,2,4,5]
+ const muscles=visible.map(j=>b("muscle:"+j,`<i style="--sw:${mapTint(counts[j],max)}"></i><span class="fill">${groups[j]}</span><span class="mono">${counts[j]}</span>`,"region",`${groups[j]}, ${counts[j]} sets`,active(j===s.muscle))).join("")
+ return `<div class="surface column close"><div class="mapheading"><h3>Body map</h3>${parts("face",[["front","Front"],["back","Back"]],s.face,"choice")}</div><div class="bodyview">${anatomy(s)}<div class="stack">${cap("Sets · "+s.weeks+" weeks")}${muscles}</div></div>${soft("Each set counts toward one primary region.")}</div>`
+}
+function scoreCard(){
+ return b("ready",ring(currentScore()||0,100,ready()?"82":"—")+`<span class="fill"><strong>Readiness today</strong>${soft(ready()?"Dec 15 · View check-in":"Waiting for more history")}</span>`+chevron,"surface bloom tilelink")
+}
+function recovery(s){
+ return scoreCard()+scope(s)+bodyMap(s)+items(entry("week","History","Workout history","",recentLabel(s))+entry("records","Trophy","Personal records","",records(s).length+" new"))
+}
+function empty(i){
+ const phrases=["Your first trend","Your first milestone","Your first body map"]
+ const copy=["A completed session adds your first volume bar. A second period unlocks comparisons.","Finish a session to set your starting point. Future bests will appear here.","Your first session fills in the regions you trained. Readiness needs more history."]
+ return `<div class="cover">${cap("Studio Norte")}<h2 class="editor">${phrases[i]}</h2></div><h2>Start with one workout.</h2>${meta(copy[i])}${goalLink()}${cta("tab:1","View training plan")}${link("loadfirst","Preview first workout","Play")}`
+}
+function alternate(s){
+ const recent=range(s)[0]
+ if(s.tab===0)return `<div class="cover"><span class="cap">Dec 15 · Studio Norte</span><span class="editor">Pull <em>day</em></span>${meta(needsSync()?"1 session waiting to sync":recent?"Latest session · "+fmtDay(recent.day):"4 exercises · 40 min")}</div>${pending()}${recent?entry("session","History",plans[recent.plan],"Latest confirmed workout",volume(recent.volume)):cta("tab:1","View training plan")}${goalLink()}${scoreCard()}${cta("tab:3","Open progress",true)}`
+ if(s.tab===1)return `<div class="cover alt">${cap("Strength foundations")}<span class="editor">Pull <em>day</em></span>${meta("4 exercises · 12 sets")}</div>${cap("Exercise history")}${items(blocks[0].map(id=>entry("exercise:"+id,"Dumbbell",lifts[id][0],"",`3 × ${lifts[id][2]}`)).join(""))}${recent?cta("week","View past workouts"):cta("loadfirst","Preview first workout")}`
+ if(s.tab===2)return `<div class="qr">${icon("QrCode",104)}</div>${apart("<h2>Lat pulldown</h2>",chip("Demo QR"))}${meta("Studio Norte · Station 04")}${cta("exercise:0","View machine history")}${cap("Other stations")}${items(blocks[0].slice(1).map(id=>entry("exercise:"+id,"Dumbbell",lifts[id][0])).join(""))}`
+ return `<div class="surface bloom column"><div class="row"><span class="avatar">AR</span><h2>Alex Rivera</h2></div>${meta("Studio Norte · Member")}</div>${cap("Weight unit")}${parts("units",[["lb","Pounds"],["kg","Kilograms"]],unit)}${goalLink()}${items(entry("records","Medal","Personal records")+entry("calendar","CalendarDays","Activity calendar")+entry("ready","Activity","Readiness")+entry("map","PersonStanding","Body map"))}${cta("tab:3","Open progress",true)}`
+}
+function main(s,i){
+ let body=s.tab!==3?alternate(s):example==="empty"?empty(i):pending()+[trends,milestone,recovery][i](s)
+ return `${top(s,i)}<div class="body neat">${body}</div>${dock(s)}`
+}
+function weeklyHeader(s){
+ const last=s.week===s.weeks-1
+ return `<div class="scrollhead">${navIcon("weekstep:1","ChevronLeft","Earlier week",last)}<strong class="mono">${dateSpan(s.week*7+6,s.week*7)}</strong>${navIcon("weekstep:-1","ChevronRight","Later week",s.week===0)}</div>`
+}
+function sessionRow(d){
+ return entry("session:"+d.day,"Dumbbell",plans[d.plan],`${fmtDay(d.day)} · ${d.sets} sets`,volume(d.volume))
+}
+function week(s){
+ const list=weekAt(s.week)
+ const prev=weekAt(s.week+1),now=total(list)
+
+ const text=prev.length&&list.length?`${volume(Math.abs(now-total(prev)))} ${now>=total(prev)?"more":"less"} than the previous week.`:"A full comparison needs two active weeks."
+ return `<h1 class="lede">Week in review</h1>${weeklyHeader(s)}<div class="surface bloom column">${cap("Weekly volume")}<div><strong class="fig">${vol(now)}</strong> ${meta(unit)}</div>${soft(text)}${stat([[list.length,"Workouts"],[total(list,"sets"),"Sets"],[list.length+"/"+goal,"Goal","goal"]])}</div>${apart("<h3>Workouts</h3>",link("calendar","Calendar","CalendarDays"))}${list.length?items(list.map(sessionRow).join("")):meta("No sessions this week.")}<div class="foot">${cta("trend","View training volume",true)}</div>`
+}
+function session(s){
+ const d=range(s).find(v=>v.day===s.day)||range(s)[0]
+ if(!d)return emptyPanel()
+ const rows=d.exercises.map(e=>{
+   const same=e.values.every(v=>v===e.values[0])
+   const setLine=same?`3 × ${e.r} reps · ${weight(e.peak)}`:`${e.values.map(n=>fmt(mass(n))).join(" / ")} ${unit} · ${e.r} reps`
+   return entry("exercise:"+e.id,"Dumbbell",lifts[e.id][0],setLine,volume(e.volume))
+ }).join("")
+ return `<div class="cover alt"><span class="cap">${fmtDay(d.day)} · ${d.sets} sets</span><span class="editor">${plans[d.plan]}</span><span class="apart"><span>${volume(d.volume)} volume</span>${chip("Synced","green")}</span></div>${cap("Exercises · Volume")}${items(rows)}${soft("Volume adds the weight × reps for every logged set.")}<div class="foot">${cta("week:"+d.w,"View this week",true)}</div>`
+}
+function title(head,sub=""){
+ return `<div class="column close"><h1 class="lede">${head}</h1>${sub?meta(sub):""}</div>`
+}
+const emptyPanel=()=>title("No workouts yet","Your first workout sets a baseline for future comparisons.")+cta("loadfirst","Preview first workout")+cta("goal","Set a weekly goal",true)
+const pageBar=(page,max,cmd="page")=>`<div class="scrollhead">${navIcon(cmd+":-1","ChevronLeft","Previous page",page===0)}${soft(`${page+1} of ${max}`)}${navIcon(cmd+":1","ChevronRight","Next page",page>=max-1)}</div>`
+function recordList(s){
+ const best=records(s)
+ const page=limit(s.page,0,Math.max(0,Math.ceil(best.length/6)-1))
+ const summary=title("Personal records",dateSpan(s.weeks*7-1,0))
+ if(!best.length)return summary+`<div class="surface column"><h2>A starting point.</h2>${meta("Your first set at each weight is a baseline. A heavier set at the same reps earns a new best.")}</div>`+cta("lift","Explore exercise history")
+ return summary+`<div class="surface bloom column close"><strong class="fig">${best.length}</strong>${meta("New bests · Heaviest set at the same reps")}</div>`+items(best.slice(page*6,page*6+6).map(e=>entry(`best:${e.id}:${e.day}`,"Trophy",lifts[e.id][0],`${fmtDay(e.day)} · +${weight(e.peak-e.old)}`,`${weight(e.peak)} × ${e.r}`)).join(""))+(best.length>6?pageBar(page,Math.ceil(best.length/6)):"")+cta("lift","All exercises",true)
+}
+function liftSelect(s){
+ return `<select data-exercise aria-label="Choose an exercise">${lifts.map(([name],j)=>`<option value="${j}" ${s.exercise===j?"selected":""}>${name}</option>`).join("")}</select>`
+}
+function line(s,list,i){
+ const vals=list.map(v=>v.peak),min=Math.min(...vals),max=Math.max(...vals),span=Math.max(1,max-min)
+ const pts=list.map((v,k)=>({x:5+(1-k/(list.length-1))*90,y:74-(v.peak-min)/span*54,d:v.day}))
+ const track=pts.map(pt=>pt.x+","+pt.y).join(" ")
+ const id="np-curve-"+i
+ const path=`<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--accent)" stop-opacity=".42"/><stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs><path d="M0 20H100 M0 47H100 M0 74H100" stroke="#ffffff1b" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><polygon points="95,98 ${track} 5,98" fill="url(#${id})"/><polyline points="${track}" stroke="var(--rose)" fill="none" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`
+ const points=pts.map((pt,k)=>b("point:"+k,"<i></i>","point",`${fmtDay(pt.d)}, ${weight(vals[k])}`,`style="left:${pt.x}%;top:${pt.y}%;width:${Math.min(42,88/pts.length)}${pts.length>=3?"%":"px"}" ${active(k===s.point)}`)).join("")
+ return `<div class="lineplot">${path}${points}</div>${apart(soft(fmtDay(pts.at(-1).d)),soft(fmtDay(pts[0].d)))}`
+}
+function exercise(s,i){
+ const list=series(range(s),s.exercise),name=lifts[s.exercise][0]
+ const heading=liftSelect(s)
+ if(!list.length)return heading+title("No sets in this period",`No ${name.toLowerCase()} sessions in the selected ${s.weeks} weeks.`)+cta("exercise:0","View lat pulldown",true)
+ const point=list[s.point]||list[0],prior=list[s.point+1],inc=point.peak-prior?.peak
+ const delta=prior?chip((inc>0?"+":inc<0?"−":"")+weight(Math.abs(inc)),inc>0?"green":""):chip("Baseline")
+ const top=`<div class="surface bloom column">${apart(cap("Top set · "+fmtDay(point.day)),delta)}<div><strong class="fig">${weight(point.peak)}</strong> ${meta("× "+point.r+" reps")}</div>${list.length>1?line(s,list,i):meta("A second session adds your trend line.")}${b("session:"+point.day,`<span>View ${fmtDay(point.day)} workout</span>${chevron}`,"inspect")}</div>`
+ const est=point.peak*(1+point.r/30)
+ const result=`<div class="column close">${apart("<h3>Estimated one-rep max</h3>",`<span class="smallfig">${weight(est)}</span>`)}${soft(`Based on the ${fmtDay(point.day)} set · Estimate only`)}</div>`
+ return heading+top+result+`<div class="column close rule">${cap("Recent top sets · "+s.weeks+"W")}${items(list.slice(0,3).map((v,k)=>entry("point:"+k,"Dumbbell",fmtDay(v.day),"",`${weight(v.peak)} × ${v.r}`,k===s.point)).join(""))}</div>`+link("records","All records","Trophy")
+}
+function calendar(s){
+ const start=s.calPage*28,end=start+27,days=Array.from({length:28},(_,j)=>end-j)
+ const list=range(s).filter(d=>d.day>=start&&d.day<=end)
+ const dates=days.map(day=>{
+  const d=list.find(d=>d.day===day)
+  return d?b("day:"+day,date(day).getUTCDate(),"",`${fmtDay(day)}, ${plans[d.plan]}`,active(s.day===day)):`<span class="date">${date(day).getUTCDate()}</span>`
+ }).join("")
+ const chosen=list.find(d=>d.day===s.day)||list[0]
+ return title("Activity calendar",`${list.length} training days in this 28-day window`)+`<div class="scrollhead">${navIcon("cal:1","ChevronLeft","Earlier 28 days",s.calPage>=s.weeks/4-1)}<b class="mono">${dateSpan(end,start)}</b>${navIcon("cal:-1","ChevronRight","Later 28 days",s.calPage===0)}</div><div class="calgrid">${["W","T","F","S","S","M","T"].map(x=>`<span class="dow">${x}</span>`).join("")}${dates}</div>`+(chosen?`<div class="surface">${sessionRow(chosen)}</div>`:meta("No training days in this window."))+cta("week:"+(chosen?.w??s.calPage*4),"View workout history",true)
+}
+function goals(s){
+ const n=weekAt(0).length,hit=Array.from({length:s.weeks},(_,w)=>weekAt(w).length>=goal).filter(Boolean).length
+ return title("Weekly goals","Dec 9 – 15 · Workouts per week")+`<div class="surface bloom column center">${ring(n,goal,n+"/"+goal,"large")}<h2>${n>=goal?"Goal reached":`${goal-n} to go`}</h2>${meta(`${hit} of the last ${s.weeks} weeks met this target.`)}</div>${cap("Try a weekly target")}${parts("goalset",[2,3,4,5,6].map(n=>[n,n]),goal)}${soft("Applies to this preview across all three designs.")}<div class="stack">${[0,1,2].map(w=>entry("week:"+w,"CalendarDays",dateSpan(w*7+6,w*7),"",`${weekAt(w).length} / ${goal}`)).join("")}</div>`+cta("calendar","Activity calendar",true)
+}
+function readiness(s){
+ const score=currentScore()
+ if(!score)return title("Readiness","Today · Dec 15")+`<div class="surface column"><h2>Building your baseline.</h2>${meta("There aren’t enough check-ins to show a score yet. Your logged sets are still available in the body map.")}</div>`+cta("map","View body map",true)+goalLink()
+ const ticks=Array.from({length:45},(_,j)=>`<path transform="rotate(${-110+j*5} 125 121)" d="M125 13v${j%4?5:10}" stroke="${j/44<=score/100?"var(--rose)":"#5d545c"}" stroke-width="1.5"/>`).join("")
+ const gauge=`<div class="readout"><svg aria-hidden="true" fill="none" viewBox="0 0 250 171">${ticks}<path d="M40.4 151.8 A90 90 0 1 1 209.6 151.8" stroke="#382b32" stroke-width="6" stroke-linecap="round"/><path d="M40.4 151.8 A90 90 0 1 1 209.6 151.8" pathLength="100" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${score} 100"/></svg><div class="column center close"><b class="fig">${score}</b>${cap("of 100")}</div></div>`
+ return title("Readiness","Today · Dec 15 · Sample check-in")+gauge+`<div class="surface column">${apart("<h3>Since yesterday</h3>",chip("+4 points","green"))}${meta("Your energy rating rose from 3 to 4. Sleep and soreness ratings stayed the same.")}</div>${items([["Energy","4 / 5"],["Sleep quality","4 / 5"],["Soreness","2 / 5"]].map(([l,v])=>`<div class="entry"><span class="fill">${l}</span><span class="mono">${v}</span></div>`).join(""))}<div class="foot">${cta("map","View body map")}</div>`
+}
+function muscle(s){
+ const list=assigned(range(s),s.muscle)
+ const counts=gCounts(s),totalVol=total(list),dates=new Set(list.map(d=>d.day))
+ const exercises=[...new Set(list.map(v=>v.id))]
+ const sets=list.length*3
+ const byWeek=Array.from({length:4},(_,w)=>assigned(weekAt(w),s.muscle).length*3)
+ const max=Math.max(...byWeek,1)
+ return title(groups[s.muscle],`Primary muscle group · ${s.weeks} weeks`)+`<div class="surface bloom column">${cap("Training volume")}<div><b class="fig">${vol(totalVol)}</b> ${meta(unit)}</div>${stat([[sets,"Sets"],[dates.size,"Sessions"],[list.length?fmtDay(list[0].day):"—","Last trained"]])}</div>${cap("Weekly sets · Last 4 weeks")}<div class="column">${byWeek.map((n,w)=>`<div class="row">${soft(fmtDay(7*w))}<div class="fill">${graphMeter(n/max)}</div><b class="mono">${n}</b></div>`).join("")}</div>${cap("Exercises · "+s.weeks+"W")}${exercises.length?items(exercises.map(id=>entry("exercise:"+id,"Dumbbell",lifts[id][0],"",list.filter(v=>v.id===id).length*3+" sets")).join("")):meta("No sets recorded in this period.")}<div class="foot">${cta("map","All muscle groups",true)}</div>`
+}
+function indexPage(s){
+ const order=["trend","week","session","records","lift","calendar","goal","ready","map","muscle"]
+ const icons=["ChartColumn","History","ClipboardList","Trophy","Dumbbell","CalendarDays","Target","Activity","PersonStanding","BicepsFlexed"]
+ return title("All progress",dateSpan(s.weeks*7-1,0))+`<div class="stack slim">${order.map((k,j)=>entry(k,icons[j],modes[k])).join("")}</div>`
+}
+function panel(s,i){
+ const pages={
+ index:()=>indexPage(s),week:()=>week(s),session:()=>session(s),lift:()=>exercise(s,i),records:()=>recordList(s),calendar:()=>calendar(s),goal:()=>goals(s),ready:()=>readiness(s),muscle:()=>muscle(s),
+ map:()=>scope(s)+bodyMap(s)+entry("muscle","PersonStanding",groups[s.muscle],"View history",gCounts(s)[s.muscle]+" sets")+scoreCard(),
+ trend:()=>title("Training trends",recentLabel(s)) +scope(s)+metricTabs(s)+progressChart(s)+stat([[total(range(s),"sets"),"Sets"],[records(s).length,"New bests","records"],[range(s).length,"Workouts","week"]])+cta("week","Review selected week",true)
+ }
+ const blank=example==="empty"&&!["index","ready","goal","calendar","map"].includes(s.view)
+ const html=blank?emptyPanel():pages[s.view]()
+ return detailsTop(s)+`<div class="body right">${html}</div>`
+}
+const normalize=s=>{
+ s.week=limit(s.week,0,s.weeks-1)
+ s.page=limit(s.page,0,Math.max(0,Math.ceil(records(s).length/6)-1))
+ s.point=limit(s.point,0,Math.max(0,series(range(s),s.exercise).length-1))
+ s.calPage=limit(s.calPage,0,s.weeks/4-1)
+ if(s.face==="front"&&s.muscle===0)s.muscle=3
+ if(s.face==="back"&&[3,4].includes(s.muscle))s.muscle=0
+ if(s.day>=s.weeks*7||s.day<0)s.day=range(s)[0]?.day||0
+ if(s.view==="calendar"&&(!range(s).some(d=>d.day===s.day)||Math.floor(s.day/28)!==s.calPage)){
+  s.day=range(s).find(d=>Math.floor(d.day/28)===s.calPage)?.day??s.calPage*28
+ }
+}
+function draw(i,reason=""){
+ const s=states[i],host=hosts[i]
+ normalize(s)
+ const activeEl=host.contains(document.activeElement)?document.activeElement:null
+ const cmd=activeEl?.dataset?.np
+ const update=["weeks","metric","goalset","unit","units","sync","history"].includes(reason)
+ const show=reason&&!["point","day","face","metric","weeks","unit","units","goalset"].includes(reason)
+ host.innerHTML=`<div class="devices${s.detail?" detail":""}${update?" update":""}"><div class="device mainpane" aria-label="${secs[i]} overview">${main(s,i)}</div><div class="device detailpane${show?" arrive":""}" aria-label="${modes[s.view]}">${panel(s,i)}</div></div>`
+ if(cmd&&["tab","point","cal","day","weeks","unit","units","face","metric","goalset","weekstep","page"].includes(reason)){
+  const scope=activeEl.closest(".detailpane")?".detailpane ":".mainpane "
+  Array.from(host.querySelectorAll(scope+"button[data-np]")).find(x=>x.dataset.np===cmd)?.focus({preventScroll:true})
+ }
+ if(reason==="choose")host.querySelector("[data-exercise]")?.focus({preventScroll:true})
+}
+function paint(reason=""){
+ hosts.forEach((_,i)=>draw(i,reason))
+}
+function setScene(key){
+ example=key;picker.value=key;states=secs.map((name,i)=>fresh(i))
+ states.forEach(s=>{s.day=range(s)[0]?.day||0})
+ paint("history");remember()
+ say.textContent=key==="pending"?"Offline workout is waiting to sync.":"Progress examples updated."
+}
+function step(s,key,inside=false){
+ if(!Object.hasOwn(modes,key))return
+ if(inside&&s.view!==key){
+  const snapshot={view:s.view,week:s.week,day:s.day,muscle:s.muscle,face:s.face,exercise:s.exercise,point:s.point,page:s.page,calPage:s.calPage}
+  s.stack=[...s.stack,snapshot].slice(-10)
+ }
+ if(!inside)s.stack=[]
+ s.view=key;s.detail=true
+}
+function handle(i,cmd,inside=false){
+ const s=states[i],a=cmd.split(":"),key=a[0],n=Number(a[1])
+ const visit=to=>step(s,to,inside)
+ let global=false
+ switch(key){
+  case "back":
+   if(s.stack.length)Object.assign(s,s.stack.pop())
+   else if(s.view==="index")defaultDetail(i,s)
+   else {s.detail=false;s.view="index"}
+   break
+  case "tab":s.tab=n;defaultDetail(i,s);break
+  case "loadfirst":setScene("first");return
+  case "sync":
+   if(needsSync()){
+    example="regular";picker.value="regular"
+    states.forEach(st=>{st.day=0;st.point=0})
+    say.textContent="Pull day synced once and added to progress."
+   }
+   global=true;break
+  case "weeks":
+   for(const other of states){
+    other.weeks=n;other.calPage=0;other.page=0;other.point=0;other.week=0
+   }
+   global=true
+   if(!inside&&s.tab===3)defaultDetail(i,s)
+   break
+  case "bar":visit("week");s.week=n;break
+  case "week":visit(key);if(Number.isInteger(n))s.week=n;break
+  case "weekstep":s.week+=n;break
+  case "metric":s.metric=a[1];if(!inside)defaultDetail(i,s);break
+  case "calendar":visit(key);s.calPage=0;s.day=range(s)[0]?.day||0;break
+  case "cal":s.calPage+=n;break
+  case "day":s.day=n;break
+  case "session":visit(key);s.day=Number.isInteger(n)?n:(range(s)[0]?.day||0);break
+  case "exercise":case "best":case "choose":
+   visit("lift");s.exercise=n
+   s.point=key==="best"?Math.max(0,series(range(s),n).findIndex(v=>v.day===Number(a[2]))):0
+   break
+  case "point":s.point=n;break
+  case "face":
+   s.face=a[1];s.muscle=s.face==="front"?3:0
+   if(!inside){s.view="muscle";s.detail=false;s.stack=[]}
+   break
+  case "muscle":
+   visit(key)
+   if(valid(n,6)){
+    s.muscle=n
+    if(n===3||n===4)s.face="front"
+    if(n===0)s.face="back"
+   }
+   break
+  case "records":visit(key);s.page=0;break
+  case "page":s.page+=n;break
+  case "goalset":goal=n;global=true;break
+  case "unit":unit=unit==="lb"?"kg":"lb";global=true;break
+  case "units":unit=a[1];global=true;break
+  default:visit(key)
+ }
+ if(global)paint(key)
+ else draw(i,key)
+ if(key!=="sync")say.textContent=`${secs[i]} · ${modes[s.view]} · ${s.weeks} weeks · ${workouts(s)} workouts · ${volume(total(range(s)))}`
+ remember()
+}
+function remember(){
+ const preview=states.map((s,i)=>({layout:secs[i],detail:modes[s.view],weeks:s.weeks,tab:tabs[s.tab][0]}))
+ const saved=states.map(({stack,...v})=>({...v}))
+ window.signaturePreview?.setWidgetState?.({modelContent:{example,unit,goal,preview},privateContent:{example,unit,goal,saved}})?.catch(()=>{})
+}
+function restore(raw){
+ const r=raw?.privateContent
+ if(!Array.isArray(r?.saved)||r.saved.length!==3)return
+ if(["regular","pending","first","empty"].includes(r.example))example=r.example
+ picker.value=example
+ if(["kg","lb"].includes(r.unit))unit=r.unit
+ if([2,3,4,5,6].includes(r.goal))goal=r.goal
+ states=r.saved.map((x,i)=>{
+  const s=fresh(i)
+  if(!x||typeof x!=="object")return s
+  if(typeof x.view==="string"&&Object.hasOwn(modes,x.view))s.view=x.view
+  if([4,8,12].includes(x.weeks))s.weeks=x.weeks
+  if(["volume","sessions","sets"].includes(x.metric))s.metric=x.metric
+  if(["front","back"].includes(x.face))s.face=x.face
+  s.detail=x.detail===true
+  for(const [key,max] of Object.entries({tab:5,exercise:lifts.length,muscle:6,week:12,page:50,point:12,day:84,calPage:3})){
+   if(valid(x[key],max))s[key]=x[key]
+  }
+  return s
+ })
+}
+function compare(key){
+ if(!Object.hasOwn(modes,key))return
+ states.forEach((s,i)=>{
+  s.tab=3;s.week=0;s.point=0;s.day=range(s)[0]?.day||0;s.page=0;s.calPage=0;s.exercise=0;s.muscle=0;s.face="back";s.metric="volume"
+  step(s,key);draw(i,"compare")
+ })
+ say.textContent=modes[key]+" opened in every layout."
+ remember()
+}
+picker.addEventListener("change",()=>setScene(picker.value))
+openPicker.addEventListener("change",()=>{const key=openPicker.value;openPicker.value="";compare(key)})
+el("back").addEventListener("click",()=>{
+ states=states.map((s,i)=>({...fresh(i),weeks:s.weeks,day:range(s)[0]?.day||0}))
+ paint("overview");remember()
+})
+hosts.forEach((host,i)=>{
+ host.addEventListener("click",e=>{
+  const t=e.target.closest("[data-np]")
+  if(!t||t.disabled)return
+  handle(i,t.dataset.np,!!t.closest(".detailpane"))
+ })
+ host.addEventListener("change",e=>{
+  if(e.target.matches("[data-exercise]")&&valid(Number(e.target.value),lifts.length))handle(i,"choose:"+e.target.value,true)
+ })
+})
+restore(window.signaturePreview?.widgetState)
+paint()
+window.addEventListener("signature:restore",e=>{
+ const state=e.detail?.globals?.widgetState
+ if(state?.privateContent?.saved){restore(state);paint()}
+})
+if(globalThis.Tweak){
+ hosts.forEach(host=>{
+  const opts={radius:16,accent:"#d71132",speed:240}
+  const update=()=>{
+   host.style.setProperty("--r",opts.radius+"px")
+   host.style.setProperty("--accent",opts.accent)
+   host.style.setProperty("--pace",opts.speed+"ms")
+  }
+  const tweak=new Tweak({container:host,onChange:update})
+  tweak.addSlider(opts,"radius",{label:"Panel corners",min:2,max:26,unit:"px"})
+  tweak.addSlider(opts,"speed",{label:"Transition",min:0,max:450,step:10,unit:"ms"})
+  tweak.addColorPicker(opts,"accent",{label:"Highlight color",reference:"--accent"})
+ })
+}
+})()
+</script>
+</main>
+</body>
+</html>

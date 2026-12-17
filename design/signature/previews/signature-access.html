@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 · Access | Next Era Fitness</title>
+<link rel="stylesheet" href="../review.css">
+<script src="icons.js"></script>
+<script src="../review.js"></script>
+</head>
+<body data-default="Welcome">
+<header class="reviewHeader">
+  <a href="../index.html#phase-signature-access">← All phases</a>
+  <strong>15 / Access</strong>
+  <span>Interactive study · Sample data</span>
+</header>
+<main class="reviewStage">
+<p class="decisionText">Welcome for first visits, Relay for returning members and Gateway for staff.</p>
+<nav id="variantMenu" aria-label="Design variations"></nav>
+<details class="options" hidden><summary>Appearance</summary><div id="controls"></div></details>
+<div id="ne-access-15">
+  <div class="viz-row" style="margin-bottom:10px">
+    <div style="flex:1 1 170px;max-width:254px">
+      <select class="form-select" id="ac15-example" aria-label="Starting example for all designs">
+        <option value="app">Open the app</option>
+        <option value="invite">First visit · Gym invitation</option>
+        <option value="machine">Machine link · NE-04</option>
+        <option value="note">Coach notification</option>
+        <option value="expired">Expired text code · NE-04</option>
+        <option value="staff">Wrong staff account</option>
+      </select>
+    </div>
+    <button class="btn btn-ghost" id="ac15-reset" type="button">Restart example</button>
+  </div>
+  <div class="viz-carousel" aria-label="Signature sign-in and first visit designs">
+    <section data-variant="Welcome" aria-label="Welcome, a member-first entrance">
+      <div class="ac15" aria-label="Welcome"></div>
+    </section>
+    <section data-variant="Relay" aria-label="Relay, return to your destination" hidden>
+      <div class="ac15" aria-label="Relay"></div>
+    </section>
+    <section data-variant="Gateway" aria-label="Gateway, choose your workspace" hidden>
+      <div class="ac15" aria-label="Gateway"></div>
+    </section>
+  </div>
+  <div id="ac15-live" class="sr-only" aria-live="polite"></div>
+</div>
+<style>
+#ne-access-15{container:entry15 / inline-size}
+.ac15{--black:#0c0c0f;--tile:#19191d;--raised:#25252b;--stroke:#333339;--white:#fbf9f6;--silver:#c1c0c9;--faint:#aaa9b0;--accent:#d71132;--rose:#ff7485;--wine:#43151f;--mint:#86e4bc;--gold:#f3c989;--r:16px;--pace:220ms;--serif:"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--cond:"Avenir Next Condensed","Arial Narrow",Impact,"Helvetica Neue",sans-serif;--mono:Menlo,Consolas,"Liberation Mono",monospace;--editorial:url("../reviews/assets/pull-day.webp");--action:url("../reviews/Signature/assets/kinetic.webp");font:14px/1.35 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;color-scheme:dark;color:var(--white);text-align:left;-webkit-font-smoothing:antialiased}
+.ac15 *{box-sizing:border-box;min-width:0}
+.ac15 :is(p,h1,h2,h3,button){font:inherit;color:inherit;padding:0;margin:0;border:none;background:none;text-align:left;letter-spacing:normal}
+.ac15 :is(p,h1,h2,h3,span,small,button,b,strong){overflow-wrap:anywhere}
+.ac15 h1,.ac15 h2{font:500 clamp(32px,4.4cqw,46px)/1.05 var(--serif);letter-spacing:-1.35px;text-wrap:balance}
+.ac15 h2{font-size:clamp(26px,3.2cqw,34px);letter-spacing:-.85px}
+.ac15 h3{font:620 17px/1.26 var(--sans);letter-spacing:-.2px}
+.ac15 b,.ac15 strong{font-weight:620}
+.ac15 em{font-weight:400}
+.ac15 svg{flex:none;vertical-align:middle}
+.ac15 .cap{font:550 11px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--silver)}
+.ac15 .rose{color:var(--rose)}
+.ac15 .mint{color:var(--mint)}
+.ac15 .fine,.ac15 small{font:400 14px/1.5 var(--sans);color:var(--silver)}
+.ac15 small{display:block;font-size:12.5px}
+.ac15 .fill{flex:1}
+.ac15 .fwd{display:flex;color:#bbb8c0}
+.ac15 .shell{background:var(--black);border-radius:21px;overflow:hidden;display:flex;flex-direction:column;min-height:628px}
+.ac15 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(325px,.98fr);flex:1}
+.ac15 .logo{display:inline-grid;gap:3px;text-align:center;align-self:flex-start;flex:none}
+.ac15 .logo b{font:500 21px/1.14 var(--serif);letter-spacing:3.9px}
+.ac15 .logo span{font:620 9px/1 var(--sans);letter-spacing:5.3px}
+.ac15 .line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.ac15 .group,.ac15 .stack,.ac15 .box,.ac15 .action,.ac15 .choices{display:flex;flex-direction:column;gap:9px}
+.ac15 .group{gap:7px}
+.ac15 .stack{gap:17px}
+.ac15 .action{gap:10px}
+.ac15 .box{background:var(--tile);border-radius:var(--r);padding:17px;gap:12px}
+.ac15 .pair{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.ac15 .pair+.pair{padding-top:10px;border-top:1px solid #ffffff15}
+.ac15 .tag{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border-radius:99px;font:540 12px/1.3 var(--sans);background:#29292f;color:#e3e1eb;max-width:100%}
+.ac15 .tag.rose{background:var(--wine);color:#ffb5be}
+.ac15 .tag.mint{background:#15372e;color:#b4f1d4}
+.ac15 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:570 14px/1.32 var(--sans);min-height:39px;transition:background-color var(--pace),filter var(--pace),transform var(--pace)}
+.ac15 button:focus-visible{outline:2px solid #ffc2ce;outline-offset:3px}
+.ac15 button:disabled{opacity:.43}
+.ac15 :is(.primary,.second){padding:13px 16px;width:100%;min-height:51px;border-radius:calc(var(--r) - 3px);text-align:center;color:#fff;background:var(--accent);font-weight:630;font-size:15px;gap:10px}
+.ac15 .second{background:#2a2a30}
+.ac15 .link{color:#ffa4b2;font-size:13.5px}
+.ac15 .back{gap:3px;color:#d0ced6;font-size:13px;min-height:36px}
+.ac15 .glyph{width:41px;height:41px;display:inline-grid;place-items:center;flex:none;border-radius:calc(var(--r) * .75);background:#36363e;color:#e6e5eb}
+.ac15 .glyph.rose{color:#ff9caa;background:#4b1b27}
+.ac15 .glyph.mint{background:#173d32;color:#a6eaca}
+.ac15 .rowbtn,.ac15 .item,.ac15 .role{display:flex;align-items:center;gap:12px;justify-content:flex-start;width:100%;padding:14px 15px;border-radius:var(--r);text-align:left;background:var(--tile)}
+.ac15 .title{display:block;font:590 15px/1.3 var(--sans)}
+.ac15 .title+small{margin-top:3px}
+.ac15 .rowbtn[aria-pressed=true],.ac15 .role[aria-pressed=true],.ac15 .pill[aria-pressed=true]{background:linear-gradient(105deg,#431a26,#27141d);box-shadow:inset 0 0 0 1px #a9314b}
+.ac15 [aria-pressed=true] .glyph{background:#9e1737;color:white}
+.ac15 [aria-pressed=true]>svg{color:#ff9aae}
+.ac15 .part{width:100%;display:flex;flex-direction:column;justify-content:center;gap:21px;padding:clamp(25px,4cqw,44px);background:#121215}
+.ac15 .part>.stack{width:100%}
+.ac15 .shot{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:clamp(24px,3.6cqw,38px);overflow:hidden;gap:24px;background:#1d1015}
+.ac15 .shot:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--editorial) 66% 37% /cover}
+.ac15 .shot:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#080709fa 0%,#09080be6 11%,#0a080b66 43%,transparent 67%),linear-gradient(140deg,#000a,transparent 45%)}
+.ac15 .shot h1{font-size:clamp(45px,6.5cqw,73px);line-height:.99;letter-spacing:-2.5px;color:#fff}
+.ac15 .shot h1 em{color:#ffc3ca}
+.ac15 .shot .cap,.ac15 .shot .fine{color:#f5e4e7}
+.ac15 .dash{display:block;width:42px;height:3px;background:#ff405d;margin-bottom:17px}
+.ac15 .demo{font:500 11px/1.4 var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--silver);display:inline-flex;align-items:center;gap:7px}
+.ac15 .demo:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rose)}
+.ac15 .divide{height:1px;background:#ffffff1a}
+.ac15 .minor{display:flex;align-items:center;justify-content:space-between;gap:4px 15px;flex-wrap:wrap}
+.ac15 .minor .link{font-size:13px;color:#d4d1db}
+.ac15 .welcome .part{gap:26px}
+.ac15 .welcome .action{gap:12px}
+.ac15 .welcome .primary,.ac15 .welcome .second{min-height:55px}
+.ac15 .rowbtn .fwd{margin-left:auto}
+.ac15 .sprint{background:#111114}
+.ac15 .rush{display:flex;align-items:flex-start;justify-content:space-between;flex-direction:column;position:relative;isolation:isolate;gap:24px;padding:29px 35px 25px;flex:1;min-height:264px}
+.ac15 .rush:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#09090cf7 0%,#0e080a99 38%,transparent 66%),linear-gradient(0deg,#111114 0%,transparent 24%),var(--action) 56% 28% /cover}
+.ac15 .rush h1,.ac15 .cond{font:italic 850 clamp(40px,6.1cqw,64px)/.98 var(--cond);letter-spacing:-1.7px;text-transform:uppercase}
+.ac15 .rush h1 em{font-weight:850;color:#ff738a}
+.ac15 .rush .cap{color:#ffbac6}
+.ac15 .strip{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4.4cqw,44px);padding:16px 35px 30px;background:#111114}
+.ac15 .strip .alt{border-left:1px solid var(--stroke);padding-left:clamp(20px,4cqw,44px);gap:11px}
+.ac15 .strip .item{background:#222228}
+.ac15 .strip .rowbtn{background:#1c1c22}
+.ac15 .strip .alt .link{align-self:flex-start}
+.ac15 .mast{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 31px;background:#131317;border-bottom:1px solid #ffffff12}
+.ac15 .mast .logo b{font-size:18px}
+.ac15 .mast .logo span{font-size:8px}
+.ac15 .workspace{display:grid;grid-template-columns:minmax(265px,.92fr) minmax(0,1.14fr);gap:27px;padding:27px 31px 31px;flex:1;background:#101013}
+.ac15 .workspace h1{font-size:clamp(30px,3.5cqw,37px)}
+.ac15 .workspace .choices{gap:7px}
+.ac15 .workspace .role{padding:11px 13px;gap:12px;min-height:65px;border-radius:calc(var(--r) - 3px)}
+.ac15 .role .glyph{width:37px;height:37px}
+.ac15 .role .title+small{font-size:12px}
+.ac15 .workspace .stack{justify-content:center}
+.ac15 .desk{display:flex;flex-direction:column;padding:16px;gap:17px;background:#1b1b20;border-radius:calc(var(--r) + 4px);justify-content:space-between}
+.ac15 .banner{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:21px;align-items:flex-start;border-radius:var(--r);overflow:hidden;background:radial-gradient(ellipse at 109% 131%,#ab1635,transparent 68%),linear-gradient(110deg,#29101a,#160b14);padding:20px}
+.ac15 .banner>svg{position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+.ac15 .banner .cap{color:#ffd3d9}
+.ac15 .banner .fine{color:#f9e1e5}
+.ac15 .banner h2{font-size:clamp(27px,3.9cqw,43px);line-height:1.04}
+.ac15 .banner .glyph{background:#5e2332;color:#ffd5dd}
+.ac15 .desk .banner{min-height:168px}
+.ac15 .desk .second{background:#33333a}
+.ac15 .desk .minor{padding-inline:3px}
+.ac15 .desk .minor .link{color:#ffb5c2}
+.ac15 .desk .group.pad{padding-inline:4px}
+.ac15 .desk .item{background:#26262c}
+.ac15 .journey .part{gap:19px}
+.ac15 .journey .shot h1{font-size:clamp(33px,4.6cqw,49px);letter-spacing:-1.7px}
+.ac15 .journey .shot .group{align-items:flex-start;gap:13px}
+.ac15 .journey .shot .tag{background:#160f15dc;color:#ffe4e9}
+.ac15 .journey.fast .shot:before{background:var(--action) 67% 35% /cover}
+.ac15 .journey.fast .shot h1{font:italic 820 clamp(34px,5.1cqw,53px)/1.03 var(--cond);text-transform:uppercase}
+.ac15 .journey.precise .shot:before{background:radial-gradient(ellipse at 108% 84%,#8a0625,transparent 62%),linear-gradient(116deg,#240f1c,#100d14)}
+.ac15 .journey.precise .shot>svg{position:absolute;width:135%;height:80%;top:4%;right:-5%;z-index:-1}
+.ac15 .journey.precise .shot:after{background:linear-gradient(0deg,#0b0a0eeb 0%,transparent 70%)}
+.ac15 .journey .part h2{font-size:clamp(29px,3.9cqw,38px);letter-spacing:-1px}
+.ac15 .journey .part>.line:first-child{margin-bottom:0}
+.ac15 .message{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.48;background:#28282e;padding:13px 14px;border-radius:13px;color:#e5e4eb}
+.ac15 .message svg{margin-top:1px}
+.ac15 .message.warn{color:#ffdcad;background:#3e2d1c}
+.ac15 .message.ok{color:#b4f0d0;background:#15372e}
+.ac15 .pin{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.ac15 .pin span{display:grid;place-items:center;min-height:55px;border-radius:10px;background:#27272f;font:500 26px/1 var(--mono)}
+.ac15 .expired span{color:#e6c29c;text-decoration:line-through}
+.ac15 .pills{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+.ac15 .pill{flex:1 1 auto;background:#27272e;padding:10px 9px;border-radius:12px;min-height:45px;gap:6px;font-size:13px;text-align:center}
+.ac15 .gymcode{background:#1d1d23;padding:19px 12px;display:grid;place-items:center;gap:10px;border-radius:var(--r)}
+.ac15 .gymcode b{font:530 24px/1.2 var(--mono);letter-spacing:3px}
+.ac15 .gymcode .glyph{width:56px;height:56px}
+.ac15 .pair .data{display:flex;align-items:center;gap:9px}
+.ac15 .data strong{font:500 23px/1 var(--sans)}
+.ac15 .step{border-radius:50%;width:39px;min-height:39px;color:#fff;background:#36363d}
+.ac15 .training .title{font-size:17px}
+.ac15 .training .item{background:#28282e}
+.ac15 .big{font:500 clamp(33px,4.2cqw,44px)/1.1 var(--sans);letter-spacing:-1.4px}
+.ac15 .big small{display:inline;font-size:16px;letter-spacing:normal}
+.ac15 .quote{font:italic 500 22px/1.34 var(--serif);letter-spacing:-.45px}
+.ac15 .moving{animation:arrive15 var(--pace) ease-out}
+@keyframes arrive15{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(hover:hover){.ac15 button:enabled:hover{filter:brightness(1.18)}.ac15 .role:hover,.ac15 .rowbtn:hover{background-color:#27272e}}
+@media(prefers-reduced-motion:reduce){.ac15 *{transition:none!important;animation:none!important}}
+@container entry15 (max-width:815px){
+.ac15 .shell{min-height:648px}
+.ac15 .part{padding:23px;gap:18px}
+.ac15 .workspace{padding:21px;gap:17px}
+.ac15 .desk{padding:14px;gap:14px}
+.ac15 .workspace .role{padding:11px;gap:10px}
+.ac15 .mast{padding:20px 22px}
+.ac15 .strip{padding:13px 23px 27px;gap:23px}
+.ac15 .strip .alt{padding-left:22px}
+.ac15 .rush{padding:23px}
+.ac15 .rowbtn,.ac15 .item{padding:12px;gap:10px}
+.ac15 .banner{padding:16px}
+.ac15 .demo{letter-spacing:.55px}
+}
+@container entry15 (max-width:675px){
+.ac15 .shell{min-height:718px}
+.ac15 .duo,.ac15 .workspace,.ac15 .strip{display:flex;flex-direction:column;gap:0}
+.ac15 .shot{flex:1;min-height:255px;padding:21px;gap:23px}
+.ac15 .shot:before{background-position:65% 32%}
+.ac15 .shot h1{font-size:clamp(43px,9cqw,53px);letter-spacing:-1.55px}
+.ac15 .part{padding:24px;gap:18px}
+.ac15 .part h1{font-size:34px}
+.ac15 .welcome .part{gap:20px}
+.ac15 .logo b{font-size:18px}
+.ac15 .logo span{font-size:8px}
+.ac15 .welcome .primary,.ac15 .welcome .second{min-height:51px}
+.ac15 .rush{min-height:213px;gap:25px;padding:21px}
+.ac15 .rush:before{background-position:64% 17%}
+.ac15 .rush h1{font-size:clamp(34px,8cqw,44px);letter-spacing:-1.15px}
+.ac15 .strip{padding:11px 21px 17px;gap:16px}
+.ac15 .strip .stack{gap:12px}
+.ac15 .strip .alt{padding:15px 0 0;border:0;border-top:1px solid var(--stroke)}
+.ac15 .strip .alt .link{align-self:center}
+.ac15 .strip .alt .choices{flex-flow:row wrap}
+.ac15 .strip .alt .rowbtn{flex:1 1 130px;gap:7px;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+.ac15 .strip .alt .rowbtn .glyph{width:33px;height:33px}
+.ac15 .strip .alt .rowbtn .fwd{display:none}
+.ac15 .strip .alt .title{font-size:14px}
+.ac15 .strip .alt .title+small{font-size:12px}
+.ac15 .workspace{padding:18px;gap:15px}
+.ac15 .workspace>.stack{gap:13px}
+.ac15 .workspace .choices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.ac15 .workspace .role{grid-column:span 2;display:flex;flex-direction:column;padding:11px 4px;justify-content:center;gap:8px;text-align:center;min-height:70px}
+.ac15 .workspace .role:nth-child(n+4){grid-column:span 3}
+.ac15 .workspace .role .glyph{width:30px;height:30px}
+.ac15 .workspace .role .title{font-size:13px}
+.ac15 .workspace .role .title+small,.ac15 .workspace .role>svg,.ac15 .workspace .role .fwd{display:none}
+.ac15 .workspace .role[aria-pressed=true]{box-shadow:inset 0 -3px #ff8293,inset 0 0 0 1px #a83147}
+.ac15 .desk{flex:1;gap:15px;justify-content:center;padding:13px}
+.ac15 .desk .banner{min-height:120px;gap:13px}
+.ac15 .desk .banner .glyph{display:none}
+.ac15 .desk .banner h2{font-size:30px}
+.ac15 .mast{padding:18px}
+.ac15 .journey .shot{min-height:179px;gap:24px;flex:0 1 auto}
+.ac15 .journey .shot .group{gap:9px}
+.ac15 .journey .shot h1{font-size:30px;letter-spacing:-.95px}
+.ac15 .journey .shot .fine{display:none}
+.ac15 .journey .part{flex:1;justify-content:flex-start;padding:17px 21px 22px;gap:18px}
+.ac15 .journey .part h2{font-size:31px}
+.ac15 .journey .part .action:last-child{margin-top:auto}
+.ac15 .journey.fast .shot:before{background-position:66% 22%}
+}
+@container entry15 (max-width:405px){
+.ac15 .shell{min-height:746px}
+.ac15 .part,.ac15 .shot{padding:19px}
+.ac15 .workspace{padding:15px;gap:13px}
+.ac15 .desk{gap:12px}
+.ac15 .mast{padding:16px}
+.ac15 .journey .part{padding:14px 16px 19px;gap:16px}
+.ac15 .journey .part h2{font-size:29px}
+.ac15 .minor{gap:5px 13px}
+.ac15 .minor .link{font-size:12.5px}
+.ac15 .strip{padding:9px 15px 16px}
+.ac15 .strip .alt .rowbtn{padding:10px}
+.ac15 .workspace .role .title{font-size:12.5px}
+.ac15 .step{min-height:38px;width:38px}
+.ac15 .desk .minor{padding:0}
+.ac15 .desk .minor .link{font-size:12px}
+.ac15 .big{font-size:32px}
+.ac15 .title{font-size:14px}
+.ac15 .item,.ac15 .rowbtn{padding:12px;gap:10px}
+.ac15 .cap{letter-spacing:.8px}
+.ac15 .pin{gap:5px}
+.ac15 .pin span{min-height:48px}
+.ac15 .data strong{font-size:21px}
+}
+@media(pointer:coarse){.ac15 button,.ac15 .back{min-height:44px}.ac15 .step{width:44px;min-height:44px}}
+.ac15 .welcome .entryTitle{font-size:clamp(35px,4.6cqw,48px);letter-spacing:-1.3px}
+.ac15 .journey.editorial{--pace:430ms}
+.ac15 .journey.fast{--pace:210ms}
+.ac15 .journey.precise{--pace:330ms}
+.ac15 .journey .part{background:#111114}
+.ac15 .journey .part .item,.ac15 .journey .part .box:not(.training){background:#202025}
+.ac15 .journey .part .rowbtn:not([aria-pressed=true]){background:#212127}
+.ac15 .sprint .strip>.stack:first-child{justify-content:center}
+.ac15 .stack.alt .link{align-self:center}
+@container entry15 (max-width:365px){.ac15 .strip .alt .rowbtn{flex:1 1 111px}.ac15 .logo b,.ac15 .mast .logo b{font-size:16px;letter-spacing:2.6px}.ac15 .mast .demo{font-size:11px;letter-spacing:.25px}}
+</style>
+<script>
+(()=>{
+const ART = window.signatureIcons
+const safe=(n,length)=>Number.isInteger(n)&&n>=0&&n<length
+const icon=(name,n=17)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ART[name]}</svg>`
+const b=(cmd,what,cls="",pressed=null,aria="",off=false)=>`<button class="cursor-interaction ${cls}" type="button" data-do="${cmd}"${aria?` aria-label="${aria}"`:""}${pressed!==null?` aria-pressed="${pressed}"`:""}${off?" disabled":""}>${what}</button>`
+const tag=(str,c="")=>`<span class="tag ${c}">${str}</span>`
+const cap=(str,c="")=>`<span class="cap ${c}">${str}</span>`
+const fine=str=>`<span class="fine">${str}</span>`
+const sm=str=>`<small>${str}</small>`
+const row=(a,z,cls="")=>`<div class="line ${cls}">${a}${z}</div>`
+const pair=(k,v)=>`<div class="pair">${fine(k)}<strong>${v}</strong></div>`
+const group=x=>`<div class="group">${x}</div>`
+const box=(x,c="")=>`<div class="box ${c}">${x}</div>`
+const heading=t=>`<h3>${t}</h3>`
+const titles=(t,desc)=>`<span class="fill"><span class="title">${t}</span>${sm(desc)}</span>`
+const arrow=`<span class="fwd">${icon("ChevronRight",16)}</span>`
+const actRow=(cmd,ic,t,d,c="",cls="rowbtn")=>b(cmd,glyph(ic,c)+titles(t,d)+arrow,cls)
+const link=(cmd,str,ic="ChevronRight")=>b(cmd,str+icon(ic,15),"link")
+const primary=(cmd,str,ic="ArrowRight",off=false)=>b(cmd,str+icon(ic),"primary",null,"",off)
+const second=(cmd,str,ic="")=>b(cmd,(ic?icon(ic):"")+str,"second")
+const back=(cmd,str)=>b(cmd,icon("ChevronLeft",15)+str,"back")
+const ribbons=`<svg aria-hidden="true" viewBox="0 0 500 156" preserveAspectRatio="none" fill="none">${Array.from({length:31},(_,j)=>`<path d="M${150+j*6} 185 C${345+j*5} ${100-j*3} ${250+j*6} ${22+j*4} ${480+j*3} -10" stroke="#ff8395" opacity="${.14+.017*j}" stroke-width="1"/>`).join("")}</svg>`
+const root=document.getElementById("ne-access-15"),hosts=Array.from(root.querySelectorAll(".ac15"))
+const el=k=>root.querySelector("#ac15-"+k),example=el("example"),reset=el("reset"),live=el("live")
+const designs=["Welcome","Relay","Gateway"],scenes=["app","invite","machine","note","expired","staff"]
+const roles=[
+ ["Member","Dumbbell","Performance","Workouts, coaching and progress","Member home","Train at your gym and review your progress."],
+ ["Trainer","NotebookPen","Briefing","Sessions and check-ins","Trainer sign-in","Review today’s sessions, check-ins and messages."],
+ ["Gym staff","Building2","Dispatch","Members and equipment","Staff sign-in","Manage member assignments and stations at your gym."],
+ ["Gym owner","Layers","Overview","Gym performance and billing","Owner sign-in","Check attendance, follow-ups and subscriptions."],
+ ["Platform admin","SlidersHorizontal","Command","Platform administration","Platform sign-in","Review service health, gyms and platform costs."]
+]
+const people=["Alex Rivera","Sofía Rivera","Elena Cruz","Martín Ruiz","Camila Soto"]
+const gyms=["Studio Norte","Studio Sur"],places=["Santurce","Caguas"]
+const paths={
+ home:["Member home","Today’s plan and progress","UserRound","Sign in"],
+ resume:["Your workout","Return to your last session","Dumbbell","Resume workout"],
+ machine:["Lat pulldown","Studio Norte · NE-04","ScanLine","Return to NE-04"],
+ note:["Coach note","Open the original notification","NotebookPen","Read coach note"],
+ invite:["Studio Norte","Gym invitation · Santurce","Building2","Review invitation"]
+}
+const steps=["start","roles","join","lookup","found","phone","verify","mismatch","enroll","home","training","saved","personal","note","demo","account","recovery","recovered","blocked","workspace","portal"]
+const glyph=(name,c="")=>`<span class="glyph ${c}">${icon(name,19)}</span>`
+const list=body=>`<div class="choices">${body}</div>`
+const stack=body=>`<div class="stack">${body}</div>`
+const action=body=>`<div class="action">${body}</div>`
+const item=(ic,a,z,c="")=>`<div class="item">${glyph(ic,c)}${titles(a,z)}</div>`
+const minor=body=>`<div class="minor">${body}</div>`
+const brand=`<div class="logo"><b>NEXTERA</b><span>FITNESS</span></div>`
+const demoLabel=`<span class="demo">Demo access</span>`
+const divider=`<div class="divide"></div>`
+const head=(a,z="")=>group(`<h2>${a}</h2>`+(z?fine(z):""))
+const message=(body,c="")=>`<div class="message ${c}"${c==="warn"?' role="alert"':""}>${icon(c==="ok"?"CircleCheck":c==="warn"?"CircleAlert":"Info",18)}<span class="fill">${body}</span></div>`
+const pills=(cmd,labels,v)=>`<div class="pills">${labels.map((l,i)=>b(cmd+":"+i,(v===i?icon("Check",15):"")+l,"pill",v===i)).join("")}</div>`
+const banner=(k,t,d,ic="")=>`<div class="banner">${ribbons}${ic?glyph(ic):cap(k)}${group((ic?cap(k):"")+`<h2>${t}</h2>`+(d?fine(d):""))}</div>`
+const card=(cmd,t,d,ic,on)=>b(cmd,glyph(ic)+titles(t,d)+(on?icon("CircleCheck",18):arrow),"rowbtn",on)
+const pathOf=s=>paths[s.dest]
+const target=s=>s.role?roles[s.role][2]:pathOf(s)[0]
+const masked=s=>s.phone?"••• ••• 0182":"••• ••• 0146"
+const station=s=>s.gym?["SR-03","Seated row"]:["NE-04","Lat pulldown"]
+const nextMember=s=>s.role?roles[s.role][2]:s.joining||s.joined?gyms[s.gym]:pathOf(s)[0]
+const inviteCode=["NORTE-24","SUR-18"]
+const goalNames=["Strength","Muscle","Fitness"]
+const codeFor=s=>["247130","518206","903841"][s.code]
+let scene="app",states=[]
+function fresh(i){
+ const dest=({invite:"invite",machine:"machine",note:"note",expired:"machine"})[scene]||(i===1&&scene==="app"?"resume":"home")
+ return {screen:"start",dest,role:scene==="staff"?2:0,gym:0,phone:0,code:0,expired:scene==="expired",wrong:scene==="staff",joining:false,member:false,staff:false,joined:false,detail:false,goal:0,goalSet:false,weight:95,reps:10,logged:false}
+}
+function roleCard(s){
+ const r=roles[s.role]
+ return item(r[1],r[0],r[2]+" · "+(s.role===4?"Platform":s.role===0?"Member app":"Gym team"),"rose")
+}
+function callout(s){
+ const p=pathOf(s)
+ return s.role?roleCard(s):item(p[2],p[0],p[1],"rose")
+}
+const welcomeExtras=()=>minor(link("demo","Explore demo","ArrowUpRight")+link("roles","Staff & admin","ChevronRight"))
+function welcome(s){
+ const general=s.dest==="home"&&!s.role,inv=s.dest==="invite",p=pathOf(s)
+ let title="Welcome.",body="Join your gym or sign in to your member account."
+ let controls=primary("join","Join a gym")+second("signin","Sign in","UserRound")
+ if(!general){
+  title=s.role?"Staff access.":inv?"You’re invited.":"Welcome back."
+  body=s.role?"Check your gym and role before opening Dispatch.":inv?"Confirm your gym before joining.":"Sign in to return to your original destination."
+  controls=s.role?primary("account","Staff sign-in")+second("roles","Choose another role"):inv?primary("invited",p[3])+second("join","Choose a different gym"):primary("signin","Sign in to continue")+second("join","Join a gym","Plus")
+ }
+ return `<div class="duo welcome"><div class="shot">${brand}<div><span class="dash"></span><h1>It starts with<br><em>one set.</em></h1></div></div><div class="part">${group(cap(s.role?"Gym team":"Member access","rose")+`<h2 class="entryTitle">${title}</h2>`+fine(body))}${general?"":callout(s)}${action(controls)}${divider}${s.role?minor(link("member","Member sign-in")+link("demo","Explore demo","ArrowUpRight")):welcomeExtras()}</div></div>`
+}
+function relay(s){
+ const p=pathOf(s),inv=s.dest==="invite",staff=s.role>0
+ const words=staff?["Back to","work."]:inv?["First","visit."]:s.dest==="note"?["Coach","update."]:s.dest==="machine"?["Back to","NE-04."]:["Resume","training."]
+ const title=staff?"Gym team":inv?"Your invitation":"After sign-in"
+ const go=staff?primary("account","Open staff sign-in"):inv?primary("invited","Review invitation"):primary("quick","Sign in with demo code","Smartphone")
+ const prompt=staff?fine("Confirm your gym and role to continue."):inv?fine("Review your gym before joining."):row(fine("Demo phone · "+masked(s)),link("signin","Change","PencilLine"))
+ const next=staff?actRow("member","UserRound","Member sign-in","Return to training"):inv?actRow("member","UserRound","Member sign-in","I already have an account"):actRow("join","ScanLine","Join a gym","QR or gym code")
+ const left=stack(cap(title,"rose")+callout(s)+prompt+go)
+ const right=`<div class="stack alt">${cap("More ways in")}${list(next+actRow("roles","Layers",staff?"Switch role":"Staff & admin","Team workspaces"))}${link("demo","Explore demo","ArrowUpRight")}</div>`
+ return `<div class="rush">${brand}${group(cap("Nextera / "+(staff?"Staff":"Training"))+`<h1>${words[0]}<br><em>${words[1]}</em></h1>`)}</div><div class="strip">${left}${right}</div>`
+}
+function gateway(s){
+ const r=roles[s.role],p=pathOf(s),inv=s.dest==="invite"
+ const rows=roles.map(([name,ic,workspace,detail],i)=>b("role:"+i,glyph(ic)+titles(name,detail)+(s.role===i?icon("CircleCheck",17):arrow),"role",s.role===i)).join("")
+ const open=s.role?primary("account",r[4]):inv?primary("invited","Review invitation"):primary("signin","Member sign-in")
+ const sub=s.role?link("recover","Trouble signing in?","Info"):second(inv?"member":"join",inv?"I’m already a member":"Join a gym",inv?"UserRound":"Plus")
+ const cardHeading=s.role?r[2]:s.dest==="home"?"Member home":p[0]
+ const title=s.role?r[0]+" workspace":inv?"Your invitation":"Member app"
+ const detail=s.role?r[5]:s.dest==="home"?r[5]:p[1]
+ const panel=banner(title,cardHeading,detail,s.role?r[1]:p[2])+group(cap(s.role===4?"Platform account":s.role?"Gym account":inv?"Gym membership":"Member account","rose")+fine(s.role===4?"Use a platform administrator account.":s.role?"Confirm your role and location after sign-in.":inv?"You’ll review this gym before joining.":"A phone code confirms your account."))+action(open+sub)+minor((s.screen==="roles"?back("back","Back"):sm("Sample accounts"))+link("demo","Explore demo","ArrowUpRight"))
+ return `<div class="mast">${brand}${demoLabel}</div><div class="workspace">${stack(`<h1>Choose your <em>role.</em></h1>`+list(rows))}<div class="desk">${panel}</div></div>`
+}
+function side(s,i){
+ const r=roles[s.role],p=pathOf(s)
+ let title=p[0],caption=p[1],ic=p[2],label="Return to"
+ if(s.screen==="demo"){title="Pull day";caption="Sample workout";ic="Dumbbell";label="Preview"}
+ else if(s.role){title=r[2];caption=s.role===4?"Platform administration":s.staff?gyms[s.gym]:"Gym workspace";ic=r[1];label=r[0]}
+ else if(s.screen==="join"||s.screen==="lookup"){title="Find your gym";caption="Join with a gym invitation";ic="ScanLine";label="First visit"}
+ else if(s.joining){title=gyms[s.gym];caption=places[s.gym];label="Gym invitation";ic="Building2"}
+ else if(s.member){
+  title=gyms[s.gym];caption=s.joined?"New member":"Member access";label=s.screen==="note"?"Coaching":s.screen==="training"||s.screen==="saved"?"Express":"Performance";ic="Building2"
+ }
+ return `<div class="shot">${i===2?ribbons:""}${brand}${group(tag(icon(ic,14)+label)+`<h1>${title}</h1>`+fine(caption))}</div>`
+}
+const top=(a,t)=>row(back(a,t),demoLabel)
+const signout=()=>link("exit","Sign out","ArrowUpRight")
+const loggedTop=s=>row(tag(icon("CircleCheck",14)+"Demo account","mint"),signout())
+function firstVisit(s){
+ const gym=gyms[s.gym],place=places[s.gym]
+ switch(s.screen){
+  case "join":return top("back","Back")+head("Join a gym.","Use the invitation from your gym to find your location.")+
+   list(actRow("scan","ScanLine","Scan gym QR","Try the Studio Norte sample","rose")+actRow("lookup","NotebookPen","Use a gym code","Choose a sample invitation"))+
+   action(link("member","Already a member? Sign in"))
+  case "lookup":return top("back","Join a gym")+head("Gym code.","Choose a sample code from a gym invitation.")+
+   group(pills("gym",inviteCode,s.gym)+`<div class="gymcode">${cap("Invitation code")}<b>${inviteCode[s.gym]}</b></div>`)+
+   action(primary("lookupGym","Find gym")+link("scan","Use sample QR","ScanLine"))
+  case "found":return top("back","Back")+head("Is this your gym?")+banner("Gym invitation",gym,place+" · Puerto Rico")+
+   fine("Confirm your phone next. You’ll review membership before joining.")+
+   action(primary("continue","Continue with "+gym)+second("join","Find a different gym","ArrowLeftRight"))
+  case "enroll":return row(tag(icon("CircleCheck",14)+"Phone verified","mint"),demoLabel)+head("Join "+gym+"?","Your training profile starts private. Sharing stays off until you change it in Control.")+
+   box(pair("Location",place)+pair("Demo phone",masked(s))+pair("Public profile","Off"))+
+   action(primary("enroll","Join "+gym,"Check")+second("join","Change gym")+link("exit","Cancel"))
+ }
+}
+function phoneView(s){
+ const label=s.joining?"Join "+gyms[s.gym]:pathOf(s)[3]
+ const numbers=[0,1].map(j=>card("phone:"+j,"••• ••• "+(j?"0182":"0146"),j?"Alternate demo phone":"Usual demo phone","Smartphone",s.phone===j)).join("")
+ return top("back","Back")+head("Member sign-in.","Choose a demo phone. No text will be sent.")+
+ list(numbers)+group(cap("After verification","rose")+fine(label))+
+ action(primary("request","Get demo code","Smartphone")+(s.joining?"":link("join","New here? Join a gym")))
+}
+function verifyView(s){
+ const help=s.expired?message("This demo code expired. Request a new one to continue.","warn"):s.code>0?message("New demo code ready. Your destination is unchanged.","ok"):fine("Use the sample code below. No text was sent.")
+ const pin=`<div class="pin${s.expired?" expired":""}" aria-label="Example code ${codeFor(s)}">${Array.from(codeFor(s),d=>`<span>${d}</span>`).join("")}</div>`
+ return top("back","Change phone")+head("Verify your phone.","Demo phone · "+masked(s))+
+ group(cap("Sample code")+pin)+help+
+ action(s.expired?primary("resend","Get a new code","RotateCcw"):primary("verify",s.joining?"Verify & review gym":"Verify & continue","Check")+link("resend","Resend demo code","RotateCcw"))
+}
+function mismatch(s){
+ return top("back","Change phone")+head("Try your other number.")+message("This account can’t open the selected destination. Your place is saved.","warn")+
+ item("Smartphone",masked(s),"Alternate demo phone")+action(primary("usual","Use phone ending 0146")+second("exit","Cancel sign-in"))
+}
+function demo(){
+ return top("back","Leave demo")+head("Pull day.","Explore a sample workout without joining a gym.")+
+ banner("Example workout","Lat pulldown","3 sets · 10 reps · 95 lb","Dumbbell")+
+ fine("Preview only. This session won’t appear in a training history.")+
+ action(primary("join","Join a gym")+second("signin","Member sign-in"))
+}
+function home(s){
+ return loggedTop(s)+head(s.joined?"You’re in.":"Welcome back, Alex.",s.joined?"Your profile is private. You can set a training goal after your first set.":"Your session is ready to resume.")+
+ banner(s.joined?"First session":"In progress","Pull day",s.joined?"Try "+station(s).join(" · "):"Lat pulldown · Set 2 of 3","Dumbbell")+
+ action(primary("train",s.joined?"Try sample station":"Resume workout")+(s.joined?"":second("read","Read coach note","NotebookPen")))
+}
+function stepper(t,k,v,min,max){
+ return `<div class="pair">${fine(t)}<div class="data">${b(k+":0",icon("Minus"),"step",null,"Decrease "+t,v<=min)}<strong>${v}</strong>${b(k+":1",icon("Plus"),"step",null,"Increase "+t,v>=max)}</div></div>`
+}
+function training(s){
+ const use=s.joined||s.dest==="machine"
+ return loggedTop(s)+head(station(s)[1]+".",gyms[s.gym]+" · "+station(s)[0]+" · "+(use?"Sample first set":"Resumed · Set 2 of 3"))+
+ box(stepper("Weight (lb)","load",s.weight,5,300)+stepper("Reps","reps",s.reps,1,30),"training")+
+ fine("These values are examples. Opening the station leaves the set unsaved.")+
+ action(primary("log","Log demo set","Check")+link("home","Member home","UserRound"))
+}
+function saved(s){
+ return loggedTop(s)+head("Set saved.",station(s)[1]+" · "+station(s)[0])+
+ box(`<div class="big">${s.weight} <small>lb</small> × ${s.reps}</div>`+pair("Set volume",s.weight*s.reps+" lb"))+
+ message(s.goalSet?goalNames[s.goal]+" selected. You can update it in Profile.":"One set added to the sample workout.","ok")+
+ action(second("personal",s.goalSet?"Change training goal":"Choose a training goal","Focus")+link("exit","Finish preview","Check"))
+}
+function personal(s){
+ return top("back","Saved set")+head("Your training goal.","Personalize what you see in your workout recap.")+
+ list(["Heaviest load","Total reps","Stations visited"].map((d,j)=>card("goal:"+j,goalNames[j],d,["Dumbbell","Layers","ScanLine"][j],s.pick===j)).join(""))+
+ action(primary("saveGoal","Save goal","Check"))
+}
+function coachNote(s){
+ return loggedTop(s)+head("Coach note.","Sofía Rivera · Pull day · Dec 15")+
+ box(`<p class="quote">“Nice work finishing all three sets. Would you like to keep the same schedule next week?”</p>`+sm("From your trainer · Studio Norte"))+
+ action(primary("home","Member home","UserRound"))
+}
+const staffLabel=s=>s.role===4?"Platform account":roles[s.role][0]+" account"
+const validStaff=s=>!(s.role===2&&s.wrong)
+function account(s){
+ const r=roles[s.role],other=!validStaff(s)
+ return top("back","Back")+head(r[4]+".",s.role===4?"For Next Era platform administrators only.":"We’ll confirm your gym and role after sign-in.")+
+ item("UserRound",other?"Alex Rivera":people[s.role],other?"Demo account · Role unconfirmed":staffLabel(s)+" · Demo","rose")+
+ fine("Use a sample account to preview the access check.")+
+ action(primary("checkAccount","Sign in with demo account")+second("roles","Choose another role","ArrowLeftRight")+link("recover","Trouble signing in?","Info"))
+}
+function recovery(s){
+ const platform=s.role===4,done=s.screen==="recovered"
+ return top("account","Back to sign-in")+head(platform?"Platform recovery.":"Gym account recovery.",platform?"Contact the platform access team using your administrator account.":"Your gym owner or the gym support team can review access for your location.")+
+ roleCard(s)+(done?message("Sample recovery request complete. No email or support request was sent.","ok"):fine("Preview a recovery request for this account."))+
+ action(done?primary("account","Return to sign-in"):primary("requestHelp","Simulate recovery request","Link2"))
+}
+function blocked(s){
+ return top("back","Back")+head("Different account needed.")+
+ message("Alex Rivera has member access only. Dispatch requires a gym staff account.","warn")+
+ item("UserRound","Alex Rivera","Member · Demo")+
+ action(primary("switchAccount","Switch to Elena’s staff account","ArrowLeftRight")+second("member","Go to member sign-in")+link("recover","Get help","Info"))
+}
+function workspace(s){
+ const r=roles[s.role],platform=s.role===4,canSwitch=s.role===2||s.role===3
+ return row(tag(icon("CircleCheck",14)+"Signed in","mint"),signout())+head("Confirm workspace.")+
+ item("UserRound",people[s.role],r[0]+" · Demo account","rose")+
+ (canSwitch?group(cap("Available gyms")+pills("gym",gyms,s.gym)):box(pair(platform?"Access":"Gym",platform?"All gyms":gyms[s.gym])))+
+ box(pair("Workspace",r[2])+pair("Scope",platform?"Platform":gyms[s.gym]))+
+ action(primary("enter","Open "+r[2])+link("switchRole","Wrong account? Switch","ArrowLeftRight"))
+}
+function portal(s){
+ const r=roles[s.role],platform=s.role===4
+ const sample=[null,["Next session","Pull day","Alex Rivera · 9 AM","Check the member’s latest session and open check-in before meeting."],["Open task","Inspect station",station(s).join(" · "),"Confirm the gym and station name on the machine label before a test scan."],["Today","Attendance",s.gym?"68 session starts":"104 session starts",s.gym?"By 8 PM · 61 last Tuesday":"By 8 PM · 92 last Tuesday"],["Service health","Workout sync","Studio Norte · Delayed","A sync delay is open for review. Other services are available."]][s.role]
+ return loggedTop(s)+head(r[2]+".",r[0]+" · "+(platform?"Next Era Fitness":gyms[s.gym]))+banner(sample[0],sample[1],sample[2])+
+ (s.detail?message(sample[3]):"")+action(second("detail",s.detail?"Hide details":"View details","Info")+link("work","Review workspace","ArrowLeftRight"))
+}
+function startOver(s,i){
+ Object.assign(s,fresh(i))
+ delete s.pick
+}
+function toPhone(s){
+ s.role=0
+ s.screen="phone"
+ s.member=false
+ s.staff=false
+ s.joining=false
+ s.gym=0
+ if(s.dest==="invite"||scene==="staff")s.dest="home"
+}
+function act(s,i,cmd){
+ const [op,n]=cmd.split(":"),v=Number(n),page=s.screen
+ const to=k=>{s.screen=k}
+ const rolePage=()=>{s.staff=false;s.role=i===2?0:2;s.gym=0;s.joining=false;to(i===2?"start":"roles")}
+ const start=()=>{s.dest=fresh(i).dest;s.role=scene==="staff"?2:0;s.staff=false;s.member=false;s.gym=0;s.joining=false;to("start")}
+ const lookup=()=>{s.role=0;s.gym=0;s.joining=true;s.staff=false;s.member=false}
+ switch(op){
+  case "exit":startOver(s,i);break
+  case "back":
+   if(page==="phone"&&s.joining)to("found")
+   else if(page==="lookup")to("join")
+   else if(page==="found"&&s.dest!=="invite")to("join")
+   else if(["mismatch","verify"].includes(page))to("phone")
+   else if(page==="blocked")to("account")
+   else if(page==="personal"){delete s.pick;to("saved")}
+   else if(page==="account"&&i!==2&&scene!=="staff")to("roles")
+   else start()
+   break
+  case "roles":case "switchRole":rolePage();break
+  case "role":if(safe(v,5)){s.role=v;s.gym=0}break
+  case "demo":s.role=0;s.joining=false;s.staff=false;to("demo");break
+  case "join":lookup();to("join");break
+  case "invited":case "scan":lookup();to("found");break
+  case "lookup":to("lookup");break
+  case "gym":
+   if(safe(v,2)&&(page==="lookup"||page==="workspace"&&[2,3].includes(s.role)))s.gym=v
+   break
+  case "lookupGym":to("found");break
+  case "continue":s.joining=true;s.role=0;to("phone");break
+  case "signin":case "member":toPhone(s);break
+  case "quick":toPhone(s);s.code=0;to("verify");break
+  case "phone":if(safe(v,2))s.phone=v;break
+  case "request":s.code=0;to("verify");break
+  case "resend":s.expired=false;s.code=s.code===1?2:1;break
+  case "verify":
+   if(page!=="verify"||s.expired)break
+   if(!s.joining&&s.phone===1){to("mismatch");break}
+   if(s.joining){to("enroll");break}
+   s.member=true
+   to(s.dest==="note"?"note":s.dest==="home"?"home":"training")
+   break
+  case "usual":s.phone=0;s.code=0;to("verify");break
+  case "enroll":
+   if(page!=="enroll"||!s.joining)break
+   s.dest="home";s.joined=true;s.joining=false;s.member=true;to("home");break
+  case "train":if(s.member)to(s.logged?"saved":"training");break
+  case "read":if(s.member&&!s.joined)to("note");break
+  case "home":if(s.member)to("home");break
+  case "load":if(page==="training"&&safe(v,2))s.weight=Math.min(300,Math.max(5,s.weight+(v?5:-5)));break
+  case "reps":if(page==="training"&&safe(v,2))s.reps=Math.min(30,Math.max(1,s.reps+(v?1:-1)));break
+  case "log":
+   if(s.member&&page==="training"&&!s.logged){s.logged=true;to("saved")}
+   break
+  case "personal":s.pick=s.goal;to("personal");break
+  case "goal":if(safe(v,3))s.pick=v;break
+  case "saveGoal":s.goal=s.pick;s.goalSet=true;delete s.pick;to("saved");break
+  case "account":if(s.role>0)to("account");break
+  case "checkAccount":
+   if(page!=="account"||!s.role)break
+   if(!validStaff(s)){to("blocked");break}
+   s.staff=true;s.gym=0;to("workspace");break
+  case "switchAccount":s.wrong=false;to("account");break
+  case "recover":to("recovery");break
+  case "requestHelp":to("recovered");break
+  case "enter":if(s.staff&&s.role&&page==="workspace"){s.detail=false;to("portal")}break
+  case "work":if(s.staff)to("workspace");break
+  case "detail":s.detail=!s.detail;break
+ }
+}
+const views={join:firstVisit,lookup:firstVisit,found:firstVisit,enroll:firstVisit,phone:phoneView,verify:verifyView,mismatch,home,training,saved,personal,note:coachNote,demo,account,recovery,recovered:recovery,blocked,workspace,portal}
+function draw(i,cmd="",changed=false){
+ const h=hosts[i],s=states[i],active=h.contains(document.activeElement)
+ const variant=s.screen==="roles"?2:i
+ let body,cls=""
+ if(s.screen==="start"||s.screen==="roles"){
+  body=[welcome,relay,gateway][variant](s)
+  cls=["","sprint","gate"][variant]
+ }else{
+  cls="journey "+["editorial","fast","precise"][i]
+  body=`<div class="duo">${side(s,i)}<div class="part">${views[s.screen](s)}</div></div>`
+ }
+ h.innerHTML=`<div class="shell ${cls}${changed?" moving":""}">${body}</div>`
+ if(active){
+  const find=selector=>h.querySelector(selector)
+  const original=changed?null:find(`[data-do="${cmd}"]`)
+  const first=original&&!original.disabled?original:find(".choices button:enabled, .role:enabled, .pills button:enabled, .primary:enabled, .step:enabled")||find("button:enabled")
+  first?.focus({preventScroll:true})
+ }
+ if(cmd){
+  const title=h.querySelector(".part h2, .desk h2, .rush h1")?.textContent||designs[i]
+  live.textContent=[designs[i],title,s.screen==="training"?s.weight+" lb × "+s.reps:s.screen==="workspace"?target(s)+" "+(s.role===4?"Platform":gyms[s.gym]):s.screen==="verify"?s.expired?"Expired code":s.code?"Replacement code ready":"Demo code ready":roles[s.role][0]].join(" · ")
+ }
+}
+function checked(input,i){
+ const f=fresh(i)
+ if(!input||!steps.includes(input.screen)||!Object.hasOwn(paths,input.dest)||typeof input.dest!=="string")return f
+ const s={...f,screen:input.screen,dest:input.dest}
+ for(const k of Object.keys(f)){
+  if(typeof f[k]==="boolean"){if(typeof input[k]!=="boolean")return f;s[k]=input[k]}
+ }
+ for(const [k,lim] of Object.entries({role:5,gym:2,phone:2,code:3,goal:3,reps:31,weight:301})){
+  if(!safe(input[k],lim))return f
+  s[k]=input[k]
+ }
+ if(s.weight<5||s.weight%5||s.reps<1)return f
+ if(s.screen==="personal"){
+  if(!safe(input.pick,3))return f
+  s.pick=input.pick
+ }
+ if(s.role===0&&["account","blocked","recovery","recovered","workspace","portal"].includes(s.screen))return f
+ if(s.role>0&&!["start","roles","account","blocked","recovery","recovered","workspace","portal"].includes(s.screen))return f
+ if(s.member!==["home","training","saved","personal","note"].includes(s.screen))return f
+ if(s.staff!==["portal","workspace"].includes(s.screen)||s.staff&&!validStaff(s))return f
+ if(s.logged!==["saved","personal"].includes(s.screen))return f
+ if(s.joined&&!s.member||s.screen==="enroll"&&!s.joining)return f
+ return s
+}
+function snapshot(){return {v:15,scene,states}}
+function remember(){
+ const modelContent={phase:"Account access",example:scene,designs:states.map((s,i)=>({design:designs[i],screen:s.screen,workspace:roles[s.role][0],destination:nextMember(s),arrived:s.member||s.screen==="portal",saved:s.logged}))}
+ window.signaturePreview?.setWidgetState?.({modelContent,privateContent:JSON.parse(JSON.stringify(snapshot()))})?.catch(()=>{})
+}
+function restore(value){
+ const p=value?.privateContent
+ const valid=p?.v===15&&scenes.includes(p.scene)&&Array.isArray(p.states)&&p.states.length===3
+ if(valid&&JSON.stringify(p)===JSON.stringify(snapshot()))return
+ scene=valid?p.scene:"app"
+ states=hosts.map((_,i)=>valid?checked(p.states[i],i):fresh(i))
+ example.value=scene
+ hosts.forEach((_,i)=>draw(i))
+}
+function restart(){
+ scene=scenes.includes(example.value)?example.value:"app"
+ states=hosts.map((_,i)=>fresh(i))
+ hosts.forEach((_,i)=>draw(i))
+ live.textContent="All three designs restarted."
+ remember()
+}
+hosts.forEach((h,i)=>h.addEventListener("click",event=>{
+ const button=event.target.closest("button[data-do]")
+ if(!button||button.disabled)return
+ const cmd=button.dataset.do,before=states[i].screen
+ act(states[i],i,cmd)
+ draw(i,cmd,before!==states[i].screen)
+ remember()
+}))
+example.addEventListener("change",restart)
+reset.addEventListener("click",restart)
+window.addEventListener("signature:restore",event=>{
+ const g=event.detail?.globals
+ if(g&&"widgetState" in g)restore(g.widgetState)
+})
+restore(window.signaturePreview?.widgetState)
+if(globalThis.Tweak)hosts.forEach((host,i)=>{
+ const opts={radius:16,accent:"#d71132",pace:[430,210,330][i]}
+ const update=()=>{
+  host.style.setProperty("--r",opts.radius+"px")
+  host.style.setProperty("--accent",opts.accent)
+  host.style.setProperty("--pace",opts.pace+"ms")
+ }
+ update()
+ const tweak=new Tweak({container:host,onChange:update})
+ tweak.addSlider(opts,"radius",{label:"Panel corners",min:6,max:22,unit:"px"})
+ tweak.addColorPicker(opts,"accent",{label:"Action color",reference:"--accent"})
+ tweak.addSlider(opts,"pace",{label:"Transition",min:0,max:500,step:10,unit:"ms"})
+})
+// ACCESS
+})()
+</script>
+</main>
+</body>
+</html>

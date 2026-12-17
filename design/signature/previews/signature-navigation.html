@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · Navigation | Next Era Fitness</title>
+<link rel="stylesheet" href="../review.css">
+<script src="icons.js"></script>
+<script src="../review.js"></script>
+</head>
+<body data-default="Performance">
+<header class="reviewHeader">
+  <a href="../index.html#phase-signature-navigation">← All phases</a>
+  <strong>02 / Navigation</strong>
+  <span>Interactive study · Sample data</span>
+</header>
+<main class="reviewStage">
+<p class="decisionText">Home, Train, Scan, Progress and You form the member navigation.</p>
+<nav id="variantMenu" aria-label="Design variations"></nav>
+<details class="options" hidden><summary>Appearance</summary><div id="controls"></div></details>
+<div id="ne-wayfinder">
+  <div class="viz-row" style="gap:8px;margin-bottom:12px">
+    <div style="flex:1 1 127px;max-width:174px"><select aria-label="Choose workspace" class="form-select" id="nw-role"><option>Member app</option></select></div>
+    <div style="flex:1 1 157px;max-width:239px" id="nw-finder"><select class="form-select" id="nw-find" aria-label="Find a feature"></select></div>
+    <button type="button" class="btn btn-ghost" id="nw-back">Back to start</button>
+  </div>
+  <div id="nw-member">
+    <div class="viz-carousel viz-dotted-background" aria-label="Signature navigation options">
+      <section data-variant="Performance" aria-label="Performance navigation">
+        <div class="nw" aria-label="Performance"></div>
+      </section>
+      <section data-variant="Intelligence" aria-label="Intelligence navigation" hidden>
+        <div class="nw" aria-label="Intelligence"></div>
+      </section>
+      <section data-variant="Ecosystem" aria-label="Ecosystem navigation" hidden>
+        <div class="nw" aria-label="Ecosystem"></div>
+      </section>
+    </div>
+  </div>
+  <div class="nw" id="nw-staff" hidden></div>
+  <div aria-live="polite" class="sr-only" id="nw-status"></div>
+</div>
+<style>
+#ne-wayfinder{container:nw-stage / inline-size}
+#ne-wayfinder [hidden]{display:none!important}
+.nw{--paper:#0c0c0f;--raised:#161619;--hi:#222226;--line:#313136;--bright:#faf8f6;--sub:#bebdc5;--quiet:#a8a6b0;--red:#d81232;--pink:#ff6a7c;--tint:#34151c;--good:#7de3bb;--gold:#ecc373;--r:15px;--serif:"Iowan Old Style",Georgia,serif;--text:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--kin:"Avenir Next Condensed","Arial Narrow",Impact,sans-serif;--number:Menlo,"SFMono-Regular",Consolas,monospace;--photo:url("../reviews/assets/pull-day.webp");--alt:url("../reviews/Signature/assets/kinetic.webp");color-scheme:dark;color:var(--bright);font:14px/1.4 var(--text);letter-spacing:0;text-align:left;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.nw *{box-sizing:border-box;min-width:0}
+.nw button,.nw input{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;box-shadow:none;margin:0;padding:0;line-height:1.28}
+.nw button{display:flex;align-items:center;justify-content:center;gap:9px;text-align:inherit;min-height:44px}
+.nw button:active{transform:scale(.985)}
+.nw button:disabled{opacity:.5}
+.nw svg{flex:none;vertical-align:middle}
+.nw :is(h1,h2,h3,p){margin:0;font:inherit;line-height:1.3;color:inherit}
+.nw h1,.nw h2{font:500 33px/1.04 var(--serif);letter-spacing:-1.1px}
+.nw h2{font-size:23px;letter-spacing:-.55px}
+.nw h3{font-size:16px;font-weight:660;letter-spacing:-.35px}
+.nw .pair{max-width:878px;margin:auto;display:grid;grid-template-columns:minmax(300px,374px) minmax(300px,1fr);padding:12px 10px;gap:22px;align-items:start}
+.nw .phone{border-radius:30px;background:var(--paper);box-shadow:0 0 0 1px #80808944,0 6px 22px #0001;overflow:hidden;container:nw-phone / inline-size;position:relative}
+.nw .screen{display:flex;flex-direction:column;min-height:663px}
+.nw .dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #ffffff13;background:#151518;padding:8px 4px 12px;margin-top:auto;position:relative}
+.nw .dock button{flex-direction:column;gap:6px;font-size:11px;color:var(--sub);font-weight:510;min-height:53px;letter-spacing:-.1px;position:relative}
+.nw .dock button[aria-current]{color:var(--pink);font-weight:670}
+.nw .dock button[aria-current]:before{content:"";position:absolute;top:-9px;left:30%;right:30%;height:3px;background:var(--pink);border-radius:3px}
+.nw .dock .cscan{gap:3px;color:var(--bright);margin-top:-16px}
+.nw .dock .cscan:before{display:none}
+.nw .dock .cscan i{background:var(--red);color:white;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;box-shadow:0 5px 21px #dd123539}
+.nw .dock .cscan[aria-current] i{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--pink)}
+.nw .row,.nw .apart,.nw .stack{display:flex;align-items:center;gap:10px}
+.nw .apart{justify-content:space-between}
+.nw .stack{flex-direction:column;align-items:stretch;gap:13px}
+.nw .grow{flex:1}
+.nw .pad{padding:0 19px}
+.nw .eyebrow{display:block;color:var(--sub);font:600 11px/1.35 var(--text);letter-spacing:1.15px;text-transform:uppercase}
+.nw .muted{font:400 13px/1.45 var(--text);letter-spacing:0;color:var(--sub)}
+.nw .pink{color:var(--pink)}
+.nw .mono{font-family:var(--number);letter-spacing:-.45px}
+.nw .good{color:var(--good)}
+.nw .gold{color:var(--gold)}
+.nw .word{display:inline-grid;text-align:center;gap:3px}
+.nw .word b{font:550 18px/1.05 var(--serif);letter-spacing:3.4px}
+.nw .word small{font:600 8px/1.16 var(--text);letter-spacing:4.4px;color:#e6dfe0}
+.nw .bar{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:7px;padding:9px 14px 9px 19px}
+.nw .bar.subbar{padding:8px 12px;min-height:61px}
+.nw .bar .row{gap:0}
+.nw .circle{width:44px;height:44px;position:relative;flex:none;border-radius:50%;display:grid;place-items:center}
+.nw .bar .eyebrow{font-size:10px;letter-spacing:.95px;text-align:center}
+.nw .dot{position:absolute;right:10px;top:9px;background:#ff3d56;width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 2px var(--paper)}
+.nw .avatar{border:1px solid #ffffff1b;background:linear-gradient(145deg,#3b3c43,#222327);color:var(--bright);display:grid;place-items:center;width:34px;height:34px;font:660 12px var(--text);border-radius:50%;flex:none}
+.nw .ava-large{width:59px;height:59px;font-size:18px}
+.nw .primary,.nw .secondary{min-height:49px;width:100%;padding:11px 12px;border-radius:calc(var(--r)*.83);background:var(--red);color:white;font-weight:680;font-size:15px;text-align:center;gap:9px}
+.nw .secondary{background:var(--hi);color:var(--bright)}
+.nw .textlink{color:var(--pink);font-size:13px;font-weight:610;gap:4px}
+.nw .hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:start;justify-content:flex-end;padding:16px 19px 0;min-height:236px;gap:8px;background:linear-gradient(0deg,#0c0c0f 0%,#0c0c0f00 65%),linear-gradient(90deg,#09090cc7,transparent 80%),var(--photo) 53% 25% / cover}
+.nw .hero h1{font:500 clamp(40px,13cqw,51px)/1 var(--serif);letter-spacing:-1.65px}
+.nw .hero .eyebrow{display:flex;align-items:center;gap:8px;color:#fee5e7}
+.nw .hero .eyebrow:before{content:"";width:22px;height:2px;background:var(--pink)}
+.nw .hero .row{font-size:13px;gap:7px}
+.nw .hero .primary{border-radius:32px;margin-top:10px;background:linear-gradient(110deg,#e41534,#b90c28)}
+.nw .hero.short{min-height:203px;padding-bottom:14px}
+.nw .hero.cover{min-height:170px;padding-bottom:14px}
+.nw .hero.rush{background:linear-gradient(0deg,#0c0c0f,#0c0c0f00 60%),linear-gradient(90deg,#09090cc7,transparent 80%),var(--alt) 50% 26% / cover}
+.nw .welcome{padding:0 19px 12px}
+.nw .homebody{padding:13px 19px 21px;display:flex;flex-direction:column;gap:9px}
+.nw .big{font:520 32px/1.14 var(--number);letter-spacing:-1.2px}
+.nw .group{background:var(--raised);border:1px solid #ffffff0a;border-radius:var(--r);padding:15px}
+.nw .glow{background:radial-gradient(ellipse at 100% 0%,#55112366,transparent 78%),var(--raised)}
+.nw .list{display:flex;flex-direction:column}
+.nw .entry{min-height:52px;display:flex;gap:12px;align-items:center;padding:8px 0;text-align:left;width:100%;font-size:14px;font-weight:570;justify-content:flex-start}
+.nw .entry+.entry{border-top:1px solid var(--line)}
+.nw .entry .muted{display:block;font-size:12px;margin-top:3px}
+.nw .entry .detail{color:var(--sub);font-size:12px;font-weight:480;text-align:right;max-width:48%}
+.nw .entry .arrow{color:var(--quiet)}
+.nw .ico{display:grid;place-items:center;flex:none;width:33px;height:33px;border-radius:10px;background:var(--raised);color:var(--sub)}
+.nw .tag{display:inline-flex;align-items:center;gap:5px;font:550 11px var(--number);color:var(--pink)}
+.nw .num{font:italic 17px var(--serif);color:var(--sub);width:28px;text-align:center}
+.nw .idx{font:600 12px var(--number);color:var(--sub)}
+.nw .rowslim{min-height:46px}
+.nw .units{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.nw .unit{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:14px;border-radius:var(--r);background:var(--raised)}
+.nw .unit .row{gap:6px;font-size:12px}
+.nw .main{padding:0 19px 23px;display:flex;flex-direction:column;gap:13px;flex:1}
+.nw .end{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.nw .line{height:5px;border-radius:4px;background:var(--line);overflow:hidden}
+.nw .line i{display:block;height:100%;background:var(--red);border-radius:inherit}
+.nw .note{padding:13px 14px;background:#20161b;border-radius:var(--r);border:1px solid #fa476422;gap:12px;text-align:left;justify-content:flex-start;width:100%}
+.nw .note .muted{display:block;font-size:12px;margin-top:4px}
+.nw .khead{font:850 italic clamp(33px,10.5cqw,43px)/1 var(--kin);text-transform:uppercase;letter-spacing:-.45px}
+.nw .work .primary{border-radius:5px;text-transform:uppercase;font:800 18px var(--kin);letter-spacing:.3px}
+.nw .work .nudge,.nw .work .smallaction{background:var(--hi);border-radius:5px;width:54px;height:54px;font-size:23px}
+.nw .work .nudge:last-child{background:#451320;color:var(--bright);border:1px solid #ff556835}
+.nw .work .smallaction{width:44px;height:44px;font-size:20px}
+.nw .liftrow{border-top:1px solid var(--line);padding:12px 0 0}
+.nw .liftrow b{display:block;font:850 italic 56px/1 var(--kin);letter-spacing:-1.4px}
+.nw .work .scored{background:var(--red)}
+.nw .flexopts{display:flex;gap:5px}
+.nw .flexopts button{flex:1;font-size:13px;font-weight:580;background:var(--hi);border-radius:9px}
+.nw .flexopts button[aria-pressed=true]{background:var(--red);color:#fff}
+.nw .ring{flex:none;display:grid;place-items:center;position:relative;width:58px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--red) var(--n),#36343c 0deg)}
+.nw .ring b{display:grid;place-items:center;border-radius:50%;background:var(--raised);width:87%;height:87%;font:550 19px var(--number);letter-spacing:-1px}
+.nw .dial{position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate;flex-direction:column;width:100%;height:171px;gap:4px;padding-top:32px}
+.nw .dial svg{position:absolute;inset:0;height:100%;width:100%;z-index:-1}
+.nw .dial b{font:550 41px var(--number);letter-spacing:-2px}
+.nw .dial .trace{filter:drop-shadow(0 0 4px #fe143677)}
+.nw .cent{text-align:center;align-items:center}
+.nw .precision h1{font:650 30px/1.13 "Helvetica Neue",Arial,sans-serif;letter-spacing:-1.1px}
+.nw .meter{display:flex;height:103px;gap:10px;align-items:stretch}
+.nw .meter>div{display:flex;flex-direction:column;flex:1;text-align:center;justify-content:flex-end;align-items:center;gap:5px;color:var(--sub);font:11px var(--number)}
+.nw .meter i{display:block;background:linear-gradient(0deg,#4e1f2a,#ac3449);border-radius:5px 5px 0 0;width:92%;max-width:43px}
+.nw .meter>div:last-child i{background:var(--red)}
+.nw .scan{min-height:190px;display:grid;place-items:center;position:relative;background:linear-gradient(#0c0c0e44,#0c0c0e99),var(--photo) center/cover;border-radius:var(--r);overflow:hidden}
+.nw .scan>span{background:#08080bcc;padding:19px;color:white;outline:1.5px solid var(--pink);border-radius:12px}
+.nw .scan:after{content:"";height:2px;width:74%;background:#ff3450;box-shadow:0 0 12px #ff1137;position:absolute;top:52%;left:13%}
+.nw .aside{display:flex;flex-direction:column;gap:18px;padding:7px 0;color-scheme:light dark;--sheet:light-dark(#fff,#1c1c1f);--copy:light-dark(#1d1e22,#f3f3f4);--desc:light-dark(#60626b,#bcbcc6);--rule:light-dark(#dedee3,#39393f);--select:light-dark(#fff1f3,#3a1922);--key:light-dark(#b3122d,#ff7288);color:var(--copy)}
+.nw .panel{border-radius:20px;background:var(--sheet);border:1px solid var(--rule);padding:20px}
+.nw .asidetitle{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.nw .asidetitle h2{font:550 29px/1.08 var(--serif);letter-spacing:-.95px}
+.nw .smallcap{font-size:11px;letter-spacing:1.1px;font-weight:650;text-transform:uppercase;color:var(--desc)}
+.nw .aside p{color:var(--desc);font-size:13px;line-height:1.5;margin-top:5px}
+.nw .navlist{margin-top:17px;display:flex;flex-direction:column;gap:3px}
+.nw .navitem{padding:11px 10px;border-radius:12px;text-align:left;gap:11px;justify-content:flex-start;align-items:center;width:100%}
+.nw .navitem>span{display:flex;flex-direction:column;gap:4px;flex:1}
+.nw .navitem small{font-size:12px;line-height:1.45;color:var(--desc);display:block}
+.nw .navitem strong{font-size:14px;font-weight:630}
+.nw .navitem>svg{color:var(--desc)}
+.nw .navitem[aria-current]{background:var(--select)}
+.nw .navitem[aria-current] :is(strong,svg){color:var(--key)}
+.nw .compare{display:grid;gap:9px}
+.nw .compare h3{font-size:17px}
+.nw .pathline{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;font-size:13px;line-height:1.4;align-items:baseline}
+.nw .pathline b{font-size:12px;color:var(--desc);font-weight:570}
+.nw .pathline.this b{color:var(--key);font-weight:680}
+.nw .pathline span{display:inline}
+.nw .pathline i{font:normal 16px/1 var(--text);padding:0 3px;color:var(--desc)}
+.nw .compare .asidetitle{margin-bottom:4px}
+.nw .compare select{font:600 15px var(--text);padding:9px 10px;border:1px solid var(--rule);border-radius:9px;background:var(--sheet);color:var(--copy);width:100%}
+.nw .showmap{display:none}
+.nw .desktop{min-height:550px;display:grid;grid-template-columns:192px 1fr;border-radius:19px;overflow:hidden;background:var(--paper)}
+.nw .side{background:var(--raised);padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+.nw .side .word{margin:4px auto 23px}
+.nw .side button{justify-content:flex-start;text-align:left;font-size:13px;padding:8px 11px;border-radius:9px;color:var(--sub)}
+.nw .side button[aria-current]{background:var(--tint);color:var(--pink);font-weight:620}
+.nw .deskbody{padding:30px;display:flex;flex-direction:column;gap:20px}
+.nw .deskbody .entry{min-height:56px}
+.nw .deskbody .word{display:none}
+@container nw-stage (max-width:735px){
+ .nw .pair{gap:14px;padding-inline:5px}
+ .nw .panel{padding:15px}
+ .nw .navitem{padding:9px}
+}
+@container nw-stage (max-width:665px){
+ .nw .pair{display:flex;flex-direction:column;align-items:stretch;margin:auto;max-width:394px;padding:8px 4px;gap:9px}
+ .nw .showmap{display:flex;width:100%;border-radius:12px;background:var(--raised);color:var(--bright);gap:7px}
+ .nw .pair:not(.mapping) .aside,.nw .mapping .phone{display:none}
+ .nw .mapping .aside{min-height:660px;gap:9px;padding:0}
+ .nw .desktop{display:block}
+ .nw .side{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;padding:12px}
+ .nw .side .word{display:none}
+ .nw .deskbody{padding:19px;gap:15px}
+ .nw .deskbody .word{display:inline-grid}
+}
+@container nw-phone (max-width:334px){
+ .nw .dock button{font-size:10px;letter-spacing:-.25px}
+ .nw .dock{padding-inline:0}
+ .nw .homebody,.nw .pad,.nw .main,.nw .bar,.nw .hero,.nw .welcome{padding-inline:14px}
+ .nw .entry{gap:8px}
+ .nw .bar.subbar{padding-inline:8px}
+ .nw .muted{font-size:12px}
+ .nw .bar .word b{font-size:16px}
+ .nw .eyebrow{letter-spacing:.65px}
+}
+@media(hover:hover){
+ .nw .entry:hover,.nw .side button:hover{background:var(--raised)}
+ .nw .navitem:hover{background:var(--select)}
+ .nw .primary:hover,.nw .secondary:hover,.nw .nudge:hover{filter:brightness(1.14)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .nw .entry,.nw button{transition:transform .16s,background-color .16s}
+ .nw .dial .trace{transition:stroke-dashoffset .4s ease-out}
+}
+.nw .screen{min-height:688px}
+.nw .week{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;width:100%}
+.nw .week span{border-radius:11px;display:grid;gap:4px;text-align:center;padding:8px 0;background:var(--raised);color:var(--sub)}
+.nw .week span.selected{background:var(--red);color:#fff}
+.nw .week b{font:550 14px var(--number);color:var(--bright)}
+.nw .hero .primary{background:linear-gradient(115deg,var(--red),color-mix(in srgb,var(--red),#470414 20%))}
+.nw .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.nw .calendar span{border-radius:9px;background:var(--raised);font:500 13px var(--number);padding:11px 0;text-align:center}
+.nw .calendar .hit{background:var(--red);font-weight:680;color:#fff}
+.nw .comparebtn{gap:4px;font-size:12px;color:var(--key);font-weight:600;flex:none}
+.nw .inset{padding-block:4px}
+.nw .countdown{font:italic 850 75px/1 var(--kin);letter-spacing:-2px}
+.nw .work .cent .secondary{width:86px}
+.nw .showmap{order:-1}
+.nw .aside .compare{gap:7px}
+.nw .compare .asidetitle{margin:0}
+.nw .compare .asidetitle h3{overflow-wrap:anywhere}
+.nw .side button{min-height:42px}
+.nw .side button[aria-current]:hover{background:var(--tint)}
+.nw .desktop .deskbody{align-self:start}
+.nw .entry .muted{line-height:1.32}
+.nw .list .entry,.nw .asidetitle h2,.nw .main h1{overflow-wrap:anywhere}
+.nw .dock button span{white-space:nowrap}
+.nw .aside .panel:first-child{flex:1}
+.nw .aside{min-height:688px}
+.nw .entry .arrow{display:grid;place-items:center}
+.nw .homebody{gap:7px;padding-top:9px}
+.nw .aside .navitem{min-height:59px}
+.nw .main.precision .list .entry{min-height:46px;padding-block:5px}
+.nw .precision .group .meter{height:87px}
+.nw .work .liftrow{padding-top:9px}
+.nw .work{gap:10px}
+.nw .aside .navitem[aria-current] strong{font-weight:740}
+.nw .phone .bar.subbar .eyebrow{overflow-wrap:anywhere}
+.nw .side button[aria-current] span{font-weight:650}
+@container nw-stage (max-width:665px){
+ .nw .side button{min-height:44px}
+ .nw .side button span{overflow-wrap:anywhere}
+ .nw .side button{padding:8px}
+ .nw .mapping .aside .panel:first-child{flex:0}
+ .nw .side{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container nw-phone (max-width:350px){
+ .nw .dock button{font-size:10px;letter-spacing:-.25px}
+ .nw .hero .row{font-size:12px}
+ .nw .main h1{font-size:30px}
+ .nw .main .khead{font-size:32px}
+}
+@container nw-phone (max-width:305px){
+ .nw .dock button{font-size:9.5px;letter-spacing:-.4px}
+}
+@media (prefers-reduced-motion:no-preference){
+ .nw .screen .main{animation:nwIn .17s ease-out}
+ .nw .meter i{transform-origin:bottom;animation:nwGrow .28s ease-out}
+ @keyframes nwIn{from{opacity:.75;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes nwGrow{from{transform:scaleY(.86)}to{transform:scaleY(1)}}
+}
+.nw .browse{margin:12px 0 9px;width:100%;background:var(--sheet);color:var(--copy);font:550 14px var(--text);border:1px solid var(--rule);border-radius:10px;padding:10px}
+.nw .branchlist{display:flex;flex-direction:column;gap:0}
+.nw .branch{padding:4px 7px 4px calc(6px + 16px * var(--deep));min-height:30px;justify-content:flex-start;width:100%;font-size:13px;border-radius:7px;color:var(--desc);gap:7px}
+.nw .branch.first{font-weight:630;color:var(--copy);margin-top:4px}
+.nw .branch:not(.first) svg:last-child{opacity:0}
+.nw .branch[aria-current]{font-weight:650;background:var(--select);color:var(--key)}
+.nw .aside .asidetitle h2{font-size:26px}
+@media(hover:hover){.nw .branch:hover{background:var(--select)}}
+@media(pointer:coarse){.nw .branch{min-height:44px}.nw .browse{font-size:16px}}
+@container nw-stage (max-width:735px){.nw .aside .asidetitle h2{font-size:24px}.nw .aside .asidetitle{flex-wrap:wrap;gap:3px}}
+</style>
+<script>
+(()=>{
+const DATA={"variants":[["Performance","Train, log and review progress from the bottom bar. Community lives on Home.","home train scan progress profile",["Today’s workout · Community · Alerts","Program · Coach · Session log","Machines · Demos · Quick log","Volume · Records · Recovery","Achievements · DNA · Settings"]],["Intelligence","Coach brings the plan and feedback together. Open your profile from the avatar.","home coach scan progress community",["Today’s workout · Alerts · Profile","Program · Readiness · Check-ins","Machines · Demos · Quick log","Volume · Records · Body map","Feed · Challenges · Leaderboard"]],["Ecosystem","Today combines training and check-ins. You brings progress and identity together.","home train scan community profile",["Today’s workout · Coach · Readiness","Program · Session log · History","Machines · Demos · Quick log","Feed · Challenges · Leaderboard","Progress · Achievements · Settings"]]],"nodes":{"home":["Home","House","-","Your training day"],"alerts":["Notifications","Bell","home","Coach notes and gym activity"],"day":["Today’s workout","CalendarDays","home","Pull day · 4 exercises"],"train":["Train","Dumbbell","-","Plan and log a workout"],"plan":["My program","CalendarRange","train coach train","Strength foundations · Week 3"],"schedule":["Weekly schedule","CalendarDays","plan","4 training days · 3 rest days"],"targets":["Exercise targets","Target","plan","Sets, reps and weekly goals"],"log":["Log a set","SquarePen","train day train","Lat pulldown · 90 lb × 10"],"effort":["Effort rating","Gauge","log","Optional · Rate your last set"],"rest":["Rest timer","Timer","log","Adjust time or skip rest"],"sets":["Session log","ListChecks","log","Sets, reps and save status"],"sync":["Offline saves","CloudOff","sets","Pending sets and retry status"],"finish":["Workout summary","CircleCheck","log","Total volume, records and rewards"],"rewards":["Workout rewards","Award","finish","Records, badges and level ups"],"share":["Share workout","Share2","finish","Preview a post before sharing"],"scan":["Scan","ScanLine","-","Identify a machine"],"recent":["Recent machines","History","scan","Your last three stations"],"manual":["Find a machine","Search","scan","Browse by machine name or code"],"machine":["Machine details","Dumbbell","scan","Lat pulldown · Station 04"],"demo":["Demo & setup","CirclePlay","machine","Video, setup and movement cues"],"alternates":["Alternatives","ArrowLeftRight","machine","Other stations at this gym"],"machinehistory":["Machine history","ChartNoAxesCombined","machine","Previous sets and best lifts"],"machineboard":["Machine rankings","Medal","machine","Lat pulldown · This month"],"machinegoal":["Machine goal","Crosshair","machine","95 lb × 10 · Working target"],"coach":["Coach","Sparkles","train - home","Trainer feedback and check-ins"],"notes":["Coach notes","NotebookPen","coach","1 unread · Sofía Rivera"],"note":["Note detail","FileText","notes","Pull session · Monday"],"messages":["Trainer messages","MessagesSquare","coach","Sofía Rivera · 1 unread"],"checkins":["Check-ins","ClipboardCheck","coach","Week 3 · Reply due Friday"],"reply":["Check-in reply","MessageCircleReply","checkins","Review and reply to your coach"],"past":["Past check-ins","Archive","checkins","Weeks 1 and 2"],"ready":["Readiness","Activity","progress coach home","82 of 100 · Today"],"body":["Body map","PersonStanding","progress","Muscle recovery by region"],"muscle":["Muscle detail","Activity","body","Upper back · Recent volume"],"progress":["Progress","ChartNoAxesColumnIncreasing","- - profile","Personal stats and trends"],"volume":["Training volume","ChartColumn","progress","Compare recent weeks"],"history":["Workout history","History","progress progress train","Recent workouts and totals"],"workout":["Workout details","ClipboardList","history","Monday · Upper body"],"records":["Personal records","Trophy","progress","Best lifts by exercise"],"exercise":["Exercise analytics","ChartSpline","records","Estimated strength and recent sets"],"calendar":["Activity calendar","CalendarDays","progress","Last 28 days · Streaks"],"community":["Community","Users","home - -","Gym updates and competitions"],"feed":["Gym feed","Newspaper","community","Posts from your gym"],"interact":["Reactions & comments","MessageCircle","feed","Celebrate a workout or reply"],"challenges":["Challenges","Flag","community","Active and available events"],"challenge":["Challenge details","Target","challenges","12 workouts in December"],"standings":["Challenge standings","ListOrdered","challenge","Your place in this event"],"leaders":["Leaderboard","Trophy","community","Weekly and monthly gym rankings"],"gym":["My gym","Building2","community","Studio Norte · Club overview"],"profile":["Profile","UserRound","- home -","Alex Rivera · Level 8"],"achieve":["Achievements","Award","profile","Badges, levels and streaks"],"badges":["Badge collection","Medal","achieve","8 earned · 4 remaining"],"dna":["Training DNA","Dna","profile","Archetype and training patterns"],"dnaHistory":["DNA history","ChartLine","dna","Your training style over time"],"settings":["Settings","Settings2","profile","Preferences, privacy and account"],"prefs":["Workout preferences","SlidersHorizontal","settings","Weight units and date format"],"privacy":["Privacy & sharing","LockKeyhole","settings","Choose what other members see"],"account":["Account","UserRoundCog","settings","Account details and sign out"],"momentum":["Weekly goals","Flame","progress","3 of 4 sessions · Current streak"],"filters":["Feed filters","ListFilter","feed","See all posts, records or milestones"]},"groups":{"Daily training":"home alerts day plan schedule targets log effort rest sets sync finish rewards share","Machines & scan":"scan recent manual machine demo alternates machinehistory machineboard machinegoal","Coaching & recovery":"coach notes note messages checkins reply past ready body muscle","Performance analytics":"progress volume history workout records exercise calendar momentum","Gym & community":"community feed interact challenges challenge standings leaders gym filters","Profile & account":"profile achieve badges dna dnaHistory settings prefs privacy account"},"labels":[{},{},{"home":"Today","train":"Training","profile":"You"}],"order":"home day coach ready alerts train plan log scan machine recent manual progress records history volume calendar body community feed challenges leaders gym profile achieve dna settings","extra":"train messages manual","sources":{"home":"app/index /home","day":"app/program/index /program","alerts":"app/notifications/index","plan":"app/program/index /program","schedule":"/program","targets":"/program","log":"app/workout/[id] /m/[slug]","effort":"app/workout/[id] /m/[slug]","rest":"app/workout/[id] /m/[slug]","sets":"app/workout/[id] /m/[slug]","sync":"/m/[slug]","finish":"app/workout/complete/[id] /m/[slug]","rewards":"/m/[slug]","share":"/home /feed","scan":"app/scan /m/[slug]","recent":"app/scan","machine":"app/machine/[slug] /m/[slug]","demo":"/m/[slug]","alternates":"app/machine/[slug]","machinehistory":"app/machine/[slug]","machineboard":"/m/[slug]","machinegoal":"/m/[slug]","coach":"app/coach-notes/index /check-ins","notes":"app/coach-notes/index","note":"app/coach-notes/[id]","checkins":"/check-ins","reply":"/check-ins","past":"/check-ins","ready":"/readiness","body":"app/profile /profile","muscle":"/profile","progress":"app/progress /progress","volume":"/progress","history":"/progress","workout":"/progress","records":"/progress","exercise":"app/exercise/[name]","calendar":"app/progress /progress","community":"/gym","gym":"/gym","feed":"app/feed /feed","interact":"app/feed /feed","challenges":"app/challenges /gym/challenges","challenge":"app/challenges/[id] /gym/challenges/[challengeId]","standings":"app/challenges/[id] /gym/challenges/[challengeId]","leaders":"app/leaderboard /gym/leaderboard","profile":"app/profile /profile","achieve":"app/profile /profile","badges":"app/profile /profile","dna":"app/profile /profile","dnaHistory":"/profile","settings":"app/settings /profile/settings","prefs":"app/settings /profile/settings","privacy":"app/settings /profile/settings","account":"app/settings /profile/settings","momentum":"app/index /home","filters":"app/feed /feed"},"roles":{"First visit":[["Member access","Welcome to Nextera","Choose how you’re joining Studio Norte.","Join a gym · Returning member · Demo access","app/auth /auth"],["Scan to join","Lat pulldown","Keep station 04 in view during sign-in.","Machine landing · Phone sign-in · Verify code","/m/[slug]"],["Training profile","Your first session","Set up the plan before logging your first set.","Training goal · Experience level · Welcome · Return to machine","/m/[slug]"]],"Trainer":[["Today","Today’s follow-ups","Review who needs attention, then open their member record.","Attention queue · Today’s sessions · Recent member activity","/trainer/today"],["Members","My members","See assigned members and the latest session for each.","Search · Assignments · Last active","/trainer/members"],["Member profile","Alex Rivera","Keep the member in view while moving between coaching tasks.","Overview · Sessions · Program · Notes · Messages","/trainer/members/[memberId]"],["Messages","Inbox","Open the latest conversation from your roster.","Unread · Recent conversations","/trainer/messages"],["Conversation","Alex Rivera","Review the thread and any unsent draft.","Message history · Compose reply · Delivery status","/trainer/messages/[memberId]"],["My profile","Trainer profile","Manage your coaching identity at Studio Norte.","Personal details · Gym affiliation · Account","/trainer/profile"]],"Gym staff":[["Overview","Studio Norte","See the day’s priorities across the gym.","Member activity · Machines · Training overview","/"],["Machines","Equipment & QR codes","Review machines, edit setup and manage QR codes.","Machine list · Add or edit machine · Demo media · QR export","/machines"],["Members","Member directory","Find a member or create a record at this gym.","Search · Add member · Member list","/members"],["Member profile","Alex Rivera","Review activity, training details and current assignment.","Profile · Current program · Change assignment","/members/[id]"],["Member stats","Alex’s training","Inspect one member’s history for the selected period.","Date range · Session history · Volume & records","/members/[id]/analytics"],["Discomfort","Member reports","Check unresolved reports and when each was received.","Open reports · Member context · Resolution status","/members/discomfort"],["Assignments","Trainer assignments","Review the current pairing before a change.","Trainer roster · Member roster · Assigned pairs","/assignments"],["Programs","Program library","Find a plan or start a new one.","Active programs · Manual plans · AI drafts","/programs"],["Create program","Build a program","Arrange the days, exercises and goals.","Program details · Days · Exercises · Targets","/programs/create"],["Edit program","Strength foundations","Manage the selected plan and see who follows it.","Title & description · Day editor · Member assignments","/programs/[id]"],["AI program","Generate a draft","Keep training constraints visible for review.","Training goals · Constraints · Generate · Review draft","/programs/generate"],["Copilot","Coaching drafts","Review suggested outreach and the recipient before sending.","Draft queue · Edit · Approve · Delivery & rollback","/copilot"],["At risk","Member follow-ups","Check the reason for each suggested follow-up.","Last activity · Follow-up reason · Member record","/copilot/at-risk"],["Writing style","Copilot style","Preview how a message would sound to a member.","Presets · Example message · Gym defaults","/copilot/style"],["Badges","Achievement badges","Review what a member has to do to earn a badge.","Criteria · Thresholds · Badge library","/gamification/badges"],["Leaderboard","Gym rankings","Review all rankings for Studio Norte.","Period · Member standings · Scoring","/leaderboard"],["Analytics","Gym analytics","Compare usage for the same time period.","Time period · Sessions · Equipment usage · Member activity","/analytics"],["Settings","Gym settings","Manage staff options for this gym.","Gym details · Configuration · Account","/settings"]],"Gym owner":[["Dashboard","Studio Norte","Review activity and follow-ups across the gym.","Setup checklist · Live activity · At-risk members · Hourly sessions · Peak hours · Trial countdown","/owner/dashboard"],["Billing","Subscription & billing","Review current usage before choosing a plan.","Current tier · Usage · Trial details · Upgrade · Billing portal","/owner/billing"],["Settings","Gym identity","Preview how your gym appears to members.","Gym details · Logo & colors · Branding visibility · Demo video","/owner/settings"]],"Platform admin":[["Overview","Platform overview","See performance across all gyms.","Business metrics · Service incidents · Gym activity","/admin/overview"],["Health","Service health","Inspect the latest status of each service.","Service status · Last checked · Unresolved issues","/admin/health"],["Gyms","Gym directory","Find a gym, its status and its current plan.","Status filters · Gym details · Plan management","/admin/gyms"],["Members","Member directory","Look up accounts by gym and member.","Search · Gym affiliation · Account details","/admin/members"],["Billing","Platform revenue","Review subscriptions and recurring revenue.","Reporting period · Monthly recurring revenue · Plans","/admin/billing"],["AI costs","AI spend","Compare usage to the appropriate budget.","Daily costs · Monthly costs · Budget","/admin/ai-costs"],["Errors","Issue log","Review the latest incidents and affected gyms.","Unresolved issues · Timestamps · Diagnostics","/admin/errors"],["Agents","Automations","Review configuration and recent runs.","Configuration · Execution history · Outcomes","/admin/agents"],["Feature flags","Feature availability","Review which gyms a change would affect.","On or off · Scope · Review changes","/admin/feature-flags"]],"Gym setup":[["Sign up","Create a gym account","Begin setup or return to an existing account.","Gym details · Email & password · Existing account","/signup"],["Verify email","Confirm your email","Keep the setup progress when correcting an address.","Email address · Resend · Correct address","/verify-email"],["Choose a plan","Subscription","Compare the cost and trial terms before continuing.","Plans · Billing interval · Trial · Next charge","/subscribe"],["First machine","Set up a station","Confirm the first QR code works before printing.","Add machine · Test QR · Print code","/setup"],["Import","Import equipment","Review valid and rejected rows before importing.","CSV upload · Row errors · Preview · Import","/setup/import"]],"Staff sign-in":[["Gym access","Sign in to your gym","Confirm your gym and assigned role.","Staff account · Gym selection · Account recovery","/staff/login"],["Platform access","Platform sign-in","Separate operator access from individual gym accounts.","Admin credentials · Account recovery","/admin/login"]]}}
+const ART = window.signatureIcons
+const root=document.getElementById("ne-wayfinder")
+const el=key=>root.querySelector("#nw-"+key)
+const hosts=Array.from(root.querySelectorAll("[data-variant] .nw"))
+const {variants,nodes,labels,roles,groups}=DATA
+const find=el("find"),workspace=el("role"),staff=el("staff"),status=el("status")
+const keys=Object.keys(nodes),words=t=>t.split(" "),tops=variants.map(v=>words(v[2]))
+const label=(key,i)=>labels[i][key]||nodes[key][0]
+const parent=(key,i)=>{const choices=words(nodes[key][2]);return choices[i]||choices[0]}
+const path=(key,i)=>{
+  if(i===1&&key==="train")key="plan"
+  const route=[]
+  while(key!=="-"&&route.length<10){route.unshift(key);key=parent(key,i)}
+  return route
+}
+const order=[...new Set([...words(DATA.order),...keys])]
+const children=(key,i)=>order.filter(k=>parent(k,i)===key)
+const icon=(name,size=19)=>`<svg aria-hidden="true" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ART[name]||ART.CircleCheck}</svg>`
+const sym=(key,size)=>icon(nodes[key][1],size)
+const cur=active=>active?' aria-current="page"':""
+const button=(attrs,cls,content,aria="")=>`<button type="button" class="${cls} cursor-interaction" ${attrs}${aria?` aria-label="${aria}"`:""}>${content}</button>`
+const go=(k,cls,text,aria)=>button(`data-go="${k}"`,cls,text,aria)
+const act=(cmd,cls,text,aria)=>button(`data-act="${cmd}"`,cls,text,aria)
+const next=icon("ChevronRight",16), arrow=icon("ArrowRight",18)
+const brand='<span class="word"><b>NEXTERA</b><small>FITNESS</small></span>'
+const avatar=()=>go("profile","circle",'<span class="avatar">AR</span>',"Open profile")
+const bell=go("alerts","circle",icon("Bell",21)+'<i class="dot"></i>',"Notifications")
+const wordbar=`<div class="bar">${brand}<div class="row">${bell}${avatar()}</div></div>`
+const header=(key,i)=>`<div class="bar subbar">${act("back","circle",icon("ArrowLeft",22),"Go back")}<span class="eyebrow">${label(path(key,i)[0],i)} &nbsp; / &nbsp; Studio Norte</span>${key==="profile"?bell:avatar()}</div>`
+const linkrow=(k,i,description=nodes[k][3],title=label(k,i),iconOverride="")=>go(k,"entry",`<span class="ico">${iconOverride?icon(iconOverride):sym(k,18)}</span><span class="grow">${title}${description?`<small class="muted">${description}</small>`:""}</span><span class="arrow">${next}</span>`)
+const rowlist=(ks,i,slim=false)=>`<div class="list">${ks.map(k=>linkrow(k,i,slim?"":nodes[k][3])).join("")}</div>`
+const info=(heading,desc,klass="")=>`<div class="group stack ${klass}"><h3>${heading}</h3><p class="muted">${desc}</p></div>`
+const ring=n=>`<span class="ring" style="--n:${n}%"><b>${n}</b></span>`
+const line=n=>`<div class="line"><i style="width:${n}%"></i></div>`
+const note=(key,title,desc)=>go(key,"note",`<span class="pink">${sym(key,22)}</span><span class="grow"><strong>${title}</strong><span class="muted">${desc}</span></span>${next}`)
+const fresh=()=>({history:["home"],map:false,w:90,r:10,effort:"",ex:0,logged:[],timer:0,joined:false,react:false,filter:"All",period:"4 weeks",share:false})
+let scenes=variants.map(fresh),space="Member app",section=0
+const exercises=[["Lat pulldown",90,10],["Seated row",80,10],["Face pull",35,12],["Cable curl",25,12]]
+const current=s=>s.history[s.history.length-1]
+const activeRoot=(s,i)=>path(current(s),i)[0]
+function dock(s,i){
+  return `<nav class="dock" aria-label="Member navigation">${tops[i].map(k=>{
+    const scan=k==="scan"
+    return button(`data-top="${k}"${cur(activeRoot(s,i)===k)}`,scan?"cscan":"",`${scan?`<i>${sym(k,24)}</i>`:sym(k,21)}<span>${label(k,i)}</span>`)
+  }).join("")}</nav>`
+}
+function side(s,i){
+  const [name,tag,,sub]=variants[i]
+  const here=current(s)
+  const feature=here==="home"?"plan":here==="train"?"log":here
+  const rows=tops[i].map((k,n)=>button(`data-top="${k}"${cur(k===activeRoot(s,i))}`,"navitem",`${sym(k,20)}<span><strong>${label(k,i)}</strong><small>${sub[n]}</small></span>${next}`)).join("")
+  const paths=variants.map(([v],j)=>{
+    const chain=path(feature,j).map(k=>k==="profile"&&j===1?"Avatar":label(k,j))
+    if(j===1&&feature==="profile")chain.push("Profile")
+    return `<div class="pathline ${i===j?"this":""}"><b>${v}</b><span>${chain.join(" <i>›</i> ")}</span></div>`
+  }).join("")
+  const active=activeRoot(s,i)
+  const nest=k=>children(k,i).flatMap(node=>[node,...nest(node)])
+  const tree=()=>{
+    const tabs=tops[i].map(k=>`<option value="${k}"${active===k?" selected":""}>${label(k,i)} · ${nest(k).length} destinations</option>`).join("")
+    const items=nest(active).map(k=>{
+      const depth=path(k,i).length-2
+      const title=k==="profile"&&i===1?"Profile · Avatar":label(k,i)
+      return button(`data-branch="${k}" style="--deep:${depth}"${cur(k===here)}`,"branch"+(depth===0?" first":""),`${depth===0?sym(k,16):icon("CornerDownRight",13)}<span class="grow">${title}</span>${next}`)
+    }).join("")
+    return `<select aria-label="Browse features by tab" class="browse">${tabs}</select><div class="branchlist">${items}</div>`
+  }
+  const mapToggle=act("tree","comparebtn",icon(s.tree?"LayoutList":"ListTree",16)+(s.tree?"Tab overview":"All features"))
+  const mapContent=s.tree?tree():`<p>${tag}</p><div class="navlist">${rows}</div>`
+  return `<aside class="aside" aria-label="Feature map"><div class="panel"><div class="asidetitle"><h2>${name}</h2>${mapToggle}</div>${mapContent}</div><div class="panel compare"><span class="smallcap">${here==="home"||here==="train"?"Example":"Compare paths"}</span><div class="asidetitle"><h3>${nodes[feature][0]}</h3>${button(`data-compare="${feature}"`,"comparebtn",`Open in all ${arrow}`)}</div>${paths}</div></aside>`
+}
+function hero(s,cls=""){
+ const underway=s.logged.length>0
+ return `<div class="hero ${cls}"><span class="eyebrow">Week 03 &nbsp; / &nbsp; Day 02</span><h1>Pull <em>day</em></h1><div class="row">${icon("Dumbbell",16)} 4 exercises &nbsp;·&nbsp; ${icon("Clock3",15)} 40 min</div>${go("log","primary",(underway?"Resume workout":"Start workout")+" "+arrow)}</div>`
+}
+const exerciseRows=(count=4)=>`<div class="list">${exercises.slice(0,count).map(([name,w,r],n)=>act("ex:"+n,"entry rowslim",`<span class="num">0${n+1}</span><span class="grow">${name}</span><span class="detail mono">3 × ${r}</span><span class="arrow">${next}</span>`)).join("")}</div>`
+function home(s,i){
+ if(i===0)return `${wordbar}${hero(s)}<div class="homebody"><div class="apart"><h2>Today’s workout</h2>${go("day","textlink","View all "+next,"View today’s workout")}</div>${exerciseRows(3)}${note("community","Community","Studio Norte · 2 active challenges")}</div>`
+ if(i===1)return `${wordbar}<div class="welcome stack"><h1>Morning, <em>Alex.</em></h1>${note("coach","A note from Sofía","Your pull session is ready. View coach notes.")}</div>${hero(s,"short rush")}<div class="homebody">${go("ready","entry",`${ring(82)}<span class="grow">Readiness<small class="muted">Today · 82 of 100</small></span>${next}`)}<div class="list">${linkrow("day",i,"","Today’s workout")}${linkrow("plan",i,"","My program")}</div></div>`
+ return `${wordbar}<div class="welcome stack"><div class="apart"><h1>Today</h1><span class="muted">Tue, Dec 15</span></div>${go("schedule","week",["M","T","W","T","F","S","S"].map((v,n)=>`<span class="${n===1?"selected":""}"><small>${v}</small><b>${14+n}</b></span>`).join(""),"Open weekly schedule")}</div>${hero(s,"cover")}<div class="homebody"><div class="list">${linkrow("day",i,"","Today’s workout")}${linkrow("ready",i,"82 of 100 · Daily score")}${linkrow("coach",i,"Weekly check-in · 1 coach note")}</div></div>`
+}
+const num=n=>n.toLocaleString("en-US")
+const pick=(cmd,values,v)=>`<div class="flexopts">${values.map(x=>button(`data-act="${cmd}:${x}" aria-pressed="${v===x}"`,"",x)).join("")}</div>`
+const stats=(values)=>`<div class="group inset">${values.map(([k,v])=>`<div class="apart entry"><span class="grow muted">${k}</span><strong class="mono">${v}</strong></div>`).join("")}</div>`
+const score=(n,desc,extra)=>`<div class="group row glow">${ring(n)}<div class="grow"><h3>${desc}</h3><p class="muted">${extra}</p></div></div>`
+const cta=(k,txt,cls="primary")=>go(k,cls,txt+" "+arrow)
+const total=s=>s.logged.reduce((acc,v)=>acc+v.w*v.r,0)
+const timeLeft=s=>s.timer?Math.max(0,Math.ceil((s.timer-Date.now())/1000)):90
+const clock=n=>`${Math.floor(n/60)}:${String(n%60).padStart(2,"0")}`
+function dial(n,txt,cap){
+  const dots=Array.from({length:41},(_,j)=>`<path transform="rotate(${-110+j*5.5} 125 121)" d="M125 15v${j%5?5:11}" stroke="${j<=n*.4?"var(--pink)":"#51494d"}" stroke-width="${j%5?1.3:2}"/>`).join("")
+  return `<div class="dial"><svg aria-hidden="true" viewBox="0 0 250 171" fill="none"><path d="M40.4 151.8 A90 90 0 1 1 209.6 151.8" stroke="#31272e" stroke-width="6" stroke-linecap="round"/><path class="trace" d="M40.4 151.8 A90 90 0 1 1 209.6 151.8" pathLength="100" stroke="var(--red)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${n} 100"/>${dots}</svg><b>${txt}</b><span class="eyebrow">${cap}</span></div>`
+}
+function trend(s){
+ const wk=s.period==="4 weeks"?4:8,volumes=[4130,5475,5150,6040,5890,6210,6530,7260].slice(-wk)
+ return `<div class="group stack glow"><div class="apart"><span class="eyebrow">Volume · ${wk} weeks</span><span class="tag good">${wk===4?"12":"23"} workouts</span></div><div><b class="big">${num(volumes.reduce((a,b)=>a+b,0))}</b> <span class="muted">lb</span></div><div class="meter" role="img" aria-label="Weekly volume in pounds, ${volumes.join(", ")}">${volumes.map((v,n)=>`<div><i style="height:${v/95}%"></i>W${n+1}</div>`).join("")}</div></div>`
+}
+function logger(s,i){
+  const [name,base,reps]=exercises[s.ex],prev=s.logged.slice().reverse().find(v=>v.ex===s.ex)||{w:base,r:reps}
+  const set=s.logged.filter(v=>v.ex===s.ex).length+1
+  const nudge=(k,txt)=>`<div class="apart liftrow"><div class="grow"><span class="eyebrow">${txt}</span><b>${s[k]}</b></div>${act(k+":-1","nudge",icon("Minus",23),"Decrease "+txt)}${act(k+":1","nudge",icon("Plus",23),"Increase "+txt)}</div>`
+  return `<div class="main work"><div class="apart"><span class="eyebrow pink">Pull day &nbsp; / &nbsp; Set ${set}</span>${go("day","textlink","Exercises "+next)}</div><h1 class="khead">${name}</h1><div class="apart"><span class="muted">Last &nbsp; <b class="mono">${prev.w} lb × ${prev.r}</b></span>${act("reuse","textlink",icon("RotateCcw",14)+" Use again")}</div>${nudge("w","Weight · lb")}${nudge("r","Reps")}<div class="apart">${go("effort","textlink",`Effort ${s.effort||"· Optional"} ${next}`)}${go("sets","textlink",`Session log (${s.logged.length}) ${next}`)}</div>${act("save","primary",`Log set ${icon("Check",21)}`)}<div class="apart">${go("rest","textlink",icon("Timer",16)+" Rest timer")}${go("finish","textlink","Finish workout "+next)}</div></div>`
+}
+function restPage(s){
+ const last=s.logged[s.logged.length-1]
+ const remaining=timeLeft(s)
+ return `<div class="main work"><h1 class="khead">Rest timer</h1>${last?`<div class="group apart"><div><span class="tag good">${icon("Check",14)} Set logged</span><h3>${exercises[last.ex][0]}</h3><span class="muted mono">${last.w} lb × ${last.r}</span></div>${act("undo","textlink","Undo")}</div>`:`<p class="muted">Pull day · ${exercises[s.ex][0]}</p>`}<div class="stack cent"><span class="eyebrow">Between sets</span><b class="countdown" data-clock>${clock(remaining)}</b><div class="row">${act("adjust:-15","secondary","−15 s")}${act("adjust:15","secondary","+15 s")}</div></div><div class="end">${s.timer?"":act("timer","secondary","Start timer")}${act("skip","primary",s.timer&&remaining?"Skip rest "+arrow:"Next set "+arrow)}${go("finish","textlink","Finish workout "+next)}</div></div>`
+}
+function programPage(k,s,i){
+ if(k==="train")return `<h1>${label(k,i)}</h1>${note("day","Pull day","4 exercises · 12 sets · 40 minutes")}${rowlist(children(k,i),i)}<div class="end">${cta("log",s.logged.length?"Resume workout":"Start workout")}</div>`
+ if(k==="day")return `<h1>Today’s workout</h1><div class="group glow stack"><span class="eyebrow">Strength foundations · Week 3</span><h2>Pull <em>day</em></h2><p class="muted">4 exercises &nbsp;·&nbsp; 12 sets &nbsp;·&nbsp; 40 min</p></div>${exerciseRows()}<div class="end">${cta("log",s.logged.length?"Resume workout":"Start workout")}${go("plan","textlink","View my program "+next)}</div>`
+ if(k==="plan")return `<h1>My program</h1><div class="group stack glow"><span class="eyebrow">4 days per week</span><h2>Strength foundations</h2>${line(37.5)}<div class="apart muted"><span>Week 3 of 8</span><span>12 workouts</span></div></div>${rowlist(["day","schedule","targets"],i)}<div class="end">${cta("log","Start workout")}</div>`
+ if(k==="schedule")return `<h1>Weekly schedule</h1><span class="eyebrow">Dec 14 – 20 &nbsp; / &nbsp; Week 3</span><div class="list">${["Upper body","Pull day","Rest day","Legs","Rest day","Full body","Rest day"].map((v,n)=>{
+   const content=`<span class="idx">${["MON","TUE","WED","THU","FRI","SAT","SUN"][n]}</span><span class="grow">${v}</span>${n===1?'<span class="tag">Today</span>'+next:n===0?icon("CircleCheck",18):""}`
+   return n===1?go("day","entry",content):`<div class="entry">${content}</div>`
+ }).join("")}</div>`
+ if(k==="effort")return `<h1>Effort rating</h1>${info(exercises[s.ex][0],`${s.w} lb × ${s.r} reps · Optional`)}<h3>How did the set feel?</h3>${pick("effort",["Easy","Moderate","Hard"],s.effort)}${act("return","primary",s.effort?"Use rating":"Skip rating")}`
+ if(k==="sets")return `<h1>Session log</h1><span class="eyebrow">Pull day · ${s.logged.length} sets</span>${s.logged.length?stats(s.logged.map(v=>[exercises[v.ex][0],`${v.w} lb × ${v.r}`])):info("Ready to train","Your sets appear here as you log them.")}${linkrow("sync",i)}<div class="end">${cta("log","Log a set")}${go("finish","textlink","View summary "+arrow)}</div>`
+ if(k==="finish")return `<h1>Workout summary</h1><div class="group stack glow"><span class="eyebrow">Pull day · ${s.logged.length?"Your session":"Sample session"}</span><h2 class="big">${num(total(s)||7260)} lb</h2><p class="muted">${s.logged.length||12} sets · ${s.logged.length?new Set(s.logged.map(v=>v.ex)).size:4} exercises</p></div>${rowlist(["sets","rewards","share"],i)}<div class="end">${act("done","primary","Finish & return home "+arrow)}</div>`
+ if(k==="share")return `<h1>Share workout</h1><div class="group stack"><span class="eyebrow">Preview · Alex Rivera</span><h2>Pull day complete</h2><p class="muted">${s.logged.length||12} sets &nbsp;·&nbsp; ${num(total(s)||7260)} lb</p></div>${pick("share",["Private","Gym feed"],s.share?"Gym feed":"Private")}<p class="muted">${s.share?"Preview only. Nothing will be posted.":"Only you can see this workout."}</p>${go("finish","secondary","Back to summary")}`
+ return ""
+}
+const samples={
+ targets:[["Lat pulldown","3 × 10"],["Seated row","3 × 10"],["Face pull","3 × 12"],["Cable curl","3 × 12"]],
+ sync:[["Waiting to sync","0 sets"],["Failed uploads","0"],["Connection","Online"]],
+ rewards:[["Workout complete","+120 XP"],["Streak","3 weeks"],["Next level","180 XP left"]],
+ demo:[["Station","04"],["Setup","Cable · Wide bar"],["Primary region","Back"],["Demo video","0:42"]],
+ alternates:[["Assisted pull-up","Station 08"],["High row","Station 12"],["Cable row","Station 16"]],
+ machinehistory:[["Dec 8","90 lb × 10"],["Dec 1","85 lb × 10"],["Nov 24","85 lb × 8"]],
+ machineboard:[["01  ·  Lee","135 lb"],["02  ·  Maya","125 lb"],["08  ·  You","90 lb"]],
+ machinegoal:[["Current","90 lb × 10"],["Target","95 lb × 10"],["Difference","5 lb"]],
+ past:[["Week 2 · Dec 8","Replied"],["Week 1 · Dec 1","Replied"]],
+ muscle:[["Last session","Monday"],["Working sets","9"],["Weekly volume","2,700 lb"]],
+ workout:[["Bench press","3 × 8"],["Seated row","3 × 10"],["Shoulder press","3 × 8"]],
+ exercise:[["Best working set","90 lb × 10"],["Est. one-rep max","120 lb"],["Last trained","Dec 8"]],
+ momentum:[["Training days","3 of 4"],["Training streak","3 weeks"],["Personal records","2"]],
+ standings:[["01  ·  Maya","11 sessions"],["02  ·  Kai","10 sessions"],["04  ·  You","8 sessions"]],
+ leaders:[["01  ·  Maya","1,620 XP"],["02  ·  Lee","1,435 XP"],["09  ·  You","980 XP"]],
+ gym:[["Your gym","Studio Norte"],["Live challenges","2"],["Weekly activity","148 sessions"]],
+ badges:[["First workout","Earned"],["Week one","Earned"],["Ten sessions","Earned"],["25 workouts","18 of 25"]],
+ dnaHistory:[["December","Consistent"],["November","Explorer"],["October","Building"]],
+ prefs:[["Weight unit","Pounds (lb)"],["Date format","MM/DD/YYYY"],["Rest timer","90 s"]],
+ privacy:[["Workout sharing","Private"],["Performance stats","Only me"],["Gym feed","Opt in"]],
+ account:[["Name","Alex Rivera"],["Gym","Studio Norte"],["Account actions","Sign out"]]
+}
+const related={targets:"day",rewards:"achieve",demo:"log",alternates:"manual",machinehistory:"exercise",machineboard:"leaders",machinegoal:"targets",muscle:"ready",workout:"exercise",exercise:"machinehistory",momentum:"calendar",standings:"leaders",gym:"feed",badges:"momentum",dnaHistory:"progress",sync:"log",leaders:"challenges",account:"privacy",prefs:"settings",privacy:"settings",past:"checkins"}
+function special(k,s,i){
+ const title=`<h1>${label(k,i)}</h1>`
+ const childrenList=(small=false)=>rowlist(children(k,i),i,small)
+ const post=`<div class="group stack"><div class="row"><span class="avatar">ML</span><div><h3>Maya Lee</h3><p class="muted">Studio Norte · 12 min ago</p></div></div><h2>A new personal best.</h2><span class="mono">Lat pulldown &nbsp; 125 lb × 8</span><div class="apart">${act("like","textlink",icon("Heart",17)+(s.react?" 13 · Liked":" 12 · Like"))}${go("interact","textlink",icon("MessageCircle",17)+" 2 comments")}</div></div>`
+ if(k==="scan")return `${title}<div class="scan"><span>${icon("QrCode",72)}</span></div><div class="apart"><span class="muted">Station 04 · Lat pulldown</span><span class="tag">Demo QR</span></div>${cta("machine","Machine details")}${rowlist(["recent","manual"],i)}`
+ if(k==="machine")return `<h1>Lat pulldown</h1><span class="eyebrow">Machine details · Station 04</span>${cta("log","Log a set")}${childrenList(true)}`
+ if(["manual","recent"].includes(k))return title+`<p class="muted">Studio Norte · Available stations</p><div class="list">${exercises.slice(0,k==="recent"?3:4).map(([name],n)=>n===0?linkrow("machine",i,"NE-04 · Machine details",name):act("ex:"+n,"entry",`<span class="ico">${icon("Dumbbell")}</span><span class="grow">${name}<small class="muted">NE-${[4,12,16,20][n]} · Log a set</small></span>${next}`)).join("")}</div>`
+ if(k==="progress")return title+trend(s)+childrenList(true)
+ if(k==="volume")return title+pick("period",["4 weeks","8 weeks"],s.period)+trend(s)+linkrow("history",i)
+ if(k==="records")return title+stats([["Lat pulldown","90 lb"],["Seated row","80 lb"],["Cable curl","25 lb"]])+childrenList()
+ if(k==="history")return title+linkrow("workout",i,"Dec 14 · 9 sets","Upper body")+stats([["Full body","Dec 12"],["Legs","Dec 10"],["Pull day","Dec 8"]])
+ if(k==="calendar")return title+`<p class="muted">Last 28 days &nbsp;·&nbsp; 12 training days</p><div class="calendar">${Array.from({length:28},(_,n)=>`<span class="${[1,3,5,8,10,12,15,17,19,22,24,26].includes(n)?"hit":""}">${(n+17)%30+1}</span>`).join("")}</div>`+linkrow("momentum",i)
+ if(k==="ready")return title+dial(82,"82","of 100")+stats([["Latest score","Today"],["Previous score","78"],["Change","+4 points"]])+linkrow("body",i)
+ if(k==="body")return title+score(76,"Upper back","Recovery estimate · Today")+childrenList()+stats([["Quads","Rested"],["Shoulders","Recovering"],["Core","Rested"]])
+ if(k==="coach")return title+note("note","Sofía Rivera","I updated your pull day targets.")+childrenList()
+ if(k==="notes")return title+linkrow("note",i,"Monday · Pull session","Sofía Rivera")+info("Last week","You hit all four sessions. Nice work staying consistent.")
+ if(k==="note")return title+info("Sofía Rivera · Monday","Your new pull day targets are in the program. Let me know how the last set feels.","glow")+rowlist(["targets","messages"],i)
+ if(k==="messages")return title+`<span class="eyebrow">Sofía Rivera · Trainer</span>`+info("Sofía · 9:14 AM","How did the new pulldown target feel?","glow")+info("You · 9:21 AM","I got ten reps on my last set.")+linkrow("notes",i)
+ if(k==="checkins")return title+info("Week 3 · Due Friday","How did your sessions go this week? Tell Sofía how the last set felt.","glow")+childrenList()
+ if(k==="reply")return title+info("Week 3 · Draft","I completed three sessions and want to keep the same targets next week.")+`<p class="muted">Preview only · No message sent</p>`+go("checkins","secondary","Back to check-ins")
+ if(k==="profile")return title+`<div class="group row glow"><span class="avatar ava-large">AR</span><div class="grow"><h2>Alex Rivera</h2><p class="muted">Studio Norte &nbsp;·&nbsp; Level 8</p></div></div>`+childrenList()
+ if(k==="achieve")return title+score(82,"Level 8","820 of 1,000 XP")+childrenList()+linkrow("momentum",i)
+ if(k==="dna")return title+info("The consistent one","Your most frequent training days are Monday, Tuesday and Thursday.","glow")+stats([["Consistency","88 / 100"],["Variety","64 / 100"],["Strength","76 / 100"]])+childrenList()
+ if(k==="alerts")return title+`<span class="eyebrow">New</span>`+rowlist(["note","challenge"],i)+`<span class="eyebrow">Earlier</span>`+rowlist(["achieve","checkins"],i)
+ if(k==="community")return title+note("challenge","December challenge","8 of 12 workouts · 16 days left")+childrenList()
+ if(k==="feed")return title+go("filters","secondary",icon("ListFilter",17)+" Filter · "+s.filter)+(s.filter==="Milestones"?info("Kai earned a badge","25 workouts · Studio Norte","glow")+linkrow("interact",i):post)+linkrow("challenges",i)
+ if(k==="filters")return title+pick("filter",["All","Records","Milestones"],s.filter)+cta("feed","View gym feed")
+ if(k==="interact")return title+(s.filter==="Milestones"?info("Kai earned a badge","25 workouts · Studio Norte"):post)+info("Elena","Way to go!")+info("Kai","That consistency is paying off.")
+ if(k==="challenges")return title+linkrow("challenge",i,"8 of 12 workouts · Joined","December consistency")+info("Available · Team effort","Log 20 sessions as a group by December 31.")
+ if(k==="challenge")return title+score(67,"December consistency","8 of 12 workouts · 16 days left")+childrenList()+linkrow("feed",i)
+ if(k==="settings")return title+childrenList()
+ const metrics=samples[k]
+ return title+`<p class="muted">${nodes[k][3]}</p>`+(metrics?stats(metrics):"")+childrenList()+(related[k]?linkrow(related[k],i):"")
+}
+function content(s,i){
+ const k=current(s)
+ if(k==="home")return home(s,i)
+ if(k==="log")return header(k,i)+logger(s,i)
+ if(k==="rest")return header(k,i)+restPage(s)
+ const precision=["volume","progress","ready","records","exercise","calendar","body"].includes(k)
+ return header(k,i)+`<div class="main ${precision?"precision":""}">${programPage(k,s,i)||special(k,s,i)}</div>`
+}
+function draw(i){
+ const s=scenes[i],target=hosts[i]
+ const active=document.activeElement
+ const prev=target.contains(active)?active:null
+ const id=prev&&prev.getAttribute("data-act")
+ target.innerHTML=`<div class="pair${s.map?" mapping":""}"><div class="phone"><div class="screen">${content(s,i)}${dock(s,i)}</div></div>${side(s,i)}${act("togglemap","showmap",icon(s.map?"Smartphone":"Map",17)+(s.map?"Back to app":variants[i][0]+" · Feature map"))}</div>`
+ if(id){
+  const same=[...target.querySelectorAll("[data-act]")].find(b=>b.dataset.act===id)
+  same?.focus({preventScroll:true})
+ }
+}
+hosts.forEach((host,i)=>host.addEventListener("change",event=>{
+ if(!event.target.matches(".browse")||!tops[i].includes(event.target.value))return
+ const s=scenes[i],wasMap=s.map
+ open(s,event.target.value,i,true)
+ s.map=wasMap
+ draw(i);save()
+ host.querySelector(".browse")?.focus({preventScroll:true})
+}))
+function open(s,key,i,rootTab=false){
+ if(!keys.includes(key))return
+ s.map=false
+ if(rootTab){s.history=key==="home"?["home"]:["home",key];return}
+ const last=s.history.indexOf(key)
+ if(last>=0)s.history=s.history.slice(0,last+1)
+ else s.history.push(key)
+}
+function jump(key){
+ if(!keys.includes(key))return
+ scenes.forEach((s,i)=>{
+  const route=path(key,i)
+  s.history=route[0]==="home"?route:["home",...route]
+  s.map=false
+  draw(i)
+ })
+ status.textContent=`${nodes[key][0]} opened in all three layouts.`
+ save()
+}
+function handle(s,i,command){
+ const [cmd,value]=command.split(":")
+ switch(cmd){
+  case "togglemap":s.map=!s.map;break
+  case "back":case "return":
+   if(s.history.length>1)s.history.pop()
+   else s.history=["home"]
+   break
+  case "ex":
+   s.ex=Number(value);s.effort=""
+   open(s,"log",i)
+   restoreLast(s)
+   break
+  case "reuse":restoreLast(s);break
+  case "w":s.w=Math.min(500,Math.max(5,s.w+5*Number(value)));break
+  case "r":s.r=Math.min(100,Math.max(1,s.r+Number(value)));break
+  case "effort":s.effort=value;break
+  case "period":s.period=value;break
+  case "filter":s.filter=value;break
+  case "like":s.react=!s.react;break
+  case "share":s.share=value==="Gym feed";break
+  case "save":
+   s.logged.push({ex:s.ex,w:s.w,r:s.r,effort:s.effort})
+   s.timer=Date.now()+90000;s.effort=""
+   open(s,"rest",i)
+   break
+  case "timer":s.timer=Date.now()+90000;break
+  case "adjust":s.timer=Date.now()+1000*Math.max(0,Math.min(600,timeLeft(s)+Number(value)));break
+  case "undo":{
+   const last=s.logged.pop()
+   if(last)Object.assign(s,last)
+   s.timer=0;open(s,"log",i);break
+  }
+  case "skip":s.timer=0;open(s,"log",i);break
+  case "done":Object.assign(s,fresh());break
+ }
+}
+function restoreLast(s){
+ const v=s.logged.slice().reverse().find(v=>v.ex===s.ex)
+ s.w=v?.w||exercises[s.ex][1];s.r=v?.r||exercises[s.ex][2]
+}
+function drawStaff(){
+ const list=roles[space]
+ if(!list)return
+ const [tab,title,desc,parts]=list[section]
+ const sidebar=list.map(([name],n)=>button(`data-section="${n}"${cur(n===section)}`,"",`<span class="grow">${name}</span>${n===section?next:""}`)).join("")
+ const details=parts.split(" · ").map((v,n)=>`<div class="entry"><span class="num">${String(n+1).padStart(2,"0")}</span><span class="grow">${v}</span></div>`).join("")
+ const end=section===list.length-1
+ const step=end?0:section+1
+ const proceed=space==="First visit"&&end?button("data-member='machine'","primary","Open machine "+arrow):button(`data-section="${step}"`,"secondary",(end?"Back to ":"Next · ")+list[step][0]+arrow)
+ staff.innerHTML=`<div class="desktop"><nav class="side" aria-label="${space} sections">${brand}${sidebar}</nav><div class="deskbody">${brand}<div class="apart"><span class="eyebrow pink">${space}</span><span class="muted mono">${section+1} / ${list.length}</span></div><div class="stack"><h1>${title}</h1><p class="muted">${desc}</p></div><div class="group"><span class="eyebrow">${tab}</span><div class="list">${details}</div></div><div class="end">${proceed}</div></div></div>`
+}
+function layout(){
+ const member=space==="Member app"
+ workspace.value=space
+ el("finder").hidden=!member
+ el("member").hidden=!member
+ staff.hidden=member
+ if(member)hosts.forEach((host,i)=>draw(i))
+ else drawStaff()
+}
+function save(){
+ const state={space,section,locations:scenes.map(s=>({history:s.history,map:s.map}))}
+ const modelContent={workspace:space,locations:scenes.map((s,i)=>[variants[i][0],label(current(s),i)])}
+ window.signaturePreview?.setWidgetState?.({modelContent,privateContent:state})?.catch(()=>{})
+}
+function read(state){
+ const raw=state?.privateContent
+ if(!raw||!Array.isArray(raw.locations)||raw.locations.length!==3)return
+ if(typeof raw.space==="string"&&(raw.space==="Member app"||Object.keys(roles).includes(raw.space)))space=raw.space
+ section=Number.isInteger(raw.section)&&raw.section>=0&&raw.section<(roles[space]?.length||1)?raw.section:0
+ raw.locations.forEach((loc,i)=>{
+  if(!Array.isArray(loc?.history)||!loc.history.length||loc.history.length>keys.length||loc.history[0]!=="home"||loc.history.some(k=>!keys.includes(k)||(k==="train"&&i===1)))return
+  scenes[i].history=loc.history.slice()
+  scenes[i].map=loc.map===true
+ })
+}
+find.innerHTML='<option value="">Find a feature</option>'+Object.entries(groups).map(([name,str])=>`<optgroup label="${name}">${words(str).map(k=>`<option value="${k}">${nodes[k][0]}</option>`).join("")}</optgroup>`).join("")
+workspace.insertAdjacentHTML("beforeend",Object.keys(roles).map(r=>`<option>${r}</option>`).join(""))
+find.addEventListener("change",()=>{const key=find.value;find.value="";if(key)jump(key)})
+workspace.addEventListener("change",()=>{space=workspace.value;section=0;layout();save()})
+el("back").addEventListener("click",()=>{
+ space="Member app";section=0;scenes=variants.map(fresh);find.value="";layout();save()
+ status.textContent="All designs returned to the member home screen."
+})
+staff.addEventListener("click",event=>{
+ const b=event.target.closest("button")
+ if(!b)return
+ if(b.dataset.member){space="Member app";section=0;layout();jump(b.dataset.member);return}
+ const pos=Number(b.dataset.section)
+ if(!Number.isInteger(pos)||!roles[space]?.[pos])return
+ section=pos;drawStaff();save()
+ status.textContent=roles[space][section][1]
+})
+hosts.forEach((host,i)=>host.addEventListener("click",event=>{
+ const b=event.target.closest("button")
+ if(!b)return
+ const {top,go:to,act:action,compare}=b.dataset,s=scenes[i]
+ if(compare){jump(compare);return}
+ if(action==="tree"){
+  const show=!s.tree
+  scenes.forEach((v,j)=>{v.tree=show;draw(j)})
+  status.textContent=show?"All features by tab":"Tab overview"
+  return
+ }
+ if(b.dataset.branch){jump(b.dataset.branch);return}
+ if(top)open(s,top,i,true)
+ else if(to)open(s,to,i)
+ else if(action)handle(s,i,action)
+ else return
+ draw(i);save()
+ status.textContent=action?.startsWith("w:")||action?.startsWith("r:")?`${s.w} pounds, ${s.r} reps`:s.map?"Feature map":label(current(s),i)
+}))
+window.addEventListener("signature:restore",event=>{
+ const input=event.detail?.globals?.widgetState
+ if(input){read(input);layout()}
+})
+read(window.signaturePreview?.widgetState)
+layout()
+const ticking=setInterval(()=>{
+ if(!root.isConnected){clearInterval(ticking);return}
+ scenes.forEach((s,i)=>{
+  if(!s.timer||current(s)!=="rest")return
+  const time=hosts[i].querySelector("[data-clock]")
+  if(!time)return
+  const left=timeLeft(s)
+  if(time.textContent!==clock(left)){
+   time.textContent=clock(left)
+   if(!left)draw(i)
+  }
+ })
+},500)
+if(globalThis.Tweak){
+ hosts.forEach(host=>{
+  const theme={radius:15,accent:"#d81232"}
+  const render=()=>{host.style.setProperty("--red",theme.accent);host.style.setProperty("--r",theme.radius+"px")}
+  const tweak=new Tweak({container:host,onChange:render})
+  tweak.addColorPicker(theme,"accent",{label:"Action color",reference:"--red"})
+  tweak.addSlider(theme,"radius",{label:"Panel corners",min:0,max:24,unit:"px",reference:"--r"})
+ })
+}
+})()
+</script>
+</main>
+</body>
+</html>

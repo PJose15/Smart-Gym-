@@ -1,4 +1,6 @@
-# SmartGym
+# Next Era Fitness
+
+[Signature design decisions and interactive previews for phases 1–39](design/signature/README.md)
 
 SmartGym turns traditional gyms into data-driven, AI-ready environments. Members scan QR codes on gym machines to instantly see setup instructions, target muscles, and safety cues, then log their workouts in real time. Owners and trainers manage equipment and programs through a dedicated web admin panel.
 

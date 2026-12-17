@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19 · Workout reliability | Next Era Fitness</title>
+<link rel="stylesheet" href="../review.css">
+<script src="icons.js"></script>
+<script src="../review.js"></script>
+</head>
+<body data-default="Flow">
+<header class="reviewHeader">
+  <a href="../index.html#phase-signature-sync">← All phases</a>
+  <strong>19 / Workout reliability</strong>
+  <span>Interactive study · Sample data</span>
+</header>
+<main class="reviewStage">
+<p class="decisionText">Flow for logging, Queue for syncing and corrections and Restore for interrupted sessions.</p>
+<nav id="variantMenu" aria-label="Design variations"></nav>
+<details class="options" hidden><summary>Appearance</summary><div id="controls"></div></details>
+<div id="ne-sync-19">
+  <div class="viz-row" style="margin-bottom:10px">
+    <div style="flex:1 1 174px;max-width:254px">
+      <select id="sy19-example" class="form-select" aria-label="Workout example for all three designs">
+        <option value="offline">Lost signal mid-workout</option>
+        <option value="failed">Set couldn’t be saved</option>
+        <option value="partial">Sync stops halfway</option>
+        <option value="receipt">Confirmation lost</option>
+        <option value="paused">Workout interrupted</option>
+        <option value="finish">Last set offline</option>
+        <option value="online">Good connection</option>
+      </select>
+    </div>
+    <button type="button" id="sy19-reset" class="btn btn-ghost">Restart example</button>
+  </div>
+  <div class="viz-carousel" aria-label="Signature workout saving and recovery">
+    <section data-variant="Flow" aria-label="Flow, keep logging when the connection drops">
+      <div class="sy19" aria-label="Flow"></div>
+    </section>
+    <section data-variant="Queue" aria-label="Queue, check and correct individual sets" hidden>
+      <div class="sy19" aria-label="Queue"></div>
+    </section>
+    <section data-variant="Restore" aria-label="Restore, continue an interrupted workout" hidden>
+      <div class="sy19" aria-label="Restore"></div>
+    </section>
+  </div>
+  <div id="sy19-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+</div>
+<style>
+#ne-sync-19{container:app19 / inline-size}
+.sy19{--black:#0c0c0f;--tile:#19191d;--raised:#25252b;--stroke:#333339;--white:#fbf9f6;--silver:#c1c0c9;--faint:#aaa9b0;--accent:#d71132;--rose:#ff7485;--wine:#43151f;--mint:#86e4bc;--gold:#f3c989;--r:16px;--pace:220ms;--serif:"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--cond:"Avenir Next Condensed","Arial Narrow",Impact,"Helvetica Neue",sans-serif;--mono:Menlo,Consolas,"Liberation Mono",monospace;--editorial:url("../reviews/assets/pull-day.webp");--action:url("../reviews/Signature/assets/kinetic.webp");font:14px/1.35 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;color-scheme:dark;color:var(--white);text-align:left;-webkit-font-smoothing:antialiased}
+.sy19 *{box-sizing:border-box;min-width:0}
+.sy19 :is(p,h1,h2,h3,button){font:inherit;color:inherit;padding:0;margin:0;border:none;background:none;text-align:left;letter-spacing:normal}
+.sy19 :is(p,h1,h2,h3,span,small,button,b,strong){overflow-wrap:anywhere}
+.sy19 h1,.sy19 h2{font:500 clamp(32px,4.4cqw,46px)/1.05 var(--serif);letter-spacing:-1.35px;text-wrap:balance}
+.sy19 h2{font-size:clamp(26px,3.2cqw,34px);letter-spacing:-.85px}
+.sy19 h3{font:620 17px/1.26 var(--sans);letter-spacing:-.2px}
+.sy19 b,.sy19 strong{font-weight:620}
+.sy19 em{font-weight:400}
+.sy19 svg{flex:none;vertical-align:middle}
+.sy19 .cap{font:550 11px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--silver)}
+.sy19 .rose{color:var(--rose)}
+.sy19 .mint{color:var(--mint)}
+.sy19 .fine,.sy19 small{font:400 14px/1.5 var(--sans);color:var(--silver)}
+.sy19 small{display:block;font-size:12.5px}
+.sy19 .fill{flex:1}
+.sy19 .fwd{display:flex;color:#bbb8c0}
+.sy19 .shell{background:var(--black);border-radius:21px;overflow:hidden;display:flex;flex-direction:column;min-height:628px}
+.sy19 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(325px,.98fr);flex:1}
+.sy19 .logo{display:inline-grid;gap:3px;text-align:center;align-self:flex-start;flex:none}
+.sy19 .logo b{font:500 21px/1.14 var(--serif);letter-spacing:3.9px}
+.sy19 .logo span{font:620 9px/1 var(--sans);letter-spacing:5.3px}
+.sy19 .line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.sy19 .group,.sy19 .stack,.sy19 .box,.sy19 .action,.sy19 .choices{display:flex;flex-direction:column;gap:9px}
+.sy19 .group{gap:7px}
+.sy19 .stack{gap:17px}
+.sy19 .action{gap:10px}
+.sy19 .box{background:var(--tile);border-radius:var(--r);padding:17px;gap:12px}
+.sy19 .pair{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.sy19 .pair+.pair{padding-top:10px;border-top:1px solid #ffffff15}
+.sy19 .tag{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border-radius:99px;font:540 12px/1.3 var(--sans);background:#29292f;color:#e3e1eb;max-width:100%}
+.sy19 .tag.rose{background:var(--wine);color:#ffb5be}
+.sy19 .tag.mint{background:#15372e;color:#b4f1d4}
+.sy19 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:570 14px/1.32 var(--sans);min-height:39px;transition:background-color var(--pace),filter var(--pace),transform var(--pace)}
+.sy19 button:focus-visible{outline:2px solid #ffc2ce;outline-offset:3px}
+.sy19 button:disabled{opacity:.43}
+.sy19 :is(.primary,.second){padding:13px 16px;width:100%;min-height:51px;border-radius:calc(var(--r) - 3px);text-align:center;color:#fff;background:var(--accent);font-weight:630;font-size:15px;gap:10px}
+.sy19 .second{background:#2a2a30}
+.sy19 .link{color:#ffa4b2;font-size:13.5px}
+.sy19 .back{gap:3px;color:#d0ced6;font-size:13px;min-height:36px}
+.sy19 .glyph{width:41px;height:41px;display:inline-grid;place-items:center;flex:none;border-radius:calc(var(--r) * .75);background:#36363e;color:#e6e5eb}
+.sy19 .glyph.rose{color:#ff9caa;background:#4b1b27}
+.sy19 .glyph.mint{background:#173d32;color:#a6eaca}
+.sy19 .rowbtn,.sy19 .item,.sy19 .role{display:flex;align-items:center;gap:12px;justify-content:flex-start;width:100%;padding:14px 15px;border-radius:var(--r);text-align:left;background:var(--tile)}
+.sy19 .title{display:block;font:590 15px/1.3 var(--sans)}
+.sy19 .title+small{margin-top:3px}
+.sy19 .rowbtn[aria-pressed=true],.sy19 .role[aria-pressed=true],.sy19 .pill[aria-pressed=true]{background:linear-gradient(105deg,#431a26,#27141d);box-shadow:inset 0 0 0 1px #a9314b}
+.sy19 [aria-pressed=true] .glyph{background:#9e1737;color:white}
+.sy19 [aria-pressed=true]>svg{color:#ff9aae}
+.sy19 .part{width:100%;display:flex;flex-direction:column;justify-content:center;gap:21px;padding:clamp(25px,4cqw,44px);background:#121215}
+.sy19 .banner{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:21px;align-items:flex-start;border-radius:var(--r);overflow:hidden;background:radial-gradient(ellipse at 109% 131%,#ab1635,transparent 68%),linear-gradient(110deg,#29101a,#160b14);padding:20px}
+.sy19 .banner>svg{position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+.sy19 .banner .cap{color:#ffd3d9}
+.sy19 .banner .fine{color:#f9e1e5}
+.sy19 .banner h2{font-size:clamp(27px,3.9cqw,43px);line-height:1.04}
+.sy19 .banner .glyph{background:#5e2332;color:#ffd5dd}
+.sy19 .message{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.48;background:#28282e;padding:13px 14px;border-radius:13px;color:#e5e4eb}
+.sy19 .message svg{margin-top:1px}
+.sy19 .message.warn{color:#ffdcad;background:#3e2d1c}
+.sy19 .message.ok{color:#b4f0d0;background:#15372e}
+.sy19 .pills{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+.sy19 .pill{flex:1 1 auto;background:#27272e;padding:10px 9px;border-radius:12px;min-height:45px;gap:6px;font-size:13px;text-align:center}
+.sy19 .step{border-radius:50%;width:39px;min-height:39px;color:#fff;background:#36363d}
+.sy19 .moving{animation:arrive19 var(--pace) ease-out}
+@keyframes arrive19{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(hover:hover){.sy19 button:enabled:hover{filter:brightness(1.18)}.sy19 .role:hover,.sy19 .rowbtn:hover{background-color:#27272e}}
+@media(prefers-reduced-motion:reduce){.sy19 *{transition:none!important;animation:none!important}}
+.sy19 .banner{padding:16px}
+.sy19 .mast{display:flex;align-items:center;gap:17px;padding:12px 23px;background:#111114;border-bottom:1px solid #ffffff12}
+.sy19 .logo{align-self:center}
+.sy19 .logo b{font-size:18px;letter-spacing:3.4px}
+.sy19 .logo span{font-size:8px;letter-spacing:4.5px}
+.sy19 .place{display:flex;align-items:center;gap:9px;padding-left:17px;border-left:1px solid var(--stroke);color:var(--silver);font-weight:520;font-size:13px}
+.sy19 .avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(125deg,#623241,#321c28);color:#ffe9ed;font-size:12px;font-weight:650}
+.sy19 .work{display:flex;flex-direction:column;flex:1;gap:17px;padding:21px 23px 25px}
+.sy19 .head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sy19 .head .group{gap:5px}
+.sy19 .head h1{font-size:clamp(34px,4.45cqw,46px)}
+.sy19 .head .link{border-radius:12px;background:#1b1b20;color:#ece9ed;padding:10px 14px;gap:7px;font-size:13px}
+.sy19 .grid{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(300px,1fr);gap:17px;flex:1}
+.sy19 .grid.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sy19 .grid.reverse{grid-template-columns:minmax(300px,1fr) minmax(0,1.22fr)}
+.sy19 .col{display:flex;flex-direction:column;gap:14px}
+.sy19 .box{gap:15px;padding:18px}
+.sy19 .box .rowbtn,.sy19 .box .item{background:#28282f;padding:12px}
+.sy19 .box .action:last-child,.sy19 .push{margin-top:auto}
+.sy19 .grow{flex:1}
+.sy19 .minor{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.sy19 .link{gap:4px;min-height:35px}
+.sy19 .line .link{min-height:32px}
+.sy19 .line .cap{letter-spacing:1px}
+.sy19 .primary,.sy19 .second{min-height:48px;padding:12px;font-size:14px}
+.sy19 .action .link{align-self:center}
+.sy19 .photo{min-height:338px;border-radius:var(--r);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px;position:relative;isolation:isolate;overflow:hidden;background:#23151b;padding:24px}
+.sy19 .photo:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#09080aff 0%,#09080acf 23%,transparent 72%),linear-gradient(110deg,#0b080ac7 0%,transparent 59%),var(--editorial) 63% 29% /cover}
+.sy19 .photo .tag{background:#17141bd9;color:#f9e7eb;padding:7px 11px;gap:7px}
+.sy19 .photo .tag svg{color:#ff97a9}
+.sy19 .photo .cap,.sy19 .photo .fine{color:#f7e6e8}
+.sy19 .photo .fine{font-size:15px}
+.sy19 .photo h2{font:500 clamp(47px,6.2cqw,65px)/1.02 var(--serif);letter-spacing:-2px;text-wrap:balance}
+.sy19 .photo h2 em{color:#ffc4cd}
+.sy19 .photo .group{gap:8px}
+.sy19 .photo .base{width:100%;display:flex;flex-direction:column;gap:21px}
+.sy19 .buttons{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.sy19 .buttons .primary{flex:1.45 1 150px}
+.sy19 .buttons .second{flex:1 1 106px;background:#29292ff5}
+.sy19 .segments{display:flex;gap:6px}
+.sy19 .segments i{flex:1;height:8px;background:#3a393f;border-radius:6px}
+.sy19 .segments i.done{background:var(--rose)}
+.sy19 .tags{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.sy19 .summary{font:530 clamp(32px,4.1cqw,44px)/1.08 var(--sans);letter-spacing:-1.5px}
+.sy19 .summary small{display:inline;font-size:15px;letter-spacing:0}
+.sy19 .statline{display:flex;gap:13px;align-items:center;justify-content:space-between}
+.sy19 .statline .data{display:flex;align-items:center;gap:15px}
+.sy19 .data strong{font:520 31px/1 var(--sans);letter-spacing:-1px}
+.sy19 .step{width:43px;min-height:43px}
+.sy19 .step:enabled:hover{background:#4b4b56}
+.sy19 .bar{height:7px;border-radius:8px;overflow:hidden;background:#35353c}
+.sy19 .bar i{display:block;height:100%;border-radius:8px;background:var(--rose)}
+.sy19 .sublabel{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.sy19 .wrap{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.sy19 .gold,.sy19 .tag.gold{color:#ffdb96}
+.sy19 .tag.gold{background:#403021}
+.sy19 .quote{font:italic 500 23px/1.35 var(--serif);letter-spacing:-.5px}
+.sy19 .banner{padding:20px;gap:20px}
+.sy19 .choiceBar{display:flex;gap:4px;align-items:stretch;padding:4px;background:#101013;border-radius:12px}
+.sy19 .choiceBar button{flex:1;font-size:13px;color:var(--silver);text-align:center;min-height:36px;padding:7px 9px;border-radius:9px;gap:5px}
+.sy19 .choiceBar button[aria-pressed=true]{background:#37373e;color:#fff}
+.sy19 .mobileOnly{display:none}
+.sy19 .shell{min-height:654px}
+.sy19 .mast{gap:14px}
+.sy19 .net{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.sy19 .net .cap{letter-spacing:1px}
+.sy19 .netstate{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:550}
+.sy19 .net button,.sy19 .tiny{padding:8px 13px;background:#29292e;border-radius:10px;font-size:13px;min-height:36px}
+.sy19 .tiny{background:#393940}
+.sy19 .divide{height:1px;background:var(--stroke);margin:0}
+.sy19 .glyph.gold{background:#47321e}
+.sy19 .w100{width:100%}
+.sy19 .smalltype{font:550 12px/1.2 var(--mono);letter-spacing:.4px}
+.sy19 .change{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.sy19 .flowpic{flex:1;min-height:245px;padding:22px}
+.sy19 .flowpic:before{background:linear-gradient(0deg,#08070afc 0%,#0a080aaa 34%,transparent 84%),linear-gradient(110deg,#14090b83 5%,transparent 53%),var(--action) 60% 27% /cover}
+.sy19 .photo.flowpic h2{font:750 italic clamp(38px,5.7cqw,62px)/1 var(--cond);letter-spacing:-1.5px;text-transform:uppercase}
+.sy19 .photo .base{gap:14px}
+.sy19 .route{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sy19 .route>span{display:flex;gap:3px}
+.sy19 .route i{height:6px;flex:1;border-radius:5px;background:#53535b}
+.sy19 .route .logged{background:var(--mint)}
+.sy19 .route .waiting{background:var(--gold)}
+.sy19 .route .next{background:var(--rose)}
+.sy19 .trail{display:flex;flex-direction:column;gap:10px}
+.sy19 .trail b{font-size:13px}
+.sy19 .trail small{color:#d8d5db}
+.sy19 .devicerow{gap:12px;padding:16px 17px}
+.sy19 .devicerow .title{font-size:15px}
+.sy19 .devicerow .glyph{flex-shrink:0}
+.sy19 .entry{gap:16px;justify-content:space-between}
+.sy19 .measure{display:grid;gap:6px}
+.sy19 .step{border-radius:14px;background:#37373e;width:49px;min-height:48px}
+.sy19 .step:active{transform:scale(.94)}
+.sy19 .number{width:100%;background:none;color:var(--white);text-align:center;border:none;font:570 clamp(38px,4.8cqw,50px)/1.07 var(--sans);letter-spacing:-1.4px;appearance:textfield;padding:0;margin:0;font-variant-numeric:tabular-nums}
+.sy19 .number::-webkit-inner-spin-button,.sy19 .number::-webkit-outer-spin-button{margin:0;-webkit-appearance:none}
+.sy19 .number[aria-invalid=true]{color:#ff9dae}
+.sy19 .entry .line .link{min-height:22px}
+.sy19 .entry .primary{font-size:16px;min-height:54px}
+.sy19 .effort{display:flex;gap:6px}
+.sy19 .effort button{min-height:41px;flex:1;gap:4px;padding:7px 5px;background:#2b2b32;font-size:13px;text-align:center;border-radius:10px}
+.sy19 .effort button[aria-pressed=true]{background:#501727;color:#ffdbe0;box-shadow:inset 0 0 0 1px #ad3449}
+.sy19 .action .primary:active,.sy19 .rowbtn:active{transform:scale(.987)}
+.sy19 .notice{display:flex;align-items:center;gap:8px;padding:0 2px;font-size:13px;line-height:1.45}
+.sy19 .notice.bad{color:#ffb3bd}
+.sy19 .notice .link{flex:none}
+.sy19 .timerface{display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center;gap:15px;flex:1}
+.sy19 .timerface .summary{font-size:clamp(50px,7cqw,77px);letter-spacing:-2px}
+.sy19 .timerface .bar{width:80%}
+.sy19 .timerface .bar i{transition:width .25s linear}
+.sy19 .timerface h2{font-size:36px}
+.sy19 .restside{padding:20px;gap:15px}
+.sy19 .restside .primary{min-height:53px}
+.sy19 .syncpanel{align-items:stretch;background:radial-gradient(ellipse at 50% 0,#24242b,transparent 67%),#17171c;gap:14px}
+.sy19 .dial{display:grid;align-items:center;justify-items:center;width:min(100%,196px);aspect-ratio:1;margin:1px auto}
+.sy19 .dial svg,.sy19 .dial .ringtxt{grid-area:1/1}
+.sy19 .dial svg{display:block;width:100%;height:auto;transform:rotate(-90deg)}
+.sy19 .ringtxt{text-align:center;display:flex;flex-direction:column;gap:3px;align-items:center}
+.sy19 .ringtxt strong{font:530 44px/1.07 var(--sans);letter-spacing:-2px}
+.sy19 .ringtxt strong span{font-size:26px;color:var(--silver);letter-spacing:-1px}
+.sy19 .ringtxt .cap{letter-spacing:1px}
+.sy19 .countline{display:flex;align-items:center;gap:7px;justify-content:center;flex-wrap:wrap}
+.sy19 .countline i{width:8px;height:8px;border-radius:2px;background:currentColor}
+.sy19 .countline small{display:flex;align-items:center;gap:6px;font-size:13px}
+.sy19 .syncpanel .countline{gap:19px}
+.sy19 .syncpanel .pair+.pair{border:0;padding-top:0}
+.sy19 .history{gap:11px}
+.sy19 .historyhead{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sy19 .historyhead .choiceBar button{flex:1 1 auto;min-height:32px}
+.sy19 .logblock,.sy19 .recordlist{display:flex;flex-direction:column}
+.sy19 .logblock{gap:4px}
+.sy19 .logblock+.logblock{padding-top:10px}
+.sy19 .machine{padding:2px 0 5px;font-size:15px}
+.sy19 .machine .cap{font-size:11px}
+.sy19 .record{display:flex;width:100%;align-items:center;gap:11px;min-height:48px;justify-content:initial;text-align:left;padding:6px 0}
+.sy19 .record+.record{border-top:1px solid #ffffff13}
+.sy19 button.record:enabled:hover{background:#23232a}
+.sy19 .record .order{font:500 12px/1.24 var(--mono);color:#d7d6df;background:#2c2c34;padding:6px 8px;border-radius:8px}
+.sy19 .record .lift{font-size:15px;font-weight:590;font-variant-numeric:tabular-nums}
+.sy19 .record .tag{font-size:12px;gap:4px;padding:4px 9px}
+.sy19 .record .pen{color:var(--silver)}
+.sy19 .passage{display:grid;gap:12px}
+.sy19 .checkpoint{min-height:425px}
+.sy19 .checkpoint .trail{padding-top:6px}
+.sy19 .checkpoint .primary{align-self:stretch}
+.sy19 .recovery{justify-content:space-between}
+.sy19 .recovery .rowbtn[aria-pressed=true]{background:linear-gradient(100deg,#451523,#2c141c);box-shadow:inset 0 0 0 1px #9c344b}
+.sy19 .recovery .rowbtn .glyph{width:36px;height:36px}
+.sy19 .recovery .rowbtn[aria-pressed=true] .glyph{color:white}
+.sy19 .recovery .rowbtn .title{font-size:14px}
+.sy19 .recovery h2{font-size:clamp(28px,3.4cqw,34px)}
+.sy19 .recovery .action .primary{min-height:52px}
+.sy19 .recovery .action .link{min-height:32px}
+.sy19 .recapstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sy19 .recapstats strong{font:540 clamp(22px,3.4cqw,34px)/1.1 var(--sans);letter-spacing:-.9px}
+.sy19 .recapstats .group{gap:3px}
+.sy19 .ready{background:#15221e;color:#bbe9cf}
+.sy19 .empty{display:grid;gap:11px;place-items:center;text-align:center;flex:1;padding:24px 0}
+.sy19 .shell b{font-weight:600}
+.sy19 .logo b{font-weight:500}
+@container app19 (max-width:800px){
+ .sy19 .work{padding:18px;gap:15px}
+ .sy19 .mast{padding:12px 18px}
+ .sy19 .grid,.sy19 .grid.reverse{gap:14px}
+ .sy19 .grid{grid-template-columns:minmax(0,1.18fr) minmax(290px,1fr)}
+ .sy19 .box{padding:16px}
+ .sy19 .photo{padding:18px}
+ .sy19 .historyhead h3{font-size:16px}
+ .sy19 .entry{gap:13px}
+ .sy19 .recovery .rowbtn{gap:9px}
+ .sy19 .record{gap:8px}
+ .sy19 .mast .place{display:none}
+}
+@container app19 (max-width:676px){
+ .sy19 .shell{min-height:868px}
+ .sy19 .grid,.sy19 .grid.reverse,.sy19 .grid.even{grid-template-columns:minmax(0,1fr);flex:0}
+ .sy19 .wide{display:none}
+ .sy19 .mobileOnly{display:block}
+ .sy19 .net{gap:8px}
+ .sy19 .mast{gap:9px}
+ .sy19 .net .cap{display:none}
+ .sy19 .work{padding:15px;gap:14px}
+ .sy19 .photo{min-height:205px;gap:22px}
+ .sy19 .photo.flowpic{min-height:195px}
+ .sy19 .photo .base{gap:9px}
+ .sy19 .photo .group{gap:5px}
+ .sy19 .photo h2{font-size:39px}
+ .sy19 .photo.flowpic h2{font-size:36px}
+ .sy19 .head h1{font-size:33px}
+ .sy19 .flowcol{gap:9px}
+ .sy19 .devicerow{padding:12px 14px}
+ .sy19 .entry{gap:12px}
+ .sy19 .restside{min-height:355px}
+ .sy19 .history{order:2}
+ .sy19 .syncpanel{display:grid;grid-template-columns:minmax(114px,34%) minmax(0,1fr);align-items:center;gap:13px}
+ .sy19 .syncpanel>.line,.sy19 .syncpanel>.action{grid-column:1/-1}
+ .sy19 .dial{width:min(100%,139px)}
+ .sy19 .ringtxt strong{font-size:32px}
+ .sy19 .ringtxt strong span{font-size:18px}
+ .sy19 .ringtxt .cap{font-size:10px}
+ .sy19 .syncpanel .countline{gap:9px;justify-content:flex-start}
+ .sy19 .syncpanel .pair{gap:4px}
+ .sy19 .syncpanel .pair .fine,.sy19 .syncpanel .pair strong{font-size:13px}
+ .sy19 .syncpanel .divide{display:none}
+ .sy19 .checkpoint{min-height:280px}
+ .sy19 .checkpoint:before{background-position:center,center,64% 34%}
+ .sy19 .recovery{gap:18px}
+ .sy19 .recovery .rowbtn{min-height:73px}
+ .sy19 .recapstats strong{font-size:27px}
+ .sy19 .recovery .action .link{min-height:39px}
+}
+@container app19 (max-width:405px){
+ .sy19 .logo b{font-size:14px;letter-spacing:2.1px}
+ .sy19 .logo span{font-size:7px;letter-spacing:3px}
+ .sy19 .mast{gap:6px;padding:11px 12px}
+ .sy19 .net button{padding:7px 9px;font-size:12px}
+ .sy19 .netstate{font-size:12px;gap:4px}
+ .sy19 .work{padding:12px;gap:12px}
+ .sy19 .box{padding:14px;gap:12px}
+ .sy19 .cap{letter-spacing:.7px;font-size:10.5px}
+ .sy19 .head h1{font-size:30px}
+ .sy19 .head .link{padding:9px;font-size:12px}
+ .sy19 .devicerow{gap:8px;padding:12px}
+ .sy19 .devicerow .glyph{width:33px;height:36px}
+ .sy19 .devicerow .title{font-size:14px}
+ .sy19 .devicerow small{font-size:12px}
+ .sy19 .syncpanel{gap:10px;grid-template-columns:105px minmax(0,1fr)}
+ .sy19 .syncpanel .countline{gap:4px 8px}
+ .sy19 .syncpanel .countline small{font-size:12px}
+ .sy19 .historyhead{gap:7px}
+ .sy19 .historyhead .choiceBar{width:100%}
+ .sy19 .number{font-size:37px}
+ .sy19 .step{width:45px;min-height:44px}
+ .sy19 .record{gap:6px}
+ .sy19 .record .order{padding:6px}
+ .sy19 .record .tag{font-size:11px;padding:4px 7px}
+ .sy19 .record .lift{font-size:14px}
+ .sy19 .recapstats strong{font-size:23px}
+ .sy19 .ringtxt strong{font-size:29px}
+ .sy19 .entry .line .link{font-size:12px}
+ .sy19 .effort button{font-size:12px}
+ .sy19 .recovery .rowbtn{padding:10px}
+}
+@media(pointer:coarse){
+ .sy19 button,.sy19 .entry .line .link,.sy19 .line .link,.sy19 .head .link,.sy19 .action .link,.sy19 .effort button,.sy19 .net button,.sy19 .choiceBar button,.sy19 .historyhead .choiceBar button{min-height:44px}
+}
+.sy19 .dial circle{animation:sync19parts var(--pace) ease-out backwards;animation-delay:calc(var(--part) * var(--pace) / 16)}
+@keyframes sync19parts{from{opacity:.35}to{opacity:1}}
+@container app19 (min-width:677px){
+ .sy19 .history:has(.logblock:nth-of-type(5))+.syncpanel{align-self:start}
+ .sy19 .history .logblock:nth-of-type(n+5) .record{min-height:44px}
+}
+@container app19 (max-width:360px){
+ .sy19 .record .tag{font-size:11px;padding:4px 5px}
+ .sy19 .record .tag svg{display:none}
+ .sy19 .record .lift{font-size:13px}
+ .sy19 .net{gap:6px}
+}
+</style>
+<script>
+(()=>{
+const ART = window.signatureIcons
+const safe=(n,length)=>Number.isInteger(n)&&n>=0&&n<length
+const icon=(name,n=17)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ART[name]}</svg>`
+const b=(cmd,what,cls="",pressed=null,aria="",off=false)=>`<button class="cursor-interaction ${cls}" type="button" data-do="${cmd}"${aria?` aria-label="${aria}"`:""}${pressed!==null?` aria-pressed="${pressed}"`:""}${off?" disabled":""}>${what}</button>`
+const tag=(str,c="")=>`<span class="tag ${c}">${str}</span>`
+const cap=(str,c="")=>`<span class="cap ${c}">${str}</span>`
+const fine=str=>`<span class="fine">${str}</span>`
+const sm=str=>`<small>${str}</small>`
+const row=(a,z,cls="")=>`<div class="line ${cls}">${a}${z}</div>`
+const pair=(k,v)=>`<div class="pair">${fine(k)}<strong>${v}</strong></div>`
+const group=x=>`<div class="group">${x}</div>`
+const box=(x,c="")=>`<div class="box ${c}">${x}</div>`
+const heading=t=>`<h3>${t}</h3>`
+const titles=(t,desc)=>`<span class="fill"><span class="title">${t}</span>${sm(desc)}</span>`
+const arrow=`<span class="fwd">${icon("ChevronRight",16)}</span>`
+const actRow=(cmd,ic,t,d,c="",cls="rowbtn")=>b(cmd,glyph(ic,c)+titles(t,d)+arrow,cls)
+const link=(cmd,str,ic="ChevronRight")=>b(cmd,str+icon(ic,15),"link")
+const primary=(cmd,str,ic="ArrowRight",off=false)=>b(cmd,str+icon(ic),"primary",null,"",off)
+const second=(cmd,str,ic="")=>b(cmd,(ic?icon(ic):"")+str,"second")
+const back=(cmd,str)=>b(cmd,icon("ChevronLeft",15)+str,"back")
+const ribbons=`<svg aria-hidden="true" viewBox="0 0 500 156" preserveAspectRatio="none" fill="none">${Array.from({length:31},(_,j)=>`<path d="M${150+j*6} 185 C${345+j*5} ${100-j*3} ${250+j*6} ${22+j*4} ${480+j*3} -10" stroke="#ff8395" opacity="${.14+.017*j}" stroke-width="1"/>`).join("")}</svg>`
+const glyph=(name,c="")=>`<span class="glyph ${c}">${icon(name,19)}</span>`
+const list=body=>`<div class="choices">${body}</div>`
+const stack=body=>`<div class="stack">${body}</div>`
+const action=body=>`<div class="action">${body}</div>`
+const item=(ic,a,z,c="")=>`<div class="item">${glyph(ic,c)}${titles(a,z)}</div>`
+const minor=body=>`<div class="minor">${body}</div>`
+const brand=`<div class="logo"><b>NEXTERA</b><span>FITNESS</span></div>`
+const divider=`<div class="divide"></div>`
+const head=(a,z="")=>group(`<h2>${a}</h2>`+(z?fine(z):""))
+const message=(body,c="")=>`<div class="message ${c}"${c==="warn"?' role="alert"':""}>${icon(c==="ok"?"CircleCheck":c==="warn"?"CircleAlert":"Info",18)}<span class="fill">${body}</span></div>`
+const pills=(cmd,labels,v)=>`<div class="pills">${labels.map((l,i)=>b(cmd+":"+i,(v===i?icon("Check",15):"")+l,"pill",v===i)).join("")}</div>`
+const banner=(k,t,d,ic="")=>`<div class="banner">${ribbons}${ic?glyph(ic):cap(k)}${group((ic?cap(k):"")+`<h2>${t}</h2>`+(d?fine(d):""))}</div>`
+const card=(cmd,t,d,ic,on)=>b(cmd,glyph(ic)+titles(t,d)+(on?icon("CircleCheck",18):arrow),"rowbtn",on)
+const moves=[
+ {name:"Lat pulldown",code:"04",reps:10,lb:90,goal:95},
+ {name:"Seated row",code:"12",reps:10,lb:80,goal:80},
+ {name:"Face pull",code:"16",reps:12,lb:35,goal:35},
+ {name:"Cable curl",code:"20",reps:12,lb:25,goal:25}
+]
+const volume=s=>s.logs.reduce((sum,[,w,r])=>sum+w*r,0)
+const number=n=>n.toLocaleString("en-US")
+const exercise=j=>moves[j].name
+const station=j=>"NE-"+moves[j].code
+const amount=(n,t)=>n+" "+t+(n===1?"":"s")
+const col=(a,c="")=>`<div class="col ${c}">${a}</div>`
+const grid=(l,r,cls="")=>`<div class="grid ${cls}">${l}${r}</div>`
+const buttons=(a,z="")=>`<div class="buttons">${a}${z}</div>`
+const top=(k,d,act="")=>`<div class="head">${group(cap(k,"rose")+`<h1>${d}</h1>`)}${act}</div>`
+const toggle=(cmd,a,v)=>`<div class="choiceBar">${a.map((t,i)=>b(cmd+":"+i,(i===v?icon("Check",14):"")+t,"",v===i)).join("")}</div>`
+const mobile=x=>`<div class="mobileOnly">${x}</div>`
+const wide=x=>`<div class="wide">${x}</div>`
+const change=x=>`<div class="change">${x}</div>`
+const root=document.getElementById("ne-sync-19"),hosts=Array.from(root.querySelectorAll(".sy19"))
+const el=n=>root.querySelector("#sy19-"+n),example=el("example"),reset=el("reset"),live=el("live")
+const designs=["Flow","Queue","Restore"],views=["Workout","Set history","Resume","Edit set","Finish workout","Recap"]
+const scenes=["offline","failed","partial","receipt","paused","finish","online"]
+const efforts=["Easy","Steady","Hard"], dateLabel="Tue, Dec 15", planned=12
+const goal=n=>Math.floor(Math.min(n,11)/3)
+const count=s=>s.logs.length, last=s=>s.logs.at(-1)
+const at=s=>goal(count(s)), setNo=n=>n%3+1, weight=x=>x[1]+" lb × "+x[2], value=d=>d[0]+" lb × "+d[1]
+const waiting=s=>s.logs.filter(x=>x[5]!==1), pending=s=>waiting(s).length, confirmed=s=>count(s)-pending(s)
+const confirmedVolume=s=>volume({logs:s.logs.filter(x=>x[5]===1)})
+const uncertain=s=>s.logs.some(x=>x[5]===2), full=s=>count(s)===planned
+const total=s=>number(volume(s))+" lb", status=x=>["Waiting","Synced","Unconfirmed"][x[5]]
+const eta=s=>Math.round(count(s)*3.5)+" min"
+const same=(a,b)=>a.length===b.length&&a.every((v,i)=>b[i]===v)
+const syncedRow=x=>[x[4],x[1],x[2],x[3]]
+function suggest(s){
+ const j=at(s),m=moves[j],x=last(s)
+ return x&&x[0]===j?[x[1],x[2],-1]:[m.lb,m.reps,-1]
+}
+function fresh(i){
+ const size=scene==="finish"?11:scene==="partial"?7:scene==="online"?3:5
+ const confirmedCount=scene==="finish"?10:scene==="receipt"||scene==="paused"?4:scene==="failed"?5:3
+ const logs=Array.from({length:size},(_,k)=>{
+  const j=goal(k),m=moves[j]
+  return [j,k===0?95:m.lb,m.reps,k===0?2:1,k+1,k<confirmedCount?1:scene==="receipt"?2:0]
+ })
+ const s={page:i,origin:0,back:0,logs,seq:size+1,server:logs.filter(x=>x[5]).map(syncedRow),
+ online:["online","failed"].includes(scene),error:scene==="failed",fault:scene==="partial"?1:0,
+ filter:0,edit:0,patch:[80,10,-1],base:[80,10,-1],draft:[80,10,-1],prefer:0,
+ rest:0,finished:false,posted:false,note:0,changed:0}
+ s.base=suggest(s)
+ s.draft=s.error?[85,9,2]:scene==="paused"?[85,8,2]:scene==="online"?[80,10,-1]:scene==="finish"?[25,12,1]:scene==="partial"?s.base.slice():[85,10,1]
+ return s
+}
+let scene="offline",states=[]
+const validDraft=d=>Array.isArray(d)&&d.length===3&&safe(d[0],501)&&d[0]>0&&safe(d[1],100)&&d[1]>0&&Number.isInteger(d[2])&&safe(d[2]+1,4)
+function checked(x,i){
+ const f=fresh(i)
+ if(!x||!Array.isArray(x.logs)||!x.logs.length||x.logs.length>planned||!Array.isArray(x.server)||x.server.length>x.logs.length)return f
+ for(const [key,n] of Object.entries({page:6,origin:6,back:6,filter:2,fault:3,prefer:2,note:9,changed:13,seq:10000000,edit:12})){
+  if(!safe(x[key],n))return f
+ }
+ for(const k of ["error","online","finished","posted"])if(typeof x[k]!=="boolean")return f
+ for(const k of ["draft","patch","base"])if(!validDraft(x[k]))return f
+ if(!Number.isSafeInteger(x.rest)||x.rest<0||x.rest>Date.now()+180000)return f
+ const ids=new Set(),seen=new Set()
+ for(const [k,y] of x.logs.entries()){
+  if(!Array.isArray(y)||y.length!==6||y[0]!==goal(k)||!validDraft(y.slice(1,4))||!safe(y[4],x.seq)||!y[4]||ids.has(y[4])||!safe(y[5],3))return f
+  ids.add(y[4])
+ }
+ for(const y of x.server){
+  if(!Array.isArray(y)||y.length!==4||!ids.has(y[0])||seen.has(y[0])||!validDraft(y.slice(1)))return f
+  seen.add(y[0])
+ }
+ if(x.logs.some(y=>y[5]&&!x.server.some(a=>same(a,syncedRow(y)))))return f
+ if(x.posted&&(!x.finished||pending(x))||x.finished&&![1,5].includes(x.page)||!x.finished&&x.page===5)return f
+ if(x.finished&&x.rest||x.page===3&&x.edit>=count(x)||x.error&&full(x)||x.rest&&full(x)||x.error&&x.rest)return f
+ if(![0,2,4,5].includes(x.origin)||![0,1,2].includes(x.back)||x.page===1&&x.finished!==(x.origin===5))return f
+ for(const k of Object.keys(f))f[k]=Array.isArray(x[k])?x[k].map(y=>Array.isArray(y)?y.slice():y):x[k]
+ return f
+}
+function upsert(s,x){
+ const k=s.server.findIndex(y=>y[0]===x[4])
+ if(k>=0)s.server[k]=syncedRow(x)
+ else s.server.push(syncedRow(x))
+ x[5]=1
+}
+function reconcile(s){
+ if(!s.online)return
+ const todo=waiting(s),limit=s.fault===1?Math.ceil(todo.length/2):todo.length
+ const found=todo.some(x=>x[5]===2&&s.server.some(y=>same(y,syncedRow(x))))
+ todo.slice(0,limit).forEach(x=>upsert(s,x))
+ s.fault=pending(s)?2:0
+ s.changed=limit
+ if(s.finished&&!pending(s))s.posted=true
+ s.note=s.fault===2?2:found?3:limit?1:4
+ if(!pending(s))s.filter=0
+}
+function write(s,x){
+ x[5]=0
+ if(s.online)upsert(s,x)
+ if(!pending(s)){s.fault=0;s.filter=0}
+}
+function log(s){
+ if(s.page!==0||s.finished||full(s)||s.rest||!validDraft(s.draft))return
+ const x=[at(s),...s.draft,s.seq++,0]
+ s.logs.push(x)
+ write(s,x)
+ s.error=false
+ s.prefer=0
+ s.base=suggest(s)
+ s.draft=s.base.slice()
+ s.rest=full(s)?0:Date.now()+60000
+ s.note=5
+}
+const canUndo=s=>count(s)>1&&!!s.rest&&(s.online||last(s)[5]===0)
+function undo(s){
+ if(!canUndo(s))return
+ const y=s.logs.pop()
+ s.server=s.server.filter(x=>x[0]!==y[4])
+ s.rest=0
+ s.base=suggest(s)
+ s.draft=y.slice(1,4)
+ if(!pending(s)){s.fault=0;s.filter=0}
+ s.note=6
+}
+const restoreValues=s=>last(s)[0]===at(s)?last(s).slice(1,4):s.base
+const choosePrevious=s=>!s.error&&!s.rest&&!full(s)&&!same(s.draft,restoreValues(s))
+const hasDraft=s=>!s.rest&&!full(s)&&(s.error||!same(s.base,s.draft))
+const editDraft=s=>s.page===3?s.patch:s.draft
+function act(s,cmd){
+ const [op,raw]=cmd.split(":"),n=Number(raw)
+ const d=editDraft(s)
+ if(op==="network"){
+  s.online=!s.online
+  if(s.online)reconcile(s)
+  else s.note=0
+  return
+ }
+ if(op==="sync"&&s.online&&pending(s)){reconcile(s);return}
+ s.note=0
+ if(op==="history"&&s.page!==1){
+  s.origin=s.page;s.filter=0;s.page=1
+ }else if(op==="back"){s.page=s.origin}
+ else if(op==="pause"&&!s.finished){s.prefer=0;s.page=2}
+ else if(op==="prefer"&&choosePrevious(s)&&safe(n,2))s.prefer=n
+ else if(op==="resume"&&!s.finished){
+  if(s.page===2&&s.prefer&&choosePrevious(s))s.draft=restoreValues(s).slice()
+  s.prefer=0;s.page=0
+ }else if(op==="filter"&&safe(n,2))s.filter=n
+ else if(op==="edit"&&safe(n,count(s))&&!s.finished){
+  s.edit=n;s.patch=s.logs[n].slice(1,4);s.page=3
+ }else if(op==="cancel")s.page=1
+ else if(op==="replace"&&s.page===3&&validDraft(s.patch)){
+  const y=s.logs[s.edit]
+  if(!same(y.slice(1,4),s.patch)){
+   y.splice(1,3,...s.patch)
+   write(s,y)
+   s.note=7
+  }
+  s.page=1
+ }else if(op==="weight"||op==="reps"){
+  const j=op==="weight"?0:1
+  if([-5,-1,1,5].includes(n))d[j]=Math.max(1,Math.min(j===0?500:99,d[j]+n))
+ }else if(op==="effort"&&safe(n,3)){d[2]=d[2]===n?-1:n}
+ else if(op==="repeat")s.draft=restoreValues(s).slice()
+ else if(op==="log")log(s)
+ else if(op==="skip"&&s.rest){s.rest=0}
+ else if(op==="undo")undo(s)
+ else if(op==="review"&&!s.finished){s.back=s.page;s.page=4}
+ else if(op==="return")s.page=s.back
+ else if(op==="finish"&&s.page===4&&!s.error){
+  s.finished=true;s.rest=0;s.page=5;s.posted=s.online&&!pending(s)
+ }
+}
+function mast(s){
+ const net=`<div class="net">${cap("Demo")}<span class="netstate ${s.online?"mint":"gold"}">${icon(s.online?"CircleCheck":"CloudOff",16)}${s.online?"Online":"Offline"}</span>${b("network",s.online?"Go offline":"Reconnect","",null,s.online?"Simulate going offline":"Simulate reconnecting and syncing")}</div>`
+ return `<header class="mast">${brand}<div class="place">${icon("Building2",16)}Studio Norte</div>${net}</header>`
+}
+const notice=(ic,t,c="",action="")=>`<div class="notice ${c}"${c==="bad"?' role="alert"':""}>${icon(ic,17)}<span class="fill">${t}</span>${action}</div>`
+function syncMessage(s){
+ if(s.online&&s.fault===2)return notice("CircleAlert",`${confirmed(s)} synced. ${pending(s)} still on this phone.`,"bad",b("sync","Retry sync","tiny"))
+ if(s.note===3)return notice("CheckCheck","Found the original set. Counted once.","mint")
+ if(s.note===2)return notice("CloudOff",pending(s)+" waiting for a connection.","gold")
+ if(s.note===1)return notice("CheckCheck",`${amount(s.changed,"set")} synced. ${count(s)} logged in total.`,"mint")
+ if(s.note===7)return notice("PencilLine",`Set updated. ${count(s)} logged · ${total(s)}.`,"mint")
+ if(s.note===6)return notice("Undo2","Set undone. Your numbers are ready to edit.","mint")
+ if(uncertain(s))return notice("RefreshCw","Confirmation lost. We’ll check the original set on reconnect.","gold")
+ return ""
+}
+function progress(s){
+ const strips=Array.from({length:4},(_,j)=>`<span>${Array.from({length:3},(_,k)=>{
+  const id=j*3+k,x=s.logs[id]
+  return `<i class="${x?x[5]===1?"logged":"waiting":id===count(s)&&!s.finished?"next":""}"></i>`
+ }).join("")}</span>`).join("")
+ return `<div class="trail">${row(`<b>${count(s)} of 12 sets</b>`,sm(`${confirmed(s)} synced · ${pending(s)} waiting`))}<div class="route" aria-hidden="true">${strips}</div></div>`
+}
+function saveLine(s){
+ const w=pending(s)
+ const title=s.error?"Set not saved":uncertain(s)?"Awaiting confirmation":w?`${amount(w,"set")} saved on this phone`:`All ${count(s)} sets synced`
+ const detail=s.error?`${count(s)} logged · Draft kept`:`${total(s)} logged · Review sets`
+ const color=s.error?"rose":w?"gold":"mint"
+ return actRow("history",s.error?"CircleAlert":w?"Smartphone":"CheckCheck",title,detail,color,"rowbtn devicerow")
+}
+function meter(s,j){
+ const d=editDraft(s),label=j?"Reps":"Weight · lb",cmd=j?"reps":"weight",step=j?1:5,max=j?99:500
+ const control=(up)=>b(cmd+":"+(up?step:-step),icon(up?"Plus":"Minus",21),"step",null,(up?"Increase ":"Decrease ")+(j?"reps by one":"weight by five pounds"),up?d[j]>=max:d[j]<=1)
+ const input=`<input data-field="${j}" aria-label="${j?"Repetitions":"Weight in pounds"}" type="number" min="1" max="${max}" step="1" value="${d[j]}" class="number" inputmode="numeric">`
+ return `<div class="measure">${cap(label)}${change(control(false)+input+control(true))}</div>`
+}
+function effort(s){
+ const d=editDraft(s)
+ return group(row(cap("Effort"),sm("Optional"))+`<div class="effort">${efforts.map((t,j)=>b("effort:"+j,(j===d[2]?icon("Check",14):"")+t,"",j===d[2])).join("")}</div>`)
+}
+const fields=s=>meter(s,0)+meter(s,1)+effort(s)+`<div data-check role="alert" class="rose" hidden></div>`
+function entry(s){
+ const j=at(s),y=last(s),copy=y[0]===j
+ const t=row(heading(`Set ${setNo(count(s))} of 3`),copy?b("repeat",icon("RotateCcw",14)+"Use last","link"):tag(station(j)))
+ const warn=s.error?notice("CircleAlert","Couldn’t save this set. Your numbers are still here.","bad"):""
+ const submit=primary("log",s.error?"Retry save":s.online?"Log set":"Log set offline",s.error?"RefreshCw":"Check")
+ return box(t+fields(s)+action(warn+submit),"entry")
+}
+const seconds=s=>Math.max(0,Math.ceil((s.rest-Date.now())/1000))
+const clock=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0")
+function rest(s){
+ const y=last(s),n=seconds(s),k=y[5]===1
+ const line=row(tag(icon(k?"CircleCheck":"Smartphone",15)+(k?"Synced":"Saved on this phone"),k?"mint":"gold"),canUndo(s)?b("undo",icon("Undo2",15)+"Undo","link"):link("history","Edit sets"))
+ const face=`<div class="timerface">${cap(`Rest after set ${setNo(count(s)-1)}`)}<span class="summary" data-clock role="timer">${clock(n)}</span><div class="bar"><i data-fill style="width:${100*n/60}%"></i></div>${fine(exercise(y[0])+" · "+weight(y))}</div>`
+ const up=group(cap("Up next","rose")+heading(exercise(at(s))+" · Set "+setNo(count(s))))
+ return box(line+face+up+primary("skip",n?"Skip rest":"Next set"),"restside")
+}
+function ready(s){
+ return box(banner("Pull day / 12 of 12","All sets <em>logged.</em>",total(s)+" · "+eta(s))+item("Check",exercise(3)+" · Set 3",weight(last(s)),"mint")+action(fine(pending(s)?"You can finish offline. Records and goals update after sync.":"Review your numbers before finishing.")+primary("review","Review & finish","Flag")+link("history","Check or edit sets")),"entry")
+}
+function flow(s){
+ const j=s.rest||full(s)?last(s)[0]:at(s)
+ const y=last(s),m=moves[j]
+ const cue=s.rest||full(s)?"Just logged · "+weight(y):y[0]===j?"Last set · "+weight(y):"Target · "+m.goal+" lb × "+m.reps
+ const title=top(dateLabel+" / Active workout","Pull <em>day.</em>",link("pause","Pause workout","Timer"))
+ const hero=`<div class="photo flowpic">${row(tag(icon("Dumbbell",16)+station(j)),tag(`Exercise ${j+1} / 4`),"w100")}<div class="base">${group(`<h2>${m.name}</h2>`+fine(cue))}${progress(s)}</div></div>`
+ return title+grid(col(hero+saveLine(s)+syncMessage(s),"flowcol"),full(s)?ready(s):s.rest?rest(s):entry(s))
+}
+function dial(s){
+ const n=count(s),ok=confirmed(s),gap=1.55,step=100/n
+ const parts=s.logs.slice().sort((x,y)=>Number(y[5]===1)-Number(x[5]===1)).map((x,k)=>`<circle style="--part:${k}" cx="100" cy="100" r="86" pathLength="100" stroke="${x[5]===1?"var(--mint)":"var(--gold)"}" stroke-dasharray="${step-gap} ${100-step+gap}" stroke-dashoffset="${-step*k-gap/2}"/>`).join("")
+ return `<div class="dial"><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke-width="13">${parts}</svg><div class="ringtxt"><strong>${ok}<span> / ${n}</span></strong>${cap("Synced")}</div></div>`
+}
+const counts=s=>`<div class="countline"><small class="mint"><i></i>${confirmed(s)} synced</small><small class="${pending(s)?"gold":""}"><i></i>${pending(s)} waiting</small></div>`
+function historyList(s){
+ const shelves=moves.map((m,j)=>{
+  const sets=s.logs.map((x,k)=>{
+   if(x[0]!==j||s.filter&&x[5]===1)return ""
+   const badge=tag(icon(x[5]===1?"Check":"Clock3",13)+status(x),x[5]===1?"mint":"gold")
+   const body=`<span class="order">0${setNo(k)}</span><span class="fill lift">${weight(x)}</span>${badge}`
+   if(s.finished)return `<div class="record">${body}</div>`
+   return b("edit:"+k,body+`<span class="pen">${icon("PencilLine",16)}</span>`,"record",null,`Edit ${m.name} set ${setNo(k)}, ${weight(x)}, ${status(x)}`)
+  }).join("")
+  return sets?`<div class="logblock">${row(`<b>${m.name}</b>`,cap(station(j)),"machine")}<div class="recordlist">${sets}</div></div>`:""
+ }).join("")
+ const title=`<div class="historyhead">${heading("Logged sets")}${toggle("filter",["All "+count(s),"Waiting "+pending(s)],s.filter)}</div>`
+ const clear=`<div class="empty">${glyph("CheckCheck","mint")}${heading("Everything synced")}${link("filter:0","Show all sets")}</div>`
+ return box(title+divider+(shelves||clear),"history")
+}
+function queue(s){
+ const dest=s.finished?"Recap":s.origin===2?"Resume":s.origin===4?"Finish review":"Workout"
+ const title=top("Pull day / "+dateLabel,"Set <em>history.</em>",s.origin===0?tag(icon("Dumbbell",15)+count(s)+" of 12"):back("back",dest))
+ const line=row(heading("Sync status"),tag(s.fault===2?"Sync paused":pending(s)?"On this phone":"Up to date",pending(s)?"gold":"mint"))
+ const totals=col(counts(s)+divider+group(pair("Logged volume",total(s))+pair("Synced volume",number(confirmedVolume(s))+" lb")))
+ const hint=s.error?notice("CircleAlert","One draft needs a retry. It hasn’t been counted.","bad"):syncMessage(s)||(pending(s)?notice("CloudOff",s.finished?"These sets will sync on reconnect.":"Keep logging. These sets will sync on reconnect.","gold"):s.finished&&!s.posted?notice("CloudOff","Your workout will finish syncing when you reconnect.","gold"):"")
+ const go=s.finished?primary("back","Back to recap"):s.origin===4?primary("back","Review workout"):primary("resume",s.error?"Return to draft":full(s)?"Review final set":s.rest?(seconds(s)?"Back to rest":"Continue workout"):"Continue workout")
+ const resume=s.finished||s.origin!==0?"":link("pause","Review checkpoint","History")
+ return title+grid(historyList(s),box(line+dial(s)+totals+action(hint+go+resume),"syncpanel"))
+}
+function editor(s){
+ const x=s.logs[s.edit],d=s.patch,before=volume(s),after=before-x[1]*x[2]+d[0]*d[1]
+ const title=top("Pull day / Set history","Edit <em>set "+setNo(s.edit)+".</em>",back("cancel","Cancel"))
+ const details=box(row(heading(exercise(x[0])),tag(status(x),x[5]===1?"mint":"gold"))+group(pair("Original",weight(x))+pair("Effort",efforts[x[3]]||"Unrated"))+divider+group(cap("Workout volume")+`<div class="summary" data-preview>${number(after)} <small>lb</small></div>`+sm(`Previously ${number(before)} lb across ${count(s)} sets`))+message(s.online?"This replaces one set. Your current draft stays separate.":"This change stays on this phone until you reconnect."),"recovery")
+ const tip=syncMessage(s)
+ const form=box(row(heading("New values"),tag(station(x[0])))+fields(s)+action(tip+primary("replace","Update set","Check")),"entry")
+ return title+grid(details,form,"even")
+}
+function checkpoint(s,done=false){
+ const context=done?s.posted?"Workout synced":"Finished on this phone":s.finished?"Workout recap":s.rest?(seconds(s)?"Rest in progress":"Rest complete"):"Workout paused"
+ const face=`<div class="photo checkpoint">${tag(icon(done?"Flag":"Timer",16)+context)}<div class="base">${group(cap("Studio Norte / "+dateLabel)+`<h2>Pull <em>day.</em></h2>`+fine(`${eta(s)} · ${total(s)} logged`))}${progress(s)}</div></div>`
+ return face
+}
+function recover(s){
+ const j=at(s),y=last(s),m=moves[j],pick=choosePrevious(s)
+ const topbar=top("Training / Saved session","Welcome <em>back.</em>",link("history","Review sets","ListChecks"))
+ const next=full(s)?head("All sets logged.",`${total(s)} · ${eta(s)}`):group(cap("Up next","rose")+`<h2>${m.name}</h2>`+fine(`Set ${setNo(count(s))} of 3 · ${station(j)}`))
+ const option=(k,d,label,ic)=>card("prefer:"+k,label,value(d)+(d[2]===-1?"":" · "+efforts[d[2]]),ic,s.prefer===k)
+ const previous=last(s)[0]===j?"Use last set":"Use target"
+ const choices=pick?list(option(0,s.draft,"Keep my draft","PenLine")+option(1,restoreValues(s),previous,"RotateCcw")):full(s)?"":item("PenLine",s.error?"Unsaved draft":"Ready to log",value(s.draft)+(s.draft[2]===-1?"":" · "+efforts[s.draft[2]]))
+ const line=group(row(cap("Last logged"),tag(status(y),y[5]===1?"mint":"gold"))+`<b>${exercise(y[0])} · ${weight(y)}</b>`)
+ const hint=s.error?notice("CircleAlert","Resume to retry the unsaved set.","bad"):syncMessage(s)
+ const button=full(s)?primary("review","Review & finish","Flag"):primary("resume",s.rest?(seconds(s)?"Return to rest":"Continue workout"):"Resume set "+setNo(count(s)))
+ const alt=full(s)?link("resume","Return to workout"):s.error?"":b("review","Finish early","link")
+ return topbar+grid(checkpoint(s),box(next+choices+line+action(hint+button+alt),"recovery"))
+}
+const totalReps=s=>s.logs.reduce((sum,x)=>sum+x[2],0)
+function recapStats(s){
+ return `<div class="recapstats">${[[count(s),"Sets"],[totalReps(s),"Reps"],[number(volume(s)),"Volume · lb"]].map(([n,t])=>group(`<strong>${n}</strong>`+sm(t))).join("")}</div>`
+}
+function review(s){
+ const topbar=top("Pull day / Review","Finish <em>"+(full(s)?"workout":"early")+"?</em>",back("return","Go back"))
+ const copy=full(s)?"All 12 sets logged":`${count(s)} of 12 sets logged`
+ const final=full(s)?"Finish workout":"Finish with "+count(s)+" sets"
+ const hold=s.online&&!pending(s)?"Your workout will count toward your weekly goal.":"Your recap stays on this phone until sync. Goals and records will wait."
+ const warning=hasDraft(s)?message("Your draft of "+value(s.draft)+" won’t be included. Resume to log it first.","warn"):!full(s)?fine(amount(12-count(s),"planned set")+" left."):""
+ const right=box(heading(copy)+recapStats(s)+divider+fine(hold)+warning+action(syncMessage(s)+(s.error?"":primary("finish",final,"Flag"))+second("resume","Return to workout","ArrowLeft")+link("history","Review sets")),"recovery")
+ return topbar+grid(checkpoint(s),right)
+}
+function recap(s){
+ const best=Math.max(0,...s.logs.filter(x=>x[0]===0&&x[2]===10).map(x=>x[1]))
+ const title=top("Workout recap / "+dateLabel,s.posted?"Workout <em>complete.</em>":"Saved <em>on this phone.</em>",tag(icon("LockKeyhole",14)+"Private"))
+ const progressLine=group(row(heading("Weekly goal"),tag((s.posted?"4":"3")+" / 4 workouts",s.posted?"mint":""))+`<div class="segments">${Array.from({length:4},(_,k)=>`<i class="${k<3||s.posted?"done":""}"></i>`).join("")}</div>`)
+ const result=!s.posted?message(s.online?"Retry the remaining sets to update your goal and unlock sharing.":"Reconnect to update your goal, check records and unlock sharing.","warn"):best>90?item("Trophy","Personal best · Lat pulldown",best+" lb × 10 · Previously 90 lb","mint"):item("CircleCheck","Workout added","Your weekly goal is complete.","mint")
+ const tail=s.posted?notice("LockKeyhole","Private · Nothing shared","mint"):notice("LockKeyhole","Sharing paused until sync","gold")
+ return title+grid(checkpoint(s,true),box(heading("Your session")+recapStats(s)+divider+progressLine+result+action(syncMessage(s)+tail+second("history","View set history","ListChecks")),"recovery"))
+}
+const templates=[flow,queue,recover,editor,review,recap]
+function draw(i,cmd="",moved=false){
+ const h=hosts[i],s=states[i],focused=h.contains(document.activeElement)
+ const body=templates[s.page](s)
+ h.innerHTML=`<div class="shell">${mast(s)}<div class="work${moved?" moving":""}">${body}</div></div>`
+ if(focused){
+  const keep=moved?null:h.querySelector(`[data-do="${cmd}"]`)
+  const choices=[keep,cmd==="replace"?h.querySelector(`[data-do="edit:${s.edit}"]`):null,h.querySelector(".work .primary"),h.querySelector(".work .back"),h.querySelector(".work .link")]
+  choices.find(x=>x&&!x.disabled&&x.getClientRects().length)?.focus({preventScroll:true})
+ }
+ if(cmd){
+  const n=count(s)
+  const detail=s.page===3||s.page===0&&!s.rest&&!full(s)?value(editDraft(s)):s.page===2&&s.prefer?"Use last values":s.page===1&&s.filter?"Waiting sets":total(s)
+  live.textContent=`${views[s.page]}. ${detail}. ${s.online?"Online":"Offline"}. ${n} logged, ${confirmed(s)} synced, ${pending(s)} waiting. ${s.error?"One unsaved draft.":s.posted?"Workout confirmed.":s.rest&&s.page===0?"Set saved. Rest started.":""}`
+ }
+}
+const snapshot=()=>({v:19,scene,states})
+function remember(){
+ const modelContent={phase:"Workout reliability",example:scene,designs:states.map((s,i)=>({design:designs[i],view:views[s.page],online:s.online,logged:count(s),waiting:pending(s),synced:confirmed(s),volume:total(s),outcome:s.posted?"Workout confirmed":s.finished?"Finished offline":s.error?"Unsaved draft":s.rest?"Rest":"Active"}))}
+ window.signaturePreview?.setWidgetState?.({modelContent,privateContent:JSON.parse(JSON.stringify(snapshot()))})?.catch(()=>{})
+}
+function restore(value){
+ const p=value?.privateContent
+ const valid=p?.v===19&&scenes.includes(p.scene)&&Array.isArray(p.states)&&p.states.length===3
+ if(valid&&JSON.stringify(p)===JSON.stringify(snapshot()))return
+ scene=valid?p.scene:"offline"
+ states=hosts.map((_,i)=>valid?checked(p.states[i],i):fresh(i))
+ example.value=scene
+ hosts.forEach((_,i)=>draw(i))
+}
+function restart(){
+ scene=scenes.includes(example.value)?example.value:"offline"
+ states=hosts.map((_,i)=>fresh(i))
+ hosts.forEach((_,i)=>draw(i))
+ live.textContent="All three workouts restarted."
+ remember()
+}
+function validateField(host,s,input){
+ const k=Number(input.dataset.field)
+ if(!safe(k,2))return
+ const valid=input.validity.valid&&Number.isInteger(input.valueAsNumber)&&input.valueAsNumber>0&&input.valueAsNumber<=(k?99:500)
+ input.setAttribute("aria-invalid",String(!valid))
+ const invalid=host.querySelector('[data-field][aria-invalid="true"]')
+ const check=host.querySelector("[data-check]")
+ check.hidden=!invalid
+ check.textContent=invalid?Number(invalid.dataset.field)?"Enter 1 to 99 whole reps.":"Enter a whole weight from 1 to 500 lb.":""
+ const submit=host.querySelector(".entry .primary")
+ submit.disabled=!!invalid
+ if(!valid)return
+ const d=editDraft(s)
+ d[k]=input.valueAsNumber
+ const name=k?"reps":"weight"
+ const step=k?1:5
+ const down=host.querySelector(`[data-do="${name}:-${step}"]`),up=host.querySelector(`[data-do="${name}:${step}"]`)
+ down.disabled=d[k]===1;up.disabled=d[k]===(k?99:500)
+ if(s.page===3){
+  const x=s.logs[s.edit]
+  host.querySelector("[data-preview]").innerHTML=number(volume(s)-x[1]*x[2]+d[0]*d[1])+` <small>lb</small>`
+ }
+ remember()
+}
+hosts.forEach((host,i)=>{
+ host.addEventListener("input",e=>{
+  if(e.target.matches("[data-field]"))validateField(host,states[i],e.target)
+ })
+ host.addEventListener("click",e=>{
+  const btn=e.target.closest("button[data-do]")
+  if(!btn||btn.disabled)return
+  const cmd=btn.dataset.do,s=states[i],prev=s.page,rest=s.rest,done=full(s)
+  const bad=host.querySelector('[data-field][aria-invalid="true"]')
+  if(bad&&!["cancel","repeat"].includes(cmd)){bad.focus();return}
+  if(e.detail>1&&["log","skip","finish","undo","network"].includes(cmd))return
+  act(s,cmd)
+  draw(i,cmd,prev!==s.page||!!rest!==!!s.rest||done!==full(s))
+  remember()
+ })
+})
+example.addEventListener("change",restart)
+reset.addEventListener("click",restart)
+window.addEventListener("signature:restore",e=>{
+ const g=e.detail?.globals
+ if(g&&"widgetState" in g)restore(g.widgetState)
+})
+restore(window.signaturePreview?.widgetState)
+if(typeof window.setInterval==="function")window.setInterval(()=>{
+ hosts.forEach((h,i)=>{
+  const s=states[i]
+  if(s.page!==0||!s.rest)return
+  const timer=h.querySelector("[data-clock]"),n=seconds(s)
+  if(!timer||timer.textContent===clock(n))return
+  timer.textContent=clock(n)
+  h.querySelector("[data-fill]").style.width=(100*n/60)+"%"
+  if(!n){
+   h.querySelector('[data-do="skip"]').innerHTML="Next set"+icon("ArrowRight")
+   if(!h.closest("[hidden]"))live.textContent="Rest complete. Next up, "+exercise(at(s))+"."
+  }
+ })
+},500)
+if(globalThis.Tweak)hosts.forEach((host,i)=>{
+ const opts={radius:16,accent:"#d71132",pace:[210,330,430][i]}
+ const update=()=>{
+  host.style.setProperty("--r",opts.radius+"px")
+  host.style.setProperty("--accent",opts.accent)
+  host.style.setProperty("--pace",opts.pace+"ms")
+ }
+ update()
+ const tweak=new Tweak({container:host,onChange:update})
+ tweak.addSlider(opts,"radius",{label:"Panel corners",min:7,max:24,unit:"px"})
+ tweak.addColorPicker(opts,"accent",{label:"Action color",reference:"--accent"})
+ tweak.addSlider(opts,"pace",{label:"Transition",min:0,max:500,step:10,unit:"ms"})
+})
+// SYNC19
+})()
+</script>
+</main>
+</body>
+</html>

@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 · Gym branding | Next Era Fitness</title>
+<link rel="stylesheet" href="../review.css">
+<script src="icons.js"></script>
+<script src="../review.js"></script>
+</head>
+<body data-default="Duet">
+<header class="reviewHeader">
+  <a href="../index.html#phase-signature-branding">← All phases</a>
+  <strong>24 / Gym branding</strong>
+  <span>Interactive study · Sample data</span>
+</header>
+<main class="reviewStage">
+<p class="decisionText">Duet for shared branding, Anchor during training and Clubhouse for optional gym pages.</p>
+<nav id="variantMenu" aria-label="Design variations"></nav>
+<details class="options" hidden><summary>Appearance</summary><div id="controls"></div></details>
+<div id="ne-branding-24">
+  <div class="viz-row" style="margin-bottom:12px">
+    <label class="form-label" style="flex:1 1 180px;max-width:235px">
+      <span class="sr-only">Branding example</span>
+      <select class="form-select" id="br24-example">
+        <option value="studio">Studio Norte</option>
+        <option value="bright">Bright gym color</option>
+        <option value="long">Long location name</option>
+        <option value="text">No logo yet</option>
+        <option value="hidden">Branding hidden</option>
+        <option value="retry">Save fails once</option>
+        <option value="wrong">QR from another gym</option>
+      </select>
+    </label>
+    <button class="btn btn-ghost" id="br24-reset" type="button">Restart example</button>
+  </div>
+  <div class="viz-carousel" aria-label="Signature gym branding">
+    <section data-variant="Anchor" aria-label="Anchor, Next Era leads">
+      <div class="br24" aria-label="Anchor"></div>
+    </section>
+    <section data-variant="Duet" aria-label="Duet, Next Era and gym side by side" hidden>
+      <div class="br24" aria-label="Duet"></div>
+    </section>
+    <section data-variant="Clubhouse" aria-label="Clubhouse, gym first" hidden>
+      <div class="br24" aria-label="Clubhouse"></div>
+    </section>
+  </div>
+  <div id="br24-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+</div>
+<style>
+#ne-branding-24{container:app24 / inline-size}
+.br24{--black:#0c0c0f;--tile:#19191d;--raised:#25252b;--stroke:#333339;--white:#fbf9f6;--silver:#c1c0c9;--faint:#aaa9b0;--accent:#d71132;--rose:#ff7485;--wine:#43151f;--mint:#86e4bc;--gold:#f3c989;--r:16px;--pace:220ms;--serif:"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--cond:"Avenir Next Condensed","Arial Narrow",Impact,"Helvetica Neue",sans-serif;--mono:Menlo,Consolas,"Liberation Mono",monospace;--editorial:url("../reviews/assets/pull-day.webp");--action:url("../reviews/Signature/assets/kinetic.webp");font:14px/1.35 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;color-scheme:dark;color:var(--white);text-align:left;-webkit-font-smoothing:antialiased}
+.br24 *{box-sizing:border-box;min-width:0}
+.br24 :is(p,h1,h2,h3,button){font:inherit;color:inherit;padding:0;margin:0;border:none;background:none;text-align:left;letter-spacing:normal}
+.br24 :is(p,h1,h2,h3,span,small,button,b,strong){overflow-wrap:anywhere}
+.br24 h1,.br24 h2{font:500 clamp(32px,4.4cqw,46px)/1.05 var(--serif);letter-spacing:-1.35px;text-wrap:balance}
+.br24 h2{font-size:clamp(26px,3.2cqw,34px);letter-spacing:-.85px}
+.br24 h3{font:620 17px/1.26 var(--sans);letter-spacing:-.2px}
+.br24 b,.br24 strong{font-weight:620}
+.br24 em{font-weight:400}
+.br24 svg{flex:none;vertical-align:middle}
+.br24 .cap{font:550 11px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--silver)}
+.br24 .rose{color:var(--rose)}
+.br24 .mint{color:var(--mint)}
+.br24 .fine,.br24 small{font:400 14px/1.5 var(--sans);color:var(--silver)}
+.br24 small{display:block;font-size:12.5px}
+.br24 .fill{flex:1}
+.br24 .logo{display:inline-grid;gap:3px;text-align:center;align-self:flex-start;flex:none}
+.br24 .logo b{font:500 21px/1.14 var(--serif);letter-spacing:3.9px}
+.br24 .logo span{font:620 9px/1 var(--sans);letter-spacing:5.3px}
+.br24 .line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.br24 .group,.br24 .stack,.br24 .box,.br24 .action,.br24 .choices{display:flex;flex-direction:column;gap:9px}
+.br24 .group{gap:7px}
+.br24 .stack{gap:17px}
+.br24 .action{gap:10px}
+.br24 .box{background:var(--tile);border-radius:var(--r);padding:17px;gap:12px}
+.br24 .pair{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.br24 .pair+.pair{padding-top:10px;border-top:1px solid #ffffff15}
+.br24 .tag{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border-radius:99px;font:540 12px/1.3 var(--sans);background:#29292f;color:#e3e1eb;max-width:100%}
+.br24 .tag.rose{background:var(--wine);color:#ffb5be}
+.br24 .tag.mint{background:#15372e;color:#b4f1d4}
+.br24 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:570 14px/1.32 var(--sans);min-height:39px;transition:background-color var(--pace),filter var(--pace),transform var(--pace)}
+.br24 button:disabled{opacity:.43}
+.br24 :is(.primary,.second){padding:13px 16px;width:100%;min-height:51px;border-radius:calc(var(--r) - 3px);text-align:center;color:#fff;background:var(--accent);font-weight:630;font-size:15px;gap:10px}
+.br24 .second{background:#2a2a30}
+.br24 .link{color:#ffa4b2;font-size:13.5px}
+.br24 .title{display:block;font:590 15px/1.3 var(--sans)}
+.br24 .title+small{margin-top:3px}
+.br24 .message{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.48;background:#28282e;padding:13px 14px;border-radius:13px;color:#e5e4eb}
+.br24 .message svg{margin-top:1px}
+.br24 .message.warn{color:#ffdcad;background:#3e2d1c}
+.br24 .message.ok{color:#b4f0d0;background:#15372e}
+@media(prefers-reduced-motion:reduce){.br24 *{transition:none!important;animation:none!important}}
+.br24 .logo{align-self:center}
+.br24 .logo b{font-size:18px;letter-spacing:3.4px}
+.br24 .logo span{font-size:8px;letter-spacing:4.5px}
+.br24 .link{gap:4px;min-height:35px}
+.br24 .primary,.br24 .second{min-height:48px;padding:12px;font-size:14px}
+.br24 .action .link{align-self:center}
+.br24 .segments{display:flex;gap:6px}
+.br24 .segments i{flex:1;height:8px;background:#3a393f;border-radius:6px}
+.br24 .segments i.done{background:var(--rose)}
+.br24 .bar{height:7px;border-radius:8px;overflow:hidden;background:#35353c}
+.br24 .bar i{display:block;height:100%;border-radius:8px;background:var(--rose)}
+.br24 .gold,.br24 .tag.gold{color:#ffdb96}
+.br24 .tag.gold{background:#403021}
+.br24 .choiceBar{display:flex;gap:4px;align-items:stretch;padding:4px;background:#101013;border-radius:12px}
+.br24 .choiceBar button{flex:1;font-size:13px;color:var(--silver);text-align:center;min-height:36px;padding:7px 9px;border-radius:9px;gap:5px}
+.br24 .choiceBar button[aria-pressed=true]{background:#37373e;color:#fff}
+.br24{--shade:.6;--badgeSize:1}
+.br24 .shell24{display:flex;flex-direction:column;min-height:716px;overflow:hidden;border-radius:22px;background:var(--black);color:var(--white)}
+.br24 button:focus-visible,.br24 label:focus-within{outline:3px solid #ffbaca;outline-offset:2px}
+.br24 button{min-height:44px}
+.br24 .top24{display:flex;align-items:center;gap:17px;padding:14px 25px;border-bottom:1px solid #ffffff14;background:#111114;flex-wrap:wrap}
+.br24 .divider24{height:22px;width:1px;background:#fff3}
+.br24 .owner24,.br24 .demo24{display:inline-flex;gap:8px;align-items:center;color:var(--silver);font-size:13px}
+.br24 .demo24{margin-left:auto;font-weight:500}
+.br24 .expand24{display:none}
+.br24 .workspace24{flex:1;display:grid;grid-template-columns:minmax(315px,.86fr) minmax(0,1.14fr)}
+.br24 .controls24{display:flex;flex-direction:column;gap:18px;padding:clamp(19px,2.7cqw,30px)}
+.br24 .controls24>.group{gap:10px}
+.br24 .heading24{display:flex;flex-direction:column;gap:7px}
+.br24 .heading24 h1{letter-spacing:-1.5px;font-size:clamp(34px,4.45cqw,47px)}
+.br24 .switch24{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-block:1px solid var(--stroke);min-height:56px}
+.br24 .switch24 .track{position:relative;flex:none;width:47px;height:27px;border-radius:30px;background:#61616a}
+.br24 .switch24 i{width:19px;height:19px;position:absolute;top:4px;left:4px;border-radius:50%;background:white;box-shadow:0 1px 3px #0003}
+.br24 .switch24[aria-checked=true] .track{background:var(--accent)}
+.br24 .switch24[aria-checked=true] i{transform:translateX(20px)}
+.br24 .logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.br24 .style24{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:#1b1b20;min-height:90px;padding:10px 4px;border-radius:calc(var(--r) - 3px);text-align:center}
+.br24 .style24 small{font-size:12px;font-weight:500}
+.br24 .style24[aria-pressed=true]{background:#311c24;box-shadow:inset 0 0 0 1.5px var(--rose)}
+.br24 .style24[aria-pressed=true] small{color:#ffe6ed}
+.br24 .chosen{position:absolute;top:5px;right:5px;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;color:#1c0d14;background:#ffa1b1}
+.br24 .chosen svg{stroke-width:3}
+.br24 .aa{height:39px;font:400 29px/39px var(--serif)}
+.br24 .sign24{display:inline-flex;align-items:center;justify-content:center;width:calc(34px * var(--badgeSize));aspect-ratio:1;flex:none;color:var(--on);background:var(--gym);border-radius:50%;font-size:0}
+.br24 .sign24 svg{width:100%;height:100%;display:block}
+.br24 .sign24.mark1{border-radius:24%}
+.br24 .sign24.mark2{border-radius:9%;clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%)}
+.br24 .style24 .sign24{width:39px}
+.br24 .sign24.bigmark{width:calc(58px * var(--badgeSize))}
+.br24 .hex{font:500 12px/1.4 var(--mono);color:var(--silver)}
+.br24 .colorrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;justify-content:space-between;gap:4px}
+.br24 .tone,.br24 .native24{display:grid;place-items:center;width:100%;min-height:45px;padding:4px;position:relative;border-radius:10px}
+.br24 .tone span,.br24 .native24 span{display:grid;place-items:center;width:min(100%,38px);aspect-ratio:1;box-shadow:inset 0 0 0 1px #ffffff40;border-radius:50%}
+.br24 .tone[aria-pressed=true] span,.br24 .native24.selected span{outline:2px solid var(--white);outline-offset:2px}
+.br24 .tone svg{stroke-width:2.6}
+.br24 .native24 span{background:#212127;color:var(--white);box-shadow:0 0 0 2px #ffffff33}
+.br24 .native24.selected span{background:var(--gym);color:var(--on)}
+.br24 .native24 input{opacity:0;width:100%;height:100%;position:absolute;inset:0;appearance:auto}
+.br24 .inkline{display:flex;align-items:center;gap:9px;padding:9px 11px;background:#1a1a1e;border-radius:calc(var(--r) - 4px)}
+.br24 .inkdemo{display:grid;place-items:center;flex:none;background:var(--gym);color:var(--on);font-weight:650;width:35px;height:33px;border-radius:9px}
+.br24 .inkline small{flex:1}
+.br24 .inkline .tag{padding:5px 8px;gap:4px}
+.br24 .coverage{gap:4px 7px;padding-block:4px}
+.br24 .coverage b{font-size:13px}
+.br24 .coverage .fine{font-size:13px}
+.br24 .save24{margin-top:auto;display:flex;flex-direction:column;gap:6px;align-items:center}
+.br24 .save24 .primary{font-size:15px}
+.br24 .save24 .link{color:#e7dfe6;font-weight:500}
+.br24 .noBrand{padding:23px;gap:22px}
+.br24 .noBrand .logo{align-self:flex-start}
+.br24 .summary24{gap:18px}
+.br24 .summary24 .pair strong{font-size:14px}
+.br24 .choiceBar{background:#1e1e23}
+.br24 .choiceBar button{min-height:43px}
+.br24 .stage24{display:flex;justify-content:center;align-items:stretch;background:radial-gradient(ellipse at 45% 35%,#333339 0%,#212126 70%,#1b1b1f 100%);padding:18px clamp(17px,3.8cqw,38px) 23px;border-left:1px solid #ffffff0a}
+.br24 .device24{display:flex;flex-direction:column;gap:12px;width:100%;max-width:421px}
+.br24 .subhead24{padding-inline:6px}
+.br24 .subhead24 .tag{background:#3b3b42}
+.br24 .subhead24 .tag.mint{background:#174335}
+.br24 .member24{width:100%;min-height:565px;flex:1;display:flex;flex-direction:column;background:var(--black);box-shadow:0 9px 31px #0004,0 0 0 1px #45454d;border-radius:27px;overflow:hidden;font-weight:400;position:relative;container:member24 / inline-size}
+.br24 .appmast{display:flex;align-items:center;gap:12px;padding:13px 18px 10px;min-height:62px}
+.br24 .appmast .logo b{font-size:17px;letter-spacing:3.3px}
+.br24 .appmast .logo span{font-size:8px;letter-spacing:4.25px}
+.br24 .avatar24{flex:none;min-height:42px;width:42px;border-radius:50%;margin-left:auto;background:linear-gradient(140deg,#5b2637,#3b2530);color:#ffe0e6;font-size:13px;letter-spacing:.1px}
+.br24 .duet24{gap:11px;background:#121216;border-bottom:1px solid #27272b}
+.br24 .duet24 .logo b{font-size:15px;letter-spacing:2.5px}
+.br24 .duet24 .logo span{font-size:8px;letter-spacing:3.3px}
+.br24 .times{color:#888891;font-weight:400;font-size:19px}
+.br24 .gymname{display:inline-flex;align-items:center;gap:9px;font-weight:640;font-size:15px;line-height:1.23;letter-spacing:-.3px}
+.br24 .clubbutton{justify-content:flex-start}
+.br24 .club24 .gymname{font-size:17px;letter-spacing:-.35px}
+.br24 .by24{display:block;text-align:center;padding:0 5px 12px;font:400 11px/1.3 var(--sans);color:var(--silver)}
+.br24 .by24 b{font-size:10px;letter-spacing:1.25px;color:#fcf9f5}
+.br24 .pg24{flex:1;width:100%;display:flex;flex-direction:column;gap:15px;padding:16px 18px 19px}
+.br24 .pg24 h2{font:500 34px/1.06 var(--serif);letter-spacing:-1.15px}
+.br24 .pg24 h2 em{color:#fbe4e8}
+.br24 .anchorHome{padding-top:0;gap:11px}
+.br24 .location24{display:flex;align-items:center;gap:4px;min-height:42px;color:#f0eef0}
+.br24 .location24 .gymname{font-size:13px;font-weight:530}
+.br24 .location24 .sign24{width:calc(25px * var(--badgeSize))}
+.br24 .hero24,.br24 .clubCover{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r);padding:17px;min-height:219px;flex:1;gap:30px;background:#211317}
+.br24 .hero24:before,.br24 .clubCover:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(0deg,#0b070b 1%,rgba(8,5,10,var(--shade)) 39%,transparent 79%),linear-gradient(90deg,#0c04084d,transparent 70%),var(--editorial) 65% 29% /cover}
+.br24 .hero24 .tag{background:#120e13ee;box-shadow:0 0 0 1px #fff2}
+.br24 .large24{min-height:284px}
+.br24 .base24{width:100%;display:grid;gap:15px}
+.br24 .hero24 h2{font-size:clamp(46px,14.4cqw,61px);line-height:.98;letter-spacing:-.055em}
+.br24 .hero24 h2 em{color:#ffc1ce}
+.br24 .hero24 .fine{color:#f1e8ea}
+.br24 .hero24 .cap{color:#fce2e8}
+.br24 .heroActions{display:flex;align-items:stretch;gap:9px;width:100%}
+.br24 .member24 .primary{background:var(--act);color:var(--actink);font-size:15px;min-height:50px}
+.br24 .heroActions .primary{flex:1;gap:7px}
+.br24 .plan24{width:48px;border-radius:calc(var(--r) - 3px);background:#29292f;flex:none}
+.br24 .week24,.br24 .hub{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 15px;border-radius:var(--r);background:var(--tile)}
+.br24 .week24 .line{margin-bottom:10px;gap:3px 10px}
+.br24 .week24 small{font-weight:400}
+.br24 .bars24{display:flex;align-items:center;gap:5px}
+.br24 .bars24 i{height:6px;flex:1;border-radius:3px;background:#393940}
+.br24 .bars24 i.in{background:var(--rose)}
+.br24 .fwd{color:var(--silver);flex:none}
+.br24 .nav24{border-top:1px solid #ffffff17;background:#131316;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:7px 9px 11px;align-items:stretch}
+.br24 .nav24 button{position:relative;min-height:56px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:0 0 1px;background:transparent;color:var(--silver);font-size:11.5px;font-weight:480}
+.br24 .nav24 button span{height:32px;display:grid;place-items:center}
+.br24 .nav24 button[aria-pressed=true]{color:white;font-weight:650}
+.br24 .nav24 button[aria-pressed=true]:not(.scan24) span{color:var(--rose)}
+.br24 .nav24 button[aria-pressed=true] span:after{content:"";position:absolute;bottom:-5px;width:13px;height:2px;border-radius:3px;background:currentColor}
+.br24 .nav24 .scan24 span{width:44px;height:36px;background:var(--accent);color:#fff;border-radius:13px}
+.br24 .v2 .nav24 .scan24 span{background:var(--gym);color:var(--on)}
+.br24 .duetHome{gap:12px}
+.br24 .duetHome .line h2{font-size:31px}
+.br24 .med24{min-height:206px;gap:22px}
+.br24 .med24:after{content:"";position:absolute;top:0;right:-4px;bottom:0;width:35%;background:linear-gradient(113deg,transparent 61%,var(--gym) 61% 68%,transparent 68% 71%,var(--gym) 71%);opacity:.84;z-index:-1}
+.br24 .med24 .base24{gap:6px}
+.br24 .med24 h2{font-size:46px}
+.br24 .med24 h2 em{color:#f9eaea}
+.br24 .appicon,.br24 .place24{flex:none;width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:#333339;color:#eee9ef}
+.br24 .v1 .appicon,.br24 .v2 .appicon{color:var(--on);background:var(--gym)}
+.br24 .hub{justify-content:flex-start;padding:12px 13px;gap:11px}
+.br24 .hub small{font-weight:400}
+.br24 .clubHome{padding:0;gap:0}
+.br24 .clubCover{width:100%;min-height:232px;border-radius:0;justify-content:flex-end;gap:13px;padding:22px 21px;background:#0d1114}
+.br24 .clubCover:before{background:linear-gradient(0deg,#0b0b0e 1%,rgba(7,6,8,var(--shade)) 48%,#05040512 91%),var(--action) 68% 35% /cover;filter:grayscale(1)}
+.br24 .clubCover:after{content:"";position:absolute;inset:0;background:linear-gradient(96deg,#09090bdb 4%,#09090b7a 60%,transparent),linear-gradient(135deg,transparent 22%,var(--gym) 150%);z-index:-1;opacity:.92}
+.br24 .lattice{position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(113deg,transparent 0 13px,var(--gym) 13px 14px);clip-path:polygon(71% 0,100% 0,100% 100%,45% 100%);opacity:.62}
+.br24 .covercopy{display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.br24 .covercopy .cap{color:#e9e6ec}
+.br24 .covercopy h2{font:780 clamp(34px,11.3cqw,51px)/.99 var(--cond);letter-spacing:-.055em;text-transform:uppercase;max-width:310px}
+.br24 .covercopy h2 em{font-weight:800}
+.br24 .explore{color:white;gap:5px;font-size:13.5px;min-height:40px}
+.br24 .clubPlan{display:flex;flex-direction:column;padding:14px 20px 19px;gap:6px;background:var(--black)}
+.br24 .clubPlan h2{font-size:39px}
+.br24 .clubPlan .heroActions{margin-top:10px}
+.br24 .exerciseList{display:grid;gap:7px}
+.br24 .exerciseList .hub{padding-block:11px}
+.br24 .place24{width:32px;height:32px;font:500 13px/1 var(--mono);background:#303036}
+.br24 .count24{font:500 12px/1 var(--mono);color:var(--silver)}
+.br24 .tail{margin-top:auto;display:grid;gap:9px}
+.br24 .back{min-height:44px;align-self:flex-start;color:var(--silver);gap:4px}
+.br24 .pg24 .tag{font-size:12.5px}
+.br24 .scanArt{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px;padding:23px;min-height:142px;flex:1;background:radial-gradient(ellipse at 100% 0,#59233650,transparent 82%),#1b181f;border-radius:var(--r)}
+.br24 .v1 .scanArt,.br24 .v2 .scanArt{background:linear-gradient(120deg,#111116 44%,#12121655),var(--gym)}
+.br24 .scanArt strong{display:block;font:630 40px/1.15 var(--sans);letter-spacing:-2px}
+.br24 .scanArt .cap{color:#f7f7f8}
+.br24 .corners24{display:grid;place-items:center;min-width:62px;height:62px;background:var(--act);color:var(--actink);border-radius:18px}
+.br24 .guide24{flex:1;justify-content:center}
+.br24 .station24{display:flex;align-items:center;min-height:43px}
+.br24 .stepper24{padding:9px;background:var(--tile);border-radius:var(--r);display:flex;gap:7px;align-items:center;justify-content:space-between}
+.br24 .step24{background:#36363e;width:47px;min-height:47px;flex:none;border-radius:calc(var(--r) - 3px)}
+.br24 .stepper24 strong{font:590 34px/1 var(--sans);letter-spacing:-1.7px}
+.br24 .stepper24 small{display:inline;font-size:14px;letter-spacing:0}
+.br24 .id24,.br24 .pass24,.br24 .weekly24{display:flex;flex-direction:column;gap:18px;justify-content:center;background:linear-gradient(110deg,#212127,#18181f);padding:19px;border-radius:var(--r);flex:1}
+.br24 .pass24{gap:10px;align-items:flex-start}
+.br24 .v2 :is(.id24,.pass24){background:linear-gradient(125deg,#111115 55%,#10101488),var(--gym)}
+.br24 .id24 .gymname{font-size:22px}
+.br24 .weekly24{gap:12px;background:linear-gradient(130deg,#251c22,#441622)}
+.br24 .weekly24 strong{font:500 54px/1 var(--serif);letter-spacing:-2px}
+.br24 .weekly24 :is(.cap,.fine){color:#f1e4e8}
+.br24 .inWorkout .pg24{gap:12px;padding-top:3px}
+.br24 .inWorkout .tail .group{gap:11px}
+.br24 .clubHome .avatar24{position:absolute;right:17px;top:15px;background:#1b1b20;z-index:2;box-shadow:0 0 0 1px #ffffff36}
+.br24 .clubCover{padding-top:36px}
+.br24 .long24 .clubCover h2{font-size:clamp(26px,8cqw,35px);line-height:1.01}
+.br24 .long24 .duet24{flex-wrap:wrap}
+.br24 .long24 .duet24 .times{display:none}
+.br24 .long24 .duet24 .clubbutton{order:3;width:100%;justify-content:flex-start}
+.br24 .long24 .location24{justify-content:flex-start}
+.br24 .v2 .clubPlan{background:linear-gradient(105deg,#15151b,#101014);border-top:1px solid #ffffff17}
+.br24 .v2 .by24{padding-top:9px}
+.br24 .v2 .clubHome{gap:0}
+.br24 .long24 .member24{min-height:661px}
+.br24 .long24 .shell24{min-height:812px}
+.br24 .pg24 .step24,.br24 .avatar24{min-height:44px}
+.br24 .avatar24{width:44px}
+@media(hover:hover){
+ .br24 button:enabled:not(.primary):not(.tone):hover{filter:brightness(1.16)}
+ .br24 button:enabled.primary:hover{box-shadow:inset 0 0 0 2px #ffffff80}
+ .br24 button:enabled.tone:hover span{outline:2px solid #ece8ef;outline-offset:2px}
+}
+@media(pointer:coarse){.br24 :is(.link,.explore,.location24,.choiceBar button){min-height:44px}}
+@container app24 (max-width:850px){
+ .br24 .workspace24{grid-template-columns:minmax(312px,1fr) minmax(0,1.13fr)}
+ .br24 .controls24{padding:20px;gap:17px}
+ .br24 .logos{gap:6px}
+ .br24 .style24 small{font-size:11px}
+ .br24 .style24 .sign24{width:35px}
+ .br24 .stage24{padding:15px 16px 18px}
+ .br24 .coverage{flex-direction:column;align-items:flex-start}
+ .br24 .shell24{min-height:733px}
+ .br24 .top24{padding-inline:19px}
+ .br24 .hex{font-size:11.5px}
+}
+@container app24 (max-width:677px){
+ .br24 .shell24{min-height:728px}
+ .br24 .workspace24{display:flex;flex-direction:column}
+ .br24 .controls24{display:flex;padding:18px 19px 21px;gap:16px}
+ .br24 .compact .controls24{display:none}
+ .br24 .stage24{padding:11px 12px 16px;border:none;flex:1}
+ .br24 .expand24{display:inline-flex;margin-left:auto;min-height:44px;border-radius:11px;background:#292930;color:#f2eff1;font-size:13px;padding:8px 12px}
+ .br24 .top24{gap:10px;padding:10px 16px}
+ .br24 .demo24{display:none}
+ .br24 .style24 small{font-size:12px}
+ .br24 .style24 .sign24{width:39px}
+ .br24 .coverage{flex-direction:row;align-items:center}
+ .br24 .heading24 h1{font-size:36px}
+ .br24 .controls24 .save24{margin-top:1px}
+ .br24 .inkline{padding:9px 12px}
+ .br24 .device24{max-width:443px}
+ .br24 .member24{min-height:584px}
+ .br24 .subhead24{padding-inline:4px}
+ .br24 .subhead24 .cap{font-size:11px}
+}
+@container app24 (max-width:465px){
+ .br24 .top24 .owner24,.br24 .top24 .divider24{display:none}
+ .br24 .controls24{padding-inline:15px}
+ .br24 .stage24{padding-inline:9px}
+ .br24 .owner24{font-size:12px}
+ .br24 .heading24 h1{font-size:33px}
+ .br24 .controls24 .coverage{flex-direction:column;align-items:flex-start}
+ .br24 .expand24{padding-inline:10px}
+ .br24 .top24{padding-inline:13px}
+ .br24 .shell24{min-height:718px}
+ .br24 .member24{border-radius:20px}
+}
+@container app24 (max-width:355px){
+ .br24 .controls24{padding-inline:12px}
+ .br24 .top24 .logo b{font-size:15px;letter-spacing:3px}
+ .br24 .top24 .logo span{letter-spacing:3.6px}
+ .br24 .top24{padding-inline:11px}
+ .br24 .style24 small{font-size:11px}
+ .br24 .style24 .sign24{width:34px}
+ .br24 .stage24{padding-inline:6px}
+ .br24 .hex{font-size:11px}
+ .br24 .colorrow{gap:3px}
+ .br24 .device24{gap:9px}
+}
+@container member24 (max-width:380px){
+ .br24 .appmast{padding-inline:14px;gap:8px}
+ .br24 .appmast .logo b{font-size:14px;letter-spacing:2.4px}
+ .br24 .appmast .logo span{font-size:8px;letter-spacing:2.8px}
+ .br24 .duet24 .gymname{font-size:13px;gap:6px}
+ .br24 .pg24:not(.clubHome){padding-inline:14px}
+ .br24 .pg24 .hub{gap:9px;padding-inline:12px}
+ .br24 .pg24 .title{font-size:14px}
+ .br24 .nav24{padding-inline:3px}
+ .br24 .nav24 button{font-size:11px;letter-spacing:-.1px}
+ .br24 .med24,.br24 .large24{padding:14px}
+ .br24 .location24 .gymname{font-size:12.5px;gap:6px}
+ .br24 .clubPlan{padding-inline:16px}
+ .br24 .duetHome .line h2{font-size:28px}
+ .br24 .pg24 .scanArt{padding:17px}
+ .br24 .heroActions .primary{padding-inline:9px}
+}
+@container member24 (max-width:330px){
+ .br24 .pg24:not(.clubHome){padding-inline:12px}
+ .br24 .appmast{padding-inline:11px;gap:7px}
+ .br24 .duet24 .gymname .sign24{width:28px}
+ .br24 .pg24 .cap{letter-spacing:.75px;font-size:11px}
+ .br24 .week24{padding-inline:10px;gap:6px}
+ .br24 .week24 .line{gap:4px}
+ .br24 .week24 .line small{font-size:12px}
+ .br24 .hub{gap:7px}
+ .br24 .covercopy h2{font-size:31px}
+ .br24 .heroActions .primary{font-size:14px}
+ .br24 .pg24 .tag{font-size:12px}
+ .br24 .clubCover{padding-inline:16px}
+ .br24 .stepper24 strong{font-size:31px}
+}
+.br24 .shell24.long24{min-height:812px}
+.br24 .v2 .clubHome .clubCover{padding-top:26px}
+.br24 .clubCover .bigmark{margin-right:60px}
+.br24 .member24 .appmast .clubbutton{max-width:100%}
+.br24 .pg24 .pair+.pair{padding-top:9px}
+.br24 .tone svg,.br24 .chosen svg{pointer-events:none}
+.br24 .hero24.med24:after{width:26%}
+.br24 .hero24.med24 .base24{padding-right:17%}
+.br24 .hero24.med24 h2{font-size:clamp(36px,11.4cqw,46px)}
+.br24 .v2 .appmast .avatar24{background:#303035;color:#fff}
+.br24 .v1 .appmast .avatar24{background:#303035;color:#fff}
+.br24 .save24 .primary:disabled{opacity:1;background:#333338;color:#d0ced8}
+.br24 .nav24 .scan24[aria-pressed=true] span:after{background:#fff}
+.br24 .member24 .primary,.br24 .member24 .corners24,.br24 .v2 .nav24 .scan24 span{box-shadow:inset 0 0 0 1px var(--edge)}
+.br24 .member24 .sign24{box-shadow:inset 0 0 0 1px var(--signEdge)}
+.br24 .native24 input{padding:0}
+.br24 .clubCover:after{background:linear-gradient(95deg,#09090bec 4%,#09090b8a 65%,#09090b36),linear-gradient(135deg,transparent 22%,var(--gym) 150%)}
+.br24 .nav24 button[aria-pressed=true] span:after{left:calc(50% - 6.5px)}
+.br24 .covercopy h2{overflow-wrap:normal;max-width:100%}
+.br24 .long24 .covercopy h2{font-size:clamp(23px,7.65cqw,33px);overflow-wrap:anywhere}
+.br24 .v2 .by24 b{font-size:11px;letter-spacing:1px}
+.br24 .med24 .base24{padding-right:14%}
+.br24 .appmast .logo span{line-height:1.15}
+@media(hover:hover){
+ .br24 .member24 .primary:enabled:hover{box-shadow:inset 0 0 0 2px var(--actink)}
+ .br24 .member24 button:enabled:is(.hub,.clubbutton,.location24,.scan24,.explore):hover{filter:none;text-decoration:underline;text-underline-offset:3px}
+}
+</style>
+<script>
+(()=>{
+const ART = window.signatureIcons
+const safe=(n,length)=>Number.isInteger(n)&&n>=0&&n<length
+const icon=(name,n=17)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ART[name]}</svg>`
+const b=(cmd,what,cls="",pressed=null,aria="",off=false)=>`<button class="cursor-interaction ${cls}" type="button" data-do="${cmd}"${aria?` aria-label="${aria}"`:""}${pressed!==null?` aria-pressed="${pressed}"`:""}${off?" disabled":""}>${what}</button>`
+const tag=(str,c="")=>`<span class="tag ${c}">${str}</span>`
+const cap=(str,c="")=>`<span class="cap ${c}">${str}</span>`
+const fine=str=>`<span class="fine">${str}</span>`
+const sm=str=>`<small>${str}</small>`
+const row=(a,z,cls="")=>`<div class="line ${cls}">${a}${z}</div>`
+const pair=(k,v)=>`<div class="pair">${fine(k)}<strong>${v}</strong></div>`
+const group=x=>`<div class="group">${x}</div>`
+const box=(x,c="")=>`<div class="box ${c}">${x}</div>`
+const heading=t=>`<h3>${t}</h3>`
+const titles=(t,desc)=>`<span class="fill"><span class="title">${t}</span>${sm(desc)}</span>`
+const arrow=`<span class="fwd">${icon("ChevronRight",16)}</span>`
+const link=(cmd,str,ic="ChevronRight")=>b(cmd,str+icon(ic,15),"link")
+const primary=(cmd,str,ic="ArrowRight",off=false)=>b(cmd,str+icon(ic),"primary",null,"",off)
+const second=(cmd,str,ic="")=>b(cmd,(ic?icon(ic):"")+str,"second")
+const back=(cmd,str)=>b(cmd,icon("ChevronLeft",15)+str,"back")
+const glyph=(name,c="")=>`<span class="glyph ${c}">${icon(name,19)}</span>`
+const stack=body=>`<div class="stack">${body}</div>`
+const action=body=>`<div class="action">${body}</div>`
+const brand=`<div class="logo"><b>NEXTERA</b><span>FITNESS</span></div>`
+const message=(body,c="")=>`<div class="message ${c}"${c==="warn"?' role="alert"':""}>${icon(c==="ok"?"CircleCheck":c==="warn"?"CircleAlert":"Info",18)}<span class="fill">${body}</span></div>`
+const moves=[
+ {name:"Lat pulldown",code:"04",reps:10,lb:90,goal:95},
+ {name:"Seated row",code:"12",reps:10,lb:80,goal:80},
+ {name:"Face pull",code:"16",reps:12,lb:35,goal:35},
+ {name:"Cable curl",code:"20",reps:12,lb:25,goal:25}
+]
+const number=n=>n.toLocaleString("en-US")
+const root=document.getElementById("ne-branding-24"),hosts=Array.from(root.querySelectorAll(".br24"))
+const el=n=>root.querySelector("#br24-"+n),example=el("example"),reset=el("reset"),live=el("live")
+const scenes=["studio","bright","long","text","hidden","retry","wrong"]
+const designs=["Anchor","Duet","Clubhouse"],symbols=["Monogram","North","Slash","Text only"]
+const swatches=["#006c61","#c61032","#5146b8","#f8cc62","#84dcf0"],names=["Pine","Crimson","Iris","Sun","Glacier"]
+const surfaces=["Home","Train","Scan","Progress","Profile","Workout","Gym details"]
+const tabs=[["Home","House"],["Train","Dumbbell"],["Scan","ScanLine"],["Progress","ChartNoAxesColumnIncreasing"],["Profile","UserRound"]]
+const fixed="#d71132",validColor=h=>typeof h==="string"&&/^#[0-9a-f]{6}$/i.test(h)
+const colorName=h=>names[swatches.indexOf(h)]||"Custom"
+const plan=()=>moves.map(m=>[m.goal,m.reps])
+let scene="studio",s
+const gym=()=>scene==="long"?"Studio Norte · Centro de Entrenamiento de San Juan":"Studio Norte"
+function fresh(){
+ const base={show:true,mark:1,hue:swatches[1]}
+ const proposal={show:scene!=="hidden",mark:scene==="text"?3:scene==="bright"?2:0,hue:swatches[scene==="bright"?3:scene==="long"?2:0]}
+ return {base,draft:proposal,previous:null,review:false,compare:false,trial:scene==="retry",notice:0,compact:true,
+  page:scene==="wrong"?2:0,conflict:scene==="wrong",guide:false,from:0,idx:0,logs:moves.map(()=>[]),values:plan(),active:false,rest:false,returnTo:0}
+}
+const current=()=>s.review&&s.compare?s.base:s.draft
+const changed=()=>s.base.show!==s.draft.show||s.base.mark!==s.draft.mark||s.base.hue!==s.draft.hue
+const direction=i=>current().show?i:0
+const count=()=>s.logs.reduce((n,rows)=>n+rows.length,0)
+const done=()=>count()===12
+const loadSum=()=>s.logs.flat().reduce((n,[w,r])=>n+w*r,0)
+const repsTotal=()=>s.logs.flat().reduce((n,[,r])=>n+r,0)
+const lum=h=>h.slice(1).match(/../g).reduce((t,hex,j)=>{
+ const v=parseInt(hex,16)/255
+ return t+[.2126,.7152,.0722][j]*(v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4))
+},0)
+const ink=h=>lum(h)>.1791287847?"#000000":"#ffffff"
+const ratio=h=>Math.max(1.05/(lum(h)+.05),(lum(h)+.05)/.05)
+const badge=(c,cls="")=>{
+ if(!c.show||c.mark===3)return ""
+ const shape=[
+  `<path d="M4 26h9c4 0 5-5 1-6l-4-1c-5-1-4-6 0-6h9 M19 26l4-13 5 13 4-13" stroke="currentColor" stroke-width="3.4" fill="none" stroke-linecap="square"/>`,
+  `<path d="M5 29 14 9h5l4 11 5-11h6l-9 20h-5l-4-11-5 11zM7 9h4l-3 7H4Z" fill="currentColor"/>`,
+  `<path d="M3 23h6a2 2 0 0 0 0-4H7a2 2 0 0 1 0-4h6M23 23l2-8 4 8 2-8" stroke="currentColor" stroke-width="2.8" fill="none"/><path d="M10 32 21 6h4L14 32z" fill="currentColor"/>`
+ ][c.mark]
+ return `<span class="sign24 mark${c.mark} ${cls}" aria-hidden="true"><svg viewBox="0 0 38 38">${shape}</svg></span>`
+}
+const titleGym=(c,cls="")=>`<span class="gymname ${cls}">${badge(c)}<span>${gym()}</span></span>`
+const palette=c=>`--gym:${c.show?c.hue:fixed};--on:${ink(c.show?c.hue:fixed)}`
+const hub=(cmd,ic,title,desc)=>b(cmd,`<span class="appicon">${icon(ic,19)}</span>`+titles(title,desc)+arrow,"hub")
+const selectors=(prefix,items,value)=>`<div class="choiceBar">${items.map((label,j)=>b(prefix+":"+j,(value===j?icon("Check",15):"")+label,"",j===value)).join("")}</div>`
+function logoPicker(){
+ const c=s.draft
+ return `<div class="logos">${symbols.map((name,j)=>b("mark:"+j,(j===3?`<span class="aa">Aa</span>`:badge({...c,mark:j}))+`<small>${name}</small>`+(c.mark===j?`<span class="chosen">${icon("Check",13)}</span>`:""),"style24",c.mark===j,name)).join("")}</div>`
+}
+function colors(){
+ const h=s.draft.hue,picked=swatches.indexOf(h)
+ const options=swatches.map((h,j)=>b("hue:"+j,`<span style="background:${h};color:${ink(h)}">${j===picked?icon("Check",21):""}</span>`,"tone",picked===j,names[j])).join("")
+ return `<div class="colorrow">${options}<label class="native24${picked<0?" selected":""}"><span aria-hidden="true">${icon("Plus",17)}</span><input type="color" value="${h}" aria-label="Custom gym color"></label></div>`
+}
+function coverage(i,c){
+ if(!c.show)return "Location name only"
+ return [c.mark===3?"None · Text only":"Gym logo only","Gym identity, Home & Scan","Gym identity & all actions"][i]
+}
+function editor(i){
+ const c=s.draft
+ const toggle=`<button type="button" role="switch" class="cursor-interaction switch24" data-do="toggle" aria-checked="${c.show}"><span>Show gym branding</span><span class="track"><i></i></span></button>`
+ const options=group(heading("Logo")+logoPicker())+
+ group(row(heading("Gym color"),`<span class="hex">${colorName(c.hue)} · ${c.hue.toUpperCase()}</span>`)+colors()+
+ `<div class="inkline"><span class="inkdemo">Aa</span>${sm((ink(c.hue)==="#000000"?"Black":"White")+" on "+colorName(c.hue).toLowerCase())}${tag(icon("Check",14)+ratio(c.hue).toFixed(1)+" to 1","mint")}</div>`)
+ const status=s.notice===1?message("Saved in this demo. The live app is unchanged.","ok"):s.notice===3?message("Previous branding restored.","ok"):""
+ return toggle+(c.show?options:box(cap("Default identity")+brand+fine("Members still see "+gym()+" as their location. Your logo and color are kept for later."),"noBrand"))+
+ row(fine(c.show?"Color appears on":"Members see"),`<b>${coverage(i,c)}</b>`,"coverage")+
+ status+`<div class="save24">${primary("review",changed()?"Review changes":"Review branding","ArrowRight")}${changed()?b("discard","Discard changes","link"):s.previous?b("undoBrand",icon("Undo2",16)+"Undo save","link"):""}</div>`
+}
+function review(i){
+ const c=current()
+ const desc=c=>c.show?symbols[c.mark]+" · "+colorName(c.hue)+" "+c.hue.toUpperCase():"Hidden · Location only"
+ return group(cap("Member preview")+selectors("compare",["Saved","Draft"],s.compare?0:1))+
+ box(group(cap("Saved")+fine(desc(s.base)))+group(cap("Draft","rose")+fine(desc(s.draft)))+pair("Branding",c.show?"Shown":"Hidden")+pair("Color use",coverage(i,c)),"summary24")+
+ (s.notice===2?message("Save failed. Your draft is intact. Try again.","warn"):sm("Changes in this preview stay in the demo."))+
+ `<div class="save24">${changed()?primary("apply",s.compare?"Select Draft to save":s.notice===2?"Retry save":"Save in demo","Check",s.compare):tag(icon("Check",14)+"No pending changes","mint")}${b("cancel",icon("ChevronLeft",16)+"Back to editing","link")}</div>`
+}
+function identity(i){
+ return `<div class="controls24" style="${palette(s.draft)}"><div class="heading24">${cap("Settings  /  Branding","rose")}<h1>${s.review?"Review <em>changes.</em>":"Gym <em>identity.</em>"}</h1>${fine(gym())}</div>${s.review?review(i):editor(i)}</div>`
+}
+const labelStatus=()=>s.review?s.compare?"Saved":"Draft":changed()?"Draft":"Saved"
+function appHeader(i){
+ const c=current()
+ const ar=b("tab:4","AR","avatar24",null,"Alex Rivera’s profile")
+ const club=s.page===6?cap("Gym details"):b("club",titleGym(c),"clubbutton",null,"About "+gym())
+ if(i===2&&s.page===0)return ""
+ if(i===0)return `<div class="appmast anchor24">${brand}${ar}</div>`
+ if(i===1)return `<div class="appmast duet24">${brand}<span class="times">×</span>${club}${ar}</div>`
+ return `<div class="appmast club24">${club}${ar}</div>`
+}
+function appNav(){
+ const page=s.page===5?1:s.page===6?4:s.page
+ return `<nav class="nav24" aria-label="Member navigation">${tabs.map(([name,ic],j)=>b("tab:"+j,`<span>${icon(ic,j===2?22:19)}</span>${name}`,j===2?"scan24":"",page===j)).join("")}</nav>`
+}
+const stepBar=(n,max)=>`<span class="bars24" aria-hidden="true">${Array.from({length:max},(_,j)=>`<i class="${j<n?"in":""}"></i>`).join("")}</span>`
+const session=()=>done()?"View summary":s.active?"Resume workout":"Start workout"
+const sessionDetail=()=>done()?"12 sets · "+number(loadSum())+" lb":count()?count()+" of 12 sets · Pull day":"4 exercises · 42 min"
+const actionBar=()=>`<div class="heroActions">${primary("start",session(),done()?"Activity":"ArrowRight")}${b("tab:1",icon("ListChecks",20),"plan24",null,"View plan")}</div>`
+const weekly=()=>b("tab:3",`<span class="fill"><span class="line"><b>Weekly goal</b>${sm((done()?4:3)+" of 4 workouts")}</span>${stepBar(done()?4:3,4)}</span>`+arrow,"week24")
+function home(i){
+ const c=current()
+ const name=`<h2>Pull <em>day.</em></h2>`
+ const gymBtn=b("club",titleGym(c)+icon("ChevronRight",14),"location24")
+ const routine=group(cap(done()?"Complete":"Today’s workout")+name+fine(sessionDetail()))
+ if(i===0)return `<div class="pg24 anchorHome">${row(cap("Tue, Dec 15"),gymBtn)}<div class="hero24 large24">${tag(icon("Dumbbell",14)+"Strength · Week 3")}<div class="base24">${routine}${actionBar()}</div></div>${weekly()}</div>`
+ if(i===1)return `<div class="pg24 duetHome">${row(`<h2>Hello, <em>Alex.</em></h2>`,cap("Tue, Dec 15"))}<div class="hero24 med24">${tag(icon("Dumbbell",14)+"Week 3")}<div class="base24">${name}${fine(sessionDetail())}</div></div>${actionBar()}${hub("guide","ScanLine","Machine guide","Lat pulldown · NE-04")}</div>`
+ return `<div class="pg24 clubHome"><div class="clubCover">${b("tab:4","AR","avatar24",null,"Alex Rivera’s profile")}<div class="lattice"></div>${badge(c,"bigmark")}<div class="covercopy">${cap("Member access · Tue 15")}<h2>${gym()}</h2>${b("club","Explore gym"+icon("ArrowRight",15),"explore")}</div></div><div class="clubPlan">${row(cap("Alex’s workout"),tag("Week 3"))}${name}${fine(sessionDetail())}${actionBar()}</div></div>`
+}
+const code=j=>"NE-"+moves[j].code
+const tile=j=>{
+ const m=moves[j],n=s.logs[j].length
+ return b("move:"+j,`<span class="place24">${n===3?icon("Check",17):"0"+(j+1)}</span>`+titles(m.name,code(j)+" · 3 × "+m.reps)+`<span class="count24">${n}/3</span>`+arrow,"hub")
+}
+const heading24=(k,t)=>group(cap(k)+`<h2>${t}</h2>`)
+function train(){
+ return `<div class="pg24">${heading24("Week 3 · Tuesday","Pull <em>day.</em>")}${row(fine("Exercise order"),tag(count()+" / 12 sets"))}<div class="exerciseList">${moves.map((_,j)=>tile(j)).join("")}</div><div class="tail">${primary("start",session())}</div></div>`
+}
+function scan(i){
+ const gymLine=`<div class="station24">${titleGym(current())}</div>`
+ if(s.conflict)return `<div class="pg24">${heading24("Scan  /  Check gym","Different <em>gym.</em>")}${message("This station belongs to Costa Fitness. No workout has been started here.","warn")}${group(cap("Your gym")+gymLine)}${box(pair("QR location","Costa Fitness")+pair("Station","NE-04"))}<div class="tail">${primary("rescan","Scan correct label","ScanLine")}</div></div>`
+ const guide=s.guide?box(heading("Station guide")+fine("Match the NE-04 label on the lat pulldown. Your plan calls for 3 sets of 10 reps.")+pair("Previous set","90 lb × 10"),"guide24"):`<div class="scanArt"><div class="corners24">${icon("ScanLine",32)}</div><div>${cap("Matched station")}<strong>NE-04</strong></div></div>`
+ return `<div class="pg24">${row(cap("Scan  /  Express"),tag(icon("Check",14)+"Gym matched","mint"))}${guide}${group(`<h2>Lat <em>pulldown</em></h2>`+gymLine)}<div class="tail">${primary("move:0",s.logs[0].length===3?"Review sets":"Open workout")}${second("help",s.guide?"Back to station":"Station guide",s.guide?"ArrowLeft":"Info")}</div></div>`
+}
+function club(i){
+ const c=current()
+ const hero=i===2?`<div class="pass24">${badge(c,"bigmark")}<div>${cap("Home gym")}<h2>${gym()}</h2></div></div>`:group((c.show?badge(c,"bigmark"):"")+`<h2>${gym()}</h2>`)
+ return `<div class="pg24">${back("return",surfaces[s.from])}${hero}${box(pair("Member","Alex Rivera")+pair("Coach","Sofía Rivera"))}${hub("guide","ScanLine","Station guide","Lat pulldown · NE-04")}<div class="tail">${primary("tab:1","View training plan")}</div></div>`
+}
+function personal(){
+ return `<div class="pg24">${heading24("Profile  /  Passport","Alex <em>Rivera</em>")}<div class="id24">${cap("Home gym")}${titleGym(current())}${row(fine("Strength program"),tag("Week 3"))}</div>${hub("club","Building2","Gym details",gym())}${hub("tab:3","Activity","Progress","Weekly goal and training volume")}<div class="tail">${second("tab:0","Back to Home","House")}</div></div>`
+}
+function progress(){
+ const n=done()?4:3
+ return `<div class="pg24">${heading24("Dec 9–15  /  Progress","This <em>week.</em>")}<div class="weekly24">${row(cap("Weekly goal"),tag(icon(done()?"Trophy":"Target",14)+(done()?"Goal reached":"In progress"),done()?"gold":""))}<strong>${n} / 4</strong>${stepBar(n,4)}${fine(n+" workouts completed")}</div>${box(heading("Pull day")+pair("Logged sets",count()+" of 12")+pair("Reps",repsTotal())+pair("Volume",number(loadSum())+" lb"))}<div class="tail">${primary(done()?"tab:0":"start",done()?"Back to Home":session())}</div></div>`
+}
+const adjust=k=>{
+ const value=s.values[s.idx][k],what=k===0?"weight":"reps",limits=k===0?[5,250]:[1,30]
+ const key=up=>b((up?"plus:":"minus:")+k,icon(up?"Plus":"Minus",19),"step24",null,(up?"Increase ":"Decrease ")+what,value===limits[+up])
+ return `<div class="stepper24">${key(false)}<strong>${value} <small>${k?"reps":"lb"}</small></strong>${key(true)}</div>`
+}
+function workout(i){
+ const j=s.idx,m=moves[j],logs=s.logs[j],n=logs.length,last=logs.at(-1)
+ const label=n===3?"3 sets complete":"Set "+(n+1)+" of 3"
+ const status=n?row(tag(icon("CircleCheck",15)+"Saved · "+last[0]+" lb × "+last[1],"mint"),b("undoSet",icon("Undo2",15)+"Undo","link")):fine("Last time · "+m.lb+" lb × "+m.reps)
+ const entry=group(adjust(0)+adjust(1))+primary("log","Log set "+(n+1),"Check")
+ const contents=n===3?group(logs.map(([lb,r],a)=>pair("Set "+(a+1),lb+" lb × "+r)).join("")+primary(done()?"tab:3":"next",done()?"View summary":"Next exercise")):s.rest?group(heading("Rest between sets")+fine("Next up · Set "+(n+1)+" of 3")+primary("skip","Skip rest")):entry
+ return `<div class="pg24">${row(back("exit",surfaces[s.returnTo]),cap(code(j)))}${group(`<h2>${m.name}</h2>`+fine(gym()))}${stepBar(n,3)}${row(cap(label),sm("Pull day"))}${status}<div class="tail">${contents}</div></div>`
+}
+const appViews=[home,train,scan,progress,personal,workout,club]
+function member(i){
+ const c=current(),x=direction(i),custom=x===2||x===1&&[0,2,6].includes(s.page)
+ const rules=palette(c)+`;--act:${custom?c.hue:fixed};--actink:${ink(custom?c.hue:fixed)};--edge:${lum(custom?c.hue:fixed)<.14?"#b8b5be":"transparent"};--signEdge:${c.show&&lum(c.hue)<.14?"#918f99":"transparent"}`
+ return `<div class="member24 v${x}${s.page===5?" inWorkout":""}" style="${rules}">${appHeader(x)}${appViews[s.page](x)}${x===2?`<span class="by24">Powered by <b>NEXTERA FITNESS</b></span>`:""}${appNav()}</div>`
+}
+function layout(i){
+ const toggle=b("expand",icon(s.compact?"SlidersHorizontal":"Eye",16)+(s.compact?"Edit branding":"Member preview"),"expand24",!s.compact)
+ const mast=`<div class="top24">${brand}<div class="divider24"></div><span class="owner24">${icon("Building2",16)} Owner</span>${toggle}<span class="demo24">${icon("Eye",16)} Preview only</span></div>`
+ const label=row(cap("Member preview"),tag(labelStatus()+" · "+surfaces[s.page],labelStatus()==="Draft"?"":"mint"),"subhead24")
+ return `<div class="shell24${scene==="long"?" long24":""}${s.compact?" compact":""}">${mast}<div class="workspace24">${identity(i)}<div class="stage24"><div class="device24">${label}${member(i)}</div></div></div></div>`
+}
+
+function openMove(j){
+ if(s.page!==5)s.returnTo=s.page===6?1:s.page
+ s.active=true
+ if(s.idx!==j)s.rest=false
+ s.idx=j
+ s.page=5
+}
+function act(cmd){
+ const [key,param]=cmd.split(":"),j=Number(param)
+ const d=s.draft
+ if(["toggle","mark","hue","custom","discard"].includes(key))s.notice=0
+ switch(key){
+ case "expand":s.compact=!s.compact;break
+ case "toggle":d.show=!d.show;break
+ case "mark":if(safe(j,4))d.mark=j;break
+ case "hue":if(safe(j,swatches.length))d.hue=swatches[j];break
+ case "custom":if(validColor(param))d.hue=param.toLowerCase();break
+ case "review":s.review=true;s.compare=false;s.notice=0;break
+ case "cancel":s.review=false;s.compare=false;s.notice=0;break
+ case "compare":s.compare=j===0;break
+ case "discard":s.draft={...s.base};break
+ case "apply":
+  if(!s.review||s.compare||!changed())return
+  s.compare=false
+  if(s.trial){s.notice=2;s.trial=false;return}
+  s.previous={...s.base};s.base={...d};s.notice=1;s.review=false
+  break
+ case "undoBrand":
+  if(!s.previous)return
+  s.base={...s.previous};s.draft={...s.base};s.previous=null;s.notice=3
+  break
+ case "tab":if(safe(j,5)){s.page=j;s.guide=false}break
+ case "club":if(s.page!==6){s.from=s.page;s.page=6}break
+ case "return":s.page=s.from;break
+ case "start":if(done()){s.page=3;break}
+  openMove(s.logs[s.idx].length<3?s.idx:s.logs.findIndex(log=>log.length<3))
+  break
+ case "move":if(safe(j,4)&&!(s.page===2&&s.conflict))openMove(j);break
+ case "rescan":s.conflict=false;s.guide=false;break
+ case "guide":s.guide=true;s.page=2;break
+ case "help":s.guide=!s.guide;break
+ case "exit":s.page=s.returnTo;break
+ case "plus":case "minus":
+  if(safe(j,2)){
+   const vals=s.values[s.idx],inc=j===0?5:1
+   vals[j]=Math.min(j===0?250:30,Math.max(inc,vals[j]+(key==="plus"?inc:-inc)))
+  }
+  break
+ case "log":{
+  const a=s.logs[s.idx]
+  if(a.length>=3||s.rest)return
+  a.push(s.values[s.idx].slice())
+  s.rest=a.length<3
+  break
+ }
+ case "skip":s.rest=false;break
+ case "undoSet":{
+  const a=s.logs[s.idx]
+  if(a.length)s.values[s.idx]=a.pop()
+  s.rest=false;break
+ }
+ case "next":{
+  const j=s.logs.findIndex(a=>a.length<3)
+  if(j>=0)openMove(j);break
+ }
+ }
+}
+const validSet=v=>Array.isArray(v)&&v.length===2&&v.every(Number.isInteger)&&v[0]>=5&&v[0]<=250&&v[0]%5===0&&v[1]>=1&&v[1]<=30
+const verified=(x,fallback)=>x&&typeof x.show==="boolean"&&safe(x.mark,4)&&validColor(x.hue)?{show:x.show,mark:x.mark,hue:x.hue.toLowerCase()}:fallback
+function checked(x){
+ const data=fresh()
+ if(!x||typeof x!=="object")return data
+ for(const k of ["base","draft","previous"])data[k]=verified(x[k],data[k])
+ for(const k of ["trial","review","compare","compact","conflict","guide","active","rest"])if(typeof x[k]==="boolean")data[k]=x[k]
+ for(const [k,n] of [["page",7],["from",6],["returnTo",5],["idx",4],["notice",4]])if(safe(x[k],n))data[k]=x[k]
+ if(Array.isArray(x.logs)&&x.logs.length===4&&x.logs.every(a=>Array.isArray(a)&&a.length<=3&&a.every(validSet)))data.logs=x.logs.map(a=>a.map(v=>v.slice()))
+ if(Array.isArray(x.values)&&x.values.length===4&&x.values.every(validSet))data.values=x.values.map(v=>v.slice())
+ if(!data.review)data.compare=false
+ if(![1,2].includes(data.logs[data.idx].length))data.rest=false
+ if(scene!=="wrong")data.conflict=false
+ if(scene!=="retry")data.trial=false
+ return data
+}
+const snapshot=()=>({v:24,scene,s})
+function remember(){
+ const modelContent={phase:"Gym branding",example:scene,preview:surfaces[s.page],branding:s.draft.show?"Shown":"Hidden",mark:s.draft.show?symbols[s.draft.mark]:null,color:s.draft.show?s.draft.hue:null,unsaved:changed(),sets:count()}
+ window.signaturePreview?.setWidgetState?.({modelContent,privateContent:JSON.parse(JSON.stringify(snapshot()))})?.catch(()=>{})
+}
+function report(key){
+ const d=s.draft
+ if(key==="hue"||key==="custom")return colorName(d.hue)+". "+(ink(d.hue)==="#000000"?"Black":"White")+" text. Contrast "+ratio(d.hue).toFixed(1)+" to 1."
+ if(key==="mark")return symbols[d.mark]+" selected."
+ if(key==="toggle")return d.show?"Branding shown.":"Branding hidden. Location stays visible."
+ if(key==="compare")return labelStatus()+" preview."
+ if(key==="apply")return s.notice===2?"Save failed. Draft retained.":"Branding saved in demo."
+ if(key==="discard"||key==="undoBrand")return "Previous branding restored."
+ if(key==="log")return "Set saved. "+count()+" of 12."
+ if(key==="undoSet")return "Set undone. "+count()+" of 12."
+ if(key==="plus"||key==="minus")return s.values[s.idx].join(" pounds, ")+" reps."
+ return (s.review?"Review changes. ":"")+surfaces[s.page]+(s.conflict&&s.page===2?". Different gym.":".")
+}
+const motion=window.matchMedia?.("(prefers-reduced-motion: reduce)")
+function paint(cmd="",source=-1){
+ const key=cmd.split(":")[0]
+ const actionKeys=["tab","start","move","club","guide","help","return","exit","skip","rescan","next","log","undoSet","plus","minus"]
+ const dest=({log:s.rest?"skip":done()?"tab:3":"next",skip:"log",undoSet:"log",expand:"expand",review:"compare:1",cancel:"review",apply:s.notice===2?"apply":"review",undoBrand:"review",discard:"review",return:"club",start:"log",guide:"help",rescan:"move:0",move:"log",next:"log",exit:"start",club:"return"})[key]||cmd
+ hosts.forEach((host,i)=>{
+  const focused=i===source&&host.contains(document.activeElement)
+  host.innerHTML=layout(i)
+  if(i!==source)return
+  if(focused){
+   const target=key==="custom"?'input[type="color"]':`[data-do="${dest}"]`
+   const fallback=actionKeys.includes(key)?[".pg24 .primary",".pg24 button",".nav24 button[aria-pressed=true]"]:[".controls24 button",".expand24"]
+   const focus=[target,...fallback].map(q=>host.querySelector(q)).find(x=>x&&!x.disabled&&x.getClientRects().length)
+   focus?.focus({preventScroll:true})
+  }
+  if(cmd&&!motion?.matches){
+   const selector=key==="log"&&done()?".pg24 .tag.mint":key==="plus"||key==="minus"?".stepper24:nth-child("+(+cmd.split(":")[1]+1)+") strong":actionKeys.includes(key)?".pg24":".member24"
+   host.querySelector(selector)?.animate?.([{opacity:.78,transform:actionKeys.includes(key)?"translateY(4px)":"none"},{opacity:1,transform:"none"}],{duration:key==="log"&&done()?430:210,easing:"ease-out"})
+  }
+ })
+ if(cmd)live.textContent=report(key)
+}
+function restore(val){
+ const p=val?.privateContent
+ const valid=p?.v===24&&scenes.includes(p.scene)
+ if(valid&&s&&JSON.stringify(p)===JSON.stringify(snapshot()))return
+ scene=valid?p.scene:"studio"
+ s=valid?checked(p.s):fresh()
+ example.value=scene
+ paint()
+}
+function restart(){
+ scene=scenes.includes(example.value)?example.value:"studio"
+ s=fresh()
+ paint()
+ live.textContent=surfaces[s.page]+" preview. All three designs restarted."
+ remember()
+}
+function perform(i,cmd){
+ act(cmd)
+ paint(cmd,i)
+ remember()
+}
+hosts.forEach((host,i)=>{
+ host.addEventListener("click",e=>{
+  const btn=e.target.closest("button[data-do]")
+  if(btn&&!btn.disabled)perform(i,btn.dataset.do)
+ })
+ host.addEventListener("change",e=>{
+  if(e.target.matches('input[type="color"]')&&validColor(e.target.value))perform(i,"custom:"+e.target.value)
+ })
+})
+example.addEventListener("change",restart)
+reset.addEventListener("click",restart)
+window.addEventListener("signature:restore",e=>{
+ const g=e.detail?.globals
+ if(g&&"widgetState" in g)restore(g.widgetState)
+})
+restore(window.signaturePreview?.widgetState)
+if(globalThis.Tweak)hosts.forEach((host,i)=>{
+ const opts={radius:16,zoom:100,shade:60}
+ const apply=()=>{
+  host.style.setProperty("--r",opts.radius+"px")
+  host.style.setProperty("--badgeSize",opts.zoom/100)
+  host.style.setProperty("--shade",opts.shade/100)
+ }
+ apply()
+ const tweak=new Tweak({container:host,onChange:apply})
+ tweak.addSlider(opts,"radius",{label:"Panel corners",min:8,max:23,unit:"px"})
+ tweak.addSlider(opts,"zoom",{label:"Gym mark size",min:85,max:120,step:5,unit:"%"})
+ tweak.addSlider(opts,"shade",{label:"Photo shading",min:45,max:85,step:5,unit:"%"})
+})
+// BRANDING24
+})()
+</script>
+</main>
+</body>
+</html>

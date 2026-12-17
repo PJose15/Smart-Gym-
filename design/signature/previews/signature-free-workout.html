@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>35 · Free workouts | Next Era Fitness</title>
+<link rel="stylesheet" href="../review.css">
+<script src="icons.js"></script>
+<script src="../review.js"></script>
+</head>
+<body data-default="Freestyle">
+<header class="reviewHeader">
+  <a href="../index.html#phase-signature-free-workout">← All phases</a>
+  <strong>35 / Free workouts</strong>
+  <span>Interactive study · Sample data</span>
+</header>
+<main class="reviewStage">
+<p class="decisionText">Freestyle by default, Playlist for one visit and Replay for a past session.</p>
+<nav id="variantMenu" aria-label="Design variations"></nav>
+<details class="options" hidden><summary>Appearance</summary><div id="controls"></div></details>
+<div id="ne-free-35">
+ <div class="viz-row" style="margin-bottom:12px">
+  <label class="form-label" style="flex:1 1 214px;max-width:304px">
+   <span class="sr-only">Free workout scenario</span>
+   <select class="form-select" id="fw35-example">
+    <option value="free">Between programs</option>
+    <option value="first">First visit · No history</option>
+    <option value="extra">Second workout today</option>
+    <option value="open">Workout already in progress</option>
+    <option value="offline">Training offline</option>
+   </select>
+  </label>
+  <button class="btn btn-ghost" type="button" id="fw35-reset">Restart example</button>
+ </div>
+ <div class="viz-carousel" aria-label="Signature free workout designs">
+  <section data-variant="Freestyle" aria-label="Freestyle, start with one exercise">
+   <div class="fw35" aria-label="Freestyle"></div>
+  </section>
+  <section data-variant="Playlist" aria-label="Playlist, build a one-time workout" hidden>
+   <div class="fw35" aria-label="Playlist"></div>
+  </section>
+  <section data-variant="Replay" aria-label="Replay, reuse a past workout" hidden>
+   <div class="fw35" aria-label="Replay"></div>
+  </section>
+ </div>
+ <div class="sr-only" id="fw35-live" aria-live="polite" aria-atomic="true"></div>
+</div>
+<style>
+#ne-free-35{container:app35 / inline-size}
+.fw35{--black:#0c0c0f;--tile:#19191d;--raised:#25252b;--stroke:#333339;--white:#fbf9f6;--silver:#c1c0c9;--faint:#aaa9b0;--accent:#d71132;--rose:#ff7485;--wine:#43151f;--mint:#86e4bc;--gold:#f3c989;--r:16px;--pace:220ms;--serif:"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--cond:"Avenir Next Condensed","Arial Narrow",Impact,"Helvetica Neue",sans-serif;--mono:Menlo,Consolas,"Liberation Mono",monospace;--editorial:url("../reviews/assets/pull-day.webp");--action:url("../reviews/Signature/assets/kinetic.webp");font:14px/1.35 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;color-scheme:dark;color:var(--white);text-align:left;-webkit-font-smoothing:antialiased}
+.fw35 *{box-sizing:border-box;min-width:0}
+.fw35 :is(p,h1,h2,h3,button){font:inherit;color:inherit;padding:0;margin:0;border:none;background:none;text-align:left;letter-spacing:normal}
+.fw35 :is(p,h1,h2,h3,span,small,button,b,strong){overflow-wrap:anywhere}
+.fw35 h1,.fw35 h2{font:500 clamp(32px,4.4cqw,46px)/1.05 var(--serif);letter-spacing:-1.35px;text-wrap:balance}
+.fw35 h2{font-size:clamp(26px,3.2cqw,34px);letter-spacing:-.85px}
+.fw35 h3{font:620 17px/1.26 var(--sans);letter-spacing:-.2px}
+.fw35 b,.fw35 strong{font-weight:620}
+.fw35 em{font-weight:400}
+.fw35 svg{flex:none;vertical-align:middle}
+.fw35 .cap{font:550 11px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--silver)}
+.fw35 .rose{color:var(--rose)}
+.fw35 .mint{color:var(--mint)}
+.fw35 .fine,.fw35 small{font:400 14px/1.5 var(--sans);color:var(--silver)}
+.fw35 small{display:block;font-size:12.5px}
+.fw35 .fill{flex:1}
+.fw35 .fwd{display:flex;color:#bbb8c0}
+.fw35 .shell{background:var(--black);border-radius:21px;overflow:hidden;display:flex;flex-direction:column;min-height:628px}
+.fw35 .logo{display:inline-grid;gap:3px;text-align:center;align-self:flex-start;flex:none}
+.fw35 .logo b{font:500 21px/1.14 var(--serif);letter-spacing:3.9px}
+.fw35 .logo span{font:620 9px/1 var(--sans);letter-spacing:5.3px}
+.fw35 .line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.fw35 .group,.fw35 .stack,.fw35 .box,.fw35 .action,.fw35 .choices{display:flex;flex-direction:column;gap:9px}
+.fw35 .group{gap:7px}
+.fw35 .stack{gap:17px}
+.fw35 .action{gap:10px}
+.fw35 .box{background:var(--tile);border-radius:var(--r);padding:17px;gap:12px}
+.fw35 .pair{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.fw35 .pair+.pair{padding-top:10px;border-top:1px solid #ffffff15}
+.fw35 .tag{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border-radius:99px;font:540 12px/1.3 var(--sans);background:#29292f;color:#e3e1eb;max-width:100%}
+.fw35 .tag.rose{background:var(--wine);color:#ffb5be}
+.fw35 .tag.mint{background:#15372e;color:#b4f1d4}
+.fw35 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:570 14px/1.32 var(--sans);min-height:39px;transition:background-color var(--pace),filter var(--pace),transform var(--pace)}
+.fw35 button:disabled{opacity:.43}
+.fw35 :is(.primary,.second){padding:13px 16px;width:100%;min-height:51px;border-radius:calc(var(--r) - 3px);text-align:center;color:#fff;background:var(--accent);font-weight:630;font-size:15px;gap:10px}
+.fw35 .second{background:#2a2a30}
+.fw35 .link{color:#ffa4b2;font-size:13.5px}
+.fw35 .back{gap:3px;color:#d0ced6;font-size:13px;min-height:36px}
+.fw35 .glyph{width:41px;height:41px;display:inline-grid;place-items:center;flex:none;border-radius:calc(var(--r) * .75);background:#36363e;color:#e6e5eb}
+.fw35 .glyph.rose{color:#ff9caa;background:#4b1b27}
+.fw35 .glyph.mint{background:#173d32;color:#a6eaca}
+.fw35 .rowbtn,.fw35 .item,.fw35 .role{display:flex;align-items:center;gap:12px;justify-content:flex-start;width:100%;padding:14px 15px;border-radius:var(--r);text-align:left;background:var(--tile)}
+.fw35 .title{display:block;font:590 15px/1.3 var(--sans)}
+.fw35 .title+small{margin-top:3px}
+.fw35 .message{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.48;background:#28282e;padding:13px 14px;border-radius:13px;color:#e5e4eb}
+.fw35 .message svg{margin-top:1px}
+.fw35 .message.warn{color:#ffdcad;background:#3e2d1c}
+.fw35 .message.ok{color:#b4f0d0;background:#15372e}
+@media(prefers-reduced-motion:reduce){.fw35 *{transition:none!important;animation:none!important}}
+.fw35 .mast{display:flex;align-items:center;gap:17px;padding:12px 23px;background:#111114;border-bottom:1px solid #ffffff12}
+.fw35 .logo{align-self:center}
+.fw35 .logo b{font-size:18px;letter-spacing:3.4px}
+.fw35 .logo span{font-size:8px;letter-spacing:4.5px}
+.fw35 .place{display:flex;align-items:center;gap:9px;padding-left:17px;border-left:1px solid var(--stroke);color:var(--silver);font-weight:520;font-size:13px}
+.fw35 .avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(125deg,#623241,#321c28);color:#ffe9ed;font-size:12px;font-weight:650}
+.fw35 .work{display:flex;flex-direction:column;flex:1;gap:17px;padding:21px 23px 25px}
+.fw35 .head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fw35 .head .group{gap:5px}
+.fw35 .head h1{font-size:clamp(34px,4.45cqw,46px)}
+.fw35 .head .link{border-radius:12px;background:#1b1b20;color:#ece9ed;padding:10px 14px;gap:7px;font-size:13px}
+.fw35 .grid{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(300px,1fr);gap:17px;flex:1}
+.fw35 .grid.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fw35 .grid.reverse{grid-template-columns:minmax(300px,1fr) minmax(0,1.22fr)}
+.fw35 .col{display:flex;flex-direction:column;gap:14px}
+.fw35 .box .action:last-child,.fw35 .push{margin-top:auto}
+.fw35 .link{gap:4px;min-height:35px}
+.fw35 .primary,.fw35 .second{min-height:48px;padding:12px;font-size:14px}
+.fw35 .action .link{align-self:center}
+.fw35 .photo{min-height:338px;border-radius:var(--r);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px;position:relative;isolation:isolate;overflow:hidden;background:#23151b;padding:24px}
+.fw35 .photo:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#09080aff 0%,#09080acf 23%,transparent 72%),linear-gradient(110deg,#0b080ac7 0%,transparent 59%),var(--editorial) 63% 29% /cover}
+.fw35 .photo .tag{background:#17141bd9;color:#f9e7eb;padding:7px 11px;gap:7px}
+.fw35 .photo .tag svg{color:#ff97a9}
+.fw35 .photo .cap,.fw35 .photo .fine{color:#f7e6e8}
+.fw35 .photo .fine{font-size:15px}
+.fw35 .photo h2 em{color:#ffc4cd}
+.fw35 .photo .group{gap:8px}
+.fw35 .photo .base{width:100%;display:flex;flex-direction:column;gap:21px}
+.fw35 .gold,.fw35 .tag.gold{color:#ffdb96}
+.fw35 .tag.gold{background:#403021}
+.fw35 .choiceBar{display:flex;gap:4px;align-items:stretch;padding:4px;background:#101013;border-radius:12px}
+.fw35 .choiceBar button{flex:1;font-size:13px;color:var(--silver);text-align:center;min-height:36px;padding:7px 9px;border-radius:9px;gap:5px}
+.fw35 .choiceBar button[aria-pressed=true]{background:#37373e;color:#fff}
+.fw35{--gap35:16px;--shade35:.78}
+
+.fw35 .work,.fw35 .grid,.fw35 .col{gap:var(--gap35)}
+.fw35 .grow{flex:1}
+.fw35 .centerbox{justify-content:center;align-items:flex-start;padding:clamp(20px,3.6cqw,36px)}
+.fw35 .centerbox .action{margin-top:9px;width:100%}
+.fw35 .monogram{font:italic 800 18px/1 var(--sans);letter-spacing:-2px;color:#10211a;background:#abe0bd;display:inline-grid;place-items:center;width:24px;height:24px;transform:skewX(-9deg);border-radius:4px;padding-right:2px}
+.fw35 button.lang{background:#242429;min-height:35px;font-size:13px;padding:8px 13px;border-radius:22px}
+.fw35 .photo:before{background:linear-gradient(0deg,#0b0a0cff 0%,rgb(10 8 10 / var(--shade35)) 28%,transparent 85%),linear-gradient(115deg,#0b080aac 0%,transparent 50%),var(--editorial) 62% 25% /cover}
+.fw35 .who{font-size:13px;color:var(--silver)}
+.fw35 .mast{gap:14px}
+.fw35 .mast .lang,.fw35 button.back,.fw35 .pen,.fw35 .cancel{min-height:36px;padding:7px 12px;border-radius:10px;font-size:13px}
+.fw35 .mast .lang{background:var(--raised)}
+.fw35 .back{background:#ffffff0d}
+.fw35 .work{padding:21px 23px 23px}
+.fw35 .nextHero{display:flex;flex-direction:column;justify-content:flex-end;position:relative;isolation:isolate;min-height:204px;flex:.7;border-radius:var(--r);overflow:hidden;background:#241319}
+.fw35 .nextHero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(12 7 10/var(--shade35)) 0%,#0c070a4f 68%,transparent),linear-gradient(0deg,#23070c88,transparent),var(--action) center 42%/cover}
+.fw35 .nextBody{display:flex;align-items:flex-start;flex-direction:column;padding:24px;gap:10px}
+.fw35 .nextBody .cap{color:#ffe2e5}
+.fw35 .nextBody h2{font:italic 500 clamp(43px,5.7cqw,60px)/1.04 var(--serif);letter-spacing:-1.3px}
+.fw35 .nextBody .tag{background:#0d090add;color:#f8e9eb}
+.fw35 .step{display:flex;align-items:center;justify-content:space-between;padding:7px;background:#101013;border-radius:calc(var(--r)*.85);gap:8px}
+.fw35 .step .group{gap:1px;text-align:center}
+.fw35 .step strong{font:640 23px/1.14 var(--sans);letter-spacing:-.5px}
+.fw35 .square{height:46px;width:46px;background:#2d2d34;border-radius:calc(var(--r)*.65)}
+.fw35 button:active:enabled{transform:scale(.985)}
+@media (hover:hover){.fw35 button:enabled:hover{filter:brightness(1.17)}.fw35 .link:hover,.fw35 .drawer:hover{color:var(--white)}}
+.fw35 .work{padding:21px 23px 23px}
+.fw35 .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.fw35 .box{gap:16px;padding:clamp(17px,2.25cqw,24px)}
+.fw35 .mast .avatar{flex:none}
+.fw35 .photo:before{background:linear-gradient(0deg,#08080afe 0%,rgb(12 9 11 / var(--shade35)) 31%,transparent 85%),linear-gradient(115deg,#120b11a8 0%,transparent 65%),var(--editorial) 63% 26%/cover}
+.fw35 .photo h2{font:500 clamp(45px,6.55cqw,68px)/.97 var(--serif);letter-spacing:-.045em}
+.fw35 .photo .base{gap:24px}
+.fw35 .photo .group{gap:11px}
+.fw35 .history{gap:11px}
+.fw35 .drawer{justify-content:space-between;color:#ffacb7;gap:8px;border-top:1px solid var(--stroke);padding:12px 0 0;min-height:34px;font-size:13px}
+.fw35 .choiceBar button{padding-inline:6px}
+.fw35 .choiceBar button svg{color:#ffadbb}
+.fw35 .result{font:620 clamp(26px,3.5cqw,36px)/1.1 var(--sans);letter-spacing:-.04em;overflow-wrap:anywhere}
+.fw35 .opts{display:flex;flex-direction:column;gap:10px;flex:1}
+.fw35 .option{width:100%;background:#24242a;border-radius:calc(var(--r)*.85);display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:9px;text-align:left;padding:15px 18px;flex:1}
+.fw35 .option .group{gap:3px}
+.fw35 .option strong{font:500 clamp(22px,2.7cqw,28px)/1.1 var(--serif);letter-spacing:-.65px}
+.fw35 .option .glyph{width:33px;height:33px;border-radius:10px}
+.fw35 .option .cap{font-size:11px;letter-spacing:.7px}
+.fw35 .hole{width:18px;height:18px;border-radius:50%;border:1px solid #84848a}
+.fw35 .option[aria-pressed=true]{background:#3c1c25;box-shadow:inset 0 0 0 1px #c65269}
+.fw35 .option[aria-pressed=true] .cap,.fw35 .option[aria-pressed=true] svg{color:#ffacb8}
+.fw35 .option[aria-pressed=true] .glyph{background:#69283a}
+@container app35 (max-width:840px){
+ .fw35 .mast{padding:12px 17px;gap:12px}
+ .fw35 .mast .who{display:none}
+ .fw35 .work{padding:18px}
+ .fw35 .box{padding:16px;gap:14px}
+ .fw35 .grid,.fw35 .grid.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fw35 .head h1{font-size:34px}
+ .fw35 .photo{padding:18px}
+ .fw35 .choiceBar button{font-size:12px;gap:4px;padding-inline:4px}
+ .fw35 .option{padding:14px 15px}
+ .fw35 .pair{font-size:13px}
+ .fw35 .pair .fine{font-size:13px}
+ .fw35 .nextBody{padding:18px}
+}
+@container app35 (max-width:665px){
+ .fw35 .mast{padding:11px 16px;gap:9px}
+ .fw35 .mast .place{display:none}
+ .fw35 .mast .who{display:block}
+ .fw35 .work,.fw35 .col,.fw35 .grid{gap:12px}
+ .fw35 .work{padding:16px}
+ .fw35 .grid,.fw35 .grid.even{display:flex;flex-direction:column}
+ .fw35 .photo{min-height:233px;padding:17px;gap:26px}
+ .fw35 .photo .base{gap:15px}
+ .fw35 .photo h2{font-size:45px}
+ .fw35 .photo .group{gap:8px}
+ .fw35 .box{padding:17px}
+ .fw35 .opts{gap:8px}
+ .fw35 .choiceBar button{font-size:13px}
+ .fw35 .nextHero{min-height:171px}
+}
+@container app35 (max-width:464px){
+ .fw35 .mast .who{display:none}
+ .fw35 .mast{padding:11px 14px;gap:8px}
+ .fw35 .work{padding:16px 13px}
+ .fw35 .mast button.lang{padding:7px 10px}
+ .fw35 .box{padding:15px}
+ .fw35 .head h1{font-size:30px}
+ .fw35 .head .tag{font-size:11.5px}
+ .fw35 .photo h2{font-size:42px}
+ .fw35 .choiceBar button{font-size:12px}
+ .fw35 .head{gap:7px}
+ .fw35 .choiceBar button svg{width:13px}
+}
+@container app35 (max-width:365px){
+ .fw35 .mast{gap:6px;padding:11px}
+ .fw35 .mast .avatar{width:29px;height:29px;font-size:11px}
+ .fw35 .logo b{font-size:15px;letter-spacing:2.4px}
+ .fw35 .logo span{font-size:7px;letter-spacing:3.5px}
+ .fw35 .work{padding:13px 10px}
+ .fw35 .box{padding:13px}
+ .fw35 .head h1{font-size:27px}
+ .fw35 .photo h2{font-size:37px}
+ .fw35 .choiceBar button{padding-inline:3px;gap:3px}
+}
+@media(pointer:coarse){
+ .fw35 button:not(:disabled),.fw35 .decision .action .link,.fw35 .choiceBar button,.fw35 button.back,.fw35 .mast button.lang{min-width:44px;min-height:44px}
+}
+.fw35 .shell{min-height:780px}
+.fw35 .list{display:flex;flex-direction:column}
+.fw35 .movement{display:flex;gap:12px;align-items:center;justify-content:flex-start;padding:13px 0;inline-size:100%;text-align:left;color:var(--white)}
+.fw35 .movement+.movement,.fw35 .logline+.logline,.fw35 .itemline+.itemline{border-top:1px solid var(--stroke)}
+.fw35 .movement[aria-pressed=true] .title,.fw35 .movement[aria-pressed=true]>svg,.fw35 .on{color:#ff99a9}
+.fw35 .stamp{display:grid;place-content:center;width:45px;height:45px;flex:none;border-radius:calc(var(--r)*.72);background:#2c2c32;gap:1px;text-align:center;font:600 17px/1.1 var(--mono);color:#f5f5fa}
+.fw35 .stamp small{font:600 10px/1.2 var(--mono);color:#babac3;letter-spacing:1px}
+.fw35 .stamp.check,.fw35 .movement[aria-pressed=true] .stamp{color:#ffb8c1;background:#4a1b27}
+.fw35 .stamp.check small,.fw35 .movement[aria-pressed=true] .stamp small{color:inherit}
+.fw35 .moving{display:flex;align-items:center;gap:7px}
+.fw35 .circle{border-radius:90px;width:30px;height:30px;display:grid;place-items:center;flex:none;background:#303038;color:#ecebf0}
+.fw35 .circle.selected{background:var(--wine);color:#ffa7b1}
+.fw35 .catalog h2{font-size:clamp(27px,3.25cqw,34px)}
+.fw35 .catalog .list{margin:-7px 0}
+.fw35 button.movement:hover .title{color:#ffb5bf}
+.fw35 .catalog .choiceBar button{font-size:13px;padding-inline:5px;gap:3px}
+.fw35 .photo{min-height:375px;flex:1}
+.fw35 .photo .primary{width:100%}
+.fw35 .photo .base{gap:19px}
+.fw35 .photo h2{font-size:clamp(48px,6.85cqw,72px)}
+.fw35 .photo .fine{color:#fce8ee}
+.fw35 .photo .tag{border:1px solid #fff1f01f}
+.fw35 .photo .tag svg{color:#ff91a2}
+.fw35 .scan{min-height:90px;padding:17px 19px;gap:15px}
+.fw35 .scan .title{font-size:17px}
+.fw35 .scan .glyph{width:46px;height:46px}
+.fw35 .group .cap{line-height:1.35}
+.fw35 .fun{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(107deg,#40131f,#601a2c);border-radius:calc(var(--r)*.85);padding:18px;display:grid;gap:5px}
+.fw35 .fun svg{position:absolute;right:0;top:0;height:100%;width:96%;z-index:-1}
+.fw35 .fun .cap{color:#ffc7d1}
+.fw35 .fun h2{font-size:clamp(29px,3.6cqw,39px)}
+.fw35 .fun .fine{color:#fff2f4;font-size:13px}
+.fw35 .itemline .movement{padding:12px 0}
+.fw35 .itemline .movement .stamp{width:37px;height:37px;font-size:14px}
+.fw35 .tools{display:flex;flex-direction:column;gap:7px;padding-bottom:11px}
+.fw35 .tools .step{padding:5px}
+.fw35 .tools .square{width:40px;height:40px}
+.fw35 .tools .step strong{font-size:17px}
+.fw35 .tools .line{gap:4px}
+.fw35 .tools .line button{min-height:35px;font-size:13px;gap:5px;flex:1;padding:6px;color:var(--silver);border-radius:9px;background:#25252b}
+.fw35 .tools .line button:last-child{color:#ffabb9}
+.fw35 .compact{gap:12px}
+.fw35 .compact .list{margin-block:-4px}
+.fw35 .nextHero{min-height:213px;justify-content:flex-end;flex:1}
+.fw35 .nextBody{gap:9px}
+.fw35 .nextBody h2{text-shadow:0 1px 6px #080305a6}
+.fw35 .nextBody .tag{background:#100d11e8}
+.fw35 .past .rowbtn{background:#25252b;border:1px solid transparent;padding:15px}
+.fw35 .past .rowbtn[aria-pressed=true]{border-color:#b84960;background:#3b1922}
+.fw35 .past .rowbtn[aria-pressed=true] .title,.fw35 .past .rowbtn[aria-pressed=true]>svg{color:#ffbdc7}
+.fw35 .past .rowbtn[aria-pressed=true] small{color:#ecd6dc}
+.fw35 .past .rowbtn .title{font-size:16px}
+.fw35 .past .rowbtn[aria-pressed=true] .glyph{color:#ffc3ca;background:#65263a}
+.fw35 .past .group{gap:9px}
+.fw35 .previous .movement{min-height:63px}
+.fw35 .previous .movement .title{font-size:14.5px}
+.fw35 .previous .movement[aria-pressed=false] .title{color:var(--silver)}
+.fw35 .previous .movement[aria-pressed=true] .title{color:var(--white)}
+.fw35 .previous .movement .fine{font-size:13px}
+.fw35 .tick{width:21px;height:21px;border:1px solid #888590;border-radius:7px;display:grid;place-items:center;flex:none}
+.fw35 .tick.yes{background:var(--rose);border-color:transparent;color:#320410}
+.fw35 .step input{background:transparent;color:var(--white);font:640 clamp(28px,3.75cqw,39px)/1.15 var(--sans);border:0;width:100%;text-align:center;padding:3px;border-radius:8px;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}
+.fw35 .step input::-webkit-inner-spin-button,.fw35 .step input::-webkit-outer-spin-button{appearance:none;margin:0}
+.fw35 .step .field{flex:1;display:grid;text-align:center;gap:2px}
+.fw35 .step input::placeholder{color:var(--faint)}
+.fw35 .step .square{flex:none}
+.fw35 .entry{gap:14px}
+.fw35 .entry .step{min-height:85px;padding:10px}
+.fw35 .entry .square{height:50px;width:50px}
+.fw35 .entry .result{font-size:clamp(29px,3.6cqw,39px)}
+.fw35 .entry .action{gap:8px}
+.fw35 .invalid{font:500 13px/1.5 var(--sans);color:#ffcb9e}
+.fw35 [hidden]{display:none!important}
+.fw35 .logline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0}
+.fw35 .logline .fine{font-size:13px}
+.fw35 .logline .counter{font-size:12px;color:var(--silver);display:inline-flex;align-items:center;gap:6px}
+.fw35 .logline .counter svg{color:var(--mint)}
+.fw35 .logline .back{margin-left:auto}
+.fw35 .logline b{font-size:14px}
+.fw35 .single{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fw35 .single button{flex:1}
+.fw35 .hgroup{display:flex;align-items:center;gap:6px}
+.fw35 .lap{border-radius:var(--r);display:grid;justify-items:center;padding:20px;background:#25151d;gap:11px}
+.fw35 .lap strong{font:600 50px/1 var(--sans);letter-spacing:-1.7px}
+.fw35 .lap .line{justify-content:center}
+.fw35 .lap .link{background:#4b202d;color:#ffc3ce;padding:9px 12px;border-radius:11px}
+.fw35 .total{font:620 clamp(36px,5cqw,58px)/1 var(--sans);letter-spacing:-.045em}
+.fw35 .sums{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-block:8px}
+.fw35 .doneArt{display:grid;gap:14px}
+.fw35 .inset{background:#101013;border-radius:calc(var(--r)*.85);padding:11px 14px}
+.fw35 .line.sub{justify-content:flex-start;gap:6px}
+.fw35 .end{margin-top:auto}
+.fw35 .muted{color:var(--silver)}
+.fw35 .qr{display:grid;place-items:center;align-content:center;gap:18px;border-radius:var(--r);background:radial-gradient(ellipse at center,#3d1622,#151518 74%);min-height:275px}
+.fw35 .qr .code{display:flex;align-items:center;justify-content:center;position:relative;background:#f7f0e8;width:144px;padding:16px;border-radius:20px;color:#161316}
+.fw35 .qr .code:after{content:"";position:absolute;height:2px;top:50%;width:110%;border-radius:2px;background:var(--rose);box-shadow:0 0 12px #ff536a;animation:fwscan 1.9s ease-in-out 2 alternate}
+@keyframes fwscan{from{transform:translateY(-55px)}to{transform:translateY(55px)}}
+@container app35 (max-width:840px){
+ .fw35 .shell{min-height:738px}
+ .fw35 .catalog .choiceBar button{font-size:12px;padding-inline:3px}
+ .fw35 .movement{gap:9px}
+ .fw35 .tools .line button{font-size:12px;padding:6px 3px}
+ .fw35 .fun{padding:14px}
+ .fw35 .previous .movement .fine,.fw35 .movement small{font-size:12px}
+ .fw35 .stamp{width:39px;height:41px}
+ .fw35 .past .rowbtn{padding:12px;gap:10px}
+ .fw35 .mast .lang{padding:8px 10px}
+}
+@container app35 (max-width:665px){
+ .fw35 .shell{min-height:1150px}
+ .fw35 .photo{min-height:300px;gap:36px}
+ .fw35 .photo h2{font-size:44px}
+ .fw35 .work .box{flex:1}
+ .fw35 .work .box.compact{flex:0 1 auto}
+ .fw35 .nextHero{min-height:160px}
+ .fw35 .movement{padding:11px 0}
+ .fw35 .catalog .list{margin-bottom:-5px}
+ .fw35 .catalog .choiceBar button{font-size:13px}
+ .fw35 .catalog .cap,.fw35 .head .cap{letter-spacing:1px}
+ .fw35 .past .rowbtn{padding:10px}
+ .fw35 .scan{min-height:73px;padding:14px}
+ .fw35 .past .group{gap:7px}
+ .fw35 .entry .action,.fw35 .compact .action{margin-top:5px}
+ .fw35 .shell.inner{min-height:0}
+ .fw35 .shell.inner .work .box{flex:0 1 auto}
+ .fw35 .tools .line button{min-height:40px}
+ .fw35 .builder .catalog{order:2}
+}
+@container app35 (max-width:400px){
+ .fw35 .catalog .choiceBar button{font-size:12px;gap:3px}
+ .fw35 .movement .title{font-size:14px}
+ .fw35 .head .tag{font-size:11.5px}
+ .fw35 .nextBody h2{font-size:40px}
+ .fw35 .tools .line button{flex-direction:column;gap:3px}
+ .fw35 .entry .step{min-height:78px}
+ .fw35 .scan .title{font-size:15px}
+ .fw35 .photo{min-height:274px}
+}
+@media(pointer:coarse){
+ .fw35 .tools .line button:enabled,.fw35 .lap button:enabled{min-height:44px}
+}
+</style>
+<script>
+(()=>{
+const ART = window.signatureIcons
+const safe=(n,length)=>Number.isInteger(n)&&n>=0&&n<length
+const icon=(name,n=17)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ART[name]}</svg>`
+const b=(cmd,what,cls="",pressed=null,aria="",off=false)=>`<button class="cursor-interaction ${cls}" type="button" data-do="${cmd}"${aria?` aria-label="${aria}"`:""}${pressed!==null?` aria-${cls==="drawer"?"expanded":"pressed"}="${pressed}"`:""}${off?" disabled":""}>${what}</button>`
+const tag=(str,c="")=>`<span class="tag ${c}">${str}</span>`
+const cap=(str,c="")=>`<span class="cap ${c}">${str}</span>`
+const fine=str=>`<span class="fine">${str}</span>`
+const sm=str=>`<small>${str}</small>`
+const row=(a,z,cls="")=>`<div class="line ${cls}">${a}${z}</div>`
+const pair=(k,v)=>`<div class="pair">${fine(k)}<strong>${v}</strong></div>`
+const group=x=>`<div class="group">${x}</div>`
+const box=(x,c="")=>`<div class="box ${c}">${x}</div>`
+const heading=t=>`<h3>${t}</h3>`
+const titles=(t,desc)=>`<span class="fill"><span class="title">${t}</span>${sm(desc)}</span>`
+const arrow=`<span class="fwd">${icon("ChevronRight",16)}</span>`
+const actRow=(cmd,ic,t,d,c="",cls="rowbtn")=>b(cmd,glyph(ic,c)+titles(t,d)+arrow,cls)
+const link=(cmd,str,ic="ChevronRight")=>b(cmd,str+icon(ic,15),"link")
+const primary=(cmd,str,ic="ArrowRight",off=false)=>b(cmd,str+icon(ic),"primary",null,"",off)
+const second=(cmd,str,ic="")=>b(cmd,(ic?icon(ic):"")+str,"second")
+const back=(cmd,str)=>b(cmd,icon("ChevronLeft",15)+str,"back")
+const ribbons=`<svg aria-hidden="true" viewBox="0 0 500 156" preserveAspectRatio="none" fill="none">${Array.from({length:31},(_,j)=>`<path d="M${150+j*6} 185 C${345+j*5} ${100-j*3} ${250+j*6} ${22+j*4} ${480+j*3} -10" stroke="#ff8395" opacity="${.14+.017*j}" stroke-width="1"/>`).join("")}</svg>`
+const glyph=(name,c="")=>`<span class="glyph ${c}">${icon(name,19)}</span>`
+const stack=body=>`<div class="stack">${body}</div>`
+const action=body=>`<div class="action">${body}</div>`
+const brand=`<div class="logo"><b>NEXTERA</b><span>FITNESS</span></div>`
+const message=(body,c="")=>`<div class="message ${c}"${c==="warn"?' role="alert"':""}>${icon(c==="ok"?"CircleCheck":c==="warn"?"CircleAlert":"Info",18)}<span class="fill">${body}</span></div>`
+const col=(a,c="")=>`<div class="col ${c}">${a}</div>`
+const grid=(l,r,cls="")=>`<div class="grid ${cls}">${l}${r}</div>`
+const top=(k,d,act="")=>`<div class="head">${group(cap(k,"rose")+`<h1>${d}</h1>`)}${act}</div>`
+const T=(a,b)=>s.es?b:a
+const esc=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")
+const root=document.getElementById("ne-free-35"),hosts=Array.from(root.querySelectorAll(".fw35"))
+const el=n=>root.querySelector("#fw35-"+n),example=el("example"),reset=el("reset"),live=el("live")
+const title=t=>`<h2>${t}</h2>`
+const pull=()=>T("Pull day","Día de tirón"),lat=()=>T("Lat pulldown","Jalón al pecho"),set=k=>T("Set ","Serie ")+k
+const unit=()=>s.kg?"kg":"lb"
+const num=n=>s.kg?String(Math.round(n*.45359237*10)/10):String(n)
+const wt=n=>num(n)+" "+unit()
+const wr=(w,r)=>wt(w)+" × "+r
+const chip=(ic,txt,c="")=>tag(icon(ic,14)+txt,c)
+const choices=(cmd,opts,selected)=>`<div class="choiceBar">${opts.map((txt,j)=>b(`${cmd}:${j}`,(selected===j?icon("Check",14):"")+txt,"",selected===j)).join("")}</div>`
+const smallTitle=(k,t)=>group(cap(k,"rose")+title(t))
+const mast=()=>`<header class="mast">${brand}<div class="place"><span class="monogram">N</span> Studio Norte</div><span class="fill"></span><span class="who">Alex Rivera</span><span class="avatar ">AR</span>${b("unit",unit(),"lang",null,T("Switch to ","Cambiar a ")+(s.kg?"lb":"kg"))}${b("lang",T("ES","EN"),"lang",null,T("Ver en español","View in English"))}</header>`
+const wrap=(cls,v)=>`<div class="${cls}">${v}</div>`
+const number=(v,suffix)=>`<span class="number">${v}<em>${suffix}</em></span>`
+const mini=(cmd,ic,label,off=false)=>b(cmd,icon(ic,19),"square",null,label,off)
+const iconText=(ic,body,cls="")=>`<div class="hgroup ${cls}">${icon(ic,17)}<span>${body}</span></div>`
+const designs=["Freestyle","Playlist","Replay"]
+const cases=["free","first","extra","open","offline"]
+const pages=["pick","scan","resume","log","add","list","edit","review","done"]
+const lifts=[
+ ["Lat pulldown","Jalón al pecho","04","Back","Espalda",95,10],
+ ["Seated row","Remo sentado","12","Back","Espalda",80,10],
+ ["Face pull","Jalón a la cara","16","Shoulders","Hombros",35,12],
+ ["Cable curl","Curl en polea","20","Arms","Brazos",25,12],
+ ["Chest press","Press de pecho","03","Chest","Pecho",75,10],
+ ["Leg press","Prensa de piernas","07","Legs","Piernas",150,10],
+ ["Shoulder press","Press de hombros","13","Shoulders","Hombros",45,10],
+ ["Triceps extension","Extensión de tríceps","16","Arms","Brazos",30,12],
+ ["Goblet squat","Sentadilla goblet","","Legs","Piernas",0,0],
+ ["Dumbbell pullover","Pullover con mancuerna","","Back","Espalda",0,0],
+ ["Overhead extension","Extensión sobre la cabeza","","Arms","Brazos",0,0],
+ ["Push-up","Flexión","","Chest","Pecho",0,0],
+ ["Air squat","Sentadilla sin peso","","Legs","Piernas",0,0],
+ ["Glute bridge","Puente de glúteos","","Glutes","Glúteos",0,0],
+ ["Sit-up","Abdominal","","Core","Abdomen",0,0]
+]
+const sections=[[0,1,2,3,4,5,6,7],[8,9,10],[11,12,13,14]]
+const programs=[
+ {name:["Pull day","Día de tirón"],date:["Tue, Jan 19","Mar, 19 ene"],ids:[0,1,2,3],n:3},
+ {name:["Push day","Día de empuje"],date:["Sat, Jan 23","Sáb, 23 ene"],ids:[4,6,7],n:3},
+ {name:["Quick curls","Bíceps exprés"],date:["Sat, Dec 26","Sáb, 26 dic"],ids:[3],n:2}
+]
+const pack=(arr,n)=>arr.map(i=>[i,n])
+const catOf=i=>i>=11?2:i>=8?1:0
+const body=i=>catOf(i)===2
+const label=i=>T(lifts[i][0],lifts[i][1])
+const muscle=i=>T(lifts[i][3],lifts[i][4])
+const station=i=>catOf(i)===0?"NE-"+lifts[i][2]:body(i)?T("Bodyweight","Peso corporal"):T("One dumbbell","Una mancuerna")
+const count=n=>n+(n===1?T(" set"," serie"):T(" sets"," series"))
+const moves=n=>n+(n===1?T(" exercise"," ejercicio"):T(" exercises"," ejercicios"))
+const tally=q=>q.reduce((a,x)=>a+x[1],0)
+const total=q=>moves(q.length)+" · "+count(tally(q))
+const source=(i,k=0)=>k===2&&i===3?[20,10]:lifts[i].slice(5)
+const loadText=(i,w,r)=>body(i)?r+" reps":wr(w,r)
+const entryText=a=>loadText(...a)
+const pounds=n=>n+" lb"+(s.kg?"  ·  ≈ "+wt(n):"")
+const converted=n=>(s.kg&&n?"≈ ":"")+Number(num(n)).toLocaleString("en-US",{maximumFractionDigits:1})+" "+unit()
+const notNew=()=>s.scene!=="first"
+const offline=()=>s.scene==="offline"&&!p.synced
+const past=i=>notNew()&&lifts[i][5]>0
+const last=i=>past(i)?entryText([i,...source(i)]):T("No previous set","Sin series previas")
+const book=()=>programs[p.record]
+const nameOf=r=>T(...r.name)
+const dateOf=r=>T(...r.date)
+const replayList=()=>pack(book().ids.filter(i=>p.keep.includes(i)),book().n)
+const oldVolume=r=>r.ids.reduce((a,i)=>{const [w,n]=source(i,programs.indexOf(r));return a+r.n*w*n},0)
+const initial=j=>({
+ page:"pick",cat:0,more:false,record:0,keep:[0,1,2,3],blank:false,
+ build:pack(s.scene==="first"?[]:[0,1],3),open:s.scene==="first"?-1:0,
+ queue:[],curr:0,drafts:{},logs:[],returnTo:"log",edit:0,fix:[0,0],rest:0,synced:false,
+ started:"",detail:-1,scanned:1
+})
+let s,p
+const status=()=>offline()?chip("CloudOff",T("Offline","Sin conexión"),"gold"):chip("LockKeyhole",T("Private","Privado"))
+const today=()=>s.scene==="extra"?T("Sat, Jan 30","Sáb, 30 ene"):T("Mon, Jan 25","Lun, 25 ene")
+const titleFor=j=>T(["Free workout","Build a workout","Repeat a workout"],["Entrenamiento libre","Crea una rutina","Repite una rutina"])[j]
+const queueIndex=i=>p.queue.findIndex(q=>q[0]===i)
+const logsFor=i=>p.logs.filter(a=>a[0]===i)
+const actual=i=>logsFor(i).length
+const activeMoves=()=>p.queue.filter(([i])=>actual(i)>0)
+const volume=()=>p.logs.reduce((a,x)=>a+x[1]*x[2],0)
+const repTotal=()=>p.logs.reduce((a,x)=>a+x[2],0)
+const bodyReps=()=>p.logs.reduce((a,x)=>a+(body(x[0])?x[2]:0),0)
+const planned=i=>p.queue.find(v=>v[0]===i)?.[1]||0
+const remaining=()=>p.queue.reduce((n,[i,g])=>n+Math.max(0,g-actual(i)),0)
+const draftFrom=i=>{
+ if(p.started==="replay"&&book().ids.includes(i)&&p.keep.includes(i))return p.blank?[0,0]:source(i,p.record)
+ return past(i)?source(i):[0,0]
+}
+function setup(q,origin){
+ p.started=origin
+ p.queue=q.map(v=>v.slice())
+ p.curr=q[0][0]
+ p.logs=[]
+ p.drafts={}
+ for(const [i] of q)p.drafts[i]=draftFrom(i)
+ p.page="log";p.rest=0;p.detail=-1
+}
+function init(scene,es=false,kg=false){
+ s={scene,es,kg,runs:[]}
+ for(let j=0;j<3;j++){
+  p=initial(j)
+  if(scene==="open"){
+   setup([[0,3],[1,3]],"custom")
+   p.logs=[[0,95,10],[0,95,10],[0,90,10],[1,80,10]]
+   p.curr=1;p.drafts[1]=[85,9];p.drafts[0]=[90,10]
+   p.page="resume"
+  }
+  s.runs.push(p)
+ }
+}
+const cats=()=>T(["Machines","Weights","Bodyweight"],["Máquinas","Pesas","Sin equipo"])
+const idMark=i=>catOf(i)===0?'<span class="stamp"><small>NE</small>'+lifts[i][2]+'</span>':glyph(body(i)?"Activity":"Dumbbell")
+const tick=on=>'<span class="tick '+(on?"yes":"")+'">'+(on?icon("Check",15):"")+'</span>'
+const badge=(name,on)=>'<span class="circle '+(on?"selected":"")+'">'+icon(name,16)+'</span>'
+const marker=(n,on)=>'<span class="stamp '+(on?"check":"")+'">'+String(n).padStart(2,"0")+'</span>'
+const cue=()=>s.scene==="extra"?message(T("Push day is complete. This workout counts separately and keeps your program intact.","Ya completaste el día de empuje. Esta rutina cuenta por separado y conserva tu programa.")):offline()?message(T("Sets stay on this device until you reconnect.","Las series se guardan aquí hasta que vuelvas a conectarte.")):""
+const starter=()=>0
+function catalog(mode){
+ const custom=mode==="build",adding=mode==="add"
+ const ids=sections[p.cat]
+ const sub=custom?T("Add exercises","Añade ejercicios"):adding?T("Choose a movement","Elige un ejercicio"):T("Start by exercise","Elige un ejercicio")
+ const list=ids.slice(0,p.more?ids.length:5).map(i=>{
+  const included=custom?p.build.some(v=>v[0]===i):adding&&queueIndex(i)!==-1
+  const txt=included&&adding?T("In this workout","En esta rutina")+" · "+count(actual(i)):muscle(i)+" · "+(past(i)?last(i):catOf(i)?station(i):T("Machine","Máquina"))
+  const end=custom?badge(included?"Check":"Plus",included):adding&&!included?badge("Plus",false):arrow
+  return b("choose:"+i,idMark(i)+titles(label(i),txt)+end,"movement",custom?included:null)
+ }).join("")
+ const more=ids.length>5?b("more",T(p.more?"Show fewer":"All 8 exercises",p.more?"Ver menos":"Ver 8 ejercicios")+icon(p.more?"ChevronUp":"ChevronDown",16),"drawer",p.more):""
+ return box(title(sub)+choices("cat",cats(),p.cat)+wrap("list",list)+more+(custom||adding?"":sm(T("Select an exercise to open the set logger.","Elige un ejercicio para registrar tus series."))),"catalog")
+}
+function freestyle(){
+ const i=starter()
+ const note=past(i)?T("Last set · ","Última serie · ")+last(i):T("First visit · Enter your own numbers","Primera visita · Ingresa tus datos")
+ const cover=wrap("photo",chip("Zap",T("Quick start","Inicio rápido"))+wrap("base",group(cap("Studio Norte / "+station(i))+title(T("Lat <em>pulldown</em>","Jalón <em>al pecho</em>"))+fine(note))+primary("start",T("Start here","Empezar aquí"))))
+ const scan=actRow("scan","ScanLine",T("Scan a station","Escanear estación"),T("Use a sample QR label","Probar una etiqueta QR"),"rose","rowbtn scan")
+ return grid(col(cover+scan),catalog("direct"))
+}
+function scanView(){
+ const i=p.scanned
+ const scan=wrap("qr",'<span class="code">'+icon("QrCode",103)+'</span>'+chip("ScanLine",T("Simulated scan","Escaneo simulado")))
+ const select=group(cap(T("Sample labels","Etiquetas de ejemplo"))+choices("scanned",[0,1,2].map(station),i))
+ return grid(box(scan+select),box(smallTitle("Studio Norte / "+station(i),label(i))+pair(T("Muscle group","Grupo muscular"),muscle(i))+pair(T("Last set","Última serie"),last(i))+message(T("Sample label recognized at Studio Norte.","Etiqueta de ejemplo reconocida en Studio Norte."),"ok")+action(primary("take",T("Use this station","Usar esta estación"))+back("pick",T("Back to exercises","Ver ejercicios"))),"decision"))
+}
+function buildView(){
+ const countHead=wrap("fun",ribbons+cap(T("Today's lineup","Rutina de hoy"))+title(moves(p.build.length))+fine(count(tally(p.build))+T(" planned · One workout"," en total · Solo hoy")))
+ const lineup=p.build.map(([i,n],pos)=>{
+  const open=p.open===i
+  const edit=wrap("step",mini("subtract:"+i,"Minus",T("One fewer set","Quitar una serie"),n===1)+"<strong>"+count(n)+"</strong>"+mini("plus:"+i,"Plus",T("Add one set","Añadir una serie"),n===8))
+  const tool=(cmd,ic,txt,off)=>b(cmd+":"+i,icon(ic,15)+txt,"",null,"",off)
+  const sort=row(tool("up","ArrowUp",T("Up","Subir"),pos===0)+tool("down","ArrowDown",T("Down","Bajar"),pos===p.build.length-1),tool("remove","Trash2",T("Remove","Quitar"),false))
+  const item=b("unfold:"+i,marker(pos+1,open)+titles(label(i),station(i)+" · "+count(n))+icon(open?"ChevronUp":"ChevronDown",16),"movement",open)
+  return wrap("itemline",item+(open?wrap("tools",edit+sort):""))
+ }).join("")
+ const empty=wrap("stack",glyph("ListOrdered","rose")+heading(T("Pick your first exercise","Elige tu primer ejercicio"))+fine(T("Add a movement, then change the order or number of sets here.","Añade un ejercicio. Aquí podrás cambiar el orden o las series.")))
+ const custom=box(countHead+(lineup?wrap("list",lineup):empty)+action(sm(T("This lineup is only for today.","Estos cambios solo aplican hoy."))+primary("build",T("Start workout","Empezar rutina"),"ArrowRight",!p.build.length)),"compact decision")
+ return grid(catalog("build"),custom,"builder")
+}
+function repeatView(){
+ if(!notNew())return grid(box(glyph("History","rose")+title(T("Your first workout","Tu primera rutina"))+fine(T("After you finish, you can use that workout as a starting point next time.","Cuando termines, podrás repetir esa rutina en tu próxima visita."))+primary("start",T("Start on NE-04","Empezar en NE-04")),"centerbox"),catalog("direct"))
+ const rec=book(),q=replayList()
+ const cover=wrap("nextHero",wrap("nextBody",cap(dateOf(rec)+" / "+T("History","Historial"))+title(nameOf(rec))+chip("History",count(rec.ids.length*rec.n)+" · "+converted(oldVolume(rec)))))
+ const history=[1,0,2].map(k=>{
+  const r=programs[k],sel=k===p.record
+  return b("record:"+k,glyph(k===0?"Dumbbell":k===1?"Activity":"Zap")+titles(nameOf(r),dateOf(r)+" · "+count(r.n*r.ids.length))+(sel?icon("CircleCheck",19):arrow),"rowbtn",sel)
+ }).join("")
+ const selection=rec.ids.map(i=>{
+  const on=p.keep.includes(i)
+  const data=p.blank?T("Empty fields","Sin valores"):entryText([i,...source(i,p.record)])
+  return b("include:"+i,tick(on)+titles(label(i),station(i)+" · "+count(rec.n))+fine(on?data:T("Excluded","Excluido")),"movement",on)
+ }).join("")
+ const dry=group(cap(T("Starting values","Valores iniciales"))+choices("prefill",T(["Use past sets","Start blank"],["Usar registros","En blanco"]),+p.blank))
+ const copy=action(sm(T("Only selected exercises become drafts. Your history stays intact.","Solo se copian los ejercicios elegidos a un borrador. Tu historial se conserva."))+primary("replay",T("Start with ","Empezar con ")+count(tally(q)),"ArrowRight",!q.length))
+ return grid(col(cover+box(heading(T("Past workouts","Rutinas anteriores"))+group(history),"past")),box(smallTitle(T("Fresh workout","Nueva rutina"),T("What carries over?","¿Qué quieres repetir?"))+dry+wrap("list",selection)+copy,"previous decision"))
+}
+const rowInfo=(i,a=actual(i),g=planned(i))=>g&&a<=g?T(a+" of "+count(g),a+" de "+count(g)):g?count(a)+" · "+(a-g)+T(" extra"," extra"):count(a)
+const lastLog=()=>p.logs[p.logs.length-1]
+function lineUp(interactive=true){
+ const list=p.queue.map(([i,g],pos)=>{
+  const now=i===p.curr,c=actual(i)
+  const lead=now?'<span class="stamp check">'+icon("Focus",20)+'</span>':c&&c>=g?glyph("Check","mint"):marker(pos+1,false)
+  const content=lead+titles(label(i),station(i)+" · "+rowInfo(i))+(now?tag(T("Current","Actual"),"rose"):arrow)
+  return interactive?b("switch:"+i,content,"movement",now):wrap("movement",lead+titles(label(i),station(i))+fine(rowInfo(i)))
+ }).join("")
+ return wrap("list",list)
+}
+const byExercise=()=>activeMoves().map(([i])=>{
+ const all=logsFor(i),v=all.reduce((a,[,w,r])=>a+w*r,0)
+ const info=body(i)?all.reduce((a,r)=>a+r[2],0)+" reps":converted(v)
+ const exp=p.detail===i
+ const ctl=b("detail:"+i,titles(label(i),count(actual(i))+" · "+info)+icon(exp?"ChevronUp":"ChevronDown",16),"movement",exp)
+ return wrap("itemline",ctl+(exp?wrap("inset",all.map((x,n)=>row(sm(set(n+1)),"<b>"+entryText(x)+"</b>")).join("")):""))
+}).join("")
+const newLog=()=>p.logs.length<120
+const ahead=()=>{
+ const j=queueIndex(p.curr),sorted=p.queue.slice(j+1).concat(p.queue.slice(0,j))
+ return sorted.find(([i,g])=>actual(i)<g)?.[0]
+}
+const historyLink=()=>link("list",T("Session log","Registro"),"ListChecks")
+const sessionMeasure=()=>bodyReps()&&volume()===0?bodyReps()+" reps":converted(volume())
+const nums=()=>row(tag(count(p.logs.length)),fine(sessionMeasure()),"sub")
+function sessionSide(){
+ const plus=second("add",T("Add exercise","Añadir ejercicio"),"Plus")
+ const review=p.logs.length&&secLeft()&&remaining()===0?"":p.logs.length?primary("review",T("Review workout","Revisar rutina"),"ArrowRight"):link("leave",T("Back to setup","Volver al inicio"),"ArrowLeft")
+ return box(row(heading(T("This workout","Esta rutina")),nums())+lineUp()+(p.logs.length?row(historyLink(),secLeft()?"":link("undo",T("Undo last set","Deshacer serie"),"Undo2")):"")+action(plus+review),"compact")
+}
+const isEdit=()=>p.page==="edit"
+const nowId=()=>isEdit()?p.logs[p.edit][0]:p.curr
+const fields=()=>isEdit()?p.fix:p.drafts[p.curr]
+const validEntry=(i,w,r)=>Number.isInteger(r)&&r>=1&&r<=100&&Number.isInteger(w)&&(body(i)?w===0:w>=5&&w<=500&&w%5===0)
+const advice=(i,[w,r])=>!body(i)&&(w===0||w%5!==0||w>500)?T("Enter 5–500 lb in 5 lb steps.","Ingresa de 5 a 500 lb en pasos de 5 lb."):r<1||r>100?T("Enter 1–100 reps.","Ingresa de 1 a 100 reps."):""
+function weightHint(){
+ const i=nowId(),w=fields()[0]
+ if(body(i))return T("Only reps count for this exercise.","Este ejercicio se registra por repeticiones.")
+ const rule=catOf(i)===1?T("One dumbbell","Una mancuerna"):T("Machine stack","Placas de máquina")
+ return rule+(s.kg&&w?" · "+w+" lb ≈ "+wt(w):T(" · 5 lb steps"," · Pasos de 5 lb"))
+}
+function stepField(which){
+ const val=fields()[which],diff=which?1:5,max=which?100:500
+ const text=which?"Reps":T("Weight · lb","Peso · lb")
+ const input='<label class="field">'+cap(text)+'<input type="number" inputmode="numeric" data-field="'+which+'" aria-label="'+text+'" value="'+(val||"")+'" min="'+diff+'" max="'+max+'" step="'+diff+'" placeholder="—" required></label>'
+ const op=(k,ic,txt,disabled)=>mini(k+":"+which,ic,txt+" "+text,disabled)
+ return wrap("step",op("dec","Minus",T("Decrease","Reducir"),val<=diff)+input+op("inc","Plus",T("Increase","Aumentar"),val>=max))
+}
+function fieldGroup(){
+ const i=nowId()
+ const valid=validEntry(i,...fields())
+ const feedback='<small data-weight>'+weightHint()+'</small><span class="invalid" role="alert" data-alert'+(valid?' hidden':'')+'>'+advice(i,fields())+'</span>'
+ return group((body(i)?"":stepField(0))+stepField(1)+feedback)
+}
+const secLeft=(data=p)=>Math.max(0,Math.ceil((data.rest-Date.now())/1000))
+const timeText=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0")
+function restView(){
+ const lastEntry=lastLog()
+ const done=offline()?T("On this device","En este móvil"):T("Set logged","Serie guardada")
+ const dest=ahead()
+ const saved=message(done+" · "+label(lastEntry[0])+" · "+entryText(lastEntry),offline()?"":"ok")
+ const timer=wrap("lap",cap(T("Rest","Descanso"),"rose")+'<strong data-countdown>'+timeText(secLeft())+'</strong>'+row(link("longer",T("+15 sec","+15 s"),"Timer"),link("less",T("−15 sec","−15 s"),"Timer")))
+ const next=planned(p.curr)>0&&actual(p.curr)>=planned(p.curr)&&dest!==undefined?second("switch:"+dest,T("Next · ","Sigue · ")+label(dest),"ArrowRight"):second("skip",T("Skip rest","Omitir descanso"),"ArrowRight")
+ const latest=wrap("single",link("undo",T("Undo","Deshacer"),"Undo2")+link("fix:"+(p.logs.length-1),T("Edit last set","Editar serie"),"PenLine"))
+ return box(smallTitle(T("Free workout","Entrenamiento libre"),T("Take a breather","Un descanso"))+saved+timer+latest+action(next+(remaining()===0?primary("review",T("Finish workout","Terminar rutina"),"Check"):"")),"entry decision")
+}
+function logger(){
+ if(p.rest&&secLeft()>0)return restView()
+ const i=p.curr,j=actual(i),g=planned(i),dest=ahead()
+ const thisDraft=fields(),ok=validEntry(i,...thisDraft)
+ const done=g>0&&j>=g
+ const caption=done?T("Extra set","Serie extra"):set(j+1)+(g?" / "+g:"")
+ const history=p.started==="replay"&&p.keep.includes(i)?T("From ","Del ")+dateOf(book())+" · "+entryText([i,...source(i,p.record)]):T("Previous visit · ","Visita anterior · ")+last(i)
+ const hist=j?T("Last set today · ","Última serie de hoy · ")+entryText(logsFor(i).at(-1)):past(i)?history:body(i)?muscle(i):T("No previous weight","Sin peso anterior")
+ const prev=group(row(cap(station(i),"rose"),tag(caption,"rose"))+title(label(i))+fine(hist))
+ const save=primary("log",done?T("Log extra set","Registrar serie extra"):T("Log set","Guardar serie"),"Check",!ok)
+ const next=done&&dest!==undefined?primary("switch:"+dest,T("Next · ","Sigue · ")+label(dest)):""
+ const ctas=!newLog()?primary("review",T("Review 120 sets","Revisar 120 series")):next+(next?save.replace("primary","second"):save)
+ return box(prev+fieldGroup()+action(ctas+(p.logs.length?link("pause",T("Save and pause","Guardar y pausar"),"Clock3"):"")),"entry decision")
+}
+function logList(){
+ const list=p.logs.map((a,j)=>{
+  const n=p.logs.slice(0,j+1).filter(v=>v[0]===a[0]).length
+  return wrap("logline",titles(label(a[0]),set(n)+" · "+entryText(a))+
+   (j===p.edit&&isEdit()?tag(T("Editing","Editando"),"rose"):b("fix:"+j,icon("PenLine",15)+T("Edit","Editar"),"back",null,T("Edit ","Editar ")+label(a[0])+" · "+set(n))))
+ }).join("")
+ return box(row(heading(T("Logged sets","Series guardadas")),tag(count(p.logs.length)))+wrap("list",list)+row(fine(bodyReps()&&!volume()?T("Bodyweight reps","Reps sin carga"):T("Weighted volume","Volumen con peso")),"<b>"+sessionMeasure()+"</b>"),"compact")
+}
+function correcting(){
+ const i=nowId()
+ return box(smallTitle(station(i)+" / "+T("Edit set","Editar serie"),label(i))+fine(T("Saved · ","Guardado · ")+entryText(p.logs[p.edit]))+fieldGroup()+action(primary("correct",T("Save correction","Guardar corrección"),"Check",!validEntry(i,...p.fix))+back("unfix",T("Cancel","Cancelar"))),"entry decision")
+}
+function resumeView(){
+ const i=p.curr,d=p.drafts[i]
+ return grid(box(smallTitle(T("In progress","En curso"),T("Free workout","Rutina libre"))+lineUp(false)+nums()),box(glyph("History","rose")+title(T("Pick up where you left off","Continúa donde paraste"))+pair(T("Next set","Próxima serie"),label(i))+pair(T("Your draft","Tu borrador"),validEntry(i,...d)?entryText([i,...d]):T("In progress","En curso"))+message(T("Your saved sets and draft are together in one workout.","Tus series y el borrador están en una sola rutina."))+action(primary("logpage",T("Resume workout","Continuar rutina"))+link("review",T("Review saved sets","Revisar series"),"ListChecks")),"decision"))
+}
+function summary(leftTitle){
+ const show=bodyReps()>0
+ return box(row(heading(leftTitle),offline()?chip("CloudOff",T("On device","En el móvil"),"gold"):chip("Check",T("Synced","Sincronizado"),"mint"))+
+  wrap("sums",group(cap(T("Sets","Series"))+'<strong class="total">'+p.logs.length+'</strong>')+group(cap("Reps")+'<strong class="total">'+repTotal()+'</strong>'))+
+  group((volume()?pair(T("Weighted volume","Volumen con peso"),converted(volume())):"")+(show?pair(T("Bodyweight reps","Reps sin carga"),bodyReps()):""))+
+  wrap("list",byExercise())+(p.page!=="done"?historyLink():""),"compact")
+}
+function review(){
+ const n=remaining()
+ const notice=n?message(T(count(n)+" still planned. Finish now to leave them out.",count(n)+" en el plan sin registrar. Si terminas ahora, se omitirán."),"warn"):message(T("Only logged sets will count. Drafts stay out of your totals.","Solo cuentan las series guardadas. Los borradores se excluyen del total."))
+ const label=offline()?T("Finish offline","Terminar sin conexión"):T("Confirm finish","Confirmar cierre")
+ return grid(summary(T("Today's work","Tu trabajo de hoy")),box(smallTitle(T("Private · "+today(),"Privada · "+today()),T("Finish this workout?","¿Terminar la rutina?"))+group(pair(T("Exercises logged","Ejercicios con series"),activeMoves().length)+pair(T("Program changes","Cambios al programa"),T("None","Ninguno")))+notice+(offline()?sm(T("Your weekly totals will update when you reconnect.","El total semanal se actualizará cuando vuelvas a conectarte.")):"")+action(primary("finish",label,"Check")+back("logpage",T("Keep training","Seguir entrenando"))),"decision"))
+}
+function receipt(){
+ const local=offline(),extra=s.scene==="extra"
+ const name=local?T("Saved on your phone","Guardada en tu móvil"):T("Workout complete","Rutina completada")
+ const stats=group(pair(local?T("Confirmed today","Confirmadas hoy"):T("Workouts today","Rutinas hoy"),extra?"2":local?"0":"1")+pair(T("Training days added","Días nuevos"),local||extra?"0":"1"))
+ const result=local?T("Pending sync. Your weekly total hasn’t changed.","Pendiente de sincronización. Tu total semanal no ha cambiado."):extra?T("Two workouts today count as one training day. Strength II stays as scheduled.","Dos rutinas hoy cuentan como un solo día de entrenamiento. Fuerza II sigue igual."):T("Added to History as one free workout. Your program is unchanged.","El historial incluye una rutina libre nueva. Tu programa sigue igual.")
+ const art=wrap("nextHero",wrap("nextBody",cap(today()+" / Studio Norte")+title(name)+chip("LockKeyhole",T("Private","Privada"))))
+ const done=box(heading(T("Weekly progress","Progreso semanal"))+stats+message(result,local?"":"ok")+action(local?primary("sync",T("Reconnect & sync","Conectar y sincronizar"),"RefreshCw"):second("view",p.detail===-2?T("Hide set details","Ocultar series"):T("View all sets","Ver las series"),"ListChecks")),"decision")
+ const details=p.detail===-2?box(heading(T("All sets","Todas las series"))+wrap("list",p.logs.map((a,n)=>wrap("logline",sm(n+1+" · "+label(a[0]))+"<b>"+entryText(a)+"</b>")).join(""))):""
+ return grid(col(art+done),col(summary(T("Workout summary","Resumen de rutina"))+details))
+}
+function screen(j){
+ p=s.runs[j]
+ const k=p.page
+ const screens={
+  pick:()=>[titleFor(j),[freestyle,buildView,repeatView][j]()],
+  scan:()=>[T("Scan a station","Escanear estación"),scanView()],
+  resume:()=>[T("Resume workout","Continuar rutina"),resumeView()],
+  log:()=>[T("Free workout","Rutina libre"),grid(logger(),sessionSide())],
+  add:()=>[T("Add exercise","Añadir ejercicio"),grid(catalog("add"),box(heading(T("In this workout","En esta rutina"))+lineUp()+action(back("logpage",T("Back to workout","Volver a la rutina")))))],
+  list:()=>[T("Session log","Registro de la rutina"),grid(logList(),box(smallTitle(T("Free workout","Rutina libre"),T("Check your sets","Revisa las series"))+pair(T("Total reps","Reps totales"),repTotal())+message(T("Editing a set replaces its old values.","Al editar una serie se reemplazan sus valores."))+action(primary("review",T("Review workout","Revisar rutina"))+back("logpage",T("Back to workout","Volver a la rutina"))),"decision"))],
+  edit:()=>[T("Correct a set","Corregir una serie"),grid(correcting(),logList())],
+  review:()=>[T("Review workout","Revisar rutina"),review()],
+  done:()=>[T("Your recap","Tu resumen"),receipt()]
+ }
+ const [name,content]=screens[k]()
+ const badge=k==="add"?back("logpage",T("Workout","Rutina")):k==="scan"?back("pick",T("Back","Volver")):status()
+ const header=top(T("Train / ","Entrenar / ")+today(),name,badge)
+ return '<div class="shell '+(k==="pick"?"landing":"inner")+'" lang="'+T("en","es")+'">'+mast()+'<main class="work">'+header+(k==="pick"?cue():"")+content+'</main></div>'
+}
+function buildAction(k,i){
+ const idx=p.build.findIndex(x=>x[0]===i)
+ if(idx===-1){
+  if(k==="choose"){p.build.push([i,3]);p.open=i}
+  return
+ }
+ if(k==="choose"||k==="remove"){
+  p.build.splice(idx,1)
+  if(p.open===i)p.open=p.build[Math.min(idx,p.build.length-1)]?.[0]??-1
+ }else if(k==="up"||k==="down"){
+  const to=idx+(k==="up"?-1:1)
+  if(safe(to,p.build.length))[p.build[to],p.build[idx]]=[p.build[idx],p.build[to]]
+ }else if(k==="plus"||k==="subtract"){
+  p.build[idx][1]=Math.min(8,Math.max(1,p.build[idx][1]+(k==="plus"?1:-1)))
+ }else if(k==="unfold")p.open=p.open===i?-1:i
+}
+function update(cmd,j){
+ p=s.runs[j]
+ const [k,val]=cmd.split(":"),i=Number(val)
+ const stage=p.page
+ if(k==="lang"){s.es=!s.es;return}
+ if(k==="unit"){s.kg=!s.kg;return}
+ if(k==="cat"){p.cat=i;p.more=false;return}
+ if(k==="more"){p.more=!p.more;return}
+ if(k==="pick"){p.page="pick";return}
+ if(k==="logpage"){p.page="log";return}
+ if(k==="detail"){p.detail=p.detail===i?-1:i;return}
+ if(stage==="pick"){
+  if(k==="scan")p.page="scan"
+  if(k==="start")setup([[starter(),0]],"free")
+  if(k==="choose"&&j!==1)setup([[i,0]],"free")
+  if(j===1){
+   if(k==="build"&&p.build.length)setup(p.build,"custom")
+   else buildAction(k,i)
+  }
+  if(j===2){
+   if(k==="record"&&i!==p.record){p.record=i;p.keep=book().ids.slice()}
+   if(k==="include")p.keep=p.keep.includes(i)?p.keep.filter(v=>v!==i):p.keep.concat(i)
+   if(k==="prefill")p.blank=i===1
+   if(k==="replay"&&replayList().length)setup(replayList(),"replay")
+  }
+  return
+ }
+ if(stage==="scan"){
+  if(k==="scanned")p.scanned=i
+  if(k==="take")setup([[p.scanned,0]],"free")
+  return
+ }
+ if(stage==="done"){
+  if(k==="sync")p.synced=true
+  if(k==="view")p.detail=p.detail===-2?-1:-2
+  return
+ }
+ if(k==="add"){p.page="add";p.cat=catOf(p.curr);p.more=false;return}
+ if(k==="switch"||k==="choose"){
+  if(queueIndex(i)<0){p.queue.push([i,0]);p.drafts[i]=draftFrom(i)}
+  p.curr=i;p.page="log";p.rest=0
+  return
+ }
+ if(k==="list"){p.page="list";return}
+ if(k==="pause"){p.page="resume";return}
+ if(k==="leave"&&!p.logs.length){p.page="pick";p.started="";p.queue=[];p.drafts={};p.rest=0;p.curr=0;return}
+ if(k==="review"&&p.logs.length){p.page="review";p.rest=0;p.detail=-1;return}
+ if(k==="finish"&&stage==="review"&&p.logs.length){p.page="done";p.detail=-1;return}
+ if(k==="fix"){
+  p.rest=0
+  if(stage!=="edit")p.returnTo=stage
+  p.edit=i;p.fix=p.logs[i].slice(1);p.page="edit";return
+ }
+ if(k==="unfix"){p.page=p.returnTo;return}
+ if(k==="undo"&&p.logs.length){
+  const [id,w,r]=p.logs.pop()
+  p.curr=id;p.drafts[id]=[w,r];p.rest=0;p.page="log";return
+ }
+ if(k==="skip"){p.rest=0;return}
+ if(k==="less"){p.rest=Math.max(0,p.rest-15000);return}
+ if(k==="longer"){p.rest=Math.max(p.rest,Date.now())+15000;return}
+ if(k==="inc"||k==="dec"){
+  const arr=fields(),diff=i?1:5
+  const round=k==="inc"?Math.floor:Math.ceil
+  arr[i]=Math.max(diff,Math.min(diff*100,(round(arr[i]/diff)+(k==="inc"?1:-1))*diff))
+  return
+ }
+ if(k==="correct"&&isEdit()&&validEntry(nowId(),...p.fix)){
+  const old=p.logs[p.edit],id=old[0]
+  const draft=p.drafts[id]
+  if(logsFor(id).at(-1)===old&&old[1]===draft[0]&&old[2]===draft[1])p.drafts[id]=p.fix.slice()
+  p.logs[p.edit]=[id,...p.fix]
+  p.page=p.returnTo;return
+ }
+ if(k==="log"&&stage==="log"&&newLog()&&!secLeft()&&validEntry(p.curr,...fields())){
+  p.logs.push([p.curr,...fields()])
+  p.rest=Date.now()+60000
+ }
+}
+const snapshot=()=>({v:35,...s})
+function save(){
+ if(!window.signaturePreview?.setWidgetState)return
+ const modelContent={phase:35,scenario:s.scene,language:T("English","Español"),unit:unit(),designs:s.runs.map((x,j)=>({view:designs[j],page:x.page,sets:x.logs.length,exercises:(x.started?x.queue:j===1?x.build:j===2&&notNew()?pack(x.keep,1):[]).map(e=>label(e[0])),sync:s.scene==="offline"&&!x.synced?"offline":"online"}))}
+ window.signaturePreview.setWidgetState({modelContent,privateContent:snapshot()}).catch(()=>{})
+}
+function validRun(v){
+ if(!v||!pages.includes(v.page)||!safe(v.cat,3)||!safe(v.record,3)||!safe(v.curr,lifts.length)||!safe(v.scanned,3)||!["log","list"].includes(v.returnTo))return false
+ if(!["more","blank","synced"].every(k=>typeof v[k]==="boolean")||!["","custom","free","replay"].includes(v.started)||!Number.isSafeInteger(v.rest)||v.rest<0)return false
+ const okId=id=>safe(id,lifts.length)
+ const draft=a=>Array.isArray(a)&&a.length===2&&safe(a[0],501)&&safe(a[1],101)
+ const goodList=(l,allow)=>Array.isArray(l)&&l.length<=lifts.length&&l.every(a=>Array.isArray(a)&&a.length===2&&okId(a[0])&&safe(a[1],9)&&(allow||a[1]>0))&&new Set(l.map(a=>a[0])).size===l.length
+ if(!goodList(v.queue,true)||!goodList(v.build,false)||!draft(v.fix)||!Array.isArray(v.keep)||v.keep.length>4||!v.keep.every(i=>programs[v.record].ids.includes(i)))return false
+ const inList=i=>v.queue.some(q=>q[0]===i)
+ if(!v.drafts||!v.queue.every(q=>draft(v.drafts[q[0]]))||!Array.isArray(v.logs)||v.logs.length>120||!v.logs.every(e=>Array.isArray(e)&&e.length===3&&inList(e[0])&&validEntry(...e)))return false
+ if(["pick","scan"].includes(v.page))return !v.logs.length
+ if(!inList(v.curr)||(!v.logs.length&&(!["log","add"].includes(v.page)||v.rest)))return false
+ return v.page!=="edit"||safe(v.edit,v.logs.length)
+}
+function restore(value){
+ const d=value?.privateContent
+ if(s&&JSON.stringify(snapshot())===JSON.stringify(d))return
+ if(d?.v===35&&cases.includes(d.scene)&&typeof d.es==="boolean"&&typeof d.kg==="boolean"&&Array.isArray(d.runs)&&d.runs.length===3&&d.runs.every(validRun)){
+  s={scene:d.scene,es:d.es,kg:d.kg,runs:JSON.parse(JSON.stringify(d.runs))}
+ }else init("free")
+ draw()
+}
+const animate=(h,cmd)=>{
+ if(!window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches||/^(inc|dec|plus|subtract|longer)/.test(cmd))return
+ const target=h.querySelector(cmd.startsWith("cat")?".catalog .list":cmd==="log"?".lap":".decision")||h.querySelector(".grid")
+ target?.animate?.([{opacity:.77,transform:"translateY(4px)"},{opacity:1,transform:"translateY(0px)"}],{duration:185,easing:"ease-out"})
+}
+function draw(idx=-1,cmd=""){
+ example.value=s.scene
+ reset.textContent=T("Restart example","Reiniciar ejemplo")
+ if(example.options)Array.from(example.options).forEach((e,k)=>{e.textContent=T(["Between programs","First visit · No history","Second workout today","Workout already in progress","Training offline"],["Entre programas","Primera visita · Sin historial","Segunda rutina de hoy","Rutina en curso","Sin conexión"])[k]})
+ hosts.forEach((h,j)=>{
+  if(idx<0||j===idx||cmd==="lang"||cmd==="unit")h.innerHTML=screen(j)
+ })
+ if(idx<0)return
+ p=s.runs[idx]
+ const h=hosts[idx]
+ const item=h.querySelector('[data-do="'+cmd+'"]:not(:disabled)')||h.querySelector(".decision .primary:enabled,.decision input,.decision .second,.decision .link,.decision .back,.catalog button")
+ item?.focus({preventScroll:true})
+ const summaryText=(h.querySelector("h1")?.textContent||"")+" · "+(p.page==="pick"&&idx===1?total(p.build):p.page==="pick"&&idx===2&&notNew()?total(replayList()):count(p.logs.length)+" · "+sessionMeasure())
+ live.textContent=summaryText+". "+(h.querySelector(".decision .message")?.textContent||"")
+ animate(h,cmd)
+}
+function restart(){
+ init(cases.includes(example.value)?example.value:"free",s.es,s.kg)
+ draw();live.textContent=example.selectedOptions?.[0]?.textContent||s.scene;save()
+}
+function direct(field,h,j){
+ p=s.runs[j]
+ if(!["log","edit"].includes(p.page))return
+ const k=Number(field.dataset.field),d=fields()
+ if(k!==1&&k!==0)return
+ const n=field.valueAsNumber
+ d[k]=Number.isInteger(n)&&n>0&&n<=(k?100:500)?n:0
+ const valid=validEntry(nowId(),...d),msg=h.querySelector("[data-alert]")
+ if(msg){msg.hidden=valid;msg.textContent=advice(nowId(),d)}
+ const submit=h.querySelector(isEdit()?'[data-do="correct"]':'[data-do="log"]')
+ if(submit)submit.disabled=!valid
+ const hint=h.querySelector("[data-weight]")
+ if(hint)hint.textContent=weightHint()
+ for(const name of ["inc","dec"]){
+  const btn=h.querySelector('[data-do="'+name+':'+k+'"]')
+  if(btn)btn.disabled=name==="inc"?d[k]>=(k?100:500):d[k]<=(k?1:5)
+ }
+ save()
+}
+example.addEventListener("change",restart)
+reset.addEventListener("click",restart)
+hosts.forEach((h,j)=>{
+ h.addEventListener("input",e=>{if(e.target.dataset.field!=null)direct(e.target,h,j)})
+ h.addEventListener("click",e=>{
+  const key=e.target.closest("button[data-do]")
+  if(!key||key.disabled)return
+  const cmd=key.dataset.do
+  update(cmd,j);draw(j,cmd);save()
+ })
+})
+restore(window.signaturePreview?.widgetState)
+window.addEventListener("signature:restore",e=>{
+ const g=e.detail?.globals
+ if(g&&"widgetState" in g)restore(g.widgetState)
+})
+if(window.setInterval)window.setInterval(()=>{
+ s.runs.forEach((v,j)=>{
+  if(v.page!=="log"||!v.rest)return
+  const num=secLeft(v)
+  const clock=hosts[j].querySelector("[data-countdown]")
+  if(num>0){if(clock)clock.textContent=timeText(num)}
+  else{
+   v.rest=0
+   if(clock){
+    hosts[j].innerHTML=screen(j)
+    if(hosts[j].getClientRects().length)live.textContent=T("Rest complete","Descanso terminado")
+   }
+  }
+ })
+},500)
+// FREE35
+if(globalThis.Tweak)hosts.forEach((h,j)=>{
+ const opts={radius:16,gap:16,shade:78,accent:"#d71132"}
+ const apply=()=>{
+  h.style.setProperty("--r",opts.radius+"px")
+  h.style.setProperty("--gap35",opts.gap+"px")
+  h.style.setProperty("--shade35",opts.shade/100)
+  h.style.setProperty("--accent",opts.accent)
+ }
+ apply()
+ const tweak=new Tweak({container:h,onChange:apply})
+ tweak.addSlider(opts,"radius",{label:"Panel corners",min:8,max:24,unit:"px"})
+ tweak.addSlider(opts,"gap",{label:"Panel spacing",min:10,max:24,unit:"px"})
+ tweak.addColorPicker(opts,"accent",{label:"Primary action",reference:"--accent"})
+ if(j!==1)tweak.addSlider(opts,"shade",{label:"Photo shading",min:62,max:94,unit:"%"})
+})
+
+})()
+</script>
+</main>
+</body>
+</html>

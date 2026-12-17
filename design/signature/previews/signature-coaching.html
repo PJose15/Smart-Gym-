@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 · Coaching | Next Era Fitness</title>
+<link rel="stylesheet" href="../review.css">
+<script src="icons.js"></script>
+<script src="../review.js"></script>
+</head>
+<body data-default="Briefing">
+<header class="reviewHeader">
+  <a href="../index.html#phase-signature-coaching">← All phases</a>
+  <strong>05 / Coaching</strong>
+  <span>Interactive study · Sample data</span>
+</header>
+<main class="reviewStage">
+<p class="decisionText">Briefing for updates, Conversation for messages and Planner for programs.</p>
+<nav id="variantMenu" aria-label="Design variations"></nav>
+<details class="options" hidden><summary>Appearance</summary><div id="controls"></div></details>
+<div id="ne-coaching">
+  <div class="viz-row" style="gap:9px;margin-bottom:9px">
+    <div style="flex:1 1 164px;max-width:211px">
+      <select class="form-select" id="nc-example" aria-label="Load coaching example">
+        <option value="0">Check-in due</option>
+        <option value="1">Change requested</option>
+        <option value="2">Proposal ready</option>
+        <option value="3">Plan updated</option>
+      </select>
+    </div>
+    <div style="flex:1 1 123px;max-width:158px">
+      <select class="form-select" id="nc-delivery" aria-label="Simulated delivery">
+        <option value="ok">Normal delivery</option>
+        <option value="fail">Send error</option>
+      </select>
+    </div>
+    <button class="btn btn-ghost" id="nc-restart" type="button">Restart example</button>
+  </div>
+  <div class="viz-carousel viz-dotted-background" aria-label="Signature coaching experiences">
+    <section data-variant="Briefing" aria-label="Weekly briefing">
+      <div class="nx5" aria-label="Briefing"></div>
+    </section>
+    <section data-variant="Conversation" aria-label="Coaching conversation" hidden>
+      <div class="nx5" aria-label="Conversation"></div>
+    </section>
+    <section data-variant="Planner" aria-label="Shared weekly planner" hidden>
+      <div class="nx5" aria-label="Planner"></div>
+    </section>
+  </div>
+  <span aria-live="polite" id="nc-live" class="sr-only"></span>
+</div>
+<style>
+#ne-coaching{container:ncstage / inline-size}
+.nx5{--black:#0c0c0f;--tile:#19191d;--raised:#25252b;--stroke:#333339;--white:#fbf9f6;--silver:#bdbdc5;--faint:#aaa9b0;--accent:#d71132;--rose:#ff7485;--wine:#43151f;--mint:#86e4bc;--gold:#f3c989;--r:16px;--pace:220ms;--serif:"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--cond:"Avenir Next Condensed","Arial Narrow",Impact,"Helvetica Neue",sans-serif;--mono:Menlo,Consolas,"Liberation Mono",monospace;--editorial:url("../reviews/assets/pull-day.webp");--action:url("../reviews/Signature/assets/kinetic.webp");font:14px/1.35 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;color-scheme:dark;color:var(--white);text-align:left;-webkit-font-smoothing:antialiased}
+.nx5 *{box-sizing:border-box;min-width:0}
+.nx5 :is(button,textarea){padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:inherit;margin:0;box-shadow:none}
+.nx5 button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:7px;line-height:1.25}
+.nx5 button:disabled{opacity:.44}
+.nx5 :is(h1,h2,h3,p){margin:0;font:inherit;line-height:1.3;color:inherit}
+.nx5 svg{flex:none;vertical-align:middle}
+.nx5 .column,.nx5 .body,.nx5 .bottom{display:flex;flex-direction:column;align-items:stretch;gap:13px}
+.nx5 .body{flex:1;padding:0 19px 19px}
+.nx5 .bottom{margin-top:auto;gap:7px}
+.nx5 .row,.nx5 .apart{display:flex;align-items:center;gap:9px}
+.nx5 .apart{justify-content:space-between}
+.nx5 .fill{flex:1}
+.nx5 .meta,.nx5 .soft{font:400 13px/1.4 var(--sans);color:var(--silver)}
+.nx5 .soft{font-size:12px}
+.nx5 .eyebrow{font:640 11px/1.35 var(--sans);color:var(--silver);text-transform:uppercase;letter-spacing:1.1px}
+.nx5 .mono{font-family:var(--mono);letter-spacing:-.3px}
+.nx5 .rose{color:var(--rose)}
+.nx5 .mint{color:var(--mint)}
+.nx5 .gold{color:var(--gold)}
+.nx5 h1,.nx5 h2{font:500 35px/1.04 var(--serif);letter-spacing:-1.12px}
+.nx5 h2{font-size:24px;letter-spacing:-.6px}
+.nx5 h3{font-size:16px;font-weight:660;letter-spacing:-.27px}
+.nx5 .bar{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;min-height:61px;gap:8px}
+.nx5 .bar .row{gap:4px}
+.nx5 .brand{display:inline-grid;text-align:center;gap:3px;padding-left:4px}
+.nx5 .brand b{font:550 18px/1.05 var(--serif);letter-spacing:3.4px}
+.nx5 .brand small{font:600 8px/1 var(--sans);letter-spacing:4.3px}
+.nx5 .round{width:44px;flex:none;border-radius:50%;position:relative}
+.nx5 .avatar{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:linear-gradient(135deg,#433b43,#232327);border:1px solid #ffffff18;font-size:12px;font-weight:650}
+.nx5 .text{color:var(--rose);font-size:13px;font-weight:630;gap:5px}
+.nx5 .primary,.nx5 .second{padding:12px 11px;min-height:50px;border-radius:var(--r);font-weight:670;font-size:15px;background:var(--accent);color:#fff;width:100%;text-align:center;gap:9px}
+.nx5 .second{background:var(--raised);color:var(--white);font-size:14px}
+.nx5 .nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:7px 4px 11px;background:#161619;border-top:1px solid #ffffff19;margin-top:auto}
+.nx5 .nav button{flex-direction:column;gap:5px;font-size:11px;color:var(--silver);font-weight:530;position:relative;min-height:53px}
+.nx5 .nav button[aria-current]{color:var(--rose);font-weight:700}
+.nx5 .nav button[aria-current]:before{content:"";position:absolute;top:-8px;height:3px;width:25px;border-radius:9px;background:var(--rose)}
+.nx5 .nav .scan{margin-top:-15px;gap:3px;color:var(--white)}
+.nx5 .nav .scan:before{display:none}
+.nx5 .nav .scan span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff;background:var(--accent);box-shadow:0 4px 20px #ff0a3036}
+.nx5 .nav .scan[aria-current] span{box-shadow:0 0 0 2px var(--black),0 0 0 4px var(--rose)}
+.nx5 .bar{padding:10px 14px 8px 19px}
+.nx5 .bar .row{gap:1px}
+.nx5 .column.close{gap:5px}
+.nx5 .column.center{align-items:center;text-align:center}
+.nx5 .surface{border-radius:var(--r);padding:15px;background:var(--tile)}
+.nx5 .bloom{background:radial-gradient(ellipse at 100% -25%,#85132e55,transparent 68%),var(--tile)}
+.nx5 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nx5 .rule{border-top:1px solid var(--stroke);padding-top:10px}
+.nx5 .stack{display:flex;flex-direction:column;gap:0}
+.nx5 .lede{font:620 28px/1.15 var(--sans);letter-spacing:-1.2px}
+.nx5 .fig{font:500 clamp(30px,9.1cqw,40px)/1.1 var(--mono);letter-spacing:-2px}
+.nx5 .smallfig{font:520 22px/1.1 var(--mono);letter-spacing:-1px}
+.nx5 .chip{display:inline-flex;align-items:center;gap:5px;border-radius:90px;background:var(--wine);color:#ffb7bf;padding:5px 9px;font:600 11px var(--sans);white-space:nowrap}
+.nx5 .chip.green{background:#103628;color:var(--mint)}
+.nx5 .chip.gold{background:#342a1d;color:var(--gold)}
+.nx5 .stamp{display:grid;place-items:center;flex:none;width:35px;height:35px;border-radius:11px;background:var(--tile);color:var(--silver)}
+.nx5 .surface .stamp{background:var(--raised)}
+.nx5 .stamp.rose{background:var(--wine);color:var(--rose)}
+.nx5 .entry{min-height:53px;display:flex;width:100%;gap:11px;justify-content:flex-start;text-align:left;padding:8px 0;align-items:center}
+.nx5 .entry+.entry{border-top:1px solid var(--stroke)}
+.nx5 .entry .soft{display:block;margin-top:3px}
+.nx5 .entry strong{font-size:14px;font-weight:595}
+.nx5 .entry .fwd{color:var(--faint);display:flex;align-items:center}
+.nx5 .entry .val{font:500 13px var(--mono);color:var(--silver);max-width:47%;text-align:right;letter-spacing:-.5px}
+.nx5 .entry[aria-current] strong,.nx5 .entry[aria-current] .fwd{color:var(--rose)}
+.nx5 .slim .entry{min-height:47px;padding:6px 0}
+.nx5 .slim .stamp{height:30px;width:30px;border-radius:9px}
+.nx5 .pair{display:flex;align-items:center;gap:6px}
+.nx5 .grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);align-items:stretch;gap:18px;max-width:854px;margin:auto;padding:12px 7px}
+.nx5 .device{display:flex;flex-direction:column;container:ncdevice / inline-size;background:var(--black);border-radius:28px;overflow:hidden;min-height:753px;box-shadow:0 0 0 1px #80808942,0 7px 20px #0002}
+.nx5 .device.coach{border-radius:20px}
+.nx5 .device .body{gap:12px;padding:1px 18px 18px;flex:1}
+.nx5 .device .body.compact{gap:9px}
+.nx5 .bar{padding:9px 15px 9px 18px;gap:7px;min-height:62px}
+.nx5 .bar .eyebrow{font-size:10.5px;letter-spacing:1px}
+.nx5 .bar .brand{padding-left:0}
+.nx5 .bar .brand b{font-size:16px}
+.nx5 .bar .brand small{font-size:8px;letter-spacing:3.6px}
+.nx5 .bar .back{margin-left:-6px;font-size:13px;color:var(--white);font-weight:570}
+.nx5 .bar .role{display:flex;align-items:center;gap:9px}
+.nx5 .bar .role .avatar{width:33px;height:33px}
+.nx5 .bar .role .eyebrow{display:block;font-size:10px;letter-spacing:1.05px}
+.nx5 .bar .role b{font-size:13px;font-weight:590}
+.nx5 .bar .avatar.sr,.nx5 .avatar.sr{background:linear-gradient(140deg,#8a1b30,#381821);color:#ffdee2}
+.nx5 .bar .right{display:flex;align-items:center;gap:3px}
+.nx5 .dot{width:7px;height:7px;background:var(--rose);border-radius:99px;position:absolute;top:9px;right:9px;box-shadow:0 0 0 2px var(--black)}
+.nx5 .rolepick{display:none}
+.nx5 .device .body h1{font-size:33px}
+.nx5 .device .body h2{font-size:24px}
+.nx5 .device .body .sans{font:640 24px/1.15 var(--sans);letter-spacing:-.85px}
+.nx5 .body .quiet{color:var(--silver)}
+.nx5 .device .body .smaller{font-size:21px}
+.nx5 .device .surface{padding:14px}
+.nx5 .avatar.large{width:45px;height:45px;font-size:14px}
+.nx5 .avatar.tiny{width:29px;height:29px;font-size:10px}
+.nx5 .tilebutton{display:flex;flex-direction:column;align-items:stretch;text-align:left;width:100%;gap:7px;padding:12px 14px}
+.nx5 .cardtitle{display:block;font-size:14px;font-weight:630}
+.nx5 .tilebutton .soft{display:block;margin-top:3px}
+.nx5 .foot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.nx5 .body .surface .entry{min-height:44px;padding-block:3px}
+.nx5 .device .entry .val{font-size:12px}
+.nx5 .entry .fill{overflow-wrap:anywhere}
+.nx5 .copy{display:block;font-size:14px;line-height:1.46;overflow-wrap:anywhere}
+.nx5 .written{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;display:block;line-height:1.47}
+.nx5 .inline{display:inline-flex;align-items:center;gap:6px}
+.nx5 .smalltxt{font:560 12px/1.3 var(--sans)}
+.nx5 .hero{width:100%;border-radius:var(--r);min-height:180px;display:flex;flex-direction:column;gap:9px;align-items:flex-start;justify-content:flex-end;text-align:left;padding:15px;background:linear-gradient(0deg,#100a0ff7,#110c1166 39%,transparent 78%),linear-gradient(90deg,#0e0b10cf,transparent 92%),var(--editorial) 52% 22% / cover;overflow:hidden}
+.nx5 .hero.alt{background:linear-gradient(0deg,#100a0fe8,#110c1133 58%,transparent),linear-gradient(90deg,#0e0b10cc,transparent 96%),var(--action) 56% 25%/cover}
+.nx5 .hero .eyebrow{display:flex;align-items:center;gap:6px;color:#fff0e5}
+.nx5 .hero .display{font:500 clamp(34px,10.8cqw,45px)/1.04 var(--serif);letter-spacing:-1.45px}
+.nx5 .hero .apart{font-size:13px;width:100%}
+.nx5 .hero.short{min-height:125px;padding:13px}
+.nx5 .hero.short .display{font-size:28px}
+.nx5 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.nx5 .trio>div,.nx5 .trio>button{display:flex;flex-direction:column;gap:5px;min-height:52px;align-items:center;justify-content:center;text-align:center}
+.nx5 .trio>*+*{border-left:1px solid var(--stroke)}
+.nx5 .trio b{font:550 20px/1.2 var(--mono);letter-spacing:-.85px}
+.nx5 .trio .soft{font-size:12px}
+.nx5 .statline{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nx5 .weekchart{display:flex;height:101px;gap:10px;align-items:stretch;margin-top:2px}
+.nx5 .weekchart>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;text-align:center}
+.nx5 .weekchart b,.nx5 .weekchart span{font:500 11px var(--mono);color:var(--silver);white-space:nowrap;letter-spacing:-.4px}
+.nx5 .weekchart i{display:block;background:linear-gradient(0deg,#572635,#a74b5e);width:72%;border-radius:5px 5px 1px 1px;max-width:38px;transform-origin:bottom}
+.nx5 .weekchart div:last-child i{background:linear-gradient(0deg,var(--accent),#ff435e)}
+.nx5 .weekchart div:last-child b{color:var(--white)}
+.nx5 .smallnumber{font:570 25px var(--mono);letter-spacing:-1px}
+.nx5 .actionbox{padding:13px 14px;border-radius:var(--r);background:radial-gradient(ellipse at 110% -30%,#ab113349,transparent 78%),var(--tile);display:flex;flex-direction:column;gap:9px;text-align:left}
+.nx5 .actionbox .name{font-size:14px;font-weight:650;letter-spacing:-.18px}
+.nx5 .coach .primary,.nx5 .coach .second{min-height:47px}
+.nx5 .pending{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--silver);background:var(--tile);padding:11px 12px;border-radius:12px}
+.nx5 .pending.good{background:#102820;color:var(--mint)}
+.nx5 .pending.warn{background:#382317;color:var(--gold)}
+.nx5 .pending.bad{background:#41131f;color:#ffbac5}
+.nx5 .daylist{display:flex;align-items:stretch;gap:4px}
+.nx5 .daylist button{position:relative;display:flex;flex-direction:column;gap:4px;flex:1;border-radius:11px;background:var(--tile);min-height:67px;padding:6px 1px;color:var(--silver)}
+.nx5 .daylist button span{font-size:11px;font-weight:580}
+.nx5 .daylist button b{font:550 15px var(--mono);color:var(--white)}
+.nx5 .daylist button i{width:5px;height:5px;border-radius:50%;background:#73737c}
+.nx5 .daylist button i.on{background:var(--rose)}
+.nx5 .daylist button[aria-pressed=true]{background:var(--accent);color:white}
+.nx5 .daylist button[aria-pressed=true] i{background:white}
+.nx5 .daylist button.target{box-shadow:inset 0 0 0 1px var(--gold)}
+.nx5 .agenda{display:flex;flex-direction:column;gap:5px}
+.nx5 .agenda button{display:flex;justify-content:flex-start;text-align:left;width:100%;gap:11px;align-items:center;background:var(--tile);padding:9px 12px;border-radius:12px}
+.nx5 .agenda button .smallnumber{font-size:17px}
+.nx5 .agenda button .date{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:33px}
+.nx5 .agenda button .abbr{font:560 10.5px var(--sans);color:var(--silver);text-transform:uppercase;letter-spacing:.6px}
+.nx5 .agenda button .soft{display:block;margin-top:3px}
+.nx5 .agenda button[aria-pressed=true]{box-shadow:inset 3px 0 var(--rose);background:linear-gradient(115deg,#431520,#20171e)}
+.nx5 .agenda .pendingrow{border:1px dashed #987750;background:#2d2116}
+.nx5 .diff{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;background:var(--tile);padding:14px;border-radius:var(--r)}
+.nx5 .diff div{display:flex;flex-direction:column;gap:5px}
+.nx5 .diff div:last-child{text-align:right}
+.nx5 .diff b{font:580 16px var(--mono);letter-spacing:-.7px}
+.nx5 .diff .eyebrow{font-size:10px}
+.nx5 .diff svg{color:var(--rose)}
+.nx5 .options{display:flex;flex-direction:column;gap:7px}
+.nx5 .options button{width:100%;display:flex;align-items:center;justify-content:flex-start;text-align:left;padding:11px 12px;border:1px solid var(--stroke);border-radius:12px;min-height:54px;gap:10px}
+.nx5 .options button[aria-pressed=true]{border-color:var(--rose);background:var(--wine)}
+.nx5 .options button .soft{display:block;margin-top:3px}
+.nx5 .options .radio{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px var(--faint);display:grid;place-items:center}
+.nx5 .options button[aria-pressed=true] .radio{box-shadow:inset 0 0 0 1.5px var(--rose)}
+.nx5 .options button[aria-pressed=true] .radio:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--rose)}
+.nx5 .field{display:flex;flex-direction:column;gap:7px}
+.nx5 textarea{width:100%;max-width:100%;min-height:90px;resize:vertical;padding:11px 12px;color:var(--white);font:400 15px/1.43 var(--sans);border-radius:12px;background:var(--tile);border:1px solid var(--stroke)}
+.nx5 textarea::placeholder{color:var(--faint)}
+.nx5 .field label{font-size:13px;font-weight:600}
+.nx5 .field .meta{font-size:12px}
+.nx5 .thread{display:flex;flex-direction:column;gap:10px}
+.nx5 .thread .bubble{max-width:91%;display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:17px 17px 17px 4px;background:#222226;align-self:flex-start}
+.nx5 .thread .mine{border-radius:17px 17px 4px 17px;align-self:flex-end;background:#501626}
+.nx5 .bubble .author{font-size:11px;letter-spacing:.2px;font-weight:650;color:var(--silver)}
+.nx5 .mine .author{color:#ffc6d0}
+.nx5 .bubble .written{font-size:14px;line-height:1.42}
+.nx5 .attachment{display:flex;align-items:center;width:100%;text-align:left;justify-content:flex-start;background:var(--tile);border-radius:var(--r);overflow:hidden;padding:0 12px 0 0;gap:12px}
+.nx5 .attachment .photo{background:var(--editorial) 75% 20% / cover;width:76px;height:74px;flex:none}
+.nx5 .attachment .soft{display:block;margin-top:4px}
+.nx5 .composer{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;background:var(--tile);border-radius:14px;padding:0 12px;color:var(--silver);width:100%;text-align:left;font-size:14px}
+.nx5 .path{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.nx5 .path button{font-size:13px;color:var(--rose);font-weight:560}
+.nx5 .toolrow{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;align-items:stretch}
+.nx5 .toolrow button{font-size:12px;color:var(--silver);font-weight:570;background:var(--tile);border-radius:11px}
+.nx5 .toolrow button[aria-current]{color:var(--white);background:var(--raised)}
+.nx5 .field .toolrow button{background:var(--raised)}
+.nx5 .thread .muted{font-size:12px;color:var(--silver);text-align:center}
+.nx5 .coach .surface .bodyline,.nx5 .bodyline{font-size:13px;line-height:1.44}
+.nx5 .timeline{display:grid;grid-template-columns:24px 1fr;gap:9px;align-items:start;padding-block:9px}
+.nx5 .timeline .mark{border-radius:50%;width:22px;height:22px;background:var(--wine);color:var(--rose);display:grid;place-items:center}
+.nx5 .timeline.done .mark{background:#103628;color:var(--mint)}
+.nx5 .timeline .soft{display:block;margin-top:4px}
+.nx5 .timeline+.timeline{border-top:1px solid var(--stroke)}
+.nx5 .centertext{text-align:center}
+.nx5 .qr{min-height:188px;display:grid;place-items:center;background:linear-gradient(#06060977,#0606099e),var(--action) center/cover;border-radius:var(--r)}
+.nx5 .qr svg{padding:12px;border-radius:12px;background:#08080cd9;outline:1px solid var(--rose)}
+.nx5 .switch{display:none}
+@container ncstage (max-width:720px){
+ .nx5 .grid{display:flex;flex-direction:column;gap:8px;max-width:416px;margin:auto;padding:7px 3px}
+ .nx5 .rolepick{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#19191d;padding:4px;border-radius:14px}
+ .nx5 .rolepick button{border-radius:11px;font-size:14px;color:var(--silver);font-weight:600}
+ .nx5 .rolepick button[aria-pressed=true]{color:white;background:#39383e}
+ .nx5 .rolepick button .flag{display:inline-block;height:6px;width:6px;background:var(--rose);border-radius:50%}
+ .nx5 .grid.trainer .member,.nx5 .grid:not(.trainer) .coach{display:none}
+ .nx5 .switch{display:flex}
+ .nx5 .device{min-height:705px}
+}
+@container ncdevice (max-width:343px){
+ .nx5 .device .body{padding-inline:14px;gap:10px}
+ .nx5 .device .body.compact{gap:8px}
+ .nx5 .device .body h1{font-size:30px}
+ .nx5 .device .body .sans{font-size:22px}
+ .nx5 .bar{padding-inline:13px}
+ .nx5 .bar .role{gap:6px}
+ .nx5 .bar .right{gap:0}
+ .nx5 .bar .brand b{font-size:14px}
+ .nx5 .daylist{gap:3px}
+ .nx5 .daylist button span{font-size:10px}
+ .nx5 .body .surface{padding:12px}
+ .nx5 .trio b{font-size:18px}
+ .nx5 .nav button{font-size:10.5px}
+ .nx5 .toolrow button{font-size:11px;gap:4px}
+ .nx5 .diff b{font-size:14px}
+ .nx5 .hero .display{font-size:33px}
+ .nx5 .copy{font-size:13px}
+ .nx5 .agenda button{gap:9px;padding:9px 10px}
+ .nx5 .smallnumber{font-size:22px}
+ .nx5 .entry .val{font-size:11px}
+ .nx5 .primary,.nx5 .second{font-size:14px}
+}
+@media(pointer:coarse){.nx5 textarea{font-size:16px}.nx5 .daylist button{min-height:70px}}
+@media(hover:hover){
+ .nx5 .entry:hover,.nx5 .round:hover,.nx5 .composer:hover{background:#ffffff0a}
+ .nx5 .primary:hover,.nx5 .second:hover,.nx5 .hero:hover,.nx5 .agenda button:hover,.nx5 .attachment:hover{filter:brightness(1.13)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .nx5 button{transition:background-color var(--pace),transform 110ms}
+ .nx5 button:active{transform:scale(.98)}
+ .nx5 .arrive{animation:ncIn var(--pace) ease-out both}
+ .nx5 .arrive .weekchart i{animation:ncBars var(--pace) ease-out}
+ @keyframes ncIn{from{opacity:.6;transform:translateY(6px)}to{opacity:1;transform:none}}
+ @keyframes ncBars{from{transform:scaleY(.5)}to{transform:scaleY(1)}}
+}
+</style>
+<script>
+(()=>{
+const ART = window.signatureIcons
+const root=document.getElementById("ne-coaching")
+const el=k=>root.querySelector("#nc-"+k)
+const hosts=Array.from(root.querySelectorAll(".nx5"))
+const example=el("example"),delivery=el("delivery"),live=el("live")
+const names=["Briefing","Conversation","Planner"]
+const people=["Alex Rivera","Sofía Rivera"]
+const first=["Alex","Sofía"]
+const weekdays=["Wed","Thu","Fri","Sat","Sun","Mon","Tue"]
+const dates=[16,17,18,19,20,21,22],choices=[18,21,19]
+const days=["Wednesday","Thursday","Friday","Saturday","Sunday","Monday","Tuesday"]
+const tabs=[["Home","House"],["Train","Dumbbell"],["Scan","ScanLine"],["Progress","ChartNoAxesColumnIncreasing"],["Profile","UserRound"]]
+const agenda={17:["Lower body","3 exercises · 9 sets"],20:["Core & arms","3 exercises · 9 sets"],22:["Pull day","4 exercises · 12 sets"]}
+const push=["Push day","3 exercises · 9 sets"]
+const welcome="You hit 95 lb for 10 on the pulldown and finished all four workouts. Does Saturday still work for Push day?"
+const fmt=n=>weekdays[n-16]+", Dec "+n
+const day=n=>days[n-16]
+const html=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")
+const icon=(k,n=18)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">${ART[k]||ART.Check}</svg>`
+const b=(cmd,content,css="",label="",attr="")=>`<button class="cursor-interaction ${css}" type="button" data-nc="${cmd}"${label?` aria-label="${label}"`:""} ${attr}>${content}</button>`
+const press=yes=>`aria-pressed="${!!yes}"`
+const more=icon("ChevronRight",16),arrow=icon("ArrowRight",17)
+const primary=(to,label,ico="ArrowRight")=>b(to,label+icon(ico,18),"primary")
+const second=(to,label,ico)=>b(to,(ico?icon(ico,17):"")+label,"second")
+const link=(to,label,ico)=>b(to,(ico?icon(ico,16):"")+label,"text")
+const round=(to,ico,label,dot=false)=>b(to,icon(ico,20)+(dot?'<i class="dot"></i>':""),"round",label)
+const apart=(a,c,cl="")=>`<div class="apart ${cl}">${a}${c}</div>`
+const cap=(x,cl="")=>`<span class="eyebrow ${cl}">${x}</span>`
+const chip=(x,cl="")=>`<span class="chip ${cl}">${x}</span>`
+const soft=x=>`<span class="soft">${x}</span>`
+const meta=x=>`<span class="meta">${x}</span>`
+const msg=x=>`<span class="written">${html(x)}</span>`
+const badge=(x,cl="",ico="Info")=>`<div role="status" class="pending ${cl}">${icon(ico,17)}<span class="fill">${x}</span></div>`
+const row=(cmd,ico,title,sub="",value="",on=false)=>b(cmd,`<span class="stamp ${on?"rose":""}">${icon(ico)}</span><span class="fill"><strong>${title}</strong>${sub?soft(sub):""}</span>${value?`<span class="val">${value}</span>`:""}<span class="fwd">${more}</span>`,"entry")
+const list=x=>`<div class="stack">${x}</div>`
+const surface=(x,cl="")=>`<div class="surface column ${cl}">${x}</div>`
+const foot=x=>`<div class="foot">${x}</div>`
+const title=(head,sub="")=>`<div class="column close"><h1>${head}</h1>${sub?meta(sub):""}</div>`
+const avatar=(who,size="")=>`<span class="avatar ${size} ${who?"sr":""}">${who?"SR":"AR"}</span>`
+const identity=(who,sub)=>`<div class="row">${avatar(who,"large")}<div class="column close fill"><h3>${people[who]}</h3>${soft(sub)}</div></div>`
+const turn=s=>s.st===1?1:s.st===3?-1:0
+const activeDay=s=>s.st===3?s.sent:19
+const suggested=s=>s.st===1?s.req:s.st===2?s.sent:null
+const labelState=s=>["Check-in due","Requested","For review","Confirmed"][s.st]
+const session=(s,n)=>n===activeDay(s)?push:agenda[n]||null
+const tagState=s=>chip(labelState(s),s.st===3?"green":s.st===2?"gold":"")
+const requestLine=n=>n===19?"Saturday works for me.":`Could we move Push day to ${day(n)}, Dec ${n}?`
+const proposalLine=n=>n===19?"Let’s keep Push day on Saturday, Dec 19.":`I can move Push day to ${day(n)}, Dec ${n}.`
+const outcome=s=>s.sent===19?"Saturday confirmed":`Moved to ${day(s.sent)}`
+const validAction=(s,who)=>turn(s)===who
+function fresh(stage=0){
+ return {st:stage,role:stage===1?1:0,views:["base","base"],stack:[[],[]],tab:1,days:[stage===3?18:19,stage===3?18:19],req:18,pick:18,sent:18,plan:18,
+  memberDraft:"",coachDraft:"",memberNote:"",coachNote:stage>=2?"Your exercises and targets stay the same.":"",
+  editing:false,revision:false,err:["",""],privateText:"",privateDraft:"",direct:["",""],messages:[],log:null,feedback:[],feedbackDraft:"",flash:["",""],unread:[false,false],prior:null}
+}
+let states=names.map(()=>fresh())
+function header(s,r,i){
+ const base=s.views[r]==="base"
+ const mark=`<div class="role">${avatar(r)}<div>${cap(r?"Trainer":"Member")}<b>${people[r]}</b></div></div>`
+ const back=b("back",icon("ChevronLeft",19)+"Back","back")
+ const mailbox=round("messages","MessageCircle","Open messages",s.unread[r])
+ const iconTools=round("menu","LayoutGrid",r?"Trainer tools":"Coaching tools")
+ return `<div class="bar">${base?mark:back}${base?"":cap(r?"Trainer · Sofía":"Member · Alex")}<div class="right">${mailbox}${iconTools}</div></div>`
+}
+function dock(s){
+ return `<nav class="nav" aria-label="Performance navigation">${tabs.map(([name,ico],k)=>b("tab:"+k,(k===2?`<span>${icon(ico,23)}</span>`:icon(ico,21))+name,k===2?"scan":"",name,k===s.tab?'aria-current="page"':"")).join("")}</nav>`
+}
+function coachTools(s){
+ const options=[["today","Today","PanelsTopLeft"],["member","Member","UserRound"],["private","Notes","LockKeyhole"]]
+ return `<nav class="toolrow" aria-label="Trainer workspace">${options.map(([view,t,ic])=>b(view,icon(ic,15)+t,"","",s.views[1]===view?'aria-current="page"':"")).join("")}</nav>`
+}
+function progressCover(alt=false){
+ return b("workout",`<span class="eyebrow">${icon("Trophy",15)} Personal best · Dec 15</span><span class="display">95 lb <em>× 10</em></span><span class="apart"><span>Lat pulldown &nbsp;·&nbsp; +5 lb</span>${arrow}</span>`,"hero"+(alt?" alt":""))
+}
+const workoutCard=()=>b("workout",`<span class="photo"></span><span class="fill"><span class="cardtitle">Pull day · Dec 15</span>${soft("12 sets · 7,310 lb · 1 best")}</span>${more}`,"attachment")
+const stats=()=>`<div class="trio">${[["4/4","Workouts","progress"],["25,370","Volume · lb","progress"],["+5 lb","New best","workout"]].map(([val,name,key])=>b(key,`<b>${val}</b>${soft(name)}`)).join("")}</div>`
+const chart=()=>surface(apart(cap("Weekly volume · lb"),chip("+20%","green"))+`<div class="weekchart" role="img" aria-label="Weekly volume rose from 21,375 to 25,370 pounds over four weeks">${[21375,24600,21390,25370].map((n,j)=>`<div><b>${n.toLocaleString("en-US")}</b><i style="height:${n/25370*60}%"></i><span>${["Nov 18","Nov 25","Dec 2","Dec 9"][j]}</span></div>`).join("")}</div>`+soft("Nov 18 – Dec 15 · Compared with the prior 4 weeks"),"bloom")
+function diff(n,phase="Proposed",old=19){
+ return `<div class="diff"><div>${cap(phase==="Confirmed"?"Original":"Current")}<b>${fmt(old)}</b></div>${icon("ArrowRight",17)}<div>${cap(phase,"rose")}<b>${fmt(n)}</b></div></div>`
+}
+function timeline(s){
+ const descriptions=["Sofía asked about the next Push day.",s.st?requestLine(s.req):"Waiting for Alex’s reply.",s.st>=2?proposalLine(s.sent):"Sofía reviews the request.",s.st===3?`Push day · ${fmt(s.sent)}`:"The schedule stays unchanged until Alex confirms."]
+ return `<div class="stack">${["Weekly check-in","Member reply","Coach proposal","Confirmed plan"].map((name,j)=>`<div class="timeline ${j<=s.st?"done":""}"><span class="mark">${icon(j<=s.st?"Check":"Clock3",14)}</span><div><b>${name}</b>${soft(descriptions[j])}</div></div>`).join("")}</div>`
+}
+function weekStrip(s,r){
+ return `<div class="daylist">${dates.map(n=>{
+   const d=session(s,n),waiting=suggested(s)===n&&n!==19
+   return b("day:"+n,`<span>${weekdays[n-16]}</span><b>${n}</b><i class="${d?"on":""}"></i>`,waiting?"target":"",`${fmt(n)}, ${d?.[0]||"Open"}${waiting?", proposed":""}`,press(s.days[r]===n))
+ }).join("")}</div>`
+}
+function agendaRows(s,r){
+ const datesWithWork=dates.filter(d=>session(s,d))
+ return `<div class="agenda">${datesWithWork.map(n=>{
+ const [name,sub]=session(s,n),current=n===activeDay(s)
+ return b("event:"+n,`<span class="date"><span class="abbr">${weekdays[n-16]}</span><b class="smallnumber">${n}</b></span><span class="fill"><span class="cardtitle">${name}</span>${soft(sub)}</span>${current?chip(s.st===3?"Confirmed":"Review",s.st===3?"green":""):more}`,"",`Open ${name}, ${fmt(n)}`,press(n===s.days[r]))
+ }).join("")}</div>`
+}
+function stageButton(s,r,i){
+ if(s.st===3)return primary("schedule",s.sent===19?"View confirmed plan":"View updated plan","CalendarCheck")
+ if(!validAction(s,r)){
+   if(s.st===0)return second("checkin","View sent check-in","ClipboardCheck")
+   return second("checkin",s.st===1?"View my request":"View sent proposal","FileText")
+ }
+ const label=s.st===0?["Reply to check-in","Reply about Saturday","Review Saturday"][i]:s.st===1?["Review request","Propose a date","Review schedule"][i]:"Review proposal"
+ return primary(["request","proposal","confirm"][s.st],label)
+}
+function stepCopy(s,r){
+ if(s.st===0)return r?"Alex reached the weekly goal. You asked about Saturday’s session.":"Does Saturday still work for Push day?"
+ if(s.st===1)return r?requestLine(s.req):`Sofía has your reply. Push day stays on Saturday until you confirm.`
+ if(s.st===2)return r?"Alex can now review the proposal. The original plan is still active.":proposalLine(s.sent)
+ return s.sent===19?"Push day is still on Saturday. Both schedules match.":`Push day is now on ${day(s.sent)}, Dec ${s.sent}. All other sessions stay the same.`
+}
+function task(s,r,i){
+ const heading=s.st===0?(r?"Waiting for Alex":"From Sofía"):s.st===1?(r?"Alex’s reply":"Request shared"):s.st===2?(r?"Waiting for Alex":"Sofía’s proposal"):outcome(s)
+ const extra=s.st===1&&r?s.memberNote:s.st===2&&!r?s.coachNote:""
+ return `<div class="actionbox">${apart(`<span class="name">${heading}</span>`,tagState(s))}<div class="copy">${stepCopy(s,r)}</div>${extra?`<div class="soft">${msg(extra)}</div>`:""}${stageButton(s,r,i)}</div>`
+}
+function briefing(s,r){
+ if(!r)return title("The weekly <em>brief.</em>","Dec 9 – 15 · Strength foundations")+progressCover()+stats()+task(s,r,0)+list(row("schedule","CalendarDays","Next week","Dec 16 – 22",day(activeDay(s)))+row("notes","NotebookPen","Coach notes","Latest feedback from Sofía",(s.feedback.length+2)+" notes"))
+ return apart("<h1>Today</h1>",cap("Tue · Dec 15"))+b("member",identity(0,"Strength foundations · Week 3")+more,"entry")+task(s,r,0)+chart()+list(row("workout","Trophy","New personal best","Lat pulldown","95 lb × 10")+row("schedule","CalendarDays","Next week","Push day",fmt(activeDay(s)))+row("history","History","Check-in history","Last two weeks"))+foot(coachTools(s))
+}
+function bubble(r,by,time,copy){
+ return `<div class="bubble${r===by?" mine":""}"><span class="author">${by===r?"You":first[by]} · ${time}</span>${msg(copy)}</div>`
+}
+function conversation(s){
+ if(!s.log){
+  s.log=[[1,"9:15 AM",welcome]]
+  if(s.st>0)s.log.push([0,"Check-in",requestLine(s.req)+(s.memberNote?" "+s.memberNote:"")])
+  if(s.st>1)s.log.push([1,"Proposal",proposalLine(s.sent)+(s.coachNote?" "+s.coachNote:"")])
+  if(s.st>2)s.log.push([0,"Confirmed","Confirmed for "+fmt(s.sent)+"."])
+ }
+ return s.log
+}
+function thread(s,r,all=false){
+ const connected=identity(1-r,r?"Assigned member · Studio Norte":"Your trainer · Studio Norte")
+ const events=conversation(s)
+ const show=all?events:events.slice(-3)
+ const older=show.length<events.length?link("messages","Earlier messages","History"):""
+ const turnLabel=s.st===0?(r?"Check-in sent":"Next week · Push day"):s.st===3?outcome(s):s.st===1?"Change requested":"Schedule proposal"
+ const action=`<div class="actionbox">${apart(`<b>${turnLabel}</b>`,cap("Dec "+(s.st===3?s.sent:19)))}${s.st===1||s.st===2?diff(suggested(s),s.st===1?"Requested":"Proposed"):""}${stageButton(s,r,1)}</div>`
+ return `${connected}${!all&&s.st===0?workoutCard():""}<div class="thread">${older}<span class="muted">Today · Dec 15</span>${show.map(v=>bubble(r,...v)).join("")}</div>${action}`+foot(b("compose",`<span>${s.direct[r]?"Continue draft":"Message "+first[1-r]+"…"}</span>${icon("PenLine",18)}`,"composer")+(!r&&all?"":r?coachTools(s):""))
+}
+function planner(s,r){
+ const n=s.days[r],d=session(s,n),current=n===activeDay(s)
+ let preview=apart(`<h3>${d?.[0]||"Open day"}</h3>`,soft(fmt(n)))
+ if(current)preview+=`<div class="copy">${stepCopy(s,r)}</div>${stageButton(s,r,2)}`
+ else if(d)preview+=meta(d[1])+link("event:"+n,"Session details","Dumbbell")
+ else if(choices.includes(n)&&turn(s)===r&&s.st<2)preview+=meta("Available for Push day.")+primary("choose:"+n,r?"Propose this day":"Request this day","CalendarPlus")
+ else preview+=meta(suggested(s)===n?"Push day is proposed here.":"No session scheduled.")+link("day:"+activeDay(s),"Back to Push day","ArrowLeft")
+ const due=s.st>0&&s.st<3?diff(suggested(s),s.st===1?"Requested":"Proposed"):""
+ return apart(`<h1>${r?"Alex’s week":"My week"}</h1>`,tagState(s))+apart(cap("Dec 16 – 22"),soft("4 sessions"))+weekStrip(s,r)+`<div class="actionbox">${preview}</div>`+due+agendaRows(s,r)+(!r?link("checkin","Weekly check-in","MessageCircle"):foot(coachTools(s)))
+}
+function field(key,label,value,hint,limit=180){
+ return `<label class="field"><span class="apart"><b class="smalltxt">${label}</b><span class="soft" data-count="${key}">${value.length}/${limit}</span></span><textarea data-write="${key}" aria-label="${label}" maxlength="${limit}" rows="3" placeholder="${hint}">${html(value)}</textarea></label>`
+}
+function options(s,r,i){
+ const curr=r?s.plan:s.pick
+ const all=r?[s.req,...choices.filter(n=>n!==s.req)]:choices
+ const labels=all.map(n=>{
+ const sub=r&&n===s.req?"Alex’s preference":n===19?"Keep the current plan":"Open day"
+ return b("select:"+n,`<span class="radio"></span><span class="fill"><b>${day(n)}, Dec ${n}</b>${soft(sub)}</span>${curr===n?icon("Check",17):""}`,"","",press(curr===n))
+ }).join("")
+ return `<div class="options">${labels}</div>`
+}
+function chooseDate(s,r,i){
+ const val=r?s.plan:s.pick
+ const lead=r?"Review Alex’s request":s.st===2?"Suggest another day":"Your weekly check-in"
+ const note=r?requestLine(s.req):s.st===2?proposalLine(s.sent):"Does Saturday still work for Push day?"
+ const comment=r?s.memberNote:s.st===2?s.coachNote:""
+ const top=i===1?`<div class="thread">${bubble(r,1-r,"Push day",note+(comment?" "+comment:""))}</div>`:i===2?diff(val,r?"Proposal":"Your choice")+(comment?meta(html(comment)):""):surface(cap(r?"From Alex":"From Sofía","rose")+`<div class="copy">${note}</div>`+(comment?msg(comment):""),"close")
+ return title(lead,"Push day · Week of Dec 16 – 22")+top+cap(r?"Propose a day":"Choose a day")+options(s,r,i)+field(r?"coach":"member",r?"Message for Alex":"Note for Sofía",r?s.coachDraft:s.memberDraft,r?"Optional context for this proposal":"Optional context for your trainer")+foot(primary(r?"reviewCoach":"reviewMember",r?"Review proposal":"Review reply")+soft("Only you can see this draft."))
+}
+function sendAction(s,r,key,label){
+ const failed=s.err[r]===key
+ return foot((failed?badge("Couldn’t send. Your draft is still here.","bad","CircleAlert"):"")+primary(key,failed?"Retry send":label,failed?"RotateCcw":"Send")+link("back","Edit draft","PenLine"))
+}
+function preview(s,r){
+ const dayChoice=r?s.plan:s.pick,txt=r?s.coachDraft:s.memberDraft
+ return title(r?"Review proposal":"Review check-in","Visible to "+people[1-r]+" after sending")+identity(1-r,r?"Member · Studio Norte":"Trainer · Studio Norte")+diff(dayChoice,r?"Proposed":"Requested")+surface(cap("Push day · 3 exercises")+msg(r?proposalLine(dayChoice):requestLine(dayChoice))+(txt.trim()?msg(txt.trim()):""),"bloom")+meta(r?"Alex will confirm the date before the schedule changes.":"Your workout stays on Saturday while Sofía reviews your reply.")+sendAction(s,r,r?"sendCoach":"sendMember",r?"Send proposal":"Send check-in")
+}
+function confirmation(s){
+ return title("Review your plan","Sofía Rivera · Strength foundations")+diff(s.sent)+(s.req!==s.sent?badge("You requested "+day(s.req)+". Sofía suggested "+day(s.sent)+".","warn","CalendarDays"):"")+surface(cap("Your coach’s proposal","rose")+msg(proposalLine(s.sent))+(s.coachNote?msg(s.coachNote):""),"bloom")+cap("Push day · Unchanged targets")+list([["Chest press","3 × 10"],["Shoulder press","3 × 10"],["Triceps press","3 × 12"]].map(([name,num])=>`<div class="entry"><span class="fill">${name}</span><b class="mono">${num}</b></div>`).join(""))+meta("The other three sessions stay on their original dates.")+foot((s.err[0]==="accept"?badge("The plan didn’t update. Your original date is still active.","bad","CircleAlert"):"")+primary("accept",s.err[0]==="accept"?"Retry update":s.sent===19?"Confirm Saturday":"Confirm "+day(s.sent),"Check")+second("revise","Suggest another day","CalendarDays"))
+}
+function checkin(s,r,i){
+ return title("Weekly check-in","Dec 9 – 15 · Strength foundations")+surface(cap("Sofía Rivera · Dec 15","rose")+msg(welcome),"bloom")+timeline(s)+(s.memberNote?surface(cap("Alex’s reply")+msg(s.memberNote),"close"):"")+(s.coachNote&&s.st>=2?surface(cap("Sofía’s message")+msg(s.coachNote),"close"):"")+foot(validAction(s,r)?stageButton(s,r,i)+link("schedule","See active schedule","Calendar"):second("schedule","See active schedule","Calendar"))
+}
+function schedule(s,r,i){
+ return title(s.st===3?"Confirmed week":"Training plan","Dec 16 – 22 · Strength foundations")+weekStrip(s,r)+agendaRows(s,r)+(s.st===3?badge(`${outcome(s)} · 4 sessions confirmed.`,"good","CircleCheck"):s.st===0?meta("Select a workout to see its exercises and schedule."):diff(suggested(s),s.st===1?"Requested":"Proposed"))+foot(s.st===3?second("history","Check-in history","History"):stageButton(s,r,i))
+}
+function eventInfo(s,r,i){
+ const n=s.days[r],d=session(s,n)
+ if(!d)return title(fmt(n),"Open day")+meta("No workout is assigned here.")+second("schedule","View schedule")
+ const rows=n===17?[["Leg press",10],["Leg curl",12],["Leg extension",12]]:n===20?[["Cable crunch",12],["Pallof press",10],["Hammer curl",12]]:n===22?[["Lat pulldown",10],["Seated row",10],["Face pull",12],["Cable curl",12]]:[["Chest press",10],["Shoulder press",10],["Triceps press",12]]
+ return title(d[0],fmt(n)+" · "+d[1])+`<div class="hero alt short">${cap("Strength foundations")}<span class="display">Week <em>four</em></span></div>`+list(rows.map(([name,reps])=>`<div class="entry"><b class="fill">${name}</b><span class="mono">3 × ${reps}</span></div>`).join(""))+foot(n===activeDay(s)&&s.st!==3?stageButton(s,r,i):second("schedule","View full week","CalendarDays"))
+}
+function composer(s,r,review=false){
+ if(review)return title("Review message","To "+people[1-r])+identity(1-r,"Studio Norte")+surface(msg(s.direct[r]),"bloom")+meta("Messages are separate from calendar changes.")+sendAction(s,r,"sendChat","Send message")
+ return title("New message","To "+people[1-r])+field("direct","Message",s.direct[r],"Write a message",220)+badge("Only you can see this draft until you send it.","","LockKeyhole")+`<div class="column close">${cap("Quick replies")}${second("quick:0",r?"I’ll check the schedule.":"Thanks for the feedback!")}${second("quick:1",r?"Can you send your availability?":"Can we review next week?")}</div>`+foot(b("reviewChat","Review message"+arrow,"primary","",s.direct[r].trim()?"":"disabled"))
+}
+function records(s,r,i){
+ const last=s.prior
+ return title("Check-in history","Strength foundations")+row("checkin","ClipboardCheck","Dec 9 – 15",labelState(s),"Week 3",true)+(last?surface(cap("Previous proposal")+msg(proposalLine(last.day))+(last.text?msg(last.text):""),"close"):"")+surface(apart("<h3>Dec 2 – 8</h3>",chip("Closed","green"))+meta("3 workouts · 21,390 lb")+msg("Alex kept the training days as scheduled."))+surface(apart("<h3>Nov 25 – Dec 1</h3>",chip("Closed","green"))+meta("4 workouts · 24,600 lb")+msg("Alex completed the full week."))+foot(second("schedule","View current plan","Calendar"))
+}
+function toolsMenu(s,r){
+ return title(r?"Trainer tools":"Coach","Studio Norte · "+people[1-r])+list(row("base",r?"PanelsTopLeft":"House","Coaching overview")+(r?row("today","ListChecks","Today’s follow-ups")+row("member","UserRound","Member profile","Alex Rivera"):"")+row("checkin","ClipboardCheck","Weekly check-in",labelState(s))+row("messages","MessageCircle","Messages",people[1-r])+row("notes","NotebookPen","Coach notes","Feedback shared with Alex")+row("schedule","CalendarDays",r?"Alex’s program":"My program","Dec 16 – 22")+row("history","History","Past check-ins")+row("progress","ChartNoAxesColumnIncreasing","Progress","Trends & milestones")+(r?row("private","LockKeyhole","Private trainer notes","Only visible to Sofía"):""))
+}
+function other(s,r,i,v){
+ switch(v){
+  case "menu":return toolsMenu(s,r)
+  case "checkin":return checkin(s,r,i)
+  case "history":return records(s,r,i)
+  case "request":case "proposal":return chooseDate(s,r,i)
+  case "reviewMember":case "reviewCoach":return preview(s,r)
+  case "confirm":return confirmation(s)
+  case "schedule":return schedule(s,r,i)
+  case "event":return eventInfo(s,r,i)
+  case "messages":return thread(s,r,true)
+  case "compose":case "reviewChat":return composer(s,r,v==="reviewChat")
+  case "member":return title("Member profile")+identity(0,"Assigned to Sofía · Studio Norte")+stats()+chart()+list(row("schedule","CalendarDays","Program","Strength foundations")+row("workout","Dumbbell","Last workout","Dec 15 · Pull day")+row("messages","MessageCircle","Messages")+row("private","LockKeyhole","Private notes"))
+  case "private":return r?title("Private notes","Alex Rivera · Trainer access only")+badge("Only Sofía can see these notes in this preview.","","LockKeyhole")+field("private","Trainer note",s.privateDraft,"Add a private note",220)+(s.privateText?surface(cap("Saved for Alex’s profile")+msg(s.privateText)):"")+foot(primary("savePrivate","Save private note","Check")+link("member","Member profile","UserRound")):toolsMenu(s,r)
+  case "today":return title("Today","Dec 15 · Studio Norte")+identity(0,"Assigned member · Last active today")+task(s,1,i)+cap("Recent activity")+list(row("workout","Trophy","New pulldown record","95 lb × 10 · Dec 15","+5 lb")+row("schedule","CalendarDays","Push day","Current schedule",fmt(activeDay(s)))+row("messages","MessageCircle","Messages","Alex Rivera",s.unread[1]?"Unread":"Open")+row("notes","NotebookPen","Shared feedback","Latest workout"))+foot(second("member","View Alex’s profile","UserRound"))
+  case "feedback":return title("Workout feedback","For Alex Rivera · Visible to Alex after sending")+workoutCard()+field("feedback","Note for Alex",s.feedbackDraft,"Comment on the Dec 15 workout",220)+meta("This note appears on Pull day and in Coach notes.")+foot(b("reviewFeedback","Review feedback"+arrow,"primary","",s.feedbackDraft.trim()?"":"disabled")+link("private","Private trainer notes","LockKeyhole"))
+  case "reviewFeedback":return title("Review feedback","To Alex Rivera · Shared with the member")+workoutCard()+surface(msg(s.feedbackDraft),"bloom")+sendAction(s,1,"sendFeedback","Send workout note")
+  case "notes":return title("Coach notes","Shared with Alex · Sofía Rivera")+s.feedback.map(txt=>surface(cap("Dec 15 · Pull day","rose")+msg(txt),"bloom")).join("")+surface(cap("Dec 15 · Pull day","rose")+msg("You added 5 lb to your pulldown and matched all 10 reps. That’s a new personal best.")+workoutCard(),"bloom")+surface(cap("Dec 8 · Week 2")+msg("You logged three sessions. We can move a session next week if your schedule changes."))+foot((r?primary("feedback","Add shared feedback","PenLine"):"")+second("compose","Message "+first[1-r],"MessageCircle")+second("checkin","Open check-in"))
+  case "workout":return title("Pull day","Dec 15 · 12 sets · 7,310 lb")+`<div class="hero">${cap("Personal best")}<span class="display">95 lb <em>× 10</em></span><span>Lat pulldown · +5 lb</span></div>`+itemsWorkout()+(s.feedback.length?surface(cap("From Sofía")+msg(s.feedback[0])):"")+foot(second("progress","See progress","ChartNoAxesColumnIncreasing")+link("notes","Coach notes","NotebookPen"))
+  case "progress":return title("Progress","Trends · Nov 18 – Dec 15")+chart()+workoutCard()+list(row("workout","Trophy","Milestones","95 lb × 10 · Lat pulldown")+row("recovery","Activity","Recovery","Today’s check-in","82 / 100")+row("checkin","ClipboardCheck","Weekly check-in",labelState(s)))
+  case "recovery":return title("Recovery","Dec 15 · Sample readiness")+surface(cap("Readiness")+`<b class="fig">82 / 100</b>`+meta("Today’s energy rating rose from 3 to 4."),"bloom")+list([["Energy","4 / 5"],["Sleep quality","4 / 5"],["Soreness","2 / 5"]].map(([k,v])=>apart(k,`<b class="mono">${v}</b>`,"entry")).join(""))+second("progress","View trends")
+  case "home":return title("Good work, <em>Alex.</em>","Tuesday, Dec 15")+progressCover()+stats()+row("base","ClipboardCheck","Coach",labelState(s),"Sofía")+row("schedule","CalendarDays","Next week","Strength foundations")+foot(primary("base","Open Coach"))
+  case "train":return title("Train","Strength foundations · Week 4")+`<div class="hero alt">${cap("Up next · Dec 17")}<span class="display">Lower <em>body</em></span><span>3 exercises · 9 sets</span></div>`+list(row("base","MessageCircle","Coach","Sofía Rivera",labelState(s),true)+row("schedule","CalendarDays","My program","Dec 16 – 22")+row("workout","History","Session log","Pull day · Dec 15"))+foot(primary("base","Open Coach"))
+  case "scan":return title("Scan","Studio Norte · Demo station")+`<div class="qr">${icon("QrCode",102)}</div>`+apart("<h2>Lat pulldown</h2>",chip("Station 04"))+row("workout","Trophy","Machine history","Last workout","95 lb × 10")+row("notes","NotebookPen","Coach feedback","Pull day · Dec 15")+foot(second("base","Return to Coach"))
+  case "profile":return title("Profile")+identity(0,"Studio Norte · Level 8")+surface(cap("Assigned trainer")+identity(1,"Strength foundations")+link("messages","Open conversation","MessageCircle"))+row("progress","Trophy","Achievements","Latest personal record")+row("history","History","Past check-ins")+row("notes","NotebookPen","Coach notes")+foot(second("base","Return to Coach"))
+ }
+ return toolsMenu(s,r)
+}
+function itemsWorkout(){
+ return list([["Lat pulldown","95, 90, 90 lb × 10"],["Seated row","3 × 80 lb × 10"],["Face pull","3 × 35 lb × 12"],["Cable curl","3 × 25 lb × 12"]].map(([name,num])=>`<div class="entry"><b class="fill">${name}</b><span class="val">${num}</span></div>`).join(""))
+}
+function device(s,r,i,animate){
+ const v=s.views[r],base=v==="base"
+ const display=base?[briefing,thread,planner][i](s,r,i===1?false:i):other(s,r,i,v)
+ const status=s.flash[r]?badge(s.flash[r],"good","CircleCheck"):""
+ return `<div class="device ${r?"coach":"member"}" data-role="${r}" aria-label="${r?"Trainer":"Member"} preview">${header(s,r,i)}<div class="body${base?" compact":""}${animate?" arrive":""}">${status}${display}</div>${!r?dock(s):""}</div>`
+}
+function draw(i,reason=""){
+ const s=states[i],host=hosts[i]
+ const narrow=`<div class="rolepick" aria-label="Preview role">${["Member","Trainer"].map((v,r)=>b("role:"+r,v+(turn(s)===r?'<i class="flag"></i>':""),"","",press(s.role===r))).join("")}</div>`
+ const move=reason&&!["select","day","quick","role"].includes(reason)
+ const active=host.contains(document.activeElement)?document.activeElement:null
+ const key=active?.dataset?.nc,who=active?.closest("[data-role]")?.dataset?.role
+ host.innerHTML=`<div class="grid${s.role===1?" trainer":""}">${narrow}${device(s,0,i,move)}${device(s,1,i,move)}</div>`
+ if(key&&!move){
+   const selector=who===undefined?".rolepick button":`[data-role="${who}"] button`
+   Array.from(host.querySelectorAll(selector)).find(btn=>btn.dataset.nc===key)?.focus({preventScroll:true})
+ }
+}
+function paint(){hosts.forEach((host,i)=>draw(i))}
+function go(s,r,v){
+ if(s.views[r]===v)return
+ if(v==="base")s.stack[r]=[]
+ else {
+  const j=s.stack[r].indexOf(v)
+  if(j>=0)s.stack[r]=s.stack[r].slice(0,j)
+  else s.stack[r]=[...s.stack[r],s.views[r]].slice(-9)
+ }
+ s.views[r]=v
+ if(r===0&&v==="base")s.tab=1
+ if(v==="messages")s.unread[r]=false
+}
+function switchStage(s,n,message){
+ s.st=n;s.role=n===1?1:0;s.views=["base","base"];s.tab=1;s.stack=[[],[]]
+ s.days=[activeDay(s),activeDay(s)]
+ s.flash=["",""];s.flash[s.role]=message
+ s.err=["",""]
+}
+function deliveryFails(s,r,key){
+ if(delivery.value==="fail"&&s.err[r]!==key){s.err[r]=key;return true}
+ s.err[r]="";return false
+}
+function dispatch(i,r,cmd){
+ const s=states[i],[key,arg]=cmd.split(":"),n=Number(arg),v=s.views[r]
+ s.flash[r]="";s.role=r
+ conversation(s)
+ switch(key){
+  case "role":s.role=n;break
+  case "tab":
+   s.tab=n;s.views[0]=["home","train","scan","progress","profile"][n];s.stack[0]=[]
+   break
+  case "back":s.views[r]=s.stack[r].pop()||"base";if(!r&&s.views[0]==="base")s.tab=1;break
+  case "base":go(s,r,"base");break
+  case "request":case "revise":
+   if(r!==0||![0,2].includes(s.st))return
+   if(s.st===2)s.pick=choices.find(d=>d!==s.sent)
+   go(s,0,"request")
+   break
+  case "proposal":if(r===1&&s.st===1)go(s,r,"proposal");break
+  case "choose":
+   if((r===0&&s.st===0||r===1&&s.st===1)&&choices.includes(n)){
+    if(r)s.plan=n
+    else s.pick=n
+    go(s,r,r?"proposal":"request")
+   }
+   break
+  case "select":
+   if(choices.includes(n)){
+    if(r&&v==="proposal")s.plan=n
+    if(!r&&v==="request")s.pick=n
+    s.err[r]=""
+   }
+   break
+  case "day":
+   s.days[r]=n
+   if(v==="schedule"&&session(s,n))go(s,r,"event")
+   else if(v==="schedule"&&!session(s,n))go(s,r,"event")
+   break
+  case "event":s.days[r]=n;go(s,r,"event");break
+  case "reviewMember":if(v==="request"&&!r)go(s,r,key);break
+  case "reviewCoach":if(v==="proposal"&&r)go(s,r,key);break
+  case "sendMember":
+   if(r||v!=="reviewMember"||![0,2].includes(s.st))return
+   if(deliveryFails(s,r,key))break
+   if(s.st===2)s.prior={day:s.sent,text:s.coachNote}
+   s.req=s.pick;s.plan=s.pick;s.memberNote=s.memberDraft.trim()
+   s.log.push([0,"Check-in",requestLine(s.req)+(s.memberNote?" "+s.memberNote:"")])
+   s.coachNote="";s.coachDraft="";s.memberDraft=""
+   switchStage(s,1,"Alex’s check-in is ready to review.")
+   break
+  case "sendCoach":
+   if(!r||v!=="reviewCoach"||s.st!==1)return
+   if(deliveryFails(s,r,key))break
+   s.sent=s.plan;s.coachNote=s.coachDraft.trim();s.coachDraft=""
+   s.log.push([1,"Proposal",proposalLine(s.sent)+(s.coachNote?" "+s.coachNote:"")])
+   switchStage(s,2,"Sofía sent a proposal. Your plan is unchanged.")
+   break
+  case "confirm":if(s.st===2&&r===0)go(s,r,"confirm");break
+  case "accept":
+   if(v!=="confirm"||r||s.st!==2)return
+   if(deliveryFails(s,r,key))break
+   switchStage(s,3,`Confirmed · ${fmt(s.sent)}.`)
+   s.flash[1]="Alex confirmed the schedule."
+   s.log.push([0,"Confirmed","Confirmed for "+fmt(s.sent)+"."])
+   break
+  case "private":if(r===1)go(s,r,key);break
+  case "savePrivate":
+   if(r!==1||v!=="private")return
+   s.privateText=s.privateDraft.trim()
+   s.flash[1]=s.privateText?"Private note saved in preview.":"Private note cleared."
+   break
+  case "quick":
+   s.direct[r]=(r?["I’ll check the schedule.","Can you send your availability?"]:["Thanks for the feedback!","Can we review next week?"])[n]
+   s.err[r]="";break
+  case "reviewChat":if(v==="compose"&&s.direct[r].trim())go(s,r,key);break
+  case "reviewFeedback":if(r===1&&v==="feedback"&&s.feedbackDraft.trim())go(s,r,key);break
+  case "sendFeedback":
+   if(!r||v!=="reviewFeedback"||!s.feedbackDraft.trim())return
+   if(deliveryFails(s,r,key))break
+   s.feedback.unshift(s.feedbackDraft.trim())
+   s.log.push([1,"Pull day · Feedback",s.feedbackDraft.trim()])
+   s.feedbackDraft="";s.views[1]="notes";s.stack[1]=["base"]
+   s.unread[0]=true;s.flash[1]="Feedback shared with Alex in preview."
+   break
+  case "sendChat":
+   if(v!=="reviewChat"||!s.direct[r].trim())return
+   if(deliveryFails(s,r,key))break
+   s.messages.push({r,text:s.direct[r].trim()})
+   s.log.push([r,"Message",s.direct[r].trim()])
+   s.direct[r]="";s.unread[1-r]=s.views[1-r]!=="messages"&&!(s.views[1-r]==="base"&&i===1)
+   s.stack[r]=["base"];s.views[r]="messages";s.flash[r]="Message sent in preview."
+   break
+  default:
+   if(r===1&&["today","feedback"].includes(key))go(s,r,key)
+   else if(["menu","member","progress","notes","schedule","workout","checkin","messages","compose","history","recovery"].includes(key))go(s,r,key)
+ }
+ draw(i,key);remember()
+ live.textContent=s.err[r]?"Send failed. Draft retained.":`${names[i]} · ${labelState(s)} · Push day on ${fmt(activeDay(s))}. ${s.flash[s.role]}`
+}
+function remember(){
+ const modelContent={phase:"Coaching",examples:states.map((s,i)=>({design:names[i],state:labelState(s),scheduled:fmt(activeDay(s)),role:s.role?"Trainer":"Member"}))}
+ const saved=states.map(({st,req,sent,plan,pick,role})=>({st,req,sent,plan,pick,role}))
+ window.signaturePreview?.setWidgetState?.({modelContent,privateContent:{preset:example.value,delivery:delivery.value,saved}})?.catch(()=>{})
+}
+function restore(snapshot){
+ const data=snapshot?.privateContent
+ if(!Array.isArray(data?.saved)||data.saved.length!==3)return
+ if(["0","1","2","3"].includes(data.preset))example.value=data.preset
+ if(["ok","fail"].includes(data.delivery))delivery.value=data.delivery
+ states=data.saved.map((v,i)=>{
+  if(!v||![0,1,2,3].includes(v.st))return fresh()
+  if(["st","req","sent","plan","pick","role"].every(k=>v[k]===states[i][k]))return states[i]
+  const s=fresh(v.st)
+  for(const k of ["req","sent","plan","pick"])if(choices.includes(v[k]))s[k]=v[k]
+  if(v.role===0||v.role===1)s.role=v.role
+  s.days=[activeDay(s),activeDay(s)]
+  return s
+ })
+}
+function preset(){
+ states=names.map(()=>fresh(Number(example.value)));paint();remember()
+ live.textContent="All three examples loaded."
+}
+example.addEventListener("change",preset)
+delivery.addEventListener("change",()=>{
+ for(const s of states)s.err=["",""]
+ paint();remember()
+})
+el("restart").addEventListener("click",preset)
+hosts.forEach((host,i)=>{
+ host.addEventListener("click",e=>{
+  const button=e.target.closest("button[data-nc]")
+  if(!button||button.disabled)return
+  const r=Number(button.closest("[data-role]")?.dataset?.role??states[i].role)
+  dispatch(i,r,button.dataset.nc)
+ })
+ host.addEventListener("input",e=>{
+  const input=e.target,k=input.dataset.write
+  if(!k)return
+  const pane=input.closest("[data-role]"),r=Number(pane.dataset.role),s=states[i],value=input.value.slice(0,input.maxLength)
+  s.err[r]=""
+  if(k==="direct"){
+   s.direct[r]=value
+   const review=pane.querySelector('[data-nc="reviewChat"]')
+   if(review)review.disabled=!value.trim()
+  }
+  if(k==="member"&&!r)s.memberDraft=value
+  if(k==="coach"&&r)s.coachDraft=value
+  if(k==="private"&&r)s.privateDraft=value
+  if(k==="feedback"&&r){
+   s.feedbackDraft=value
+   const review=pane.querySelector('[data-nc="reviewFeedback"]')
+   if(review)review.disabled=!value.trim()
+  }
+  const count=pane.querySelector("[data-count]")
+  if(count)count.textContent=value.length+"/"+input.maxLength
+ })
+})
+restore(window.signaturePreview?.widgetState)
+paint()
+window.addEventListener("signature:restore",e=>{
+ const data=e.detail?.globals?.widgetState
+ if(data&&data.privateContent?.saved){
+  const previous=states.slice()
+  restore(data)
+  if(states.some((s,i)=>s!==previous[i]))paint()
+ }
+})
+if(globalThis.Tweak){
+ hosts.forEach(host=>{
+  const theme={radius:16,accent:"#d71132",pace:220}
+  const update=()=>{
+   host.style.setProperty("--r",theme.radius+"px")
+   host.style.setProperty("--accent",theme.accent)
+   host.style.setProperty("--pace",theme.pace+"ms")
+  }
+  const tweak=new Tweak({container:host,onChange:update})
+  tweak.addSlider(theme,"radius",{label:"Corner radius",min:4,max:26,unit:"px"})
+  tweak.addColorPicker(theme,"accent",{label:"Action color",reference:"--accent"})
+  tweak.addSlider(theme,"pace",{label:"Transition",min:0,max:450,step:10,unit:"ms"})
+ })
+}
+})()
+</script>
+</main>
+</body>
+</html>

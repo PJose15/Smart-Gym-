@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>25 · Responsive workspaces | Next Era Fitness</title>
+<link rel="stylesheet" href="../review.css">
+<script src="icons.js"></script>
+<script src="../review.js"></script>
+</head>
+<body data-default="Rail">
+<header class="reviewHeader">
+  <a href="../index.html#phase-signature-workspaces">← All phases</a>
+  <strong>25 / Responsive workspaces</strong>
+  <span>Interactive study · Sample data</span>
+</header>
+<main class="reviewStage">
+<p class="decisionText">Rail for desktop, Split for lists and records and Dock for mobile.</p>
+<nav id="variantMenu" aria-label="Design variations"></nav>
+<details class="options" hidden><summary>Appearance</summary><div id="controls"></div></details>
+<div id="ne-workspaces-25">
+  <div class="viz-row" style="margin:0 0 12px">
+    <label class="form-label" style="flex:1 1 136px;max-width:175px">
+      <span class="sr-only">Preview role</span>
+      <select id="ws25-role" class="form-select">
+        <option value="0">Gym staff</option>
+        <option value="1">Trainer</option>
+        <option value="2">Gym owner</option>
+        <option value="3">Platform admin</option>
+      </select>
+    </label>
+    <label class="form-label" style="flex:1 1 136px;max-width:170px">
+      <span class="sr-only">Preview width</span>
+      <select id="ws25-size" class="form-select">
+        <option value="0">Full width</option>
+        <option value="768">Tablet · 768 px</option>
+        <option value="390">Phone · 390 px</option>
+        <option value="320">Phone · 320 px</option>
+      </select>
+    </label>
+    <label class="form-label" style="flex:1 1 155px;max-width:202px">
+      <span class="sr-only">Workspace example</span>
+      <select id="ws25-example" class="form-select">
+        <option value="shift">Open tasks</option>
+        <option value="draft">Draft in progress</option>
+        <option value="link">Direct link to task</option>
+        <option value="long">Long names</option>
+        <option value="retry">Save fails once</option>
+        <option value="load">Queue unavailable</option>
+        <option value="clear">All caught up</option>
+      </select>
+    </label>
+    <button type="button" class="btn btn-ghost" id="ws25-reset">Restart example</button>
+    <span class="text-small text-muted tabular-nums" id="ws25-span"></span>
+  </div>
+  <div class="viz-carousel" aria-label="Signature responsive workspaces">
+    <section data-variant="Rail" aria-label="Rail, persistent workspace navigation">
+      <div class="ws25" aria-label="Rail"></div>
+    </section>
+    <section data-variant="Split" aria-label="Split, task list and details">
+      <div class="ws25" aria-label="Split"></div>
+    </section>
+    <section data-variant="Dock" aria-label="Dock, one task and bottom navigation">
+      <div class="ws25" aria-label="Dock"></div>
+    </section>
+  </div>
+  <div class="sr-only" id="ws25-live" aria-live="polite" aria-atomic="true"></div>
+</div>
+<style>
+.ws25{--black:#0c0c0f;--tile:#19191d;--raised:#25252b;--stroke:#333339;--white:#fbf9f6;--silver:#c1c0c9;--faint:#aaa9b0;--accent:#d71132;--rose:#ff7485;--wine:#43151f;--mint:#86e4bc;--gold:#f3c989;--r:16px;--pace:220ms;--serif:"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--cond:"Avenir Next Condensed","Arial Narrow",Impact,"Helvetica Neue",sans-serif;--mono:Menlo,Consolas,"Liberation Mono",monospace;--editorial:url("../reviews/assets/pull-day.webp");--action:url("../reviews/Signature/assets/kinetic.webp");font:14px/1.35 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;color-scheme:dark;color:var(--white);text-align:left;-webkit-font-smoothing:antialiased}
+.ws25 *{box-sizing:border-box;min-width:0}
+.ws25 :is(p,h1,h2,h3,button){font:inherit;color:inherit;padding:0;margin:0;border:none;background:none;text-align:left;letter-spacing:normal}
+.ws25 :is(p,h1,h2,h3,span,small,button,b,strong){overflow-wrap:anywhere}
+.ws25 h1,.ws25 h2{font:500 clamp(32px,4.4cqw,46px)/1.05 var(--serif);letter-spacing:-1.35px;text-wrap:balance}
+.ws25 h2{font-size:clamp(26px,3.2cqw,34px);letter-spacing:-.85px}
+.ws25 h3{font:620 17px/1.26 var(--sans);letter-spacing:-.2px}
+.ws25 b,.ws25 strong{font-weight:620}
+.ws25 em{font-weight:400}
+.ws25 svg{flex:none;vertical-align:middle}
+.ws25 .cap{font:550 11px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--silver)}
+.ws25 .rose{color:var(--rose)}
+.ws25 .mint{color:var(--mint)}
+.ws25 .fine,.ws25 small{font:400 14px/1.5 var(--sans);color:var(--silver)}
+.ws25 small{display:block;font-size:12.5px}
+.ws25 .fill{flex:1}
+.ws25 .logo{display:inline-grid;gap:3px;text-align:center;align-self:flex-start;flex:none}
+.ws25 .logo b{font:500 21px/1.14 var(--serif);letter-spacing:3.9px}
+.ws25 .logo span{font:620 9px/1 var(--sans);letter-spacing:5.3px}
+.ws25 .line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.ws25 .group,.ws25 .stack,.ws25 .box,.ws25 .action,.ws25 .choices{display:flex;flex-direction:column;gap:9px}
+.ws25 .group{gap:7px}
+.ws25 .stack{gap:17px}
+.ws25 .action{gap:10px}
+.ws25 .box{background:var(--tile);border-radius:var(--r);padding:17px;gap:12px}
+.ws25 .pair{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.ws25 .pair+.pair{padding-top:10px;border-top:1px solid #ffffff15}
+.ws25 .tag{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border-radius:99px;font:540 12px/1.3 var(--sans);background:#29292f;color:#e3e1eb;max-width:100%}
+.ws25 .tag.rose{background:var(--wine);color:#ffb5be}
+.ws25 .tag.mint{background:#15372e;color:#b4f1d4}
+.ws25 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:570 14px/1.32 var(--sans);min-height:39px;transition:background-color var(--pace),filter var(--pace),transform var(--pace)}
+.ws25 button:disabled{opacity:.43}
+.ws25 :is(.primary,.second){padding:13px 16px;width:100%;min-height:51px;border-radius:calc(var(--r) - 3px);text-align:center;color:#fff;background:var(--accent);font-weight:630;font-size:15px;gap:10px}
+.ws25 .second{background:#2a2a30}
+.ws25 .link{color:#ffa4b2;font-size:13.5px}
+.ws25 .glyph{width:41px;height:41px;display:inline-grid;place-items:center;flex:none;border-radius:calc(var(--r) * .75);background:#36363e;color:#e6e5eb}
+.ws25 .glyph.rose{color:#ff9caa;background:#4b1b27}
+.ws25 .glyph.mint{background:#173d32;color:#a6eaca}
+.ws25 .title{display:block;font:590 15px/1.3 var(--sans)}
+.ws25 .title+small{margin-top:3px}
+.ws25 .message{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.48;background:#28282e;padding:13px 14px;border-radius:13px;color:#e5e4eb}
+.ws25 .message svg{margin-top:1px}
+.ws25 .message.warn{color:#ffdcad;background:#3e2d1c}
+.ws25 .message.ok{color:#b4f0d0;background:#15372e}
+@media(prefers-reduced-motion:reduce){.ws25 *{transition:none!important;animation:none!important}}
+.ws25 .logo{align-self:center}
+.ws25 .logo b{font-size:18px;letter-spacing:3.4px}
+.ws25 .logo span{font-size:8px;letter-spacing:4.5px}
+.ws25 .link{gap:4px;min-height:35px}
+.ws25 .primary,.ws25 .second{min-height:48px;padding:12px;font-size:14px}
+.ws25 .action .link{align-self:center}
+.ws25 .gold,.ws25 .tag.gold{color:#ffdb96}
+.ws25 .tag.gold{background:#403021}
+.ws25 .choiceBar{display:flex;gap:4px;align-items:stretch;padding:4px;background:#101013;border-radius:12px}
+.ws25 .choiceBar button{flex:1;font-size:13px;color:var(--silver);text-align:center;min-height:36px;padding:7px 9px;border-radius:9px;gap:5px}
+.ws25 .choiceBar button[aria-pressed=true]{background:#37373e;color:#fff}
+.ws25{--gap25:16px;--shade25:.62;--pace:200ms;container:ws25 / inline-size;width:min(100%,var(--width25,100%));margin-inline:auto}
+.ws25 .win25{--pad25:clamp(16px,2.55cqw,26px);display:flex;flex-direction:column;min-height:720px;overflow:hidden;background:var(--black);border-radius:21px;line-height:1.42}
+.ws25 :is(button,.choiceBar button,.link){min-height:44px}
+.ws25 button:focus-visible{outline:3px solid #ffc0cd;outline-offset:2px;position:relative;z-index:2}
+.ws25 .primary:disabled{opacity:1;color:#bbb9c3;background:#313137}
+.ws25 .primary,.ws25 .second{min-height:48px;font-size:15px}
+.ws25 .primary{background:#d11130}
+.ws25 .win25 h1{font-size:clamp(36px,4.45cqw,47px)}
+.ws25 .iconbtn{width:44px;min-height:44px;border-radius:12px;color:#dedde5;background:#222228;flex:none}
+.ws25 .iconbtn[aria-pressed=true]{background:#40212c;color:#ffacbc}
+.ws25 .scope25,.ws25 .railfoot,.ws25 .identity25,.ws25 .mast25{display:flex;gap:11px;align-items:center}
+.ws25 .scope25{padding:12px 11px;background:#232329;color:#eeeef3;border-radius:12px;gap:9px;font:520 13px/1.4 var(--sans)}
+.ws25 .scope25 svg{color:#ff91a5}
+.ws25 .railfoot{margin-top:auto;padding:15px 3px 0;border-top:1px solid var(--stroke)}
+.ws25 .railfoot .title{font-size:14px}
+.ws25 .account25{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-weight:620;font-size:13px;color:#ffe4eb;background:linear-gradient(145deg,#673240,#351b28);box-shadow:inset 0 0 0 1px #f690ab22}
+.ws25 .monogram25{display:inline-flex;flex:none;justify-content:center;align-items:center;color:#fff8f5;font:italic 600 27px/1 var(--serif);letter-spacing:-2px}
+.ws25 .monogram25 span{color:var(--rose);font-weight:750}
+.ws25 .hasSide{display:grid;grid-template-columns:clamp(181px,21cqw,214px) minmax(0,1fr)}
+.ws25 .hasSide.iconSide{grid-template-columns:78px minmax(0,1fr)}
+.ws25 .sidebar25{display:flex;flex-direction:column;gap:22px;padding:17px 14px 20px;background:#151519;border-right:1px solid #ffffff12}
+.ws25 .railhead{gap:6px}
+.ws25 .railhead .logo{padding-left:5px}
+.ws25 .railhead .logo b{font-size:16px;letter-spacing:2.6px}
+.ws25 .railhead .logo span{font-size:8px;letter-spacing:3.5px}
+.ws25 .railhead .iconbtn{background:transparent;color:#ceccd6}
+.ws25 .iconSide .railhead{flex-direction:column;gap:15px;padding-top:5px}
+.ws25 .nav25{display:flex;gap:6px}
+.ws25 .sideLinks,.ws25 .menuLinks{flex-direction:column}
+.ws25 .navItem25{position:relative;display:flex;gap:10px;align-items:center;justify-content:flex-start;padding:12px;color:var(--silver);font-size:14px;font-weight:510;border-radius:calc(var(--r) - 3px);line-height:1.4}
+.ws25 .navItem25 .badge25{margin-left:auto;line-height:1.35;font:500 12px var(--mono);color:#bcbbc6}
+.ws25 .navItem25[aria-pressed=true]{background:#431c28;color:#ffe7ec;font-weight:630}
+.ws25 .navItem25[aria-pressed=true] .badge25,.ws25 .navItem25[aria-pressed=true] svg{color:#ff9ab0}
+.ws25 .sideLinks .navItem25[aria-pressed=true]:before,.ws25 .menuLinks .navItem25[aria-pressed=true]:before{content:"";position:absolute;inset-block:13px;left:0;width:3px;border-radius:2px;background:var(--rose)}
+.ws25 .sideLinks .navItem25,.ws25 .menuLinks .navItem25{min-height:48px}
+.ws25 .iconSide .sidebar25{gap:15px;padding-inline:12px}
+.ws25 .iconSide .navItem25{justify-content:center}
+.ws25 .iconSide :is(.navtext,.badge25){display:none}
+.ws25 .iconSide .railfoot{justify-content:center}
+.ws25 .mast25{padding:13px var(--pad25);gap:12px;justify-content:space-between;background:#141417;border-bottom:1px solid #ffffff12}
+.ws25 .identity25{gap:17px}
+.ws25 .role25{padding:1px 0 1px 17px;border-left:1px solid var(--stroke);display:flex;flex-direction:column;gap:1px}
+.ws25 .role25 b{font-size:14px}
+.ws25 .role25 .cap{font-size:11px;color:#c5c4ce}
+.ws25 .topLinks{align-items:center;gap:7px;padding:7px var(--pad25);background:#141417;border-bottom:1px solid #ffffff0d}
+.ws25 .topLinks .navItem25{font-size:13.5px;padding:9px 14px;gap:8px}
+.ws25 .topLinks .navItem25[aria-pressed=true]{box-shadow:inset 0 -2px 0 #fa6c83}
+.ws25 .dock25{justify-content:space-around;align-items:stretch;padding:9px 18px 12px;gap:9px;background:#17171c;border-top:1px solid #ffffff13}
+.ws25 .dock25 .navItem25{flex:1;justify-content:center;gap:9px;min-height:54px;font-size:14px}
+.ws25 .dock25 .navItem25[aria-pressed=true]:after{content:"";height:3px;width:18px;border-radius:3px;position:absolute;top:0;left:calc(50% - 9px);background:var(--rose)}
+.ws25 .dock25 .badge25,.ws25 .topLinks .badge25{display:none}
+.ws25 .menuTrigger,.ws25 .queue25{gap:8px;min-height:44px;background:#28282f;font-weight:550;border-radius:11px;padding:10px 14px;flex:none}
+.ws25 .menuview{display:flex;flex-direction:column;gap:18px;flex:1}
+.ws25 .menuview .railfoot{margin-top:1px}
+.ws25 .menuview .second{margin-top:auto}
+.ws25 .work25{display:flex;flex-direction:column;gap:var(--gap25);padding:var(--pad25);flex:1;container:desk25 / inline-size}
+.ws25 .head25{gap:12px}
+.ws25 .head25 .group{gap:6px}
+.ws25 .head25>.tag{font-size:13px;min-height:31px}
+.ws25 .banner25{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;isolation:isolate;min-height:182px;overflow:hidden;padding:18px 23px;border-radius:var(--r);background:#2b1018}
+.ws25 .banner25:before,.ws25 .spot25:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(103deg,#0b080cee 6%,rgba(12,5,10,var(--shade25)) 46%,transparent 90%),linear-gradient(0deg,#07040866,transparent 84%),var(--action) 63% 34% /cover}
+.ws25 .banner25:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(112deg,transparent 74%,#ff4f6c33 74% 79%,transparent 79% 81%,#ff69843d 81% 82%,transparent 82%)}
+.ws25 .banner25 .cap{color:#ffb3be}
+.ws25 .banner25 h2{font:500 clamp(29px,5.4cqw,39px)/1.04 var(--serif);max-width:75%;letter-spacing:-1.1px}
+.ws25 .banner25 .fine{color:#f9e9ef;font-size:15px;max-width:76%}
+.ws25 .go25{background:#ce1131;color:white;min-height:44px;padding:10px 16px;margin-top:7px;border-radius:calc(var(--r) - 4px)}
+.ws25 .listing25{display:flex;flex-direction:column;gap:13px;flex:1}
+.ws25 .choiceBar{background:#1b1b20;border-radius:12px;align-self:flex-start;max-width:100%;width:312px}
+.ws25 .choiceBar button{min-height:38px;gap:6px;font-weight:520}
+.ws25 .choiceBar button span{font:530 12px var(--mono);color:#c1bfc9}
+.ws25 .choiceBar button[aria-pressed=true]{background:#3b3b43;font-weight:620}
+.ws25 .choiceBar button[aria-pressed=true] span{color:#ffc4d0}
+.ws25 .rows25{display:flex;flex-direction:column;background:#17171c;border-radius:var(--r);padding:4px 15px}
+.ws25 .taskRow{width:100%;min-height:76px;gap:13px;font-weight:450;justify-content:flex-start;padding:12px 0;text-align:left}
+.ws25 .taskRow+.taskRow{border-top:1px solid #ffffff16}
+.ws25 .taskRow .title{font-size:16px}
+.ws25 .taskRow small{font-size:13px}
+.ws25 .taskRow .tag{color:#ceccd6;background:#313138}
+.ws25 .taskRow .tag.mint{background:#19382f;color:#abefcb}
+.ws25 .taskRow .tag.gold{background:#3c3021;color:#ffdf9c}
+.ws25 .taskRow .tag.rose{background:#411c2a;color:#ffb7c0}
+.ws25 .lineEnd{display:inline-flex;align-items:center;gap:14px}
+.ws25 .fwd{color:#bfbec8;display:flex}
+.ws25 .empty25{align-items:flex-start;justify-content:center;gap:19px;flex:1;padding:clamp(20px,5cqw,42px);background:radial-gradient(ellipse at 97% 0,#28202a,transparent 72%),var(--tile)}
+.ws25 .empty25 .glyph{width:53px;height:53px}
+.ws25 .empty25 h2{font-size:clamp(30px,5.6cqw,40px);line-height:1.11}
+.ws25 .empty25 button{width:fit-content;min-width:155px;max-width:100%;padding-inline:20px}
+.ws25 .empty25 .fine{max-width:36ch}
+.ws25 .way25{gap:7px 12px}
+.ws25 .back{min-height:44px;color:#e0dfe6;gap:6px;font-size:14px}
+.ws25 .pager25{display:inline-flex;align-items:center;gap:11px}
+.ws25 .pager25 span{font:500 12px/1.2 var(--mono);color:var(--silver)}
+.ws25 .detail25{display:flex;flex:1;flex-direction:column;gap:var(--gap25)}
+.ws25 .profile25{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r);display:flex;flex-direction:column;gap:21px;padding:20px;min-height:162px;justify-content:space-between;background:#281019}
+.ws25 .focus25{background:radial-gradient(ellipse at 109% 28%,#911937,transparent 70%),linear-gradient(125deg,#20141b,#380f21)}
+.ws25 .focus25>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:.68}
+.ws25 .focus25:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(55deg,#1c1016d9 6%,#230c1a80 57%,transparent 93%)}
+.ws25 .profile25 .cap{color:#ffc5d1}
+.ws25 .profile25 .fine{color:#f8edf2}
+.ws25 .profile25 .tag{background:#24191f;color:#f7e9ec}
+.ws25 .profile25 .glyph{background:#2c1b23;color:#ffa6b4}
+.ws25 .profile25 h2{font-size:clamp(29px,5.35cqw,42px);letter-spacing:-1.2px}
+.ws25 .name25{display:flex;flex-direction:column;gap:7px}
+.ws25 .decision25{display:flex;flex-direction:column;gap:17px;padding:20px;background:var(--tile);border-radius:var(--r);flex:1}
+.ws25 .decision25>.group>.fine{font-size:15px}
+.ws25 .decision25 .pair{gap:4px 12px}
+.ws25 .decision25 .pair+.pair{padding-top:14px}
+.ws25 .decision25 .action{margin-top:auto}
+.ws25 .decision25 .tag{align-self:flex-start}
+.ws25 .optiongroup25{display:flex;flex-direction:column;gap:8px}
+.ws25 .optiongroup25 h3{font-size:15px;margin-bottom:3px}
+.ws25 .option25{border-radius:calc(var(--r) - 4px);background:#28282e;justify-content:flex-start;padding:12px 14px;min-height:47px;gap:11px;text-align:left}
+.ws25 .radio25{display:inline-grid;place-items:center;width:20px;height:20px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.5px #93939d}
+.ws25 .option25[aria-pressed=true]{background:#3f1a27;box-shadow:inset 0 0 0 1px #e15d78;color:#ffe6ed}
+.ws25 .option25[aria-pressed=true] .radio25{background:#ff9cab;color:#290e17;box-shadow:none}
+.ws25 .radio25 svg{stroke-width:3}
+.ws25 .railDetail .profile25{flex:.75;min-height:174px}
+.ws25 .railDetail .decision25{justify-content:center}
+.ws25 .railDetail .decision25 .action{margin-top:1px}
+.ws25 .two25{display:grid;grid-template-columns:minmax(245px,.88fr) minmax(0,1.34fr);gap:clamp(15px,2.6cqw,28px);flex:1}
+.ws25 .inbox25,.ws25 .inspector25{display:flex;flex-direction:column;gap:var(--gap25)}
+.ws25 .inbox25 .choiceBar{width:100%}
+.ws25 .inbox25 .rows25{background:transparent;gap:8px;padding:0}
+.ws25 .inbox25 .taskRow{padding:13px 12px;background:var(--tile);border-radius:calc(var(--r) - 2px);border:0;gap:10px}
+.ws25 .inbox25 .taskRow[aria-pressed=true]{background:#3b1925;box-shadow:inset 3px 0 0 var(--rose),inset 0 0 0 1px #8b374e}
+.ws25 .inbox25 .taskRow .title{font-size:15px}
+.ws25 .inbox25 .taskRow .fwd{display:none}
+.ws25 .inbox25 .taskRow .tag{padding:5px 8px;font-size:11.5px}
+.ws25 .inbox25 .glyph{width:35px;height:35px}
+.ws25 .inspector25 .profile25{padding:16px;min-height:141px;gap:12px}
+.ws25 .inspector25 .profile25 h2{font-size:33px}
+.ws25 .inspector25 .decision25{gap:14px;padding:17px}
+.ws25 .inspector25 .detail25{gap:13px}
+.ws25 .docktitle25{display:flex;justify-content:space-between;gap:9px 20px;align-items:center;flex-wrap:wrap}
+.ws25 .docktitle25 .way25{gap:11px 24px}
+.ws25 .dockDetail{flex-direction:row}
+.ws25 .dockDetail .profile25{flex:1.14}
+.ws25 .spot25{background:#21151c;gap:36px;min-height:270px;padding:24px}
+.ws25 .spot25:before{background:linear-gradient(0deg,#08070afb 4%,rgba(11,6,10,var(--shade25)) 42%,transparent 83%),linear-gradient(130deg,#09060b78,transparent 65%),var(--editorial) 62% 33% /cover}
+.ws25 .spot25 .name25{gap:11px}
+.ws25 .spot25 h2{font-size:clamp(39px,6cqw,58px);letter-spacing:-1.7px}
+.ws25 .dockDetail .decision25{padding:clamp(18px,2.75cqw,26px);gap:23px;justify-content:center}
+.ws25 .dockDetail .decision25 .action{margin-top:auto}
+.ws25 .dockDetail .optiongroup25{gap:11px}
+.ws25 .dockDetail .option25{min-height:55px}
+.ws25 .dockDetail .optiongroup25 h3{font-size:17px}
+@media(hover:hover){
+ .ws25 .navItem25:enabled:hover,.ws25 .taskRow:enabled:hover,.ws25 .option25:enabled:hover,.ws25 .iconbtn:enabled:hover,.ws25 .second:hover{background-color:#303038}
+ .ws25 .primary:enabled:hover,.ws25 .go25:hover{background:#de1433}
+}
+@media(pointer:coarse){.ws25 .choiceBar button{min-height:44px}}
+@container desk25 (min-width:650px){
+ .ws25 .railDetail{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:stretch}
+ .ws25 .railDetail .profile25{justify-content:flex-start;gap:35px}
+ .ws25 .railDetail .focus25>svg{height:100%;width:120%;top:25%;left:-12%;opacity:.58}
+ .ws25 .railDetail .focus25:before{background:linear-gradient(174deg,#1d0b16aa 1%,#220c17cd 47%,transparent 82%)}
+ .ws25 .railDetail .decision25{gap:24px}
+}
+@container ws25 (max-width:922px){
+ .ws25 .sidebar25{padding-inline:12px}
+ .ws25 .sideLinks .navItem25{font-size:13px;padding-inline:10px;gap:9px}
+ .ws25 .railhead .logo{padding-left:0}
+ .ws25 .railhead .logo b{font-size:14px;letter-spacing:2.4px}
+ .ws25 .railhead .logo span{font-size:8px;letter-spacing:2.8px}
+ .ws25 .inbox25 .taskRow .glyph{display:none}
+ .ws25 .inbox25 .taskRow{min-height:80px}
+ .ws25 .dock25 .navItem25{font-size:13px;gap:8px}
+ .ws25 .spot25{padding:19px}
+ .ws25 .dockDetail .decision25{padding:17px;gap:18px}
+ .ws25 .win25{min-height:741px}
+ .ws25 .railfoot .account25{width:34px;height:34px}
+ .ws25 .railfoot{gap:8px}
+}
+@container ws25 (max-width:775px){
+ .ws25 .topLinks{justify-content:space-between;gap:3px}
+ .ws25 .topLinks .navItem25{font-size:13px;gap:6px;padding:10px 12px}
+ .ws25 .dock25{gap:4px;padding-inline:11px}
+ .ws25 .dock25 .navItem25{font-size:13px;flex-direction:column;gap:5px;padding:9px 4px}
+ .ws25 .sidebar25{padding-inline:10px}
+ .ws25 .inbox25 .taskRow .tag{font-size:11px;padding:4px 6px}
+ .ws25 .inbox25 .taskRow{gap:6px}
+ .ws25 .inbox25 .choiceBar button{padding-inline:5px;font-size:12.5px}
+ .ws25 .inbox25 .taskRow small{font-size:12.5px}
+ .ws25 .win25{min-height:750px}
+ .ws25 .spot25 h2{font-size:37px}
+ .ws25 .dockDetail .decision25{gap:16px}
+}
+@container ws25 (max-width:699px){
+ .ws25 .win25{--pad25:17px;min-height:793px}
+ .ws25 .nav25.topLinks{gap:3px}
+ .ws25 .topLinks .navItem25{padding-inline:8px}
+ .ws25 .topLinks .navItem25 svg{width:16px}
+ .ws25 .mast25 .logo b{font-size:16px;letter-spacing:2.6px}
+ .ws25 .mast25 .logo span{letter-spacing:3.6px}
+ .ws25 .mast25{padding-block:12px}
+ .ws25 .head25 .cap{letter-spacing:1px}
+ .ws25 .v1 .head25{gap:8px}
+ .ws25 .v1 .work25{gap:13px}
+ .ws25 .profile25{gap:16px;min-height:150px}
+ .ws25 .dockDetail .decision25{padding:16px}
+ .ws25 .dockDetail .profile25{flex:.91}
+ .ws25 .docktitle25 .way25{gap:10px 16px}
+ .ws25 .spot25 h2{font-size:34px}
+ .ws25 .long25{min-height:858px}
+}
+@container ws25 (max-width:609px){
+ .ws25 .win25{--pad25:16px;min-height:810px}
+ .ws25 .dockDetail{flex-direction:column;gap:12px}
+ .ws25 .dockDetail .profile25{flex:.62;min-height:184px}
+ .ws25 .dockDetail .option25{min-height:48px}
+ .ws25 .dockDetail .optiongroup25{gap:8px}
+ .ws25 .dockDetail .decision25{gap:14px;justify-content:center}
+ .ws25 .dockDetail .optiongroup25 h3{font-size:15px}
+ .ws25 .v2 .work25{gap:12px}
+ .ws25 .docktitle25{justify-content:space-between;gap:9px 14px}
+ .ws25 .docktitle25 .way25{flex:1;gap:7px}
+ .ws25 .dock25 .navItem25{font-size:12px}
+ .ws25 .listing25 .choiceBar{width:100%}
+ .ws25 .profile25 .name25{gap:6px}
+ .ws25 .spot25:before{background-position:center,center,64% 33%}
+ .ws25 .spot25{padding:17px}
+ .ws25 .decision25{padding:17px}
+ .ws25 .decision25 .action{margin-top:4px}
+ .ws25 .decision25{justify-content:center}
+ .ws25 .banner25{padding:17px 19px;min-height:166px}
+ .ws25 .banner25:before{background:linear-gradient(96deg,#130509e8 9%,#14050a91 57%,transparent 102%),var(--action) 68% 35% /cover}
+ .ws25 .head25{gap:8px}
+ .ws25 .taskRow .lineEnd{gap:8px}
+ .ws25 .taskRow{gap:10px}
+ .ws25 .rows25{padding-inline:12px}
+ .ws25 .win25.long25{min-height:868px}
+}
+@container ws25 (max-width:469px){
+ .ws25 .win25{--pad25:15px;--gap25:14px;min-height:800px}
+ .ws25 .identity25{gap:12px}
+ .ws25 .role25{padding-inline-start:12px}
+ .ws25 .role25 b{font-size:13.5px}
+ .ws25 .win25 h1{font-size:34px;line-height:1.09}
+ .ws25 .head25>.tag{min-height:27px;font-size:12px}
+ .ws25 .mast25{gap:9px}
+ .ws25 .head25>.group{gap:4px}
+ .ws25 .banner25 h2{max-width:88%}
+ .ws25 .taskRow .fwd{display:none}
+ .ws25 .taskRow .tag{font-size:11.5px;padding:5px 8px}
+ .ws25 .taskRow .title{font-size:15px}
+ .ws25 .taskRow .glyph{width:35px;height:35px}
+ .ws25 .taskRow small{font-size:12.5px}
+ .ws25 .dock25{padding:7px 5px 10px;gap:2px}
+ .ws25 .dock25 .navItem25{letter-spacing:-.15px;padding:9px 1px 7px;font-size:11.5px;border-radius:10px;gap:5px}
+ .ws25 .dock25 .navItem25 svg{width:19px}
+ .ws25 .queue25,.ws25 .menuTrigger{padding-inline:12px}
+ .ws25 .docktitle25 .cap{width:100%}
+ .ws25 .docktitle25 .way25{width:100%;flex-basis:100%}
+ .ws25 .pager25{gap:8px}
+ .ws25 .win25.long25{min-height:902px}
+ .ws25 .profile25{padding:16px}
+ .ws25 .profile25 h2{font-size:32px}
+ .ws25 .work25 .choiceBar button{min-height:44px}
+ .ws25 .decision25 .pair{align-items:baseline}
+ .ws25 .spot25 .cap{letter-spacing:.8px}
+ .ws25 .dockDetail .decision25 .action{margin-top:0}
+ .ws25 .railDetail .profile25{flex:.66}
+}
+@container ws25 (max-width:367px){
+ .ws25 .win25{--pad25:12px;--gap25:12px;min-height:831px}
+ .ws25 .win25.long25{min-height:944px}
+ .ws25 .dock25{padding-inline:3px;gap:1px}
+ .ws25 .dock25 .navItem25{font-size:11px;letter-spacing:-.35px;padding-inline:0}
+ .ws25 .identity25{gap:9px}
+ .ws25 .role25{padding-inline-start:9px}
+ .ws25 .choiceBar button{padding-inline:6px}
+ .ws25 .menuTrigger{padding-inline:10px;font-size:13px}
+ .ws25 .head25 h1{font-size:30px}
+ .ws25 .head25 .cap{font-size:11px;letter-spacing:.6px}
+ .ws25 .taskRow .glyph{display:none}
+ .ws25 .taskRow{min-height:74px}
+ .ws25 .taskRow .fwd{display:flex}
+ .ws25 .taskRow .lineEnd{gap:5px}
+ .ws25 .taskRow .fwd svg{width:15px}
+ .ws25 .pager25{gap:7px}
+ .ws25 .queue25{padding:9px 12px}
+ .ws25 .banner25 h2{font-size:27px;max-width:97%}
+ .ws25 .decision25{padding:15px}
+ .ws25 .option25{padding-inline:10px}
+ .ws25 .dockDetail .decision25{padding:14px}
+ .ws25 .decision25 .pair{flex-direction:column;align-items:flex-start;gap:1px}
+}
+.ws25 .context25{padding-bottom:13px;border-bottom:1px solid var(--stroke)}
+.ws25 .context25 .scope25{background:transparent;padding:1px 0}
+.ws25 .switch25{display:inline-flex;align-items:center;background:#1f1f25;padding:3px;border-radius:13px;gap:2px}
+.ws25 .switch25 .mode25{display:inline-flex;align-items:center;gap:6px;justify-content:center;min-height:44px;min-width:66px;padding:7px 10px;border-radius:10px;font-size:13px;color:var(--silver)}
+.ws25 .switch25 span.mode25{background:#3c3c44;color:var(--white);font-weight:590}
+.ws25 .v1 .work25>.listing25 .taskRow[aria-pressed=true]{background:#391923;box-shadow:inset 3px 0 var(--rose);border-radius:11px;padding-inline:11px}
+.ws25 .v1 .work25>.listing25 .rows25{padding-block:10px}
+@container ws25 (max-width:380px){
+ .ws25 .switch25 .mode25{min-width:56px;padding:6px 7px;gap:4px}
+ .ws25 .switch25{padding:2px}
+ .ws25 .v1 .work25 .way25{gap:6px}
+ .ws25 .v1 .head25 .queue25{font-size:12.5px;padding-inline:9px;gap:6px}
+ .ws25 .v1 .work25>.listing25 .taskRow[aria-pressed=true] .fwd{display:none}
+}
+</style>
+<script>
+(()=>{
+const ART = window.signatureIcons
+const safe=(n,length)=>Number.isInteger(n)&&n>=0&&n<length
+const icon=(name,n=17)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ART[name]}</svg>`
+const b=(cmd,what,cls="",pressed=null,aria="",off=false)=>`<button class="cursor-interaction ${cls}" type="button" data-do="${cmd}"${aria?` aria-label="${aria}"`:""}${pressed!==null?` aria-pressed="${pressed}"`:""}${off?" disabled":""}>${what}</button>`
+const tag=(str,c="")=>`<span class="tag ${c}">${str}</span>`
+const cap=(str,c="")=>`<span class="cap ${c}">${str}</span>`
+const fine=str=>`<span class="fine">${str}</span>`
+const sm=str=>`<small>${str}</small>`
+const row=(a,z,cls="")=>`<div class="line ${cls}">${a}${z}</div>`
+const pair=(k,v)=>`<div class="pair">${fine(k)}<strong>${v}</strong></div>`
+const group=x=>`<div class="group">${x}</div>`
+const box=(x,c="")=>`<div class="box ${c}">${x}</div>`
+const heading=t=>`<h3>${t}</h3>`
+const titles=(t,desc)=>`<span class="fill"><span class="title">${t}</span>${sm(desc)}</span>`
+const arrow=`<span class="fwd">${icon("ChevronRight",16)}</span>`
+const link=(cmd,str,ic="ChevronRight")=>b(cmd,str+icon(ic,15),"link")
+const primary=(cmd,str,ic="ArrowRight",off=false)=>b(cmd,str+icon(ic),"primary",null,"",off)
+const second=(cmd,str,ic="")=>b(cmd,(ic?icon(ic):"")+str,"second")
+const back=(cmd,str)=>b(cmd,icon("ChevronLeft",15)+str,"back")
+const ribbons=`<svg aria-hidden="true" viewBox="0 0 500 156" preserveAspectRatio="none" fill="none">${Array.from({length:31},(_,j)=>`<path d="M${150+j*6} 185 C${345+j*5} ${100-j*3} ${250+j*6} ${22+j*4} ${480+j*3} -10" stroke="#ff8395" opacity="${.14+.017*j}" stroke-width="1"/>`).join("")}</svg>`
+const glyph=(name,c="")=>`<span class="glyph ${c}">${icon(name,19)}</span>`
+const stack=body=>`<div class="stack">${body}</div>`
+const action=body=>`<div class="action">${body}</div>`
+const brand=`<div class="logo"><b>NEXTERA</b><span>FITNESS</span></div>`
+const message=(body,c="")=>`<div class="message ${c}"${c==="warn"?' role="alert"':""}>${icon(c==="ok"?"CircleCheck":c==="warn"?"CircleAlert":"Info",18)}<span class="fill">${body}</span></div>`
+const number=n=>n.toLocaleString("en-US")
+const root=document.getElementById("ne-workspaces-25"),hosts=Array.from(root.querySelectorAll(".ws25"))
+const el=k=>root.querySelector("#ws25-"+k),roleInput=el("role"),size=el("size"),example=el("example"),reset=el("reset"),span=el("span"),live=el("live")
+const scenes=["shift","draft","link","long","retry","load","clear"],widths=[0,768,390,320],designs=["Rail","Split","Dock"]
+const people=["Elena Cruz","Sofía Rivera","Elena Cruz","Kai Morgan"]
+const roles=["Gym staff","Trainer","Gym owner","Platform admin"]
+const labels=[
+ ["Dispatch","Members","Machines","Programs","Activity"],
+ ["Desk","Clients","Messages","Sessions","Activity"],
+ ["Overview","Outreach","Reports","Settings","Activity"],
+ ["Command","Incidents","Gyms","Features","Activity"]
+]
+const icons=[
+ ["LayoutGrid","Users","QrCode","Library","History"],
+ ["LayoutGrid","Users","MessageSquareText","Dumbbell","History"],
+ ["LayoutGrid","UserRound","ChartNoAxesColumnIncreasing","Settings2","History"],
+ ["LayoutGrid","Activity","Building2","SlidersHorizontal","History"]
+]
+const makeTask=(group,ic,title,sub,fact,reason,label,choices,button,result)=>({group,ic,title,sub,fact,reason,label,choices,button,result})
+const dates=["Wed, Dec 16","Thu, Dec 17"]
+const tasks=[
+ [
+  makeTask(1,"Users","Maya Lee","Assign a trainer","Full body basics","Maya’s first session is tomorrow. She has a program and no trainer assigned.","Choose a trainer",["Sofía Rivera","Mateo Cruz"],"Confirm assignment","Trainer assigned. Full body basics stays in place."),
+  makeTask(2,"QrCode","Lat pulldown","Check QR label","NE-04 · Pull zone","Check the gym and station on the member landing page before preparing a label.","Label format",["Single label","Two copies"],"Add to print list","Label added to the demo print list. Nothing was printed."),
+  makeTask(3,"Library","Luis Vega","Choose a program","Trainer · Mateo Cruz","Luis has a trainer and no active program. Assigning a plan keeps Mateo as trainer.","Choose a plan",["Strength foundations","Full body basics"],"Assign program","Program assigned. Mateo Cruz remains the trainer."),
+  makeTask(1,"CalendarDays","Noah Torres","Plan a follow-up","Last visit · Dec 3","Noah’s last visit was 12 days ago. Schedule an internal reminder for the front desk.","Follow-up date",dates,"Schedule reminder","Reminder added to the staff calendar. No message was sent.")
+ ],
+ [
+  makeTask(2,"MessageSquareText","Alex Rivera","Review date request","Push day · Sat, Dec 19","Alex asked to move Push day to Friday. The current session stays on Saturday until Alex accepts a proposal.","Schedule response",["Propose Fri, Dec 18","Keep Sat, Dec 19"],"Confirm response","Response recorded in the demo."),
+  makeTask(1,"Users","Maya Lee","Plan first check-in","Full body basics","Maya’s first session is tomorrow. Add a private reminder to the trainer’s calendar.","Check-in date",dates,"Schedule check-in","Private reminder saved for Sofía."),
+  makeTask(2,"NotebookPen","Noah Torres","Prepare a check-in","Last session · Dec 3","Noah’s next session is Friday. Choose a topic for the draft in Conversation.","Draft topic",["Confirm Friday","Offer another date"],"Save draft","Message draft saved in Conversation. No message was sent."),
+  makeTask(3,"Dumbbell","Ana Gil","Review next session","Strength foundations","Ana completed today’s session. Pin a topic for the next session in Journal.","Coaching focus",["Review last session","Discuss next goal"],"Pin to Journal","Topic pinned to Ana’s private coaching record.")
+ ],
+ [
+  makeTask(1,"Users","Noah Torres","Assign a follow-up","Last visit · Dec 3","Noah has an open Outreach reminder for Wednesday. Choose who should review it.","Assign to",["Sofía Rivera","Front desk"],"Assign reminder","Internal reminder assigned. No member message was sent."),
+  makeTask(2,"ChartNoAxesColumnIncreasing","Attendance","Save a report","104 session starts today","The busiest hour was 5–6 PM with 16 starts. Choose a date range for the saved Rhythm view.","Report range",["Today · Dec 15","7 days · Dec 9–15"],"Save report","Attendance view saved in Rhythm."),
+  makeTask(3,"Building2","Member Home","Choose gym branding","Signature · Gym identity","Duet pairs the gym with Next Era. Clubhouse gives the gym a full cover. Logging keeps Anchor in both cases.","Homepage style",["Duet","Clubhouse"],"Save preview","Homepage preference saved in the demo."),
+  makeTask(1,"CalendarDays","Maya Lee","Schedule outreach","Last visit · Dec 5","Maya’s previous visit was 10 days ago. Choose a date for the staff reminder.","Follow-up date",dates,"Schedule reminder","Reminder added to Outreach. No message was sent.")
+ ],
+ [
+  makeTask(1,"Activity","Studio Norte","Route a sync delay","9:31 AM · 14 pending sets","Workout sync is delayed. Assign a reviewer for the incident. The incident stays open until recovery is checked.","Assign reviewer",["On-call engineer","Support lead"],"Assign reviewer","Review assigned. The sync incident remains open."),
+  makeTask(1,"CircleAlert","Bahía Club","Route a draft delay","9:37 AM · 4 requests","Four Coauthor drafts are delayed. Canvas remains available. Choose a reviewer.","Assign reviewer",["Support lead","On-call engineer"],"Assign reviewer","Review assigned. The draft incident remains open."),
+  makeTask(2,"Building2","Studio Sur","Schedule account review","Caguas · 264 members","Set a reminder to review gym capacity in Atlas. The gym’s plan and billing stay unchanged.","Review date",dates,"Schedule review","Account reminder scheduled. The plan stays unchanged."),
+  makeTask(3,"Settings2","Weekly recap","Review gym access","Studio Norte only","Weekly recap is off. Choose whether members of Studio Norte can see it in Progress. Five other gyms keep their settings.","Feature setting",["Enable at Studio Norte","Keep off"],"Confirm setting","Decision recorded for Studio Norte only.")
+ ]
+]
+let role=0,width=0,scene="shift",states=[],pixels=0
+const pick=()=>states[role],ids=[0,1,2,3]
+const gym=()=>scene==="long"?"Studio Norte · Centro de Entrenamiento de San Juan":"Studio Norte"
+const scope=()=>role===3?"All gyms":gym()
+const task=j=>{
+ const x=tasks[role][j]
+ if(scene!=="long")return x
+ if(role===3&&[0,3].includes(j))return {...x,title:j===0?gym():x.title,fact:j===3?gym()+" only":x.fact}
+ return j===0?{...x,title:role===1?"Alexandra Rivera Santiago":role===2?"Noah Torres Villanueva":"Maya Lee Rodríguez Santiago"}:x
+}
+const newState=r=>({
+ group:scene==="link"?tasks[r][1].group:0,filter:0,idx:scene==="link"?1:0,view:["link","draft"].includes(scene)?2:0,menu:false,narrow:false,verified:scene==="clear",
+ order:scene==="clear"?[0,1,2,3]:[],choices:scene==="clear"?[0,1,0,1]:[scene==="draft"?1:-1,-1,-1,-1],
+ failOnce:scene==="retry",failed:-1,loaded:scene!=="load"
+})
+const closed=(s,j)=>s.order.includes(j)
+const inGroup=(s,g)=>g===4?s.order.slice().reverse():ids.filter(j=>g===0||task(j).group===g)
+const pending=(s,g=0)=>inGroup(s,g).filter(j=>!closed(s,j))
+const draft=(s,j)=>s.choices[j]>=0&&!closed(s,j)
+const drafted=s=>ids.filter(j=>draft(s,j))
+function rows(s){
+ const a=inGroup(s,s.group)
+ if(s.group===4||s.filter===2)return a
+ return a.filter(j=>s.filter===1?draft(s,j):!closed(s,j))
+}
+const focused=s=>s.view===4||rows(s).includes(s.idx)?s.idx:rows(s)[0]??-1
+const isQR=j=>role===0&&j===1
+const tabName=s=>labels[role][s.group]
+const num=(n,t)=>n+" "+t+(n===1?"":"s")
+const status=(s,j)=>closed(s,j)?"Done":s.failed===j?"Retry":draft(s,j)?"Draft":"Open"
+const result=(s,j)=>role===1&&j===0?(s.choices[j]?"Saturday remains scheduled.":"Awaiting Alex’s confirmation. Saturday remains scheduled."):task(j).result
+const shortTitle=s=>s.group===0?["Shift","Coaching","Gym","Platform"][role]:tabName(s)
+const headline=s=>s.group===0?["Shift <em>overview.</em>","Today’s <em>clients.</em>","Gym <em>overview.</em>","Platform <em>tasks.</em>"][role]:tabName(s)
+const motion=window.matchMedia?.("(prefers-reduced-motion: reduce)")
+ART.Menu="<path d='M4 6h16M4 12h16M4 18h16'/>"
+ART.Close="<path d='m6 6 12 12M18 6 6 18'/>"
+ART.Panel="<rect x='3' y='4' width='18' height='16' rx='3'/><path d='M9 4v16'/>"
+const dateLabel="Tue, Dec 15"
+const mini=()=>`<span class="monogram25" aria-label="Next Era Fitness">N<span>/</span></span>`
+const avatar=()=>`<span class="account25" aria-hidden="true">${people[role].split(" ").map(n=>n[0]).join("")}</span>`
+function nav(s,k){
+ return `<nav class="nav25 ${k}" aria-label="${roles[role]} navigation">${labels[role].map((title,j)=>{
+  const n=j===4?s.order.length:pending(s,j).length
+  const num=s.loaded&&["sideLinks","menuLinks"].includes(k)?`<span class="badge25">${n}</span>`:""
+  const button=b("go:"+j,icon(icons[role][j],19)+`<span class="navtext">${title}</span>`+num,"navItem25",s.group===j,title)
+  return k==="sideLinks"&&s.narrow?button.replace("<button ",`<button data-tooltip="${title}" data-tooltip-placement="right" `):button
+ }).join("")}</nav>`
+}
+const locale=()=>`<span class="scope25">${icon("Building2",16)}<span>${scope()}</span></span>`
+const menuToggle=s=>b("menu",icon(s.menu?"Close":"Menu",18)+(s.menu?"Close":"Menu"),"menuTrigger",s.menu)
+function header(s,i){
+ const side=i===0&&pixels>=700
+ if(side)return `<aside class="sidebar25">${row(s.narrow?mini():brand,b("collapse",icon("Panel",19),"iconbtn",s.narrow,s.narrow?"Expand navigation":"Collapse navigation"),"railhead")}${s.narrow?"":locale()}${nav(s,"sideLinks")}<div class="railfoot">${avatar()}${s.narrow?"":titles(people[role],roles[role])}</div></aside>`
+ const menu=i===0||i===1&&pixels<610
+ const identity=`<div class="identity25">${pixels<470?mini():brand}<div class="role25">${cap(roles[role])}<b>${scope()}</b></div></div>`
+ return `<div class="mast25">${identity}${menu?menuToggle(s):avatar()}</div>`+(i===1&&!menu?nav(s,"topLinks"):"")
+}
+function menuView(s){
+ const j=focused(s)
+ return `<div class="menuview">${cap("Workspace","rose")}${nav(s,"menuLinks")}<div class="railfoot">${avatar()}${titles(people[role],roles[role])}</div>${second("resume","Return to "+(s.view>=2&&j>=0?task(j).title:tabName(s)),"ArrowLeft")}</div>`
+}
+function filterbar(s){
+ if(s.group===4)return row(heading("Recent changes"),tag(num(s.order.length,"task")))
+ const a=inGroup(s,s.group)
+ return `<div class="choiceBar" role="group" aria-label="Filter tasks">${["Open","Drafts","All"].map((sLabel,j)=>{
+  const count=j===2?a.length:a.filter(k=>j===1?draft(s,k):!closed(s,k)).length
+  return b("filter:"+j,`${sLabel} <span>${count}</span>`,"",s.filter===j)
+ }).join("")}</div>`
+}
+const stateTag=(s,j)=>tag((closed(s,j)?icon("Check",14):"")+status(s,j),closed(s,j)?"mint":s.failed===j?"rose":draft(s,j)?"gold":"")
+function taskRow(s,j,selected){
+ const t=task(j)
+ const desc=closed(s,j)?t.choices[s.choices[j]]:t.sub
+
+ return b("open:"+j,glyph(t.ic,closed(s,j)?"mint":selected?"rose":"")+titles(t.title,desc)+`<span class="lineEnd">${stateTag(s,j)}${arrow}</span>`,"taskRow",selected)
+}
+function empty(s){
+ const archive=s.group===4,clear=!pending(s).length
+ const text=archive?"No activity yet.":s.filter===1?"No drafts here.":clear?"All caught up.":"Section clear."
+ const sub=archive?"Confirmed changes will appear here.":s.filter===1?"Choose an option on a task to keep a draft.":clear?"Every task in this queue has been handled.":"All tasks in this section are complete."
+ return box(glyph(archive?"History":"CircleCheck","mint")+group(`<h2>${text}</h2>`+fine(sub))+(archive?second("go:0",labels[role][0],"ArrowLeft"):s.filter===1?second("filter:2","View all tasks","ListChecks"):second("go:4","View activity","History")),"empty25")
+}
+const listBody=(s,select=false)=>rows(s).length?`<div class="rows25">${rows(s).map(j=>taskRow(s,j,select&&j===focused(s))).join("")}</div>`:empty(s)
+const listPanel=(s,select=false)=>`<div class="listing25">${filterbar(s)}${listBody(s,select)}</div>`
+const displayHead=(s,extra="")=>row(group(cap(dateLabel+"  /  "+roles[role],"rose")+`<h1>${headline(s)}</h1>`),extra,"head25")
+const widthWide=()=>pixels>=680
+const selectedChoice=(s,j)=>task(j).choices[s.choices[j]]
+const entryLabel=s=>s.group===4?"Activity":"Task list"
+const backList=s=>back("list",entryLabel(s))
+function topOfTask(s,j,style){
+ const t=task(j)
+ return `<div class="profile25 ${style}">${style==="focus25"?ribbons:""}${row(glyph(t.ic,"rose"),stateTag(s,j))}<div class="name25">${cap(labels[role][t.group]+"  /  "+t.sub)}<h2>${t.title}</h2>${fine(t.fact)}</div></div>`
+}
+function taskContext(s,j){
+ const t=task(j)
+ const gate=isQR(j)
+ const proof=gate?group(pair("Gym",gym())+pair("Station","NE-04 · Lat pulldown")+(s.verified?tag(icon("Check",14)+"Destination verified","mint"):second("verify","Test member scan","QrCode"))):""
+ return group(fine(t.reason)+proof)
+}
+function decision(s,j){
+ const t=task(j),has=draft(s,j),available=!isQR(j)||s.verified
+ if(closed(s,j)){
+  return `<div class="decision25">${group(cap("Confirmed in demo","mint")+heading(selectedChoice(s,j))+fine(result(s,j)))}${pair("Workspace",roles[role])}${pair("Scope",role===3&&j!==3?t.title:gym())}${action((s.view===4&&pending(s).length?primary("next","Next open task"):"")+second("undo","Undo demo change","Undo2"))}</div>`
+ }
+ if(s.view===3&&has){
+  return `<div class="decision25">${group(cap("Review change","rose")+heading(t.sub))}${pair("Scope",role===3&&j!==3?t.title:gym())}${pair(t.label,selectedChoice(s,j))}${isQR(j)?tag(icon("Check",14)+"NE-04 verified","mint"):""}${fine(t.reason)}${s.failed===j?message("Couldn’t save. Your selection is still here.","warn"):""}${action(primary("confirm",s.failed===j?"Retry save":t.button,"Check")+second("edit","Change choice","PenLine"))}</div>`
+ }
+ const options=t.choices.map((name,k)=>b("choose:"+k,`<span class="radio25">${s.choices[j]===k?icon("Check",15):""}</span><span>${name}</span>`,"option25",s.choices[j]===k)).join("")
+ return `<div class="decision25">${taskContext(s,j)}${available?`<div class="optiongroup25" role="group" aria-label="${t.label}">${heading(t.label)}${options}</div>`:""}${s.failed===j?message("Last save failed. Review your choice to try again.","warn"):""}${available?action(primary("review","Review change","ArrowRight",!has)+(has?b("discard","Discard draft","link"):"")):""}</div>`
+}
+function pager(s,j){
+ const a=rows(s),pos=a.indexOf(j)
+ if(a.length<2||pos<0)return ""
+ return `<div class="pager25">${b("prev",icon("ChevronLeft",17),"iconbtn",null,"Previous task")}<span>${pos+1} / ${a.length}</span>${b("ahead",icon("ChevronRight",17),"iconbtn",null,"Next task")}</div>`
+}
+function detail(s,j,i){
+ const kind=i===0?"railDetail":i===1?"splitDetail":"dockDetail"
+ const face=topOfTask(s,j,i===2?"spot25":"focus25")
+ return `<div class="detail25 ${kind}">${face}${decision(s,j)}</div>`
+}
+function rail(s){
+ const j=focused(s),a=rows(s)
+ if(s.view>=2&&j>=0)return row(backList(s),pager(s,j),"way25")+detail(s,j,0)
+ const n=pending(s,s.group).length
+ const label=shortTitle(s)
+ const hero=s.group!==4&&s.filter===0&&n?`<div class="banner25">${cap(s.group===0?"Next up":label)}<h2>${task(a[0]).sub}</h2>${fine(task(a[0]).title)}${b("open:"+a[0],"Open task"+icon("ArrowRight",16),"go25")}</div>`:""
+ return displayHead(s,tag(s.group===4?num(a.length,"change"):n+" open",n?"rose":"mint"))+hero+listPanel(s)
+}
+function split(s){
+ const j=focused(s),withList=widthWide()&&j>=0
+ if(!withList&&s.view<2){
+  const focus=j>=0?b("open:"+j,icon("Panel",16)+"View task","queue25"):""
+  return displayHead(s,focus)+listPanel(s,j>=0)
+ }
+ if(j<0)return displayHead(s)+listPanel(s)
+ if(!withList){
+  const switcher=rows(s).includes(j)?`<div class="switch25">${b("list",icon("ListChecks",16)+"List","mode25",false)}<span class="mode25" aria-current="page">${icon("Panel",15)}Task</span></div>`:backList(s)
+  return row(switcher,pager(s,j),"way25")+detail(s,j,1)
+ }
+ const caption=s.view===4?"Saved":s.view===3?"Review":"Details"
+ return `<div class="two25"><div class="inbox25">${group(cap(dateLabel,"rose")+`<h1>${tabName(s)}</h1>`)}${listPanel(s,true)}</div><div class="inspector25">${row(cap(caption),pager(s,j),"way25")}${detail(s,j,1)}</div></div>`
+}
+function dock(s){
+ const j=focused(s)
+ if(s.view===1||j<0)return displayHead(s)+listPanel(s)
+ const title=cap(tabName(s)+"  /  "+dateLabel,"rose")
+ const button=b("list",icon("ListChecks",17)+entryLabel(s),"queue25")
+ return `<div class="docktitle25">${title}${row(button,pager(s,j),"way25")}</div>`+detail(s,j,2)
+}
+function layout(s,i){
+ const side=i===0&&pixels>=700
+ const menu=i===0&&!side||i===1&&pixels<610
+ const stage=menu&&s.menu?menuView(s):!s.loaded?box(glyph("CloudOff","rose")+group(`<h2>Queue unavailable.</h2>`+fine("We couldn’t load the tasks for "+scope()+"."))+primary("retry","Try again","RefreshCw"),"empty25"):[rail,split,dock][i](s)
+ return `<div class="win25 v${i}${side?" hasSide":""}${s.narrow&&side?" iconSide":""}${scene==="long"?" long25":""}">${header(s,i)}<div class="work25">${side&&s.narrow?row(locale(),cap(roles[role]),"context25"):""}${stage}</div>${i===2?nav(s,"dock25"):""}</div>`
+}
+function go(s,g){
+ s.group=g;s.filter=0;s.view=0;s.menu=false
+ s.idx=rows(s)[0]??0
+}
+function open(s,j){
+ if(!safe(j,4))return
+ s.idx=j;s.view=2;s.menu=false
+}
+function act(s,cmd){
+ const [k,p]=cmd.split(":"),v=Number(p),j=focused(s),a=rows(s)
+ if(k==="menu"){s.menu=!s.menu;return}
+ if(k==="resume"){s.menu=false;return}
+ s.menu=false
+ if(k==="collapse"){s.narrow=!s.narrow;return}
+ if(k==="retry"){s.loaded=true;return}
+ if(k==="go"&&safe(v,5)){go(s,v);return}
+ if(k==="filter"&&safe(v,3)&&s.group!==4){
+  s.filter=v;s.view=1
+  if(!rows(s).includes(s.idx))s.idx=rows(s)[0]??0
+  return
+ }
+ if(k==="open"&&a.includes(v)){open(s,v);return}
+ if(k==="list"){s.view=1;if(!a.includes(s.idx))s.idx=a[0]??0;return}
+ if(k==="next"){
+  const next=pending(s,s.group)[0]??pending(s)[0]
+  if(next===undefined)return
+  if(!a.includes(next))go(s,0)
+  open(s,next);return
+ }
+ if(j<0)return
+ if((k==="ahead"||k==="prev")&&a.includes(j)){
+  open(s,a[(a.indexOf(j)+(k==="ahead"?1:-1)+a.length)%a.length]);return
+ }
+ s.idx=j
+ if(k==="undo"&&closed(s,j)){
+  s.order=s.order.filter(n=>n!==j)
+  s.choices[j]=-1
+  if(isQR(j))s.verified=false
+  if(!rows(s).includes(j))go(s,0)
+  open(s,j)
+  return
+ }
+ if(closed(s,j))return
+ if(k==="verify"&&isQR(j)){s.verified=true;open(s,j);return}
+ if(isQR(j)&&!s.verified)return
+ if(k==="choose"&&safe(v,2)){
+  s.choices[j]=v;s.view=2
+  if(s.failed===j)s.failed=-1
+ }
+ if(k==="discard"){
+  s.choices[j]=-1
+  if(s.failed===j)s.failed=-1
+  if(!rows(s).includes(j))s.view=1
+  else s.view=2
+  return
+ }
+ if(k==="review"&&draft(s,j))s.view=3
+ if(k==="edit")s.view=2
+ if(k==="confirm"&&s.view===3&&draft(s,j)){
+  if(s.failOnce){s.failOnce=false;s.failed=j;return}
+  s.order.push(j);s.view=4
+  if(s.failed===j)s.failed=-1
+ }
+}
+function checked(x,r){
+ const out=newState(r)
+ if(!x||typeof x!=="object")return out
+ for(const [k,max] of [["group",5],["filter",3],["idx",4],["view",5]])if(safe(x[k],max))out[k]=x[k]
+ for(const k of ["menu","narrow","verified","loaded","failOnce"])if(typeof x[k]==="boolean")out[k]=x[k]
+ if(scene!=="load")out.loaded=true
+ if(scene!=="retry")out.failOnce=false
+ if(Array.isArray(x.choices)&&x.choices.length===4)out.choices=x.choices.map(k=>safe(k,2)?k:-1)
+ if(!r&&!out.verified)out.choices[1]=-1
+ if(Array.isArray(x.order))out.order=Array.from(new Set(x.order.filter(j=>safe(j,4)&&out.choices[j]!==-1)))
+ if(safe(x.failed,4)&&draft(out,x.failed)&&scene==="retry")out.failed=x.failed
+ if(out.view===4&&!closed(out,out.idx))out.view=0
+ if(out.view===3&&(!draft(out,out.idx)||out.group===4||out.group!==0&&tasks[r][out.idx].group!==out.group))out.view=0
+ return out
+}
+const snapshot=()=>({v:25,scene,width,role,states})
+function remember(){
+ const modelContent={phase:"Responsive workspaces",role:roles[role],example:scene,width:width||"Available",area:tabName(pick()),open:pending(pick()).length,drafts:drafted(pick()).length,activity:pick().order.length}
+ window.signaturePreview?.setWidgetState?.({modelContent,privateContent:JSON.parse(JSON.stringify(snapshot()))})?.catch(()=>{})
+}
+function announce(cmd){
+ const s=pick(),j=focused(s)
+ const k=cmd.split(":")[0]
+ if(!s.loaded)return "Task list unavailable. Retry."
+ if(k==="confirm"&&s.failed===j)return "Save failed. The draft is still available."
+ if(k==="confirm"&&s.view===4)return task(j).title+". "+result(s,j)+" "+pending(s).length+" open."
+ if(k==="verify")return gym()+". NE-04 matched. Choose label format."
+ if(k==="choose")return selectedChoice(s,j)+" selected for "+task(j).title+". Draft kept."
+ if(k==="undo")return "Change undone. "+task(j).title+" reopened."
+ if(k==="menu"&&s.menu)return roles[role]+" menu opened."
+ if(k==="resize")return pixels+" pixels. "+roles[role]+". "+tabName(s)
+ if(j>=0&&s.view>=2)return (s.view===3?"Review. ":"")+task(j).title+". "+task(j).sub+". "+status(s,j)+"."
+ return roles[role]+". "+tabName(s)+". "+num(rows(s).length,"task")+"."
+}
+function measure(){
+ const previous=pixels
+ pixels=Math.max(1,Math.round(Math.min(root.clientWidth||1024,width||Infinity)))
+ span.textContent=pixels+" px"
+ const bucket=x=>x>=700?3:x>=680?2:x>=610?1:0
+ return bucket(pixels)!==bucket(previous)
+}
+function draw(cmd="",source=-1){
+ const s=pick(),key=cmd.split(":")[0]
+ hosts.forEach((h,i)=>{
+  const active=h.contains(document.activeElement)
+  const last=active?document.activeElement?.dataset?.do:""
+  h.style.setProperty("--width25",width?width+"px":"100%")
+  h.innerHTML=layout(s,i)
+  if(active){
+   const target=({review:"confirm",confirm:s.view===4?"next":"confirm",edit:"choose:"+s.choices[s.idx],discard:"choose:0",open:"choose:0",next:"choose:0",verify:"choose:0",resume:"menu",list:"open:"+s.idx,undo:isQR(s.idx)?"verify":"choose:0",retry:"filter:0"})[key]||cmd||last
+   const selectors=[`[data-do="${target}"]`,'.work25 [data-do="verify"]','.decision25 .primary','.decision25 .second','.option25','.taskRow','.menuTrigger','.nav25 [aria-pressed="true"]']
+   selectors.map(q=>h.querySelector(q)).find(x=>x&&!x.disabled&&x.getClientRects().length)?.focus({preventScroll:true})
+  }
+  if(cmd&&source===i&&!motion?.matches){
+   const selector=key==="choose"?".option25[aria-pressed=true]":key==="open"||key==="prev"||key==="ahead"?".detail25":".work25"
+   h.querySelector(selector)?.animate?.([{opacity:.72,transform:"translateY(4px)"},{opacity:1,transform:"none"}],{duration:210,easing:"ease-out"})
+  }
+ })
+ if(cmd)live.textContent=announce(cmd)
+}
+function syncUI(){
+ roleInput.value=String(role)
+ size.value=String(width)
+ example.value=scene
+ measure()
+ draw()
+}
+function restore(input){
+ const p=input?.privateContent
+ const valid=p?.v===25&&scenes.includes(p.scene)&&Array.isArray(p.states)&&p.states.length===4
+ if(valid&&JSON.stringify(p)===JSON.stringify(snapshot()))return
+ scene=valid?p.scene:"shift"
+ role=valid&&safe(p.role,4)?p.role:0
+ width=valid&&widths.includes(p.width)?p.width:0
+ states=roles.map((_,r)=>valid?checked(p.states[r],r):newState(r))
+ syncUI()
+}
+function restart(){
+ scene=scenes.includes(example.value)?example.value:"shift"
+ states=roles.map((_,r)=>newState(r))
+ syncUI()
+ live.textContent="Examples reset. "+announce("reset")
+ remember()
+}
+function perform(i,cmd){
+ act(pick(),cmd)
+ draw(cmd,i)
+ remember()
+}
+hosts.forEach((host,i)=>{
+ host.addEventListener("click",e=>{
+  const btn=e.target.closest("button[data-do]")
+  if(btn&&!btn.disabled)perform(i,btn.dataset.do)
+ })
+ host.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&pick().menu){
+   e.preventDefault()
+   perform(i,"resume")
+  }
+ })
+})
+roleInput.addEventListener("change",()=>{
+ const value=Number(roleInput.value)
+ role=safe(value,4)?value:0
+ draw("role")
+ remember()
+})
+size.addEventListener("change",()=>{
+ const value=Number(size.value)
+ width=widths.includes(value)?value:0
+ measure()
+ draw("resize")
+ remember()
+})
+example.addEventListener("change",restart)
+reset.addEventListener("click",restart)
+window.addEventListener("signature:restore",e=>{
+ const g=e.detail?.globals
+ if(g&&"widgetState" in g)restore(g.widgetState)
+})
+restore(window.signaturePreview?.widgetState)
+if(globalThis.ResizeObserver)new ResizeObserver(()=>{if(measure())draw()}).observe(root)
+else window.addEventListener("resize",()=>{if(measure())draw()})
+if(globalThis.Tweak)hosts.forEach((host,i)=>{
+ const opts={radius:16,gap:16,shade:62}
+ const change=()=>{
+  host.style.setProperty("--r",opts.radius+"px")
+  host.style.setProperty("--gap25",opts.gap+"px")
+  host.style.setProperty("--shade25",opts.shade/100)
+ }
+ change()
+ const tweak=new Tweak({container:host,onChange:change})
+ tweak.addSlider(opts,"radius",{label:"Panel corners",min:7,max:24,unit:"px"})
+ tweak.addSlider(opts,"gap",{label:"Panel spacing",min:10,max:22,unit:"px"})
+ if(i!==1)tweak.addSlider(opts,"shade",{label:"Photo shading",min:55,max:88,unit:"%"})
+})
+// WORKSPACES25
+})()
+</script>
+</main>
+</body>
+</html>

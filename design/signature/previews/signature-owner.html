@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 · Gym owner | Next Era Fitness</title>
+<link rel="stylesheet" href="../review.css">
+<script src="icons.js"></script>
+<script src="../review.js"></script>
+</head>
+<body data-default="Overview">
+<header class="reviewHeader">
+  <a href="../index.html#phase-signature-owner">← All phases</a>
+  <strong>11 / Gym owner</strong>
+  <span>Interactive study · Sample data</span>
+</header>
+<main class="reviewStage">
+<p class="decisionText">Overview for daily operations, Rhythm for analytics and Outreach for retention.</p>
+<nav id="variantMenu" aria-label="Design variations"></nav>
+<details class="options" hidden><summary>Appearance</summary><div id="controls"></div></details>
+<div id="ne-owner-11">
+  <div class="viz-row" style="margin-bottom:10px">
+    <div style="flex:1 1 145px;max-width:202px">
+      <select id="no11-example" class="form-select" aria-label="Gym example">
+        <option value="shift">Evening at Studio Norte</option>
+        <option value="new">Just opened</option>
+        <option value="clear">Follow-ups scheduled</option>
+        <option value="retry">Save error</option>
+      </select>
+    </div>
+    <div style="flex:1 1 150px;max-width:215px">
+      <select id="no11-task" class="form-select" aria-label="Compare an owner task across all three designs">
+        <option value="home">Opening dashboard</option>
+        <option value="traffic">Check peak hours</option>
+        <option value="follow">Plan a follow-up</option>
+        <option value="recent">Review activity</option>
+        <option value="setup">Finish setup</option>
+        <option value="bill">Review plan and usage</option>
+        <option value="brand">Preview gym branding</option>
+      </select>
+    </div>
+    <button class="btn btn-ghost" type="button" id="no11-reset">Restart example</button>
+  </div>
+  <div class="viz-carousel" aria-label="Signature gym owner dashboards">
+    <section data-variant="Overview" aria-label="Overview, today at the gym">
+      <div class="no11" aria-label="Overview"></div>
+    </section>
+    <section data-variant="Rhythm" aria-label="Rhythm, hourly attendance">
+      <div class="no11" aria-label="Rhythm"></div>
+    </section>
+    <section data-variant="Outreach" aria-label="Outreach, member follow-ups">
+      <div class="no11" aria-label="Outreach"></div>
+    </section>
+  </div>
+  <div id="no11-live" class="sr-only" aria-live="polite"></div>
+</div>
+<style>
+#ne-owner-11{container:ownframe / inline-size}
+.no11{--black:#0c0c0f;--tile:#19191d;--raised:#25252b;--stroke:#333339;--white:#fbf9f6;--silver:#c1c0c9;--faint:#aaa9b0;--accent:#d71132;--rose:#ff7485;--wine:#43151f;--mint:#86e4bc;--gold:#f3c989;--r:16px;--pace:220ms;--serif:"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--cond:"Avenir Next Condensed","Arial Narrow",Impact,"Helvetica Neue",sans-serif;--mono:Menlo,Consolas,"Liberation Mono",monospace;--editorial:url("../reviews/assets/pull-day.webp");--action:url("../reviews/Signature/assets/kinetic.webp");font:14px/1.35 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;color-scheme:dark;color:var(--white);text-align:left;-webkit-font-smoothing:antialiased}
+.no11 *{box-sizing:border-box;min-width:0}
+.no11 :is(h1,h2,h3,p){margin:0;font:inherit;color:inherit}
+.no11 :is(button,input){font:inherit;color:inherit;letter-spacing:0;text-align:left;border:0;background:none;padding:0;margin:0}
+.no11 button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:41px;font-size:13px;font-weight:560;line-height:1.28;transition:background-color var(--pace),filter var(--pace),transform var(--pace)}
+.no11 button:disabled{opacity:.48}
+.no11 svg{flex:none;vertical-align:middle}
+.no11 :is(h1,h2,h3,b,strong,p,small,button){overflow-wrap:anywhere}
+.no11 h1,.no11 h2,.no11 .serif{font:500 clamp(32px,4.55cqw,46px)/1.06 var(--serif);letter-spacing:-1.25px}
+.no11 h2{font-size:28px;letter-spacing:-.7px}
+.no11 h3{font:620 17px/1.25 var(--sans);letter-spacing:-.25px}
+.no11 :is(strong,b){font-weight:620}
+.no11 .cap{font:550 11px/1.4 var(--mono);letter-spacing:1.15px;text-transform:uppercase;color:var(--silver)}
+.no11 .fine,.no11 small{color:var(--silver);font:400 13px/1.4 var(--sans)}
+.no11 small{display:block;font-size:12px}
+.no11 .rose{color:var(--rose)}
+.no11 .mint{color:var(--mint)}
+.no11 .gold{color:var(--gold)}
+.no11 .fill{flex:1}
+.no11 .row,.no11 .line,.no11 .links{display:flex;align-items:center;gap:10px}
+.no11 .line{justify-content:space-between;flex-wrap:wrap;gap:8px}
+.no11 .links{flex-wrap:wrap;gap:6px}
+.no11 .stack,.no11 .group,.no11 .actions,.no11 .box,.no11 .col{display:flex;flex-direction:column;gap:14px}
+.no11 .group{gap:7px}
+.no11 .actions{gap:7px;margin-top:auto;padding-top:6px}
+.no11 .shell{display:flex;flex-direction:column;background:var(--black);border-radius:20px;overflow:hidden;min-height:699px}
+.no11 .mast{display:flex;align-items:center;gap:19px;background:#131317;padding:12px 23px;border-bottom:1px solid #ffffff10}
+.no11 .logo{display:grid;gap:3px;text-align:center;flex:none}
+.no11 .logo b{font:500 18px/1.1 var(--serif);letter-spacing:3px}
+.no11 .logo span{font:650 8px/1 var(--sans);letter-spacing:4.5px}
+.no11 .gym{display:flex;align-items:center;border-left:1px solid var(--stroke);padding-left:18px;gap:10px;font-size:13px}
+.no11 .gym small{font-size:11px;color:var(--faint)}
+.no11 nav{margin-left:auto;display:flex;align-items:center;gap:5px}
+.no11 nav button{padding:7px 13px;border-radius:11px;color:var(--silver)}
+.no11 nav button[aria-pressed=true]{background:var(--raised);color:var(--white);box-shadow:inset 0 -2px var(--rose)}
+.no11 .avatar,.no11 .glyph{width:39px;height:39px;flex:none;border-radius:50%;display:inline-grid;place-items:center;letter-spacing:.25px;font-weight:640;font-size:13px;background:#38343c;color:#eeeaf0}
+.no11 .glyph{border-radius:12px;color:#ff9dac;background:var(--wine)}
+.no11 .glyph.mint{background:#153729;color:var(--mint)}
+.no11 .glyph.gray{background:#303036;color:#e1e1e6}
+.no11 .glyph.gold{background:#392817;color:var(--gold)}
+.no11 .work{display:flex;flex:1;flex-direction:column;gap:18px;padding:22px 24px 23px}
+.no11 .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.no11 .head h1 em{font-weight:400}
+.no11 .grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:16px;flex:1}
+.no11 .col{gap:16px}
+.no11 .box{background:var(--tile);border-radius:var(--r);padding:19px;container:ownpanel / inline-size}
+.no11 .box .box{background:var(--raised);padding:13px}
+.no11 .rowbtn,.no11 .person,.no11 .entry{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:13px 0;width:100%;text-align:left;font-weight:400}
+.no11 .rowbtn+.rowbtn,.no11 .entry+.entry,.no11 .pair+.pair{border-top:1px solid var(--stroke)}
+.no11 .title{display:block;font-size:14px;font-weight:600;line-height:1.32}
+.no11 .title+small{margin-top:4px}
+.no11 .fwd{display:inline-flex;color:var(--faint)}
+.no11 .pair{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-block:11px}
+.no11 .pair strong{font-size:14px}
+.no11 .tag{display:inline-flex;align-items:center;gap:5px;max-width:100%;background:#303038;border-radius:20px;font-size:12px;font-weight:560;line-height:1.3;color:#efedf2;padding:6px 10px}
+.no11 .tag.gold{background:#3d2e1e;color:var(--gold)}
+.no11 .tag.mint{background:#193b32;color:var(--mint)}
+.no11 .tag.rose{background:var(--wine);color:#ffbac2}
+.no11 .primary,.no11 .second{width:100%;padding:11px 13px;min-height:46px;background:var(--accent);color:#fff;border-radius:calc(var(--r) - 3px);font-weight:650;font-size:14px;text-align:center;gap:9px}
+.no11 .second{background:#303036;color:var(--white)}
+.no11 .link{color:#ff97a5;gap:5px;font-size:13px;min-height:36px}
+.no11 .back{color:var(--silver);min-height:33px;gap:4px}
+.no11 .toggle{display:flex;gap:5px;background:#101013;border-radius:13px;padding:4px}
+.no11 .toggle button{flex:1;padding:6px 12px;min-height:36px;text-align:center;border-radius:10px;font-weight:540;font-size:13px;color:var(--silver)}
+.no11 .toggle button[aria-pressed=true]{background:#35343b;color:var(--white);box-shadow:0 2px 5px #0002}
+.no11 .head .toggle{background:var(--tile)}
+.no11 .head .toggle button{white-space:nowrap}
+.no11 .notice{display:flex;gap:10px;align-items:flex-start;padding:13px;border-radius:12px;background:#27272e;color:#dddce4;font-size:13px;line-height:1.48}
+.no11 .notice.ok{color:#b2f2d5;background:#15362c}
+.no11 .notice.fail{color:#ffcad2;background:var(--wine)}
+.no11 .blank{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:25px 12px;min-height:180px;text-align:center;flex:1}
+.no11 .shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.no11 .shortcut{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:10px;padding:13px 14px;border-radius:var(--r);background:var(--tile)}
+.no11 .shortcut .title{font-size:13px}
+.no11 .hero{position:relative;isolation:isolate;border-radius:var(--r);background:#261820;overflow:hidden;display:flex;flex-direction:column;gap:11px;align-items:flex-start;justify-content:space-between;padding:22px;min-height:234px}
+.no11 .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#09090ef5,#0c071191 54%,#0c061412 87%),linear-gradient(0deg,#100911a8,transparent 55%),var(--editorial) 66% 30% /cover}
+.no11 .hero .fine{color:#eee8ec}
+.no11 .hero .cap{color:#f7e9ed}
+.no11 .hero .serif{font:italic 500 24px/1.06 var(--serif);letter-spacing:-.6px}
+.no11 .display{font:520 36px/1.08 var(--sans);letter-spacing:-1.3px}
+.no11 .hero .number{font:520 clamp(56px,7.4cqw,82px)/.95 var(--sans);letter-spacing:-4px;display:block;margin-bottom:5px}
+.no11 .hero .herocta{padding:10px 15px;background:var(--accent);border-radius:11px;min-height:43px;color:white;font-weight:650}
+.no11 .pulse{display:inline-flex;align-items:center;gap:7px}
+.no11 .pulse:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint)}
+.no11 .mini{height:63px;display:flex;align-items:flex-end;gap:5px}
+.no11 .mini span{flex:1;display:block;background:#51505a;border-radius:3px 3px 1px 1px}
+.no11 .mini span.peak{background:var(--rose)}
+.no11 .hero,.no11 .peak{min-height:236px}
+.no11 .recent .entry{min-height:65px}
+.no11 .recent .entry:last-child{padding-bottom:0}
+.no11 .bottom{margin-top:auto}
+.no11 .peak .line{gap:6px}
+.no11 .peak{gap:11px}
+.no11 .peak .display{font-size:30px}
+.no11 .attn .rowbtn{min-height:71px}
+.no11 .attn .rowbtn:last-child{padding-bottom:3px}
+.no11 .numberpair{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.no11 .bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch;gap:5px}
+.no11 .bar{display:flex;flex-direction:column;gap:6px;justify-content:space-between;align-items:stretch;text-align:center;min-height:202px;padding:8px 4px;border-radius:10px;background:#202025}
+.no11 .bar b{display:block;font-size:13px;font-weight:590}
+.no11 .bar small{display:block;font-size:11px;color:#dddde5;line-height:1.32}
+.no11 .bar[aria-pressed=true]{background:#421923}
+.no11 .bar[aria-pressed=true] b,.no11 .bar[aria-pressed=true] small{color:#ffbcc6;font-weight:700}
+.no11 .barside{height:129px;display:flex;align-items:flex-end;justify-content:center;gap:3px}
+.no11 .barside i{width:34%;max-width:19px;display:block;border-radius:4px 4px 1px 1px;background:#ff7a8c;transition:height var(--pace)}
+.no11 .barside i:first-child{background:#767582}
+.no11 .bar[aria-pressed=true] .barside i:last-child{background:#ff485f}
+.no11 .legend{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.no11 .legend small{display:inline-flex;align-items:center;gap:6px}
+.no11 .legend small:before{content:"";width:9px;height:9px;border-radius:2px;background:#767582}
+.no11 .legend small:last-child:before{background:#ff7a8c}
+.no11 .kpi{font:520 51px/1 var(--sans);letter-spacing:-2px}
+.no11 .track{height:6px;border-radius:8px;background:#393940;display:block;overflow:hidden}
+.no11 .track i{height:100%;display:block;border-radius:8px;background:var(--rose);transition:width var(--pace)}
+.no11 .person{background:#232329;padding:14px;border-radius:calc(var(--r) - 3px);min-height:72px}
+.no11 .person[aria-pressed=true]{background:#391c25;box-shadow:inset 0 0 0 1px #b1344d}
+.no11 .person[aria-pressed=true] .avatar{background:#9c1c38}
+.no11 .delay{font:550 17px/1.2 var(--sans);letter-spacing:-.3px;text-align:right}
+.no11 .portrait{display:flex;align-items:center;gap:13px}
+.no11 .portrait .avatar{width:52px;height:52px;font:italic 500 22px var(--serif);background:linear-gradient(147deg,#ad1536,#521729)}
+.no11 .banner{border-radius:var(--r);background:radial-gradient(ellipse at 120% 110%,#b91a39,transparent 70%),linear-gradient(110deg,#2a121b,#190c16);overflow:hidden;position:relative;isolation:isolate;padding:17px 19px;display:flex;flex-direction:column;gap:7px}
+.no11 .banner svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.no11 .banner .cap{color:#ffd0d9}
+.no11 .banner h2{font-size:27px}
+.no11 .days{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}
+.no11 .days i{height:15px;border-radius:3px;background:#393940}
+.no11 .days i.mark{background:var(--rose)}
+.no11 .picked{display:none}
+.no11 .brandtile{background:#0e0e11;border-radius:15px;padding:13px;display:flex;flex-direction:column;gap:14px}
+.no11 .brandtile .hero{padding:16px;min-height:170px}
+.no11 .brandtile .hero:before{background:linear-gradient(90deg,#07070da1,#12091336),linear-gradient(0deg,#100911b8,transparent 60%),var(--action) 61% 36% /cover}
+.no11 .brandtile .hero h2{font-size:29px}
+.no11 .markLogo{display:grid;place-items:center;width:37px;height:37px;background:var(--brand);border-radius:10px;font-size:13px;font-weight:690;color:white}
+.no11 .brandtile .primary{background:var(--brand)}
+.no11 .swatch{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;min-height:45px;padding:9px;background:#2b2b31;flex:1}
+.no11 .swatch[aria-pressed=true]{background:#3b3941}
+.no11 .swatch i{display:grid;place-items:center;font-style:normal;width:24px;height:24px;border-radius:50%;color:white}
+.no11 .stepnum{font:500 14px var(--mono);color:var(--rose);letter-spacing:.8px}
+.no11 .choice{display:flex;align-items:center;gap:11px;border-radius:12px;background:#25252b;padding:12px}
+.no11 .choice[aria-pressed=true]{background:#421a24;box-shadow:inset 0 0 0 1px #aa354e}
+.no11 .choice .fwd{margin-left:auto}
+.no11 .moving{animation:ownenter var(--pace) ease-out}
+@keyframes ownenter{from{transform:translateY(5px);opacity:.62}to{transform:none;opacity:1}}
+@media(hover:hover){.no11 button:enabled:hover{filter:brightness(1.18)}.no11 .rowbtn:enabled:hover .title,.no11 .link:hover{color:#ffb5c0}}
+@media(prefers-reduced-motion:reduce){.no11 *{animation:none!important;transition:none!important}}
+@media(pointer:coarse){.no11 :is(button,.link,.back,.toggle button){min-height:44px}}
+.no11 .onlysmall{display:none}
+.no11 .hero .fine{max-width:85%}
+.no11 .peak .mini span{min-height:0}
+.no11 .blockline{display:block}
+.no11 .right{margin-left:auto}
+.no11 .fit{align-self:flex-start}
+.no11 .billmini{font-size:12px;padding:4px 9px;border:1px solid #414149;border-radius:12px}
+.no11 .peak .display{font-size:clamp(26px,9.2cqw,32px)}
+.no11 .tight{gap:8px}
+.no11 .hero .herocta:focus-visible,.no11 .bar:focus-visible,.no11 .swatch:focus-visible,.no11 button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.no11 .quiet{color:var(--silver)}
+.no11 .plothead{min-height:44px}
+.no11 .recap{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.no11 .recap strong{font-size:13px}
+.no11 .summary{font:520 23px/1.22 var(--serif);letter-spacing:-.45px}
+.no11 .slot{display:flex;align-items:center;gap:8px;color:var(--silver)}
+.no11 .grow{flex:1}
+.no11 .noborder{padding-block:3px}
+.no11 .brandtile .previewcta{display:flex;justify-content:center;align-items:center;gap:9px;background:var(--brand);border-radius:12px;font-weight:640;padding:13px;color:white}
+.no11 .hero .serif{display:block}
+.no11 .hero .herocta{align-self:flex-start}
+.no11 .target{display:flex;align-items:center;gap:10px}
+.no11 .bar small span{display:block}
+.no11 .steps .rowbtn .glyph{width:32px;height:32px}
+.no11 .peak .mini{height:57px}
+.no11 .banner small{color:#f9d4dc}
+.no11 .head .toggle{flex:0 1 auto}
+.no11 .point{font-size:14px;font-weight:600}
+@container ownframe (max-width:855px){
+.no11 .mast{padding-inline:15px;gap:14px}
+.no11 .gym{padding-left:13px;gap:6px}
+.no11 .gym svg,.no11 .shortcut .fwd{display:none}
+.no11 .work{padding:16px;gap:14px}
+.no11 .grid,.no11 .col{gap:12px}
+.no11 .grid{grid-template-columns:minmax(0,1.34fr) minmax(276px,1fr)}
+.no11 .box{padding:15px;gap:12px}
+.no11 .hero{padding:18px}
+.no11 nav button{padding-inline:9px}
+.no11 .shortcuts{gap:9px}
+.no11 .shortcut{padding:12px 10px;gap:8px}
+.no11 .rowbtn,.no11 .person,.no11 .entry{gap:9px}
+.no11 .head .toggle button{padding-inline:10px}
+}
+@container ownframe (max-width:700px){
+.no11 .grid{display:flex;flex-direction:column}
+.no11 .onlywide,.no11 .mast .gym svg{display:none}
+.no11 .onlysmall{display:flex}
+.no11 .work{gap:12px}
+.no11 .shell{min-height:837px}
+.no11 .intro .col{display:contents}
+.no11 .intro .hero{order:1}
+.no11 .intro .attn{order:2}
+.no11 .intro .peak{order:3;min-height:0}
+.no11 .intro .recent{order:4}
+.no11 .intro .recent .entry:nth-child(n+3),.no11 .intro .mini{display:none}
+.no11 .intro .hero{min-height:201px}
+.no11 .intro .recent,.no11 .intro .peak{gap:6px}
+.no11 .shortcuts .glyph{display:none}
+.no11 .shortcuts .shortcut{padding:10px 12px}
+.no11 .mast{gap:10px}
+.no11 .mast .gym{border:0;padding:0}
+.no11 .mast nav svg{display:none}
+.no11 .work .grid.split:not(.opened) .rightpane,.no11 .work .grid.split.opened .leftpane{display:none}
+.no11 .work .grid.split.opened .rightpane,.no11 .work .grid.split:not(.opened) .leftpane{flex:1}
+.no11 .barside{height:115px}
+.no11 .bar{min-height:181px}
+.no11 .peak .display{font-size:27px}
+.no11 .entry{padding:9px 0}
+.no11 .attn .rowbtn{min-height:62px;padding:10px 0}
+.no11 .head{gap:12px}
+.no11 .toggle button{min-height:42px}
+.no11 .head .toggle{flex:1 1 230px}
+}
+@container ownframe (max-width:567px){
+.no11 .mast{display:grid;grid-template-columns:1fr auto auto;gap:9px;row-gap:6px;padding:10px 13px 8px}
+.no11 nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0}
+.no11 .mast nav svg{display:inline-block}
+.no11 .logo{justify-self:start}
+.no11 .logo b{font-size:16px;letter-spacing:2.25px}
+.no11 .logo span{letter-spacing:3px}
+.no11 .gym{text-align:right}
+.no11 .mast .avatar{width:32px;height:32px;font-size:12px}
+.no11 .work{padding:12px}
+.no11 .mast nav button{font-size:12px;padding:6px}
+.no11 .shortcuts{gap:6px}
+.no11 .shortcuts .shortcut{padding:9px;text-align:center}
+.no11 .shortcut .title{font-size:12px}
+.no11 .shortcut small{font-size:11px}
+.no11 .head .toggle{flex:1 1 100%}
+.no11 h1{font-size:31px}
+.no11 .shell{min-height:900px}
+.no11 .hero .number{font-size:52px}
+.no11 .hero .serif{font-size:22px}
+.no11 .work .intro .hero{gap:9px}
+.no11 .kpi{font-size:46px}
+.no11 .intro .hero .fine{font-size:12px}
+.no11 .banner h2{font-size:25px}
+}
+@container ownframe (max-width:398px){
+.no11 .mast nav svg{display:none}
+.no11 .head h1{font-size:29px}
+.no11 .work{padding:11px;gap:11px}
+.no11 .box{padding:13px;gap:10px}
+.no11 .glyph,.no11 .person .avatar{width:33px;height:33px;font-size:12px}
+.no11 .shortcuts .shortcut{padding:8px 4px}
+.no11 .title{font-size:13px}
+.no11 .tag{font-size:11px}
+.no11 .toggle button{font-size:12px;padding-inline:6px}
+.no11 .person{padding:12px 10px}
+.no11 .bars{gap:3px}
+.no11 .bar{padding-inline:2px}
+.no11 .hero{padding:15px}
+.no11 .shell{min-height:934px}
+}
+@container ownpanel (max-width:365px){
+.no11 .swatch{flex-direction:column;font-size:12px;gap:5px;padding:8px 4px}
+.no11 .toggle button{padding-inline:6px}
+.no11 .rowbtn .fwd{margin-left:auto}
+.no11 .entry .glyph{display:none}
+.no11 .rowbtn .title{font-size:13px}
+.no11 .recap{gap:6px}
+}
+</style>
+<script>
+(()=>{
+const ART = window.signatureIcons
+const root=document.getElementById("ne-owner-11")
+const el=k=>root.querySelector("#no11-"+k)
+const hosts=Array.from(root.querySelectorAll(".no11")),example=el("example"),task=el("task"),live=el("live")
+const choices=["Overview","Rhythm","Outreach"]
+const homes=["overview","traffic","follow"]
+const cases=["shift","new","clear","retry"]
+const pages=["home","traffic","follow","recent","setup","bill","brand"]
+const pageTitles={overview:"Daily overview",traffic:"Attendance",follow:"Follow-ups",recent:"Activity",setup:"Setup checklist",bill:"Billing",brand:"Gym identity"}
+const people=[
+ ["Noah Torres","NT","Sofía Rivera",12,[12,15,18,21,24,28]],
+ ["Maya Lee","ML","Mateo Cruz",10,[10,13,16,19,22,25]],
+ ["Alex Rivera","AR","Sofía Rivera",8,[8,11,14,18,21,25,29]]
+]
+const dates=["Dec 16","Dec 17","Dec 18"]
+const colors=["#c61032","#006c61","#5146b8"],colorNames=["Crimson","Pine","Iris"]
+const rangeNames=["Today","7 days","28 days"]
+const periods=["Tue, Dec 15","Dec 9 – 15","Nov 18 – Dec 15"]
+const comparisons=["Last Tuesday","Prior 7 days","Prior 28 days"]
+const weekly=[
+ [[6,9,7,5,4,4,8,5,4,6,9,16,13,8],[5,8,6,5,4,3,7,5,4,5,8,14,11,7]],
+ [[41,60,54,44,37,34,59,37,28,45,60,89,96,56],[35,55,48,44,29,36,50,30,30,42,63,92,84,56]],
+ [[174,263,195,176,144,139,214,148,114,180,261,387,359,217],[161,246,186,171,150,144,221,137,105,181,241,358,342,210]]
+]
+const recent=[
+ ["7:56 PM","Session started","Lat pulldown · NE-04",0],
+ ["7:50 PM","Session finished","Strength foundations",1],
+ ["7:45 PM","Session started","Seated row · NE-12",0],
+ ["7:39 PM","Session finished","Full body basics",1],
+ ["7:32 PM","Session started","Face pull · NE-16",0],
+ ["7:23 PM","Session started","Cable curl · NE-20",0]
+]
+const initialBrand=[0,1,0,0]
+const statesDefault=()=>choices.map(()=>({
+ page:"home",range:0,hour:11,person:0,view:scene==="clear"?1:0,opened:false,step:0,
+ by:0,when:0,plans:scene==="clear"?[0,4,2]:[-1,-1,-1],tried:false,fail:false,undo:null,
+ setup:scene==="new"?[1,0,0,0]:scene==="clear"?[1,1,1,1]:[1,1,1,0],station:0,
+ preview:0,identity:initialBrand.slice(),draft:initialBrand.slice(),saved:false,activity:0,bill:0
+}))
+let scene="shift",states=statesDefault()
+const safe=(n,length)=>Number.isInteger(n)&&n>=0&&n<length
+const peopleList=()=>scene==="new"?[]:people
+const pending=s=>peopleList().filter((_,k)=>s.plans[k]===-1).length
+const sum=a=>a.reduce((t,v)=>v+t,0)
+const fmt=x=>x.toLocaleString("en-US")
+const data=r=>scene==="new"?[Array(14).fill(0),Array(14).fill(0)]:weekly[r]
+const peak=r=>data(r)[0].indexOf(Math.max(...data(r)[0]))
+const hour=k=>((k+6)%12||12)+((k+6)%24<12?" AM":" PM")
+const slot=k=>hour(k).split(" ")[0]+(k===5?" AM":"")+"–"+hour(k+1)
+const dateLabel="Tue, Dec 15 · 8 PM"
+const hoursString=(n,u="session")=>fmt(n)+" "+u+(n===1?"":"s")
+const delta=(a,b)=>a===b?"Unchanged":fmt(Math.abs(a-b))+(a>b?" more":" fewer")
+const byText=(k,which)=>which===0?people[k][2]:"Front desk"
+const planText=(s,k)=>byText(k,Math.floor(s.plans[k]/3))+" · "+dates[s.plans[k]%3]
+const isEmpty=()=>scene==="new"
+const marks=["SN","N","S/N"]
+const basePage=i=>states[i].page==="home"?homes[i]:states[i].page
+const icon=(name,n=17)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ART[name]}</svg>`
+const b=(cmd,what,cls="",pressed=null,aria="",off=false)=>`<button class="cursor-interaction ${cls}" type="button" data-do="${cmd}"${aria?` aria-label="${aria}"`:""}${pressed!==null?` aria-pressed="${pressed}"`:""}${off?" disabled":""}>${what}</button>`
+const tag=(str,c="")=>`<span class="tag ${c}">${str}</span>`
+const cap=(str,c="")=>`<span class="cap ${c}">${str}</span>`
+const fine=str=>`<span class="fine">${str}</span>`
+const sm=str=>`<small>${str}</small>`
+const row=(a,z,cls="")=>`<div class="line ${cls}">${a}${z}</div>`
+const pair=(k,v)=>`<div class="pair">${fine(k)}<strong>${v}</strong></div>`
+const group=x=>`<div class="group">${x}</div>`
+const box=(x,c="")=>`<div class="box ${c}">${x}</div>`
+const heading=t=>`<h3>${t}</h3>`
+const titles=(t,desc)=>`<span class="fill"><span class="title">${t}</span>${sm(desc)}</span>`
+const arrow=`<span class="fwd">${icon("ChevronRight",16)}</span>`
+const glyph=(name,c="")=>`<span class="glyph ${c}">${icon(name,18)}</span>`
+const actRow=(cmd,ic,t,d,c="",cls="rowbtn")=>b(cmd,glyph(ic,c)+titles(t,d)+arrow,cls)
+const link=(cmd,str,ic="ChevronRight")=>b(cmd,str+icon(ic,15),"link")
+const primary=(cmd,str,ic="ArrowRight",off=false)=>b(cmd,str+icon(ic),"primary",null,"",off)
+const second=(cmd,str,ic="")=>b(cmd,(ic?icon(ic):"")+str,"second")
+const back=(cmd,str)=>b(cmd,icon("ChevronLeft",15)+str,"back")
+const actions=str=>`<div class="actions">${str}</div>`
+const toggle=(cmd,options,index)=>`<div class="toggle">${options.map((label,k)=>b(cmd+":"+k,label,"",k===index)).join("")}</div>`
+const notice=(text,kind="")=>`<div class="notice ${kind}"${kind==="fail"?' role="alert"':""}>${icon(kind==="fail"?"CloudOff":kind==="ok"?"CircleCheck":"Info")}<span class="fill">${text}</span></div>`
+const blank=(ic,t,d,a="")=>`<div class="blank">${glyph(ic,"gray")}<h2>${t}</h2>${fine(d)}${a}</div>`
+const progress=p=>`<span class="track" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></span>`
+const grid=(left,right,cls="")=>`<div class="grid ${cls}">${left}${right}</div>`
+const ribbons=`<svg aria-hidden="true" viewBox="0 0 500 156" preserveAspectRatio="none" fill="none">${Array.from({length:31},(_,j)=>`<path d="M${150+j*6} 185 C${345+j*5} ${100-j*3} ${250+j*6} ${22+j*4} ${480+j*3} -10" stroke="#ff8395" opacity="${.14+.017*j}" stroke-width="1"/>`).join("")}</svg>`
+function mast(s){
+ const active=s.page==="bill"?1:s.page==="brand"?2:0
+ const nav=[["home","Layers","Dashboard"],["bill","NotebookPen","Billing"],["brand","Settings2","Settings"]]
+ return `<div class="mast"><div class="logo"><b>NEXTERA</b><span>FITNESS</span></div><div class="gym">${icon("Building2",18)}<span><strong>Studio Norte</strong>${sm("Gym owner · Demo")}</span></div><nav aria-label="Gym owner">${nav.map(([cmd,ic,label],k)=>b(cmd,icon(ic,16)+label,"",active===k)).join("")}</nav><span class="avatar" aria-label="Elena Cruz">EC</span></div>`
+}
+function header(s,title,aux="",label=""){
+ return `<div class="head">${group((s.page==="home"?cap(label||dateLabel,"rose"):back("home","Dashboard"))+`<h1>${title}</h1>`)}${aux}</div>`
+}
+function shortcuts(s,page){
+ const count=pending(s),n=sum(s.setup)
+ const shortcutsList=[
+ ["traffic","Layers","Attendance",isEmpty()?"No sessions":sum(data(0)[0])+" today",""],
+ ["follow","UserRound","Follow-ups",count?count+" pending":"None pending","gold"],
+ ["recent","Dumbbell","Activity",isEmpty()?"No activity":"Latest sessions","gray"],
+ ["setup","CircleCheck","Setup",n===4?"Complete":n+" of 4 steps","mint"]]
+ return `<div class="shortcuts">${shortcutsList.filter(x=>x[0]!==page).slice(0,3).map(x=>actRow(...x,"shortcut")).join("")}</div>`
+}
+function events(s,n=6){
+ const list=recent.filter(r=>!s.activity||r[3]===s.activity-1)
+ if(isEmpty())return blank("Layers","No sessions yet","Session starts and finishes will appear here.")
+ return `<div>${list.slice(0,n).map(([time,title,desc,type])=>`<div class="entry">${glyph(type?"CircleCheck":"Dumbbell",type?"mint":"gray")}${titles(title,desc)}${sm(time)}</div>`).join("")}</div>`
+}
+function overview(s){
+ const [cur,prev]=data(0),visits=sum(cur),busy=peak(0),n=sum(s.setup),follow=pending(s)
+ const hero=`<div class="hero">${cap("Studio Norte · Attendance")}<div><span class="number">${visits}</span><span class="serif">sessions today.</span></div>${fine(visits?delta(visits,sum(prev))+" than last Tuesday by 8 PM":"Waiting for the first session")}${b(visits?"traffic":"setup",(visits?"View attendance":"Continue setup")+icon("ArrowRight"),"herocta")}</div>`
+ const activity=box(row(heading("Latest activity"),link("recent","View all"))+events({...s,activity:0},3),"recent grow")
+ const chart=visits?row(cap("Busiest hour"),tag(cur[busy]+" starts","rose"))+`<span class="display">${slot(busy)}</span><div class="mini" aria-hidden="true">${cur.map((v,k)=>`<span class="${k===busy?"peak":""}" style="height:${100*v/cur[busy]}%"></span>`).join("")}</div>`+row(sm("6 AM"),sm("8 PM"))+link("peak","Explore peak hours"):blank("Layers","No peak yet","Your first session will start the hourly chart.")
+ const attention=box(row(heading("Owner checklist"),cap("Today","rose"))+`<div>`+
+ actRow("follow",follow?"UserRound":"CircleCheck",follow?follow+" member follow-up"+(follow===1?"":"s"):"No follow-ups due",follow?"8+ days since last session":"Review member reminders",follow?"":"mint")+
+ actRow("setup","CircleCheck",n===4?"Setup complete":"Finish gym setup",n+" of 4 steps complete",n===4?"mint":"gray")+
+ actRow("bill","CalendarDays","6 trial days left","Studio plan · Ends Dec 21","gold")+`</div>`,"attn grow")
+ return header(s,"Your gym <em>today.</em>",tag(`<span class="pulse">As of 8 PM</span>`,"mint"),"Tuesday, December 15")+
+ grid(`<div class="col">${hero}${activity}</div>`,`<div class="col">${box(chart,"peak")}${attention}</div>`,"intro")
+}
+function activity(s){
+ const group1=box(row(heading("Latest sessions"),tag("8 PM snapshot"))+toggle("event",["All","Started","Finished"],s.activity)+events(s))
+ const group2=box(cap("Studio Norte · Today","rose")+`<span class="kpi">${sum(data(0)[0])}</span>`+heading("Sessions started")+
+ (isEmpty()?fine("No sessions logged today."):pair("Busiest hour",slot(peak(0)))+pair("Last start","7:56 PM"))+
+ notice("These totals count session starts. One member can start several sessions in a day.")+
+ actions(primary("traffic","View attendance")+second("follow","Member follow-ups","UserRound")))
+ return header(s,"Gym <em>activity.</em>",cap(dateLabel))+grid(group1,group2)
+}
+function distribution(n){
+ const a=Math.round(.44*n),b=Math.round(.31*n)
+ return [a,b,n-a-b]
+}
+function rhythm(s){
+ const r=s.range,h=s.hour,afternoon=h>=7
+ const [now,before]=data(r),max=Math.max(...now,...before),k=peak(r),n=now[h]
+ const mainHead=header(s,"When members <em>train.</em>",toggle("range",rangeNames,r),"Attendance · Studio Norte")
+ if(!max)return mainHead+grid(box(blank("Layers","Waiting for your first session","Hourly attendance will appear after the first logged workout.",primary("setup","Review gym setup"))),box(cap("Attendance","rose")+`<span class="kpi">0</span>`+heading("Sessions recorded")+fine(periods[r])+notice("There is no previous period to compare yet.")))+shortcuts(s,"traffic")
+ const previous=comparisons[r]
+ const bars=Array.from({length:7},(_,j)=>{
+ const x=j+(afternoon?7:0)
+ return b("hour:"+x,`<b>${now[x]}</b><span class="barside" aria-hidden="true"><i style="height:${before[x]*100/max}%"></i><i style="height:${now[x]*100/max}%"></i></span><small>${hour(x).split(" ").join("<span>")}</span></small>`,"bar",x===h,slot(x)+", "+hoursString(now[x])+", "+previous.toLowerCase()+" "+before[x])
+ }).join("")
+ const left=box(row(group(cap("Sessions · "+periods[r])+`<span class="kpi">${fmt(sum(now))}</span>`),tag(delta(sum(now),sum(before))+" vs "+(r?previous.toLowerCase():"last Tuesday"),sum(now)>=sum(before)?"mint":"gold"))+
+ toggle("period",["6 AM – 1 PM","1 PM – 8 PM"],Number(afternoon))+
+ `<div class="bars" role="group" aria-label="Sessions by hour">${bars}</div>`+
+ `<div class="legend">${sm(previous)}${sm(rangeNames[r])}</div>`+
+ row(fine("Peak hour · "+slot(k)),h===k?tag("Selected","rose"):link("busiest","Go to peak"))+
+ `<div class="onlysmall">${primary("inspect",slot(h)+" · View breakdown")}</div>`,"leftpane")
+ const shares=distribution(n)
+ const right=box(`<div class="onlysmall">${back("close","All hours")}</div>`+
+ row(cap("Selected hour","rose"),h===k?tag("Busiest","rose"):tag(periods[r]))+
+ `<h2>${slot(h)}</h2>`+
+ `<div>${pair(rangeNames[r],hoursString(n))}${pair(previous,hoursString(before[h]))}${pair("Change",delta(n,before[h]))}</div>`+
+ group(cap("First station used")+["Lat pulldown","Seated row","Other stations"].map((v,j)=>group(row(fine(v),`<strong>${shares[j]}</strong>`)+progress(shares[j]/n*100))).join(""))+
+ actions(fine("Each session counts once, in the hour it started.")),"rightpane")
+ return mainHead+grid(left,right,"split"+(s.opened?" opened":""))+shortcuts(s,"traffic")
+}
+function followList(s){
+ const available=peopleList().map((_,k)=>k).filter(k=>s.view?s.plans[k]>=0:s.plans[k]===-1)
+ const n=pending(s),t=peopleList().length-n
+ const header=`<div class="banner">${ribbons}${cap("Studio Norte · Dec 15")}<h2>${n?n+" follow-up"+(n===1?"":"s")+" due.":isEmpty()?"No visits yet.":"You’re caught up."}</h2>${sm(isEmpty()?"A first visit starts the activity history.":"8+ days since the last logged session")}</div>`
+ const rows=available.map(k=>{
+ const [name,initials,trainer,days]=people[k]
+ return b("person:"+k,`<span class="avatar">${initials}</span>`+titles(name,s.view?planText(s,k):trainer)+`<span class="delay">${s.view?icon("CircleCheck",20):days+sm("days")}</span>`+arrow,"person",s.person===k)
+ }).join("")
+ const empty=isEmpty()?blank("UserRound","No visit history","Member follow-ups will appear after activity begins.",link("setup","Check setup")):blank("CircleCheck",s.view?"Nothing scheduled":"All caught up",s.view?"Schedule a staff reminder from the due list.":"Every member on the list has a reminder.",link("view:"+(1-s.view),s.view?"See due list":"See scheduled"))
+ return box(header+toggle("view",["Due · "+n,"Scheduled · "+t],s.view)+`<div class="group">${rows||empty}</div>`+
+ (available.length?`<div class="onlysmall bottom">${second("inspect","Open "+people[s.person][0],"UserRound")}</div>`:"")+actions(sm("Only activity dates are shown. Private notes stay with the trainer.")),"leftpane")
+}
+function saveError(s){
+ return s.fail?notice("Save failed. Your selections are still here. Try again.","fail"):""
+}
+function followDetail(s){
+ const k=s.person,member=peopleList()[k],scheduled=s.plans[k]>=0
+ if(!member||scheduled!==!!s.view)return box(blank("UserRound",isEmpty()?"No members to review":"No member selected",isEmpty()?"New members need a visit history first.":"Choose a member from the other list."),"rightpane")
+ const [name,initials,trainer,days,visits]=member
+ const top=`<div class="onlysmall">${back("close","Member list")}</div>`+
+ `<div class="portrait"><span class="avatar">${initials}</span>${group(`<h2>${name}</h2>`+fine("Trainer · "+trainer))}</div>`
+ if(s.step===1)return box(top+cap("Review staff reminder","rose")+`<div>${pair("Assigned to",byText(k,s.by))}${pair("Follow-up date",dates[s.when])}${pair("Destination","Dispatch")}</div>`+notice("This creates a sample staff task. No message will go to the member.")+saveError(s)+actions(primary("confirm",s.fail?"Retry reminder":"Confirm reminder","Check")+second("revise","Edit reminder","PencilLine")),"rightpane")
+ const calendar=group(row(cap("Last 30 days"),sm(hoursString(visits.length,"visit")))+`<div class="days" aria-label="${visits.length} logged visits over the last 30 days">${Array.from({length:30},(_,j)=>`<i class="${visits.includes(29-j)?"mark":""}"></i>`).join("")}</div>`+row(sm("Nov 16"),sm("Dec 15"))+fine("Last visit · Dec "+(15-days)+" · "+days+" days ago"))
+ if(scheduled&&s.step!==2)return box(top+calendar+notice("Staff reminder scheduled for "+dates[s.plans[k]%3]+".","ok")+pair("Assigned to",byText(k,Math.floor(s.plans[k]/3)))+actions((pending(s)?primary("next","Next member"):"")+second("reschedule","Edit reminder","CalendarDays")+(s.undo?.[0]===k?link("undo","Undo last change","Undo2"):"")),"rightpane")
+ return box(top+calendar+group(cap("Assign to")+toggle("who",[trainer,"Front desk"],s.by))+group(cap("Follow up on")+toggle("when",dates,s.when))+actions(primary("review","Review reminder","CalendarDays")+(s.step===2?link("cancelEdit","Cancel changes","Undo2"):sm("Staff task only · No member message"))),"rightpane")
+}
+function outreach(s){
+ return header(s,"Member <em>follow-ups.</em>",cap("Visit history · 30 days"),"Outreach · Gym owner")+grid(followList(s),followDetail(s),"split"+(s.opened?" opened":""))+shortcuts(s,"follow")
+}
+function bill(s){
+ const used=isEmpty()?0:186, machines=isEmpty()?s.setup[1]:24
+ const usage=(label,value,limit)=>group(row(fine(label),`<strong>${value} / ${limit}</strong>`)+progress(value/limit*100))
+ const main=box(row(cap("Current plan","rose"),tag("Trial · 6 days left","gold"))+
+ `<div class="banner">${ribbons}${cap("Studio Norte")}<h2>Studio</h2>${sm("Trial ends December 21")}</div>`+
+ group(heading("Gym usage")+usage("Members",used,250)+usage("Machines",machines,40))+
+ actions(`<div class="onlysmall">${second("billMode:3","Subscription details","Info")}</div>`+second("billMode:1","Compare plan limits","Layers")+primary("billMode:2","Preview billing portal","ArrowUpRight")),"leftpane")
+ const backbtn=`<div class="onlysmall">${back("close","Plan and usage")}</div>`
+ let detail=heading("Subscription details")+`<div>${pair("Status","Free trial")}${pair("Billing interval","Monthly")}${pair("Trial ends","Dec 21, 2026")}${pair("Amount due today","$0")}</div>`+notice("The billing portal is where the owner reviews pricing, payment details and any future charge.")+actions(sm("Sample plans and limits · No live account"))
+ if(s.bill===1)detail=cap("Demo plans","rose")+heading("Compare limits")+toggle("tier",["Studio","Pro"],s.preview)+`<div>${pair("Member limit",s.preview?"500":"250")}${pair("Machine limit",s.preview?"80":"40")}${pair("Member space left",(s.preview?500:250)-used)}${pair("Machine space left",(s.preview?80:40)-machines)}</div>`+fine(s.preview?"A plan change would require review in the billing portal.":"This is your current trial plan.")+actions(primary("billMode:2","Preview portal handoff","ArrowUpRight")+second("billMode:0","Back to current plan"))
+ if(s.bill===2)detail=cap("Billing portal · Preview","rose")+`<h2>Leaving the gym dashboard</h2>`+pair("Gym","Studio Norte")+pair("Current plan","Studio trial")+notice("In the live app, the payment provider would open separately. This preview stays here and makes no changes.")+actions(primary("billMode:0","Return to billing","ChevronLeft"))
+ return header(s,"Plan <em>& billing.</em>",tag("Demo account"))+grid(main,box(backbtn+detail,"rightpane"),"split"+(s.opened?" opened":""))
+}
+const settingsChanged=s=>s.identity.join()!==s.draft.join()
+function brand(s){
+ const [hue,show,mark,video]=s.draft
+ const swatches=`<div class="links">${colors.map((c,k)=>b("color:"+k,`<i style="background:${c}">${hue===k?icon("Check",16):""}</i>${colorNames[k]}`,"swatch",hue===k)).join("")}</div>`
+ const main=box(row(heading("Gym identity"),tag(settingsChanged(s)?"Unsaved":s.saved?"Saved":"Studio Norte",s.saved?"mint":""))+
+ group(cap("Member-facing branding")+toggle("visible",["Hidden","Shown"],show))+
+ (show?group(cap("Logo preview")+toggle("mark",marks,mark))+group(cap("Action color")+swatches):notice("Members see the NEXTERA wordmark and crimson buttons. Your gym name stays visible as their location."))+
+ group(cap("Machine demo video")+toggle("video",["None","Sample clip"],video)+sm(video?"The sample adds a video option to the machine guide.":"Only written setup tips appear in the machine guide."))+
+ actions(`<div class="onlysmall">${second("inspect","Preview member view","Smartphone")}</div>`+
+ `<div class="onlywide stack tight">${brandActions(s)}</div>`),"leftpane")
+ const preview=`<div class="brandtile" style="--brand:${show?colors[hue]:colors[0]}">
+ <div class="row"><span class="markLogo">${show?marks[mark]:"N"}</span>${titles(show?"Studio Norte":"NEXTERA FITNESS",show?"Member home":"Studio Norte")}</div>
+ <div class="hero">${cap("Today · Pull day")}<h2>Back <em>& arms.</em></h2>${fine("4 exercises · 12 sets")}</div>
+ <div class="previewcta">Start workout ${icon("ArrowRight",16)}</div>
+ ${row(titles("Lat pulldown","NE-04 · "+(video?"Demo video & guide":"Setup guide")),icon(video?"Smartphone":"NotebookPen"))}</div>`
+ const side=box(`<div class="onlysmall">${back("close","Edit identity")}</div>`+row(cap("Member preview","rose"),tag(show?"Gym brand":"Default"))+preview+
+ `<div class="onlysmall stack">${brandActions(s)}</div>`+sm("Preview only · Changes stay in this example."),"rightpane")
+ return header(s,"Gym <em>settings.</em>")+grid(main,side,"split"+(s.opened?" opened":""))
+}
+function brandActions(s){
+ return saveError(s)+(s.saved?notice("Member preview saved. Setup checklist updated.","ok"):"")+
+ (s.setup[3]&&!settingsChanged(s)?primary("setup","Review gym setup","CircleCheck"):primary("saveBrand",s.fail?"Retry save":!s.setup[3]&&!settingsChanged(s)?"Approve preview":"Save gym identity","Check"))+
+ (settingsChanged(s)?link("discard","Discard changes","Undo2"):"")
+}
+function setup(s){
+ const n=sum(s.setup)
+ const items=[
+ ["Studio Norte","Gym name and account confirmed"],
+ ["Add the first machine",s.setup[1]?"Lat pulldown · NE-04":"Choose the sample station"],
+ ["Verify the QR destination",s.setup[2]?"Link matched Studio Norte":"Test the station link"],
+ ["Review member branding",s.setup[3]?"Member preview approved":"Check the logo and action color"]
+ ]
+ const left=box(row(heading("Launch checklist"),tag(n+" of 4",n===4?"mint":"rose"))+progress(n*25)+`<div>${items.map(([t,d],k)=>b("setupStep:"+k,glyph(s.setup[k]?"CircleCheck":k===2?"ScanLine":k===3?"Smartphone":"Dumbbell",s.setup[k]?"mint":"gray")+titles(t,d)+arrow,"rowbtn",s.station===k)).join("")}</div>`+
+ (n===4?notice("Your sample gym is set up.","ok"):""),"steps leftpane")
+ const j=s.station
+ let detail=`<div class="onlysmall">${back("close","Launch checklist")}</div>`+cap("Step "+(j+1)+" of 4","rose")+`<h2>${items[j][0]}</h2>`
+ if(j===0)detail+=pair("Gym","Studio Norte")+pair("Owner","Elena Cruz")+notice("This sample gym account is confirmed.","ok")
+ if(j===1)detail+=pair("Machine","Lat pulldown")+pair("Station","NE-04")+pair("Location","Studio Norte")+(s.setup[1]?notice("The sample station is in Floor.","ok"):actions(primary("addStation","Add sample station","Plus")))
+ if(j===2)detail+=s.setup[1]?pair("Expected destination","Studio Norte · NE-04")+pair("Sample QR link","Studio Norte · NE-04")+(s.setup[2]?notice("Destination verified. This checks the link only.","ok"):actions(primary("verify","Test sample link","ScanLine"))):notice("Add a station before checking its QR destination.")+actions(primary("setupStep:1","Choose first machine"))
+ if(j===3)detail+=pair("Gym branding",s.identity[1]?"Shown":"Hidden")+pair("Machine guide",s.identity[3]?"Sample video":"Written steps")+actions(primary("brand","Preview member home","Smartphone"))
+ if(s.setup[j]&&j!==3)detail+=actions(n===4?primary("home","Return to dashboard"):primary("setupStep:"+s.setup.indexOf(0),"Next open step"))
+ if(s.setup[j]&&j===3)detail+=link("home","Return to dashboard")
+ return header(s,"Set up <em>your gym.</em>")+grid(left,box(detail,"rightpane"),"split"+(s.opened?" opened":""))
+}
+const renderers={overview,traffic:rhythm,follow:outreach,recent:activity,setup,bill,brand}
+function draw(i,cmd="",move=false){
+ const s=states[i],host=hosts[i],page=basePage(i),was=host.contains(document.activeElement)
+ host.innerHTML=`<div class="shell">${mast(s)}<div class="work${move?" moving":""}" aria-label="${pageTitles[page]}">${renderers[page](s)}</div></div>`
+ if(was&&cmd){
+  const buttons=Array.from(host.querySelectorAll("button:not(:disabled)")).filter(e=>e.getClientRects().length)
+  const old=buttons.find(e=>e.dataset.do===cmd)
+  const first=buttons.find(e=>e.closest(s.opened?".rightpane":".work"))
+  const focus=(!move&&old)||first||old||buttons[0]
+  focus?.focus({preventScroll:true})
+ }
+}
+function paint(){hosts.forEach((h,i)=>draw(i))}
+function firstIn(s){
+ const k=peopleList().findIndex((_,j)=>(s.plans[j]>=0)===Boolean(s.view))
+ return Math.max(0,k)
+}
+function selectPerson(s,k){
+ s.person=k;s.step=0;s.fail=false;s.by=0;s.when=0
+}
+function route(i,p){
+ const s=states[i]
+ s.page=p;s.opened=false;s.step=0;s.fail=false;s.bill=0;s.saved=false;s.preview=0
+ if(basePage(i)==="setup"){
+  s.station=s.setup.indexOf(0)
+  if(s.station<0)s.station=3
+ }
+ if(basePage(i)==="follow"){
+  s.view=pending(s)?0:peopleList().length?1:0
+  selectPerson(s,firstIn(s))
+ }
+}
+function failure(s){
+ if(scene==="retry"&&!s.tried){s.tried=true;s.fail=true;return true}
+ s.fail=false;return false
+}
+function act(i,cmd){
+ const s=states[i],[op,key]=cmd.split(":"),k=Number(key),prior=basePage(i),focus=s.opened
+ let say="",move=false
+ if(pages.includes(op)){
+   route(i,op);move=true
+   if(op==="traffic"){s.range=0;s.hour=peak(0)}
+ }else switch(op){
+ case "close":s.opened=false;break
+ case "inspect":s.opened=true;break
+ case "range":s.range=k;s.hour=peak(k);s.opened=false;break
+ case "period":{
+  const v=data(s.range)[0].slice(7*k,7*k+7)
+  s.hour=7*k+v.indexOf(Math.max(...v));break
+ }
+ case "peak":route(i,"traffic");s.range=0;s.hour=peak(0);break
+ case "busiest":s.hour=peak(s.range);break
+ case "hour":s.hour=k;break
+ case "event":s.activity=k;break
+ case "view":s.view=k;s.opened=false;selectPerson(s,firstIn(s));break
+ case "person":selectPerson(s,k);s.opened=true;break
+ case "who":s.by=k;break
+ case "when":s.when=k;break
+ case "cancelEdit":s.step=0;s.fail=false;break
+ case "revise":s.step=s.plans[s.person]===-1?0:2;s.fail=false;break
+ case "review":if(!peopleList()[s.person])return;s.step=1;s.opened=true;move=true;break
+ case "confirm":
+  if(prior!=="follow"||s.step!==1||!peopleList()[s.person])return
+  if(failure(s))break
+  s.undo=[s.person,s.plans[s.person]]
+  s.plans[s.person]=s.by*3+s.when
+  s.step=0;s.view=1;s.opened=true;move=true
+  say="Sample staff reminder scheduled. "+pending(s)+" pending.";break
+ case "undo":{
+  if(!s.undo)return
+  const [j,value]=s.undo
+  s.plans[j]=value;s.undo=null;s.view=value>=0?1:0;selectPerson(s,j)
+  s.opened=true;say="Last change undone";break
+ }
+ case "reschedule":{
+  const value=s.plans[s.person]
+  if(value<0)return
+  s.by=Math.floor(value/3);s.when=value%3;s.step=2;s.opened=true;break
+ }
+ case "next":s.view=0;selectPerson(s,firstIn(s));s.opened=true;break
+ case "setupStep":s.station=k;s.opened=true;break
+ case "addStation":s.setup[1]=1;say="Sample station added";break
+ case "verify":if(!s.setup[1])return;s.setup[2]=1;say="Destination verified";break
+ case "billMode":s.bill=k;s.opened=k!==0;move=true;break
+ case "tier":s.preview=k;break
+ case "color":case "visible":case "mark":case "video":
+  s.draft[["color","visible","mark","video"].indexOf(op)]=k
+  s.fail=false;s.saved=false;break
+ case "saveBrand":
+  if(failure(s))break
+  s.identity=s.draft.slice();s.setup[3]=1;s.saved=true;say="Gym identity saved in this example";break
+ case "discard":s.draft=s.identity.slice();s.fail=false;s.saved=false;break
+ default:return
+ }
+ const page=basePage(i)
+ if(page==="traffic"&&!isEmpty())say=slot(s.hour)+" · "+hoursString(data(s.range)[0][s.hour])
+ draw(i,cmd,move||prior!==page||s.opened!==focus)
+ live.textContent=choices[i]+" · "+(s.fail?"Save failed. Try again.":say||pageTitles[page])
+ remember()
+}
+const checkBrand=a=>Array.isArray(a)&&a.length===4&&a.every((n,k)=>safe(n,[3,2,3,2][k]))
+function validated(raw){
+ if(!raw||!pages.includes(raw.page))return false
+ const limits={range:3,hour:14,person:3,view:2,step:3,by:2,when:3,station:4,preview:2,activity:3,bill:4}
+ if(!Object.entries(limits).every(([key,max])=>safe(raw[key],max)))return false
+ if(!["opened","fail","saved","tried"].every(key=>typeof raw[key]==="boolean"))return false
+ if(!Array.isArray(raw.setup)||raw.setup.length!==4||!raw.setup.every(v=>safe(v,2))||!raw.setup[0]||raw.setup[2]>raw.setup[1])return false
+ if(!Array.isArray(raw.plans)||raw.plans.length!==3||!raw.plans.every(v=>safe(v+1,7)))return false
+ if(raw.undo!==null&&(!Array.isArray(raw.undo)||raw.undo.length!==2||!safe(raw.undo[0],3)||!safe(raw.undo[1]+1,7)))return false
+ if(!checkBrand(raw.identity)||!checkBrand(raw.draft))return false
+ return true
+}
+function remember(){
+ const modelContent={phase:"Gym owner",example:scene,designs:states.map((s,i)=>({name:choices[i],screen:pageTitles[basePage(i)],period:rangeNames[s.range],pending:pending(s),setup:sum(s.setup),branding:s.identity[1]?"Shown":"Hidden"}))}
+ const privateContent={v:11,scene,task:task.value,states:JSON.parse(JSON.stringify(states))}
+ window.signaturePreview?.setWidgetState?.({modelContent,privateContent})?.catch(()=>{})
+}
+function restore(raw){
+ const v=raw?.privateContent
+ if(!v||v.v!==11||!cases.includes(v.scene)||!pages.includes(v.task)||!Array.isArray(v.states)||v.states.length!==3||!v.states.every(validated))return false
+ if(v.scene===scene&&v.task===task.value&&JSON.stringify(states)===JSON.stringify(v.states))return false
+ scene=v.scene;example.value=scene;task.value=v.task;states=JSON.parse(JSON.stringify(v.states))
+ return true
+}
+function reset(){
+ scene=cases.includes(example.value)?example.value:"shift"
+ task.value="home";states=statesDefault();paint();remember()
+ live.textContent="Owner example restarted"
+}
+hosts.forEach((h,i)=>h.addEventListener("click",e=>{
+ const btn=e.target.closest("button[data-do]")
+ if(btn&&!btn.disabled)act(i,btn.dataset.do)
+}))
+example.addEventListener("change",reset)
+el("reset").addEventListener("click",reset)
+task.addEventListener("change",()=>{
+ if(!pages.includes(task.value))return
+ states.forEach((s,i)=>{
+  route(i,task.value)
+  if(task.value==="traffic"){s.range=0;s.hour=peak(0)}
+ })
+ paint();remember()
+ live.textContent=task.value==="home"?"Opening dashboards":"Showing "+pageTitles[task.value]+" in every design"
+})
+restore(window.signaturePreview?.widgetState)
+paint()
+window.addEventListener("signature:restore",e=>{if(restore(e.detail?.globals?.widgetState))paint()})
+if(globalThis.Tweak){
+ hosts.forEach(host=>{
+ const style={radius:16,accent:"#d71132",speed:220}
+ function update(){
+  host.style.setProperty("--r",style.radius+"px")
+  host.style.setProperty("--accent",style.accent)
+  host.style.setProperty("--pace",style.speed+"ms")
+ }
+ const tweak=new Tweak({container:host,onChange:update})
+ tweak.addSlider(style,"radius",{label:"Corner radius",min:8,max:24,unit:"px"})
+ tweak.addColorPicker(style,"accent",{label:"Action color",reference:"--accent"})
+ tweak.addSlider(style,"speed",{label:"Transition",min:0,max:400,step:10,unit:"ms"})
+ })
+}
+// OWNER CODE
+})()
+</script>
+</main>
+</body>
+</html>

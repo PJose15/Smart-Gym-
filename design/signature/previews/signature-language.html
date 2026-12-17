@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>26 · Language and units | Next Era Fitness</title>
+<link rel="stylesheet" href="../review.css">
+<script src="icons.js"></script>
+<script src="../review.js"></script>
+</head>
+<body data-default="Locale">
+<header class="reviewHeader">
+  <a href="../index.html#phase-signature-language">← All phases</a>
+  <strong>26 / Language and units</strong>
+  <span>Interactive study · Sample data</span>
+</header>
+<main class="reviewStage">
+<p class="decisionText">Locale by default, Bridge for bilingual content and Dial for weight conversions.</p>
+<nav id="variantMenu" aria-label="Design variations"></nav>
+<details class="options" hidden><summary>Appearance</summary><div id="controls"></div></details>
+<div id="ne-language-26">
+  <div class="viz-row" style="margin-bottom:12px">
+    <label class="form-label" style="flex:1 1 195px;max-width:268px">
+      <span class="sr-only">Workout example</span>
+      <select class="form-select" id="lg26-example">
+        <option value="english">English · lb machine</option>
+        <option value="spanish">Español · lb machine</option>
+        <option value="metric">Prefer kg · lb machine</option>
+        <option value="switch">Switch to a kg machine</option>
+        <option value="coach">Coach note in Spanish</option>
+        <option value="mixed">Mixed-unit history</option>
+        <option value="offline">Saved offline</option>
+      </select>
+    </label>
+    <button type="button" class="btn btn-ghost" id="lg26-reset">Restart example</button>
+  </div>
+  <div class="viz-carousel" aria-label="Signature language and weight preferences">
+    <section data-variant="Locale" aria-label="Locale, preferred language and units">
+      <div class="lg26" aria-label="Locale"></div>
+    </section>
+    <section data-variant="Bridge" aria-label="Bridge, bilingual exercise finder" hidden>
+      <div class="lg26" aria-label="Bridge"></div>
+    </section>
+    <section data-variant="Dial" aria-label="Dial, match the machine stack" hidden>
+      <div class="lg26" aria-label="Dial"></div>
+    </section>
+  </div>
+  <div id="lg26-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+</div>
+<style>
+#ne-language-26{container:app26 / inline-size}
+.lg26{--black:#0c0c0f;--tile:#19191d;--raised:#25252b;--stroke:#333339;--white:#fbf9f6;--silver:#c1c0c9;--faint:#aaa9b0;--accent:#d71132;--rose:#ff7485;--wine:#43151f;--mint:#86e4bc;--gold:#f3c989;--r:16px;--pace:220ms;--serif:"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--cond:"Avenir Next Condensed","Arial Narrow",Impact,"Helvetica Neue",sans-serif;--mono:Menlo,Consolas,"Liberation Mono",monospace;--editorial:url("../reviews/assets/pull-day.webp");--action:url("../reviews/Signature/assets/kinetic.webp");font:14px/1.35 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;color-scheme:dark;color:var(--white);text-align:left;-webkit-font-smoothing:antialiased}
+.lg26 *{box-sizing:border-box;min-width:0}
+.lg26 :is(p,h1,h2,h3,button){font:inherit;color:inherit;padding:0;margin:0;border:none;background:none;text-align:left;letter-spacing:normal}
+.lg26 :is(p,h1,h2,h3,span,small,button,b,strong){overflow-wrap:anywhere}
+.lg26 h1,.lg26 h2{font:500 clamp(32px,4.4cqw,46px)/1.05 var(--serif);letter-spacing:-1.35px;text-wrap:balance}
+.lg26 h2{font-size:clamp(26px,3.2cqw,34px);letter-spacing:-.85px}
+.lg26 h3{font:620 17px/1.26 var(--sans);letter-spacing:-.2px}
+.lg26 b,.lg26 strong{font-weight:620}
+.lg26 em{font-weight:400}
+.lg26 svg{flex:none;vertical-align:middle}
+.lg26 .cap{font:550 11px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--silver)}
+.lg26 .rose{color:var(--rose)}
+.lg26 .mint{color:var(--mint)}
+.lg26 .fine,.lg26 small{font:400 14px/1.5 var(--sans);color:var(--silver)}
+.lg26 small{display:block;font-size:12.5px}
+.lg26 .fill{flex:1}
+.lg26 .fwd{display:flex;color:#bbb8c0}
+.lg26 .shell{background:var(--black);border-radius:21px;overflow:hidden;display:flex;flex-direction:column;min-height:628px}
+.lg26 .logo{display:inline-grid;gap:3px;text-align:center;align-self:flex-start;flex:none}
+.lg26 .logo b{font:500 21px/1.14 var(--serif);letter-spacing:3.9px}
+.lg26 .logo span{font:620 9px/1 var(--sans);letter-spacing:5.3px}
+.lg26 .line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.lg26 .group,.lg26 .stack,.lg26 .box,.lg26 .action,.lg26 .choices{display:flex;flex-direction:column;gap:9px}
+.lg26 .group{gap:7px}
+.lg26 .stack{gap:17px}
+.lg26 .action{gap:10px}
+.lg26 .box{background:var(--tile);border-radius:var(--r);padding:17px;gap:12px}
+.lg26 .pair{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.lg26 .pair+.pair{padding-top:10px;border-top:1px solid #ffffff15}
+.lg26 .tag{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border-radius:99px;font:540 12px/1.3 var(--sans);background:#29292f;color:#e3e1eb;max-width:100%}
+.lg26 .tag.rose{background:var(--wine);color:#ffb5be}
+.lg26 .tag.mint{background:#15372e;color:#b4f1d4}
+.lg26 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:570 14px/1.32 var(--sans);min-height:39px;transition:background-color var(--pace),filter var(--pace),transform var(--pace)}
+.lg26 button:disabled{opacity:.43}
+.lg26 :is(.primary,.second){padding:13px 16px;width:100%;min-height:51px;border-radius:calc(var(--r) - 3px);text-align:center;color:#fff;background:var(--accent);font-weight:630;font-size:15px;gap:10px}
+.lg26 .second{background:#2a2a30}
+.lg26 .link{color:#ffa4b2;font-size:13.5px}
+.lg26 .title{display:block;font:590 15px/1.3 var(--sans)}
+.lg26 .title+small{margin-top:3px}
+.lg26 .message{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.48;background:#28282e;padding:13px 14px;border-radius:13px;color:#e5e4eb}
+.lg26 .message svg{margin-top:1px}
+.lg26 .message.warn{color:#ffdcad;background:#3e2d1c}
+.lg26 .message.ok{color:#b4f0d0;background:#15372e}
+@media(prefers-reduced-motion:reduce){.lg26 *{transition:none!important;animation:none!important}}
+.lg26 .mast{display:flex;align-items:center;gap:17px;padding:12px 23px;background:#111114;border-bottom:1px solid #ffffff12}
+.lg26 .logo{align-self:center}
+.lg26 .logo b{font-size:18px;letter-spacing:3.4px}
+.lg26 .logo span{font-size:8px;letter-spacing:4.5px}
+.lg26 .place{display:flex;align-items:center;gap:9px;padding-left:17px;border-left:1px solid var(--stroke);color:var(--silver);font-weight:520;font-size:13px}
+.lg26 .avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(125deg,#623241,#321c28);color:#ffe9ed;font-size:12px;font-weight:650}
+.lg26 .work{display:flex;flex-direction:column;flex:1;gap:17px;padding:21px 23px 25px}
+.lg26 .head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lg26 .head .group{gap:5px}
+.lg26 .head h1{font-size:clamp(34px,4.45cqw,46px)}
+.lg26 .head .link{border-radius:12px;background:#1b1b20;color:#ece9ed;padding:10px 14px;gap:7px;font-size:13px}
+.lg26 .grid{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(300px,1fr);gap:17px;flex:1}
+.lg26 .grid.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lg26 .grid.reverse{grid-template-columns:minmax(300px,1fr) minmax(0,1.22fr)}
+.lg26 .col{display:flex;flex-direction:column;gap:14px}
+.lg26 .box{gap:15px;padding:18px}
+.lg26 .box .action:last-child,.lg26 .push{margin-top:auto}
+.lg26 .link{gap:4px;min-height:35px}
+.lg26 .primary,.lg26 .second{min-height:48px;padding:12px;font-size:14px}
+.lg26 .action .link{align-self:center}
+.lg26 .photo{min-height:338px;border-radius:var(--r);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px;position:relative;isolation:isolate;overflow:hidden;background:#23151b;padding:24px}
+.lg26 .photo:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#09080aff 0%,#09080acf 23%,transparent 72%),linear-gradient(110deg,#0b080ac7 0%,transparent 59%),var(--editorial) 63% 29% /cover}
+.lg26 .photo .tag{background:#17141bd9;color:#f9e7eb;padding:7px 11px;gap:7px}
+.lg26 .photo .tag svg{color:#ff97a9}
+.lg26 .photo .cap,.lg26 .photo .fine{color:#f7e6e8}
+.lg26 .photo .fine{font-size:15px}
+.lg26 .photo h2 em{color:#ffc4cd}
+.lg26 .photo .group{gap:8px}
+.lg26 .photo .base{width:100%;display:flex;flex-direction:column;gap:21px}
+.lg26 .segments{display:flex;gap:6px}
+.lg26 .segments i{flex:1;height:8px;background:#3a393f;border-radius:6px}
+.lg26 .segments i.done{background:var(--rose)}
+.lg26 .gold,.lg26 .tag.gold{color:#ffdb96}
+.lg26 .tag.gold{background:#403021}
+.lg26 .choiceBar{display:flex;gap:4px;align-items:stretch;padding:4px;background:#101013;border-radius:12px}
+.lg26 .choiceBar button{flex:1;font-size:13px;color:var(--silver);text-align:center;min-height:36px;padding:7px 9px;border-radius:9px;gap:5px}
+.lg26 .choiceBar button[aria-pressed=true]{background:#37373e;color:#fff}
+.lg26{--shade26:.7;--gap26:16px}
+.lg26 .shell{--copy:14px;--sub:12.5px;--k:11.5px;--label:15px;--title:18px;font-size:var(--copy);--pace:190ms;min-height:735px}
+.lg26 .shell.large{--copy:17px;--sub:15px;--k:13px;--label:18px;--title:21px;min-height:824px}
+.lg26 .cap{font-size:var(--k);letter-spacing:1px}
+.lg26 .place,.lg26 .fine,.lg26 button,.lg26 .message{font-size:var(--copy)}
+.lg26 .tag,.lg26 small{font-size:var(--sub)}
+.lg26 .title,.lg26 .primary,.lg26 .second{font-size:var(--label)}
+.lg26 h3{font-size:var(--title);font-weight:590}
+.lg26 :is(button,.link){min-height:44px}
+.lg26 button:focus-visible,.lg26 .search26:focus-within{outline:3px solid #ffb1c0;outline-offset:2px}
+.lg26 button:disabled{opacity:.5}
+.lg26 .primary:disabled{background:#323238;color:#cfced6;opacity:1}
+.lg26 .mast{flex-wrap:wrap;gap:11px 16px}
+.lg26 .prefs26,.lg26 .shortcuts26{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.lg26 .prefs26{margin-left:auto}
+.lg26 .choiceBar{padding:3px;gap:3px;background:#212126}
+.lg26 .choiceBar button{flex:auto;color:var(--silver);min-height:39px;font-size:var(--copy);padding:8px 12px;gap:6px;border-radius:9px}
+.lg26 .choiceBar button[aria-pressed=true]{background:#424249;color:#fff}
+.lg26 .choiceBar button[aria-pressed=true] svg{color:#ffb1bf;stroke-width:2.7}
+.lg26 .font26{min-width:44px;border-radius:11px;border:1px solid #55545d;font-weight:620}
+.lg26 .font26[aria-pressed=true],.lg26 .utility26[aria-pressed=true]{border:1px solid var(--rose);background:var(--wine);color:#ffe7eb}
+.lg26 .utility26{gap:7px;border:1px solid #37373f;background:#1a1a1e;padding:9px 13px;border-radius:12px}
+.lg26 .total26{background:#393940;color:#f6f5fb;font-size:var(--sub);border-radius:8px;padding:2px 6px}
+.lg26 .work{gap:var(--gap26);padding:22px 24px 24px}
+.lg26 .head{gap:14px}
+.lg26 .grid{gap:var(--gap26);grid-template-columns:minmax(0,1.16fr) minmax(326px,1fr)}
+.lg26 .v1 .grid{grid-template-columns:minmax(303px,.95fr) minmax(0,1.12fr)}
+.lg26 .grid.reverse{grid-template-columns:minmax(306px,1.02fr) minmax(0,1fr)}
+.lg26 .col{gap:var(--gap26)}
+.lg26 .grow{flex:1}
+.lg26 .photo{padding:22px;min-height:339px;background:#21151b}
+.lg26 .photo:before{background:linear-gradient(0deg,#0a070bfa 1%,rgba(10,7,11,var(--shade26)) 35%,transparent 78%),linear-gradient(112deg,#230b1680,transparent 73%),var(--editorial) 65% 30% /cover}
+.lg26 .photo .line{width:100%}
+.lg26 .photo .base{align-items:flex-start;gap:16px}
+.lg26 .photo h2{font-size:clamp(43px,6.6cqw,70px);letter-spacing:-.04em;line-height:1.02}
+.lg26 .photo .fine{font-size:var(--label)}
+.lg26 .photo .tag{background:#141117eb}
+.lg26 .frost{padding:10px 14px;background:#372a30;color:#ffe4e9;border-radius:11px;gap:10px}
+.lg26 .pager26{background:var(--tile);padding:12px 15px;border-radius:var(--r)}
+.lg26 .pager26 .group{align-items:center;gap:4px}
+.lg26 .arrow26,.lg26 .step26{width:46px;min-height:46px;background:#33333b;border-radius:13px;flex:none}
+.lg26 .step26{width:52px;min-height:52px}
+.lg26 .step26 svg{stroke-width:2.1}
+.lg26 .logger26,.lg26 .log26,.lg26 .match26,.lg26 .note26,.lg26 .list26{padding:21px;gap:17px}
+.lg26 .logger26 .segments{min-width:90px;width:32%;gap:5px}
+.lg26 .logger26 .segments i{height:6px}
+.lg26 .logger26 .prior26{border-block:1px solid #ffffff19;padding-block:12px}
+.lg26 .logger26 .prior26 small{font-size:var(--copy)}
+.lg26 .logger26 .action{gap:6px}
+.lg26 .logger26 h2,.lg26 .match26 h2{font-size:clamp(26px,3.15cqw,34px)}
+.lg26 .exerciseheading26 .group{gap:4px}
+.lg26 .stepwrap26{display:flex;flex-direction:column;gap:9px}
+.lg26 .stepwrap26 h3{font-size:var(--label)}
+.lg26 .stepper26{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#101014;padding:10px;border-radius:calc(var(--r) - 2px)}
+.lg26 .stepper26 strong{font:580 clamp(36px,4.6cqw,48px)/1.15 var(--sans);text-align:center;letter-spacing:-.045em}
+.lg26 .stepper26 strong span{font-size:.49em;font-weight:520;letter-spacing:-.025em;color:#e0dce5}
+.lg26 .conversion26{text-align:center;font:500 var(--sub)/1.45 var(--mono);color:#e8dfe8}
+.lg26 .primary,.lg26 .second{min-height:51px;padding:13px 15px}
+.lg26 .action .link{padding:7px 10px;gap:7px}
+.lg26 .search26{display:flex;align-items:center;gap:11px;min-height:49px;background:#0d0d11;padding:8px 14px;border-radius:12px;box-shadow:inset 0 0 0 1px #4d4c54;color:var(--silver)}
+.lg26 .search26 input{font:400 max(16px,var(--copy))/1.5 var(--sans);border:0;background:transparent;width:100%;color:white;padding:0}
+.lg26 .search26 input::placeholder{color:#acaab5}
+.lg26 .results26,.lg26 .history26,.lg26 .optiongroup26{display:grid;gap:9px}
+.lg26 .exercise26,.lg26 .bridgeNote,.lg26 .record26,.lg26 .coach26{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:11px}
+.lg26 .exercise26{border-radius:calc(var(--r) - 3px);padding:13px 12px;background:#25252b;min-height:69px}
+.lg26 .exercise26[aria-pressed=true]{background:linear-gradient(122deg,#421724,#2d171f);box-shadow:inset 0 0 0 1px #b75369;color:#fff2f5}
+.lg26 .exercise26[aria-pressed=true]>svg{color:#ffb7c4;stroke-width:2.6}
+.lg26 .exercise26 .title,.lg26 .record26 .title{font-weight:610}
+.lg26 .exercise26 small,.lg26 .bridgeNote small{font-weight:430}
+.lg26 .code26,.lg26 .index26,.lg26 .mini26{font:530 var(--sub)/1.4 var(--mono);color:#d1cfd9;flex:none}
+.lg26 .code26{font-size:var(--sub);color:#fff0f2}
+.lg26 .finder26{gap:15px}
+.lg26 .bridgeNote{background:#252329;padding:13px 16px;border-radius:var(--r)}
+.lg26 .bridgeNote>svg,.lg26 .exercise26[aria-pressed=true] .code26{color:#ff9cac}
+.lg26 .v1 .logger26 .group{flex:1 1 158px}
+.lg26 .v1 .logger26{gap:13px}
+.lg26 .v1 .prior26{padding-block:9px}
+.lg26 .v1 .logger26 .stepper26{padding:8px}
+.lg26 .v1 .logger26 .step26{min-height:48px;width:48px}
+.lg26 .v1 .logger26 .stepper26 strong{font-size:clamp(33px,4.3cqw,44px)}
+.lg26 .v1 .logger26 .stepwrap26{gap:6px}
+.lg26 .dial26{gap:17px;background:radial-gradient(ellipse at 80% -15%,#6c142b70,transparent 64%),#18171b}
+.lg26 .dial26 .line{align-items:flex-start}
+.lg26 .dial26 .line .group{flex:1 1 170px}
+.lg26 .dial26 h2{font:italic 760 clamp(30px,4cqw,43px)/1.04 var(--cond);letter-spacing:-1.5px}
+.lg26 .plates26{display:grid;position:relative;isolation:isolate;gap:5px;flex:1;padding:13px 5px;background:#101014;border-radius:calc(var(--r) - 4px)}
+.lg26 .plates26:before{content:"";position:absolute;inset:0 15%;background:linear-gradient(90deg,#55555e,#aeacb9 1%,#5c5a64 3%,transparent 3.1% 96.9%,#5c5a64 97%,#aeacb9 99%,#55555e);z-index:-1}
+.lg26 .plate26{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) 24px minmax(0,1.12fr);align-items:center;gap:8px;min-height:45px;padding:6px 14px;border-radius:9px;line-height:1.2;box-shadow:inset 0 1px 0 #ffffff18,inset 0 -2px 0 #05050866;background:linear-gradient(180deg,#34343c,#222229)}
+.lg26 .plate26 .rank26,.lg26 .plate26 .approx26{color:#cccbd4;font:450 var(--sub)/1.24 var(--mono)}
+.lg26 .rank26{text-align:left}
+.lg26 .plate26 strong{font:600 var(--title)/1.2 var(--sans);letter-spacing:-.3px}
+.lg26 .pin26{border-radius:50%;justify-self:center;width:17px;aspect-ratio:1;display:grid;place-items:center;box-shadow:0 1px 0 #fff3,inset 0 2px 3px #050509b3;background:#121218}
+.lg26 .pin26 svg{stroke-width:3}
+.lg26 .plate26[aria-pressed=true]{background:linear-gradient(105deg,#97132e,#d01134);color:#fff;box-shadow:inset 0 1px 0 #ff7186,inset 0 -2px 0 #690e26}
+.lg26 .plate26[aria-pressed=true] .pin26{background:#ffe4e8;color:#740b21;box-shadow:none;width:21px}
+.lg26 .plate26[aria-pressed=true] :is(.rank26,.approx26){color:#fff}
+.lg26 .plate26:disabled{opacity:1}
+.lg26 .plate26:disabled:not([aria-pressed=true]){background:#222228;box-shadow:none;color:#c4c4cb}
+.lg26 .plate26[data-do^="match:"]:enabled{box-shadow:inset 0 0 0 1.5px #ff8299}
+.lg26 .v2 .logger26 .primary{font-size:var(--title);font-weight:630}
+.lg26 .rest26{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;flex:1}
+.lg26 .rest26 strong{font:560 clamp(60px,7.6cqw,85px)/1 var(--sans);letter-spacing:-.055em}
+.lg26 .largeNumber{font:550 clamp(37px,4.9cqw,54px)/1.05 var(--sans);letter-spacing:-.04em}
+.lg26 .record26{padding:12px;background:#28282f;border-radius:13px;gap:10px}
+.lg26 .record26 .tag{font-size:var(--sub);gap:4px}
+.lg26 .record26 small{font-size:var(--sub)}
+.lg26 .history26{gap:11px}
+.lg26 .back{color:var(--silver);gap:5px}
+.lg26 .portrait26{width:45px;height:45px;border-radius:50%;background:linear-gradient(126deg,#713145,#391821);color:#ffefe9;font-size:14px;font-weight:620;display:grid;place-items:center;flex:none}
+.lg26 .coach26{border-bottom:1px solid var(--stroke);padding-bottom:19px}
+.lg26 .quote26{font:italic 450 clamp(24px,3cqw,32px)/1.24 var(--serif);letter-spacing:-.55px}
+.lg26 .translation26{display:flex;flex-direction:column;gap:8px;padding:15px;background:#29292f;border-radius:13px;line-height:1.55}
+.lg26 .stations26{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lg26 .choice26{flex-direction:column;min-height:95px;gap:5px;border-radius:11px;padding:13px 8px;background:#2b2b32}
+.lg26 .choice26>span{font-size:var(--title);font-weight:610;letter-spacing:-.4px}
+.lg26 .choice26[aria-pressed=true]{background:#411823;box-shadow:inset 0 0 0 1px var(--rose)}
+.lg26 .choice26[aria-pressed=true]>svg{color:#ffacb9}
+.lg26 .large .head h1{font-size:clamp(36px,5.2cqw,53px)}
+.lg26 .large .quote26{font-size:clamp(27px,3.4cqw,35px)}
+.lg26 .large .photo h2{font-size:clamp(47px,6.9cqw,76px)}
+@media(hover:hover){
+ .lg26 .primary:enabled:hover{background:#e11435}
+ .lg26 :is(.plate26,.arrow26,.step26,.exercise26,.choice26,.utility26,.second):enabled:hover{outline:1px solid #85838e;outline-offset:0}
+}
+@media(pointer:coarse){.lg26 .choiceBar button{min-height:44px}}
+@container app26 (max-width:890px){
+ .lg26 .work{padding:18px}
+ .lg26 .mast{padding:12px 18px}
+ .lg26 .grid,.lg26 .grid.reverse,.lg26 .v1 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ .lg26 .shell{min-height:775px}
+ .lg26 .shell.large{min-height:895px}
+ .lg26 .box{padding:16px}
+ .lg26 .step26{width:46px;min-height:46px}
+ .lg26 .exercise26{padding-inline:10px;gap:8px}
+ .lg26 .large .exercise26 .mini26{display:none}
+ .lg26 .large .place{display:none}
+ .lg26 .large .plate26{grid-template-columns:minmax(0,1fr) 23px minmax(0,1fr);gap:6px;padding-inline:9px}
+ .lg26 .large .rank26{display:none}
+ .lg26 .large .record26{flex-wrap:wrap}
+ .lg26 .large .record26 .fill{flex:1 1 118px}
+ .lg26 .large .photo h2{font-size:46px}
+ .lg26 .large .info26 .segments{width:28%}
+}
+@container app26 (max-width:810px){
+ .lg26 .place{display:none}
+ .lg26 .mast{gap:9px}
+ .lg26 .prefs26{gap:7px}
+ .lg26 .choiceBar button{padding-inline:9px}
+ .lg26 .large .choiceBar button{font-size:16px}
+ .lg26 .shell.large{min-height:931px}
+ .lg26 .plate26{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);padding-inline:9px}
+ .lg26 .plate26 .rank26{display:none}
+ .lg26 .exercise26 .mini26{display:none}
+ .lg26 .large .stepper26 strong{font-size:32px}
+ .lg26 .large .stepper26{padding:7px;gap:5px}
+ .lg26 .large .logger26 .prior26{padding-block:8px}
+ .lg26 .large .v1 .exercise26{padding-inline:8px}
+ .lg26 .photo{padding:18px}
+ .lg26 .photo .line{gap:7px}
+ .lg26 .large .photo .tag{font-size:14px;padding-inline:9px}
+ .lg26 .record26{padding:10px;gap:7px}
+ .lg26 .record26 .tag{padding:5px 6px}
+}
+@container app26 (max-width:688px){
+ .lg26 .shell{min-height:1070px}
+ .lg26 .shell.large{min-height:1190px}
+ .lg26 .mast{gap:14px}
+ .lg26 .logo{display:flex;align-items:baseline;gap:8px}
+ .lg26 .logo b{font-size:16px}
+ .lg26 .logo span{letter-spacing:3px}
+ .lg26 .prefs26{width:100%;display:flex;margin-left:0;gap:9px}
+ .lg26 .lang26{flex:1.55}
+ .lg26 .unit26{flex:1}
+ .lg26 .choiceBar button{min-height:44px}
+ .lg26 .font26{flex:none}
+ .lg26 .place,.lg26 .large .place{display:flex;margin-left:auto;max-width:48%;border:0;padding-left:0;font-size:13px}
+ .lg26 .work{padding:16px;gap:13px}
+ .lg26 .grid,.lg26 .grid.reverse,.lg26 .v1 .grid{display:flex;flex-direction:column;gap:14px}
+ .lg26 .photo{min-height:205px;gap:21px}
+ .lg26 .photo h2{font-size:43px}
+ .lg26 .photo .base{gap:11px}
+ .lg26 .photo:before{background-position:center,center,65% 32%}
+ .lg26 .pager26{padding-block:9px}
+ .lg26 .locale26,.lg26 .bridge26{gap:11px}
+ .lg26 .locale26{flex:1}
+ .lg26 .grid>.box:last-child{flex:1.25}
+ .lg26 .logger26{justify-content:center}
+ .lg26 .logger26 .action{margin-top:0}
+ .lg26 .stepper26 strong,.lg26 .large .stepper26 strong{font-size:39px}
+ .lg26 .v1 .logger26 .stepper26 strong{font-size:37px}
+ .lg26 .finder26{gap:10px}
+ .lg26 .exercise26{padding-block:10px;min-height:56px}
+ .lg26 .exercise26 .mini26{display:inline}
+ .lg26 .results26{gap:6px}
+ .lg26 .bridgeNote{padding-block:11px}
+ .lg26 .plate26{min-height:44px;grid-template-columns:24px minmax(0,1fr) 23px minmax(0,1.1fr)}
+ .lg26 .plate26 .rank26{display:block}
+ .lg26 .dial26{gap:10px}
+ .lg26 .dial26 h2{font-size:30px}
+ .lg26 .plates26{gap:3px;padding-block:8px}
+ .lg26 .choice26{min-height:84px}
+ .lg26 .large .logger26{gap:14px}
+ .lg26 .page2 .grid>.note26,.lg26 .page1 .grid>.log26,.lg26 .page4 .grid>.list26,.lg26 .page3 .grid>.match26{order:-1}
+ .lg26 .page0 .rest26{min-height:135px}
+}
+@container app26 (max-width:480px){
+ .lg26 .mast{padding:12px;gap:11px}
+ .lg26 .work{padding:15px 12px}
+ .lg26 .head{gap:11px}
+ .lg26 .head .group{gap:4px}
+ .lg26 .head h1{font-size:32px}
+ .lg26 .large .head h1{font-size:36px}
+ .lg26 .prefs26{gap:6px}
+ .lg26 .choiceBar{gap:2px}
+ .lg26 .choiceBar button,.lg26 .large .choiceBar button{padding-inline:6px;font-size:13px;gap:4px}
+ .lg26 .choiceBar button[aria-pressed=true] svg{width:12px}
+ .lg26 .lang26{flex:1.7}
+ .lg26 .unit26{flex:1}
+ .lg26 .shortcuts26{gap:8px}
+ .lg26 .utility26{padding:8px 12px}
+ .lg26 .shell{min-height:1170px}
+ .lg26 .shell.large{min-height:1310px}
+ .lg26 .box{padding:15px}
+ .lg26 .photo{min-height:204px;padding:15px}
+ .lg26 .photo h2{font-size:38px}
+ .lg26 .large .photo h2{font-size:41px}
+ .lg26 .record26{flex-wrap:wrap;gap:8px}
+ .lg26 .record26 .fill{flex:1 1 123px}
+ .lg26 .large .record26 .tag{font-size:14px}
+ .lg26 .large .utility26{font-size:16px}
+ .lg26 .large .prefs26 button{font-size:14px}
+ .lg26 .plate26 .approx26{font-size:12px}
+ .lg26 .large .plate26 .approx26{font-size:14px}
+ .lg26 .exercise26 .mini26{display:none}
+ .lg26 .grid .logger26 .stepper26{gap:6px;padding:8px}
+ .lg26 .step26,.lg26 .v1 .logger26 .step26{width:44px;min-height:44px}
+ .lg26 .logger26 .stepper26 strong,.lg26 .v1 .logger26 .stepper26 strong{font-size:35px}
+ .lg26 .logger26 .segments{min-width:71px}
+}
+@container app26 (max-width:366px){
+ .lg26 .shell{min-height:1210px}
+ .lg26 .shell.large{min-height:1385px}
+ .lg26 .lg26 .mast{gap:8px}
+ .lg26 .logo b{font-size:14px;letter-spacing:2.4px}
+ .lg26 .logo span{font-size:8px;letter-spacing:2px}
+ .lg26 .prefs26{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) 44px;gap:4px}
+ .lg26 .prefs26 .choiceBar button,.lg26 .large .prefs26 .choiceBar button{font-size:12px;padding-inline:3px;gap:2px}
+ .lg26 .lang26 button[aria-pressed=true] svg,.lg26 .unit26 button[aria-pressed=true] svg{display:none}
+ .lg26 .prefs26 .choiceBar button[aria-pressed=true]{box-shadow:inset 0 -2px 0 var(--rose)}
+ .lg26 .box{padding:13px}
+ .lg26 .pager26{padding-inline:8px}
+ .lg26 .pager26 .group{gap:2px}
+ .lg26 .plate26{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr)}
+ .lg26 .rank26{display:none!important}
+ .lg26 .stepper26 strong,.lg26 .large .stepper26 strong,.lg26 .logger26 .stepper26 strong{font-size:30px}
+ .lg26 .photo .tag,.lg26 .large .photo .tag{padding-inline:7px;font-size:12px}
+ .lg26 .large .exercise26 .title{font-size:16px}
+ .lg26 .large .code26{font-size:13px}
+ .lg26 .large .action .link{font-size:15px}
+ .lg26 .large .logger26 .tag,.lg26 .large .shortcuts26 button{font-size:14px}
+}
+.lg26 .large.v1 .exercise26{padding-inline:9px}
+.lg26 .large.v1 .stepper26 strong{font-size:clamp(32px,4.2cqw,44px)}
+.lg26 .matcher26 button{font-size:var(--label)}
+.lg26 .photo .line{align-items:flex-start}
+.lg26 .v1.page4 .finder26{display:none}
+.lg26 .v1.page4 .bridge26{background:linear-gradient(0deg,#0b080af5,transparent 82%),var(--editorial) 63% 29% /cover;border-radius:var(--r);justify-content:flex-end;padding:18px;min-height:215px}
+.lg26 .v1.page4 .bridgeNote{background:#1c181e}
+.lg26 .logger26 .prior26 b{font-weight:570}
+.lg26 .list26 .exercise26 .title{line-height:1.3}
+.lg26 .v2 .logger26 .stepper26 strong{font-family:var(--cond);font-weight:700}
+.lg26 .step26:focus-visible,.lg26 .plate26:focus-visible,.lg26 .exercise26:focus-visible,.lg26 .choice26:focus-visible{outline:3px solid #ffc2d0;outline-offset:2px}
+@container app26 (max-width:365px){
+ .lg26 .mast{gap:8px}
+ .lg26 .large .prefs26 .font26{font-size:14px}
+ .lg26 .large .photo h2{font-size:36px}
+ .lg26 .large .stepper26 .step26{width:44px}
+ .lg26 .large.v1 .stepper26 strong{font-size:31px}
+ .lg26 .plate26 .rank26{display:none}
+}
+.lg26 .undo26{min-width:44px;min-height:44px;border-radius:11px;background:#303037;color:#ffc4cf}
+.lg26 .unitHint26{display:inline-flex;align-items:center;gap:6px;font-size:var(--sub);font-weight:520;color:var(--silver);padding-left:6px}
+.lg26 .prior26:has(.undo26){padding-block:6px}
+.lg26 .prior26:has(.undo26)>b{margin-left:auto}
+.lg26 .plates26 .plate26:disabled[aria-pressed=true]{color:#fff}
+.lg26 .large .logger26 .prior26:has(.undo26){padding-block:5px}
+@container app26 (max-width:945px){
+ .lg26 .large .place{display:none}
+ .lg26 .prefs26{gap:7px}
+}
+@container app26 (max-width:878px){
+ .lg26 .unitHint26{display:none}
+}
+</style>
+<script>
+(()=>{
+const ART = window.signatureIcons
+const safe=(n,length)=>Number.isInteger(n)&&n>=0&&n<length
+const icon=(name,n=17)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ART[name]}</svg>`
+const b=(cmd,what,cls="",pressed=null,aria="",off=false)=>`<button class="cursor-interaction ${cls}" type="button" data-do="${cmd}"${aria?` aria-label="${aria}"`:""}${pressed!==null?` aria-pressed="${pressed}"`:""}${off?" disabled":""}>${what}</button>`
+const tag=(str,c="")=>`<span class="tag ${c}">${str}</span>`
+const cap=(str,c="")=>`<span class="cap ${c}">${str}</span>`
+const fine=str=>`<span class="fine">${str}</span>`
+const sm=str=>`<small>${str}</small>`
+const row=(a,z,cls="")=>`<div class="line ${cls}">${a}${z}</div>`
+const pair=(k,v)=>`<div class="pair">${fine(k)}<strong>${v}</strong></div>`
+const group=x=>`<div class="group">${x}</div>`
+const box=(x,c="")=>`<div class="box ${c}">${x}</div>`
+const heading=t=>`<h3>${t}</h3>`
+const titles=(t,desc)=>`<span class="fill"><span class="title">${t}</span>${sm(desc)}</span>`
+const arrow=`<span class="fwd">${icon("ChevronRight",16)}</span>`
+const link=(cmd,str,ic="ChevronRight")=>b(cmd,str+icon(ic,15),"link")
+const primary=(cmd,str,ic="ArrowRight",off=false)=>b(cmd,str+icon(ic),"primary",null,"",off)
+const second=(cmd,str,ic="")=>b(cmd,(ic?icon(ic):"")+str,"second")
+const back=(cmd,str)=>b(cmd,icon("ChevronLeft",15)+str,"back")
+const stack=body=>`<div class="stack">${body}</div>`
+const action=body=>`<div class="action">${body}</div>`
+const brand=`<div class="logo"><b>NEXTERA</b><span>FITNESS</span></div>`
+const message=(body,c="")=>`<div class="message ${c}"${c==="warn"?' role="alert"':""}>${icon(c==="ok"?"CircleCheck":c==="warn"?"CircleAlert":"Info",18)}<span class="fill">${body}</span></div>`
+const col=(a,c="")=>`<div class="col ${c}">${a}</div>`
+const grid=(l,r,cls="")=>`<div class="grid ${cls}">${l}${r}</div>`
+const top=(k,d,act="")=>`<div class="head">${group(cap(k,"rose")+`<h1>${d}</h1>`)}${act}</div>`
+const root=document.getElementById("ne-language-26"),hosts=Array.from(root.querySelectorAll(".lg26"))
+const el=n=>root.querySelector("#lg26-"+n),example=el("example"),reset=el("reset"),live=el("live")
+const scenes=["english","spanish","metric","switch","coach","mixed","offline"],designs=["Locale","Bridge","Dial"]
+const names=[["Lat pulldown","Jalón al pecho"],["Seated row","Remo sentado"],["Face pull","Jalón a la cara"],["Cable curl","Curl de bíceps en polea"]]
+const stations=[4,12,16,20],reps=[10,10,12,12],base=[19,16,7,5],units=["lb","kg"],steps=[5,2.5]
+const langs=["en-PR","es-PR"],forms=langs.map(l=>new Intl.NumberFormat(l,{maximumFractionDigits:1}))
+const motion=window.matchMedia?.("(prefers-reduced-motion: reduce)")
+const pageNames=["Workout","History","Coach","Change station","Exercises"]
+let scene="english",s
+const T=(en,es)=>s.lang?es:en
+const enc=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")
+const station=(j,u)=>"NE-"+String(stations[j]+u).padStart(2,"0")
+const fmt=v=>forms[s.lang].format(v)
+const item=(pin,u,r)=>({pin,u,r})
+const fresh=()=>{
+ const d={lang:scene==="spanish"?1:0,unit:["metric","mixed"].includes(scene)?1:0,big:false,j:0,page:({coach:2,switch:3,mixed:1})[scene]||0,
+ query:"",choice:0,fromLog:false,translated:false,offline:scene==="offline",values:names.map((_,j)=>item(base[j],0,reps[j])),logs:names.map(()=>[]),ends:[0,0,0,0],syncNotice:false}
+ if(scene==="mixed"){
+  d.logs[0]=[item(19,0,10),item(17,1,10)]
+  d.values[0]=item(17,1,10)
+ }
+ if(d.offline)d.logs[0]=[item(19,0,10)]
+ return d
+}
+const value=()=>s.values[s.j],records=()=>s.logs[s.j],ex=()=>names[s.j][s.lang]
+const amount=a=>a.pin*steps[a.u]
+const mass=a=>amount(a)*(a.u?1000000000:453592370)
+const asUnit=(a,u)=>mass(a)/(u?1000000000:453592370)
+const numberAt=(a,u)=>fmt(asUnit(a,u))
+const load=(a,u=a.u)=>(u===a.u?"":"≈ ")+numberAt(a,u)+" "+units[u]
+const original=a=>load(a)+" × "+a.r
+const count=()=>s.logs.reduce((n,set)=>n+set.length,0)
+const volume=(j=null,u=s.unit)=>{
+ const all=j===null?s.logs.flat():s.logs[j]
+ const total=all.reduce((n,a)=>n+mass(a)*a.r,0)/(u?1000000000:453592370)
+ return (all.some(a=>a.u!==u)?"≈ ":"")+fmt(total)+" "+units[u]
+}
+const maxPin=40
+const validItem=a=>a&&safe(a.u,2)&&safe(a.pin,maxPin+1)&&a.pin>0&&safe(a.r,31)&&a.r>0
+const seconds=(j=s.j)=>Math.max(0,Math.ceil((s.ends[j]-Date.now())/1000))
+const locked=()=>seconds()>0||records().length===3
+const stamp=()=>String(Math.floor(seconds()/60)).padStart(2,"0")+":"+String(seconds()%60).padStart(2,"0")
+function options(){
+ const a=value(),u=1-a.u,exact=asUnit(a,u)/steps[u]
+ return [...new Set([Math.floor(exact),Math.ceil(exact)].filter(x=>x>=1&&x<=maxPin))].map(p=>item(p,u,a.r))
+}
+const match=()=>options().find(a=>a.pin===s.choice)
+const nextOpen=()=>[1,2,3,4].map(k=>(s.j+k)%4).find(j=>s.logs[j].length<3)
+const labelCount=()=>T(count()+" of 12 sets",count()+" de 12 series")
+const both=(j,k)=>`<span lang="${langs[k]}">${names[j][k]}</span>`
+const labelDate=()=>T("Tue, Dec 15","Mar, 15 de dic.")
+const lastTime=j=>item(j===0?18:base[j],0,reps[j])
+const target=j=>item(base[j],0,reps[j])
+function toggle(k,choices,sel,label){
+ return `<div class="choiceBar ${k}26" role="group" aria-label="${label}">${choices.map((c,j)=>b(k+":"+j,(sel===j?icon("Check",14):"")+c,"",sel===j)).join("")}</div>`
+}
+function header(){
+ const language=toggle("lang",['<span lang="en">English</span>','<span lang="es">Español</span>'],s.lang,T("App language","Idioma de la app"))
+ const weight=toggle("unit",units,s.unit,T("Preferred weight unit","Unidad de peso preferida"))
+ return `<div class="mast">${brand}<span class="place">Studio Norte</span><div class="prefs26">${language}<span class="unitHint26">${icon("Eye",15)}${T("Display","Vista")}</span>${weight}${b("big","Aa","font26",s.big,T("Larger text","Texto grande"))}</div></div>`
+}
+function title(i){
+ const history=b("history",icon("History",17)+T("History","Historial")+`<span class="total26">${count()}</span>`,"utility26",s.page===1)
+ const coach=b("coach",icon("MessageSquareText",17)+T("Coach","Entrenadora"),"utility26",s.page===2)
+ return top(labelDate()+"  /  "+T("Week 3","Semana 3"),T("Pull <em>day.</em>","Día de <em>tirón.</em>"),`<div class="shortcuts26">${history}${coach}</div>`)
+}
+function locale(){
+ const a=value(),j=s.j
+ const active=`<div class="photo grow"><div class="line">${tag(icon("ScanLine",15)+station(j,a.u))}${tag(T("Exercise ","Ejercicio ")+(j+1)+" / 4")}</div><div class="base">${group(cap(T("Your exercise","Tu ejercicio"))+`<h2>${ex()}</h2>`+fine(T("Target","Meta")+" · 3 × "+reps[j]+" · "+load(target(j),s.unit)))}${b("find",icon("ListChecks",17)+T("Exercises","Ejercicios")+icon("ChevronRight",16),"frost")}</div></div>`
+ const counter=row(b("prev",icon("ChevronLeft",18),"arrow26",null,T("Previous exercise","Ejercicio anterior")),group(cap(T("Workout","Rutina"))+`<strong>${labelCount()}</strong>`)+b("ahead",icon("ChevronRight",18),"arrow26",null,T("Next exercise","Ejercicio siguiente")),"pager26")
+ return col(active+counter,"locale26")
+}
+const normalize=v=>v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")
+const hits=()=>names.map((_,j)=>j).filter(j=>[...names[j],station(j,s.values[j].u),["polea alta","rowing","cuerda","biceps curl"][j]].some(v=>normalize(v).includes(normalize(s.query))))
+function results(){
+ const a=hits()
+ return a.length?a.map(j=>b("select:"+j,`<span class="code26">${station(j,s.values[j].u)}</span><span class="fill"><span class="title">${both(j,s.lang)}</span>${sm(both(j,1-s.lang))}</span><span class="mini26">${s.logs[j].length}/3</span>${j===s.j?icon("Check",16):icon("ChevronRight",15)}`,"exercise26",s.j===j)).join(""):
+ group(heading(T("No exercises found","Sin resultados"))+fine(T("Try a name in either language or a station code.","Busca el nombre en cualquier idioma o el código de estación."))+second("clear",T("Clear search","Borrar búsqueda"),"RotateCcw"))
+}
+function finder(){
+ return box(row(heading(T("Exercises","Ejercicios")),tag("EN + ES"))+
+ `<label class="search26">${icon("Focus",18)}<input type="search" aria-label="${T("Search exercises in English or Spanish","Buscar ejercicios en inglés o español")}" value="${enc(s.query)}" placeholder="${T("Try “jalón” or NE-04","Busca “row” o NE-04")}" maxlength="50"></label>`+
+ `<div class="results26" data-results>${results()}</div>`+
+ sm(T("Search this workout in English or Spanish.","Busca en esta rutina en inglés o español.")),"finder26 grow")
+}
+function bridge(){
+ const c=b("coach",icon("MessageSquareText",20)+titles("Sofía Rivera",T("Coach note · Original in Spanish","Nota de tu entrenadora · En español"))+arrow,"bridgeNote")
+ return col(finder()+c,"bridge26")
+}
+const plateWindow=p=>{
+ const lo=Math.max(1,Math.min(maxPin-6,p-3))
+ return Array.from({length:7},(_,j)=>j+lo)
+}
+function dial(){
+ const a=value(),switching=s.page===3
+ const p=switching?(match()||options()[0]||item(maxPin,1-a.u,a.r)):a
+ const plate=(x)=>{
+  const v=item(x,p.u,p.r),active=x===(switching?s.choice:a.pin)
+  const disabled=switching?!options().some(z=>z.pin===x):locked()||s.page!==0
+  const face=`<span class="rank26">${String(x).padStart(2,"0")}</span><strong>${load(v)}</strong><span class="pin26">${active?icon("Check",15):""}</span><span class="approx26">${load(v,1-v.u)}</span>`
+  return b((switching?"match:":"pin:")+x,face,"plate26",active,load(v)+" · "+load(v,1-v.u),disabled)
+ }
+ return box(row(group(cap(station(s.j,p.u)+"  /  "+T("Weight stack","Bloque de pesas"),"rose")+`<h2>${ex()}</h2>`),tag(fmt(steps[p.u])+" "+units[p.u]+" "+T("steps","por placa")))+
+ `<div class="plates26">${plateWindow(p.pin).map(plate).join("")}</div>`+
+ sm(switching?T("Select a highlighted load on the new machine.","Elige un peso disponible en la máquina nueva."):s.page!==0?T("Current machine","Máquina actual"):locked()?T("Last logged position","Última posición registrada"):T("Select the number printed on the machine.","Elige el peso que indica la máquina.")),"dial26 grow")
+}
+const returnBtn=()=>back("back",s.page===4&&s.fromLog?T("History","Historial"):T("Workout","Rutina"))
+const quickSeries=()=>`<div class="segments" aria-hidden="true">${[0,1,2].map(j=>`<i class="${j<records().length?"done":""}"></i>`).join("")}</div>`
+function adjust(i,k){
+ const a=value(),weight=k===0,u=i===2?a.u:s.unit,mismatch=a.u!==u
+ const n=weight?numberAt(a,u):a.r
+ const plus=T("Increase ","Aumentar "),minus=T("Decrease ","Disminuir ")
+ const label=weight?T("weight","peso"):T("reps","repeticiones")
+ const description=weight?(mismatch?T("On the stack","En la máquina")+" · "+load(a):T("Step","Incremento")+" · "+fmt(steps[a.u])+" "+units[a.u]):T("Target","Meta")+" · "+reps[s.j]
+ const button=dir=>b((dir?"up:":"down:")+k,icon(dir?"Plus":"Minus",20),"step26",null,(dir?plus:minus)+label,dir?(weight?a.pin===maxPin:a.r===30):(weight?a.pin===1:a.r===1))
+ const title=weight?(i===2?T("Machine load","Peso en la máquina"):T("Weight","Peso")):T("Reps","Repeticiones")
+ const suffix=weight?` <span>${units[u]}</span>`:""
+ const extra=weight&&(i===1&&!mismatch||i===2)?`<div class="conversion26">${i===2&&s.unit!==a.u?T("Your unit","Tu unidad"):T("Other unit","Otra unidad")} · ${load(a,1-u)}</div>`:""
+ return `<div class="stepwrap26">${row(heading(title),sm(description))}<div class="stepper26">${button(false)}<strong data-amount="${k}">${weight&&mismatch?`<span>≈ </span>`:""}${n}${suffix}</strong>${button(true)}</div>${extra}</div>`
+}
+const changeStation=()=>b("switch",icon("ArrowLeftRight",16)+T("Switch to ","Cambiar a ")+station(s.j,1-value().u)+" · "+units[1-value().u],"link")
+const undo=()=>b("undo",icon("Undo2",16)+T("Undo last set","Deshacer última serie"),"link")
+const sync=()=>primary("sync",T("Reconnect & sync","Reconectar y sincronizar"),"RefreshCw")
+function recordLine(a,j){
+ return `<div class="record26"><span class="index26">${String(j+1).padStart(2,"0")}</span>${titles(original(a),station(s.j,a.u)+"  ·  "+load(a,1-a.u))}${tag(icon(s.offline?"CloudOff":"Check",14)+T(s.offline?"On device":"Saved",s.offline?"Local":"Guardada"),s.offline?"gold":"mint")}</div>`
+}
+function session(i){
+ const a=value(),n=records().length,complete=n===3,pause=seconds()>0,j=s.j
+ const exerciseName=i===0?heading(T("Log a set","Registrar serie")):i===1?group(`<h2>${both(j,s.lang)}</h2>`+fine(both(j,1-s.lang))):heading(T("Match the machine","Peso de la máquina"))
+ const marker=tag(icon("Dumbbell",15)+station(j,a.u)+" · "+units[a.u])
+ const meta=row(exerciseName,marker,"exerciseheading26")
+ const num=complete?T("Exercise complete","Ejercicio completado"):pause?T("Rest","Descanso"):T("Set ","Serie ")+(n+1)+T(" of 3"," de 3")
+ const info=row(cap(num,n?"mint":"rose"),quickSeries(),"info26")
+ const past=n?records().at(-1):lastTime(j)
+ const history=row(sm(n?T("Last set","Última serie"):T("Last time","Sesión anterior")),`<b>${original(past)}</b>`+(n?b("undo",icon("Undo2",17),"undo26",null,T("Undo last set","Deshacer última serie")):""),"prior26")
+ let body
+ if(complete||pause){
+  const next=nextOpen()
+  const nextAction=complete?primary(next===undefined?"history":"next",next===undefined?T("View summary","Ver resumen"):T("Next exercise","Siguiente ejercicio")):primary("skip",T("Skip rest","Saltar descanso"))
+  const result=complete?group(heading(T("Exercise volume","Volumen del ejercicio"))+`<strong class="largeNumber">${volume(j)}</strong>`):`<div class="rest26"><strong data-clock>${stamp()}</strong>${fine(T("Next · Set ","Sigue la serie ")+(n+1))}</div>`
+  body=recordLine(past,n-1)+result+action((s.offline?sync():"")+nextAction+undo())
+ }else{
+  const label=T(s.offline?"Save on device":"Log set",s.offline?"Guardar en dispositivo":"Registrar serie")
+  body=history+adjust(i,0)+adjust(i,1)+action(primary("save",label,"Check")+changeStation())
+ }
+ return box(meta+info+body,"logger26 grow")
+}
+function historyView(){
+ const a=records(),n=count()
+ const summary=group(cap(T("Full workout · Volume","Rutina completa · Volumen"),"rose")+`<strong class="largeNumber">${volume()}</strong>`+fine(labelCount()+(s.offline?T(" · On this device"," · En este dispositivo"):"")))
+ const detail=a.length?a.map(recordLine).join(""):fine(T("No sets for this exercise yet.","Todavía no hay series para este ejercicio."))
+ return box(row(returnBtn(),tag(icon("History",15)+T("Set log","Registro")))+summary+
+ `<div class="history26">${row(heading(ex()),tag(a.length+" / 3"))}${detail}</div>`+
+ (s.syncNotice?message(T("All sets synced once.","Todas las series se sincronizaron sin duplicados."),"ok"):"")+
+ action((s.offline&&n?sync():"")+second("find",T("Choose exercise","Elegir ejercicio"),"ListChecks")+(a.length?undo():"")),"log26 grow")
+}
+function noteView(){
+ const originalText="Hoy toca la rutina de tirón. Busca la máquina NE-04 y avísame si está ocupada."
+ const english="Today is pull day. Look for machine NE-04 and let me know if it’s in use."
+ return box(row(returnBtn(),tag(icon("LockKeyhole",14)+T("Private","Privado")))+
+ `<div class="coach26"><span class="portrait26">SR</span>${titles("Sofía Rivera",T("Coach · Tue, Dec 15 · 2:14 PM","Entrenadora · Mar, 15 de dic. · 2:14 p. m."))}</div>`+
+ group(cap(T("Original · Spanish","Original · Español"),"rose")+`<p class="quote26" lang="es-PR">“${originalText}”</p>`)+
+ (s.translated?`<div class="translation26">${cap(T("Sample translation · English","Traducción de ejemplo · Inglés"))}<p lang="en">“${english}”</p></div>`:"")+
+ action(second("translate",s.translated?T("Hide translation","Ocultar traducción"):T("Show English translation","Ver traducción al inglés"),"ArrowLeftRight")+primary("coachMove",T("Open lat pulldown","Abrir jalón al pecho"),"Dumbbell")),"note26 grow")
+}
+function stationView(){
+ const a=value(),u=1-a.u,opts=options(),picked=match()
+ const buttons=opts.map(v=>b("match:"+v.pin,`<span>${load(v)}</span>${sm(load(v,a.u))}${s.choice===v.pin?icon("CircleCheck",17):""}`,"choice26",s.choice===v.pin)).join("")
+ return box(row(returnBtn(),tag(icon("ArrowLeftRight",16)+station(s.j,a.u)+" → "+station(s.j,u)))+
+ group(cap(T("Change machine","Cambiar de máquina"),"rose")+`<h2>${ex()}</h2>`)+
+ group(pair(T("Current load","Peso actual"),load(a))+pair(T("Converted load","Peso equivalente"),load(a,u))+pair(T("New increment","Nuevo incremento"),fmt(steps[u])+" "+units[u]))+
+ (opts.length?group(heading(T("Choose the actual load","Elige el peso real"))+`<div class="stations26">${buttons}</div>`+fine(T("The new machine has different weight steps. Earlier sets keep their original values.","La nueva máquina tiene otros incrementos. Las series anteriores conservan sus valores."))):message(T("The converted value is outside this machine’s range. Return to adjust the weight.","La equivalencia está fuera del rango de esta máquina. Vuelve para ajustar el peso."),"warn"))+
+ action(primary("apply",picked?T("Use ","Usar ")+load(picked):T("Select a weight","Selecciona un peso"),"Check",!picked)+b("back",T("Keep ","Conservar ")+station(s.j,a.u),"link")),"grow match26")
+}
+function listView(){
+ return box(row(returnBtn(),tag(labelCount()))+heading(T("Exercise order","Orden de ejercicios"))+names.map((_,j)=>b("select:"+j,`<span class="index26">${j+1}</span>`+titles(both(j,s.lang),station(j,s.values[j].u)+" · "+s.logs[j].length+"/3")+(s.j===j?icon("CircleCheck",19):arrow),"exercise26",s.j===j)).join(""),"grow list26")
+}
+function layout(i){
+ const lang=langs[s.lang],large=s.big?" large":""
+ const left=[locale,bridge,dial][i]()
+ const right=[session,historyView,noteView,stationView,listView][s.page](i)
+ return `<div class="shell v${i}${large} page${s.page}" lang="${lang}">${header()}<div class="work">${title(i)}${grid(left,right,i===2?"reverse":"")}</div></div>`
+}
+function open(j,page=0){
+ if(!safe(j,4))return
+ s.j=j;s.choice=0;s.page=page
+}
+function act(cmd){
+ const [key,n]=cmd.split(":"),x=Number(n),a=value()
+ if(!["lang","unit","big"].includes(key))s.syncNotice=false
+ if(key==="lang"&&safe(x,2))s.lang=x
+ if(key==="unit"&&safe(x,2))s.unit=x
+ if(key==="big")s.big=!s.big
+ if(key==="coach")s.page=s.page===2?0:2
+ if(key==="history")s.page=s.page===1?0:1
+ if(key==="translate")s.translated=!s.translated
+ if(key==="find"){
+  if(s.page===4){s.page=s.fromLog?1:0;s.fromLog=false}
+  else{s.fromLog=s.page===1;s.page=4}
+ }
+ if(key==="clear")s.query=""
+ if(key==="back"){s.page=s.page===4&&s.fromLog?1:0;s.fromLog=false;s.choice=0}
+ if(key==="coachMove"){s.query="";open(0)}
+ if(key==="select"){open(x,s.page===1||s.page===4&&s.fromLog?1:0);s.fromLog=false}
+ if(key==="prev"||key==="ahead")open((s.j+(key==="prev"?3:1))%4,s.page===1?1:0)
+ if(key==="next")open(nextOpen())
+ if(key==="switch"&&!locked()){s.page=3;s.choice=0}
+ if(key==="match"&&s.page===3&&options().some(v=>v.pin===x))s.choice=x
+ if(key==="apply"&&s.page===3&&match()){
+  s.values[s.j]=match();s.choice=0;s.page=0
+ }
+ if(key==="skip"){s.ends[s.j]=0;s.page=0}
+ if(key==="sync"&&s.offline&&count()){s.offline=false;s.syncNotice=true;s.page=1}
+ if(key==="undo"&&records().length){
+  s.values[s.j]=records().pop()
+  s.ends[s.j]=0;s.page=0;s.choice=0
+ }
+ if(!locked()&&s.page===0){
+  if(key==="up"||key==="down"){
+   const prop=x===0?"pin":"r",max=x===0?maxPin:30
+   a[prop]=Math.max(1,Math.min(max,a[prop]+(key==="up"?1:-1)))
+  }
+  if(key==="pin"&&plateWindow(a.pin).includes(x))a.pin=x
+  if(key==="save"){
+   records().push({...a})
+   s.ends[s.j]=records().length<3?Date.now()+90000:0
+  }
+ }
+}
+const checkedItem=a=>item(a.pin,a.u,a.r)
+function checked(v){
+ const out=fresh()
+ if(!v||typeof v!=="object")return out
+ for(const [k,n] of [["j",4],["lang",2],["unit",2],["page",5]])if(safe(v[k],n))out[k]=v[k]
+ for(const k of ["translated","big","syncNotice","fromLog"])out[k]=v[k]===true
+ out.query=typeof v.query==="string"?v.query.slice(0,50):""
+ out.offline=scene==="offline"&&v.offline===true
+ if(Array.isArray(v.values)&&v.values.length===4&&v.values.every(validItem))out.values=v.values.map(checkedItem)
+ if(Array.isArray(v.logs)&&v.logs.length===4&&v.logs.every(a=>Array.isArray(a)&&a.length<=3&&a.every(validItem)))out.logs=v.logs.map(a=>a.map(checkedItem))
+ if(Array.isArray(v.ends)&&v.ends.length===4)out.ends=v.ends.map((z,j)=>Number.isSafeInteger(z)&&z>Date.now()&&z<=Date.now()+90000&&[1,2].includes(out.logs[j].length)?z:0)
+ out.choice=safe(v.choice,41)?v.choice:0
+ return out
+}
+const snapshot=()=>({v:26,scene,s})
+function remember(){
+ const modelContent={phase:"Language and units",example:scene,language:langs[s.lang],unit:units[s.unit],machine:station(s.j,value().u),area:pageNames[s.page],sets:count(),offline:s.offline}
+ window.signaturePreview?.setWidgetState?.({modelContent,privateContent:JSON.parse(JSON.stringify(snapshot()))})?.catch(()=>{})
+}
+function describe(cmd){
+ const k=cmd.split(":")[0]
+ if(k==="save")return T(s.offline?"Set saved on device. ":"Set saved. ",s.offline?"Serie guardada en el dispositivo. ":"Serie guardada. ")+original(value())
+ if(k==="undo")return T("Last set undone. ","Última serie eliminada. ")+labelCount()
+ if(k==="sync")return T("Synced. ","Sincronizado. ")+labelCount()
+ if(k==="match"&&match())return load(match())+T(" selected."," seleccionado.")
+ if(k==="translate")return s.translated?T("Translation visible.","Traducción visible."):T("Translation hidden.","Traducción oculta.")
+ if(k==="skip"||k==="elapsed")return T("Rest complete.","Descanso terminado.")
+ if(k==="big")return s.big?T("Larger text.","Texto grande."):T("Standard text.","Texto normal.")
+ if(k==="unit")return T("Display in ","Mostrar en ")+units[s.unit]+". "+load(value(),s.unit)+"."
+ return [T("Workout","Rutina"),T("History","Registro"),T("Coach note","Nota de la entrenadora"),T("Switch machines","Cambiar de máquina"),T("Exercises","Ejercicios")][s.page]+". "+ex()+". "+station(s.j,value().u)+". "+original(value())
+}
+function paint(cmd="",source=-1){
+ const key=cmd.split(":")[0]
+ const focus=({save:seconds()?"skip":nextOpen()!==undefined?"next":"history",skip:"save",undo:"save",elapsed:"save",apply:"switch",switch:"back",next:"save",select:"save",coachMove:"save",clear:"search",sync:"back",back:"save"})[key]||cmd
+ hosts.forEach((h,i)=>{
+  const focused=h.contains(document.activeElement)
+  const prior=focused?document.activeElement:null
+  const retain=prior?.type==="search",caret=prior?.selectionStart
+  h.innerHTML=layout(i)
+  if(focused){
+   const dest=retain||focus==="search"?'input[type="search"]':`[data-do="${focus}"]`
+   const nodes=[dest,'.logger26 .primary','.grid .back','[data-do="history"]']
+   const to=nodes.map(q=>h.querySelector(q)).find(e=>e&&!e.disabled&&e.getClientRects().length)
+   to?.focus({preventScroll:true})
+   if(retain&&to?.type==="search"&&typeof caret==="number")to.setSelectionRange(caret,caret)
+  }
+  if(i===source&&!motion?.matches){
+   const q=["up","down","pin"].includes(key)?`[data-amount="${cmd.endsWith(":1")&&key!=="pin"?1:0}"]`:key==="match"?".choice26[aria-pressed=true]":".grid"
+   h.querySelector(q)?.animate?.([{opacity:.7,transform:"translateY(3px)"},{opacity:1,transform:"none"}],{duration:(key==="save"||key==="sync")&&count()===12&&!s.offline?430:210,easing:"ease-out"})
+  }
+ })
+ live.setAttribute("lang",langs[s.lang])
+ if(cmd)live.textContent=describe(cmd)
+}
+function restart(){
+ scene=scenes.includes(example.value)?example.value:"english"
+ s=fresh()
+ paint("reset")
+ remember()
+}
+function restore(input){
+ const p=input?.privateContent,ok=p?.v===26&&scenes.includes(p.scene)
+ if(ok&&s&&JSON.stringify(p)===JSON.stringify(snapshot()))return
+ scene=ok?p.scene:"english"
+ s=ok?checked(p.s):fresh()
+ if(!match())s.choice=0
+ if(locked()&&s.page===3)s.page=0
+ example.value=scene
+ paint()
+}
+function tick(){
+ s.ends.forEach((z,j)=>{if(j!==s.j&&z&&z<=Date.now())s.ends[j]=0})
+ if(!s.ends[s.j])return
+ if(!seconds()){
+  s.ends[s.j]=0
+  if([0,1,2,4].includes(s.page))paint("elapsed")
+  return
+ }
+ for(const h of hosts){
+  const timer=h.querySelector("[data-clock]")
+  if(timer&&timer.textContent!==stamp())timer.textContent=stamp()
+ }
+}
+hosts.forEach((host,i)=>{
+ host.addEventListener("click",e=>{
+  const btn=e.target.closest("button[data-do]")
+  if(!btn||btn.disabled)return
+  const cmd=btn.dataset.do
+  act(cmd)
+  paint(cmd,i)
+  remember()
+ })
+ host.addEventListener("input",e=>{
+  if(!e.target.matches('input[type="search"]'))return
+  s.query=e.target.value.slice(0,50)
+  const area=host.querySelector("[data-results]")
+  if(area)area.innerHTML=results()
+  live.textContent=hits().length+T(" results."," resultados.")
+  remember()
+ })
+})
+example.addEventListener("change",restart)
+reset.addEventListener("click",restart)
+window.addEventListener("signature:restore",e=>{
+ const g=e.detail?.globals
+ if(g&&"widgetState" in g)restore(g.widgetState)
+})
+restore(window.signaturePreview?.widgetState)
+window.setInterval?.(tick,400)
+if(globalThis.Tweak)hosts.forEach((host,i)=>{
+ const opts={radius:16,gap:16,shade:70}
+ const apply=()=>{
+  host.style.setProperty("--r",opts.radius+"px")
+  host.style.setProperty("--gap26",opts.gap+"px")
+  host.style.setProperty("--shade26",opts.shade/100)
+ }
+ apply()
+ const tweak=new Tweak({container:host,onChange:apply})
+ tweak.addSlider(opts,"radius",{label:"Panel corners",min:8,max:24,unit:"px"})
+ tweak.addSlider(opts,"gap",{label:"Panel spacing",min:10,max:24,unit:"px"})
+ if(i===0)tweak.addSlider(opts,"shade",{label:"Photo shading",min:54,max:90,unit:"%"})
+})
+// LANGUAGE26
+})()
+</script>
+</main>
+</body>
+</html>

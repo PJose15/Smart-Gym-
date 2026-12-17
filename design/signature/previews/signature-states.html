@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>27 · Loading and recovery | Next Era Fitness</title>
+<link rel="stylesheet" href="../review.css">
+<script src="icons.js"></script>
+<script src="../review.js"></script>
+</head>
+<body data-default="Continuity">
+<header class="reviewHeader">
+  <a href="../index.html#phase-signature-states">← All phases</a>
+  <strong>27 / Loading and recovery</strong>
+  <span>Interactive study · Sample data</span>
+</header>
+<main class="reviewStage">
+<p class="decisionText">Continuity for loading, First Step for empty screens and Lifeline for recovery.</p>
+<nav id="variantMenu" aria-label="Design variations"></nav>
+<details class="options" hidden><summary>Appearance</summary><div id="controls"></div></details>
+<div id="ne-states-27">
+  <div class="viz-row" style="margin-bottom:12px">
+    <label class="form-label" style="flex:1 1 190px;max-width:255px">
+      <span class="sr-only">Member scenario</span>
+      <select class="form-select" id="st27-example">
+        <option value="cached">Plan update failed</option>
+        <option value="slow">Home loading slowly</option>
+        <option value="plan">No program assigned</option>
+        <option value="new">No workout history</option>
+        <option value="empty">No active challenges</option>
+        <option value="error">Challenges unavailable</option>
+        <option value="camera">Camera access off</option>
+        <option value="session">Sign-in expired</option>
+      </select>
+    </label>
+    <button class="btn btn-primary" type="button" id="st27-finish" hidden>Finish loading</button>
+    <button class="btn" type="button" id="st27-fail" hidden>Simulate timeout</button>
+    <button class="btn btn-ghost" type="button" id="st27-reset">Restart example</button>
+  </div>
+  <div class="viz-carousel" aria-label="Signature loading, empty states and recovery">
+    <section data-variant="Continuity" aria-label="Continuity, keep usable content available">
+      <div class="st27" aria-label="Continuity"></div>
+    </section>
+    <section data-variant="First Step" aria-label="First Step, guide one action at a time" hidden>
+      <div class="st27" aria-label="First Step"></div>
+    </section>
+    <section data-variant="Lifeline" aria-label="Lifeline, choose a recovery path" hidden>
+      <div class="st27" aria-label="Lifeline"></div>
+    </section>
+  </div>
+  <div class="sr-only" id="st27-live" aria-live="polite" aria-atomic="true"></div>
+</div>
+<style>
+#ne-states-27{container:app27 / inline-size}
+.st27{--black:#0c0c0f;--tile:#19191d;--raised:#25252b;--stroke:#333339;--white:#fbf9f6;--silver:#c1c0c9;--faint:#aaa9b0;--accent:#d71132;--rose:#ff7485;--wine:#43151f;--mint:#86e4bc;--gold:#f3c989;--r:16px;--pace:220ms;--serif:"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--cond:"Avenir Next Condensed","Arial Narrow",Impact,"Helvetica Neue",sans-serif;--mono:Menlo,Consolas,"Liberation Mono",monospace;--editorial:url("../reviews/assets/pull-day.webp");--action:url("../reviews/Signature/assets/kinetic.webp");font:14px/1.35 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;color-scheme:dark;color:var(--white);text-align:left;-webkit-font-smoothing:antialiased}
+.st27 *{box-sizing:border-box;min-width:0}
+.st27 :is(p,h1,h2,h3,button){font:inherit;color:inherit;padding:0;margin:0;border:none;background:none;text-align:left;letter-spacing:normal}
+.st27 :is(p,h1,h2,h3,span,small,button,b,strong){overflow-wrap:anywhere}
+.st27 h1,.st27 h2{font:500 clamp(32px,4.4cqw,46px)/1.05 var(--serif);letter-spacing:-1.35px;text-wrap:balance}
+.st27 h2{font-size:clamp(26px,3.2cqw,34px);letter-spacing:-.85px}
+.st27 h3{font:620 17px/1.26 var(--sans);letter-spacing:-.2px}
+.st27 b,.st27 strong{font-weight:620}
+.st27 em{font-weight:400}
+.st27 svg{flex:none;vertical-align:middle}
+.st27 .cap{font:550 11px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--silver)}
+.st27 .rose{color:var(--rose)}
+.st27 .mint{color:var(--mint)}
+.st27 .fine,.st27 small{font:400 14px/1.5 var(--sans);color:var(--silver)}
+.st27 small{display:block;font-size:12.5px}
+.st27 .fill{flex:1}
+.st27 .fwd{display:flex;color:#bbb8c0}
+.st27 .shell{background:var(--black);border-radius:21px;overflow:hidden;display:flex;flex-direction:column;min-height:628px}
+.st27 .logo{display:inline-grid;gap:3px;text-align:center;align-self:flex-start;flex:none}
+.st27 .logo b{font:500 21px/1.14 var(--serif);letter-spacing:3.9px}
+.st27 .logo span{font:620 9px/1 var(--sans);letter-spacing:5.3px}
+.st27 .line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.st27 .group,.st27 .stack,.st27 .box,.st27 .action,.st27 .choices{display:flex;flex-direction:column;gap:9px}
+.st27 .group{gap:7px}
+.st27 .stack{gap:17px}
+.st27 .action{gap:10px}
+.st27 .box{background:var(--tile);border-radius:var(--r);padding:17px;gap:12px}
+.st27 .pair{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.st27 .pair+.pair{padding-top:10px;border-top:1px solid #ffffff15}
+.st27 .tag{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border-radius:99px;font:540 12px/1.3 var(--sans);background:#29292f;color:#e3e1eb;max-width:100%}
+.st27 .tag.rose{background:var(--wine);color:#ffb5be}
+.st27 .tag.mint{background:#15372e;color:#b4f1d4}
+.st27 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:570 14px/1.32 var(--sans);min-height:39px;transition:background-color var(--pace),filter var(--pace),transform var(--pace)}
+.st27 button:disabled{opacity:.43}
+.st27 :is(.primary,.second){padding:13px 16px;width:100%;min-height:51px;border-radius:calc(var(--r) - 3px);text-align:center;color:#fff;background:var(--accent);font-weight:630;font-size:15px;gap:10px}
+.st27 .second{background:#2a2a30}
+.st27 .link{color:#ffa4b2;font-size:13.5px}
+.st27 .back{gap:3px;color:#d0ced6;font-size:13px;min-height:36px}
+.st27 .glyph{width:41px;height:41px;display:inline-grid;place-items:center;flex:none;border-radius:calc(var(--r) * .75);background:#36363e;color:#e6e5eb}
+.st27 .glyph.rose{color:#ff9caa;background:#4b1b27}
+.st27 .glyph.mint{background:#173d32;color:#a6eaca}
+.st27 .rowbtn,.st27 .item,.st27 .role{display:flex;align-items:center;gap:12px;justify-content:flex-start;width:100%;padding:14px 15px;border-radius:var(--r);text-align:left;background:var(--tile)}
+.st27 .title{display:block;font:590 15px/1.3 var(--sans)}
+.st27 .title+small{margin-top:3px}
+.st27 .message{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.48;background:#28282e;padding:13px 14px;border-radius:13px;color:#e5e4eb}
+.st27 .message svg{margin-top:1px}
+.st27 .message.warn{color:#ffdcad;background:#3e2d1c}
+.st27 .message.ok{color:#b4f0d0;background:#15372e}
+@media(prefers-reduced-motion:reduce){.st27 *{transition:none!important;animation:none!important}}
+.st27 .mast{display:flex;align-items:center;gap:17px;padding:12px 23px;background:#111114;border-bottom:1px solid #ffffff12}
+.st27 .logo{align-self:center}
+.st27 .logo b{font-size:18px;letter-spacing:3.4px}
+.st27 .logo span{font-size:8px;letter-spacing:4.5px}
+.st27 .place{display:flex;align-items:center;gap:9px;padding-left:17px;border-left:1px solid var(--stroke);color:var(--silver);font-weight:520;font-size:13px}
+.st27 .avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(125deg,#623241,#321c28);color:#ffe9ed;font-size:12px;font-weight:650}
+.st27 .work{display:flex;flex-direction:column;flex:1;gap:17px;padding:21px 23px 25px}
+.st27 .head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.st27 .head .group{gap:5px}
+.st27 .head h1{font-size:clamp(34px,4.45cqw,46px)}
+.st27 .head .link{border-radius:12px;background:#1b1b20;color:#ece9ed;padding:10px 14px;gap:7px;font-size:13px}
+.st27 .grid{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(300px,1fr);gap:17px;flex:1}
+.st27 .grid.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.st27 .grid.reverse{grid-template-columns:minmax(300px,1fr) minmax(0,1.22fr)}
+.st27 .col{display:flex;flex-direction:column;gap:14px}
+.st27 .box{gap:15px;padding:18px}
+.st27 .box .action:last-child,.st27 .push{margin-top:auto}
+.st27 .link{gap:4px;min-height:35px}
+.st27 .primary,.st27 .second{min-height:48px;padding:12px;font-size:14px}
+.st27 .action .link{align-self:center}
+.st27 .photo{min-height:338px;border-radius:var(--r);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px;position:relative;isolation:isolate;overflow:hidden;background:#23151b;padding:24px}
+.st27 .photo:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#09080aff 0%,#09080acf 23%,transparent 72%),linear-gradient(110deg,#0b080ac7 0%,transparent 59%),var(--editorial) 63% 29% /cover}
+.st27 .photo .tag{background:#17141bd9;color:#f9e7eb;padding:7px 11px;gap:7px}
+.st27 .photo .tag svg{color:#ff97a9}
+.st27 .photo .cap,.st27 .photo .fine{color:#f7e6e8}
+.st27 .photo .fine{font-size:15px}
+.st27 .photo h2 em{color:#ffc4cd}
+.st27 .photo .group{gap:8px}
+.st27 .photo .base{width:100%;display:flex;flex-direction:column;gap:21px}
+.st27 .segments{display:flex;gap:6px}
+.st27 .segments i{flex:1;height:8px;background:#3a393f;border-radius:6px}
+.st27 .segments i.done{background:var(--rose)}
+.st27 .bar{height:7px;border-radius:8px;overflow:hidden;background:#35353c}
+.st27 .bar i{display:block;height:100%;border-radius:8px;background:var(--rose)}
+.st27 .gold,.st27 .tag.gold{color:#ffdb96}
+.st27 .tag.gold{background:#403021}
+.st27 .choiceBar{display:flex;gap:4px;align-items:stretch;padding:4px;background:#101013;border-radius:12px}
+.st27 .choiceBar button{flex:1;font-size:13px;color:var(--silver);text-align:center;min-height:36px;padding:7px 9px;border-radius:9px;gap:5px}
+.st27 .choiceBar button[aria-pressed=true]{background:#37373e;color:#fff}
+.st27{--gap27:16px;--shade27:.78}
+.st27 .shell{min-height:658px}
+.st27 .work,.st27 .grid,.st27 .col{gap:var(--gap27)}
+.st27 .grow{flex:1}
+.st27 .centerbox{justify-content:center;align-items:flex-start;padding:clamp(20px,3.6cqw,36px)}
+.st27 .centerbox .action{margin-top:9px;width:100%}
+.st27 .monogram{font:italic 800 18px/1 var(--sans);letter-spacing:-2px;color:#10211a;background:#abe0bd;display:inline-grid;place-items:center;width:24px;height:24px;transform:skewX(-9deg);border-radius:4px;padding-right:2px}
+.st27 button.lang{background:#242429;min-height:35px;font-size:13px;padding:8px 13px;border-radius:22px}
+.st27 .notice{display:flex;align-items:center;gap:13px;padding:14px 17px;border-radius:var(--r);color:#e7e5eb;background:#212126}
+.st27 .notice.gold{color:#ffdda1;background:#322719}
+.st27 .notice.mint{color:#a9f0ce;background:#153226}
+.st27 .notice.rose{color:#ffc4cb;background:#351923}
+.st27 .notice small{color:inherit;opacity:.94;font-size:13px}
+.st27 .try{flex:none;min-height:38px;padding:8px 14px;background:#ffffff10;border:1px solid #ffffff2b;border-radius:calc(var(--r) * .69);font-size:13px}
+.st27 .photo:before{background:linear-gradient(0deg,#0b0a0cff 0%,rgb(10 8 10 / var(--shade27)) 28%,transparent 85%),linear-gradient(115deg,#0b080aac 0%,transparent 50%),var(--editorial) 62% 25% /cover}
+.st27 .photo.team:before{background:linear-gradient(0deg,#0b080aff 1%,rgb(10 8 10 / var(--shade27)) 37%,transparent 100%),linear-gradient(110deg,#0b080a77 0%,transparent 82%),var(--action) 57% 36% /cover}
+.st27 .photo h2{font-size:clamp(34px,5cqw,51px);letter-spacing:-1.4px;line-height:1.04}
+.st27 .photo .base{gap:22px}
+.st27 .photo .primary{min-height:52px}
+.st27 .photo .tag{align-self:flex-start}
+.st27 .spread{padding:clamp(20px,3cqw,30px)}
+.st27 .spread h1{font-size:clamp(40px,5.7cqw,62px);line-height:.99;max-width:16ch;letter-spacing:-1.8px}
+.st27 .spread .group{gap:14px}
+.st27 .spread .cap{color:#ffbdc6}
+.st27 .spread:before{background:linear-gradient(0deg,#0b080aff 2%,rgb(10 8 10 / var(--shade27)) 43%,#0b080a12 85%),linear-gradient(110deg,#0b080aba 1%,transparent 72%),var(--editorial) 60% 29% /cover}
+.st27 .list{gap:0;padding-block:16px 8px}
+.st27 .list>.line{padding-bottom:8px}
+.st27 .exercise,.st27 .milestone{display:flex;align-items:center;gap:12px;padding:10px 0;flex:1}
+.st27 .exercise+.exercise,.st27 .milestone+.milestone,.st27 .post+.post{border-top:1px solid var(--stroke)}
+.st27 .exercise .title,.st27 .exercise b,.st27 .exercise .load{font-size:14px;line-height:1.25}
+.st27 .exercise small{font:12px/1.35 var(--mono);letter-spacing:.2px}
+.st27 .exercise .load{width:44px;text-align:right;color:var(--silver);flex:none}
+.st27 .exercise .idx{font:12px/1.5 var(--mono);color:var(--rose)}
+.st27 .week{gap:10px;padding-block:15px}
+.st27 .week .segments i{height:6px}
+.st27 .guide{padding:clamp(18px,2.7cqw,28px);gap:18px}
+.st27 .guide h2{font-size:clamp(31px,3.55cqw,38px)}
+.st27 .guide .rowbtn,.st27 .station{background:#25252b;padding:13px}
+.st27 .milestone{flex:none;align-items:flex-start}
+.st27 .milestone+.milestone{padding-top:22px}
+.st27 .num{font:500 15px/1.2 var(--mono);color:#ffabb6;padding-top:1px}
+.st27 .milestone small,.st27 .post small,.st27 .route small{font-size:14px;line-height:1.48}
+.st27 .post{display:flex;align-items:flex-start;flex-direction:column;gap:10px;padding:16px 0}
+.st27 .post .cap{color:var(--faint)}
+.st27 .drawer{width:100%;justify-content:space-between;gap:10px;font-size:14px;border-block-start:1px solid var(--stroke);padding:15px 0 4px;color:#eae5eb}
+.st27 .signalbox{justify-content:center;background:radial-gradient(ellipse at center 11%,#242328 4%,#18181b 85%);gap:22px;padding:0 clamp(20px,3cqw,32px) 25px}
+.st27 .signalbox .group{gap:11px}
+.st27 .access{border-top:1px solid var(--stroke);padding-top:17px;display:grid;gap:6px}
+.st27 .access h3{font-size:15px}
+.st27 .radar{position:relative;display:grid;place-items:center;color:#d6cddc;min-height:128px;max-height:170px;width:100%;overflow:hidden}
+.st27 .radar>svg{width:100%;height:auto;max-height:170px}
+.st27 .radar>span{position:absolute;width:51px;height:51px;display:grid;place-items:center;border-radius:50%;background:#343237}
+.st27 .radar.gold{color:#ffd395}
+.st27 .radar.gold>span{background:#483627}
+.st27 .radar.rose{color:#ff95aa}
+.st27 .radar.rose>span{background:#4a202e}
+.st27 .radar.mint{color:var(--mint)}
+.st27 .radar.mint>span{background:#203d33}
+.st27 .recovery{padding:clamp(12px,3cqw,30px);justify-content:center}
+.st27 .route{padding:17px 16px;gap:14px;min-height:88px}
+.st27 .route .title{font-size:16px}
+.st27 .route.lead{background:#441921;box-shadow:inset 0 0 0 1px #8f3143}
+.st27 .route.lead small{color:#edc9ce}
+.st27 .route.lead .glyph{background:var(--accent);color:white}
+.st27 .placeholders{background:#19191d;min-height:300px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:26px;border-radius:var(--r);color:var(--silver)}
+.st27 .placeholders :is(span,strong,i){display:block;height:12px;border-radius:7px;background:linear-gradient(100deg,#2b2b30 0%,#34343a 56%,#27272d 100%);width:40%}
+.st27 .placeholders strong{width:60%;height:32px}
+.st27 .placeholders span:last-of-type{width:72%}
+.st27 .placeholders i{height:46px;width:100%;margin-top:13px}
+.st27 .searchfield{display:grid;gap:10px}
+.st27 .searchfield input{display:block;font:16px/1.3 var(--sans);padding:13px;width:100%;border:1px solid #48484f;border-radius:calc(var(--r) * .75);background:#101014;color:white}
+.st27 .searchfield input::placeholder{color:#bcbcc6}
+.st27 .noMatch,.st27 .nomatch{background:#222227}
+.st27 .station .glyph{width:34px;height:34px}
+.st27 .station .title{font-size:14px}
+.st27 .logger{gap:23px;justify-content:center;padding:clamp(18px,3.5cqw,34px)}
+.st27 .logger .action{margin-top:0}
+.st27 .logger .primary,.st27 .logger .second{min-height:55px;font-size:16px}
+.st27 .adjust{display:flex;flex-direction:column;align-items:center;gap:5px}
+.st27 .adjustrow{display:flex;align-items:center;width:100%;gap:7px;justify-content:space-between}
+.st27 .adjustbtn{flex:none;background:#303037;width:clamp(47px,6cqw,60px);height:clamp(47px,6cqw,60px);border-radius:calc(var(--r) * .85)}
+.st27 .readout{font:660 clamp(36px,5cqw,54px)/1.2 var(--sans);letter-spacing:-1.75px;text-align:center}
+.st27 .readout small{font-size:16px;font-weight:550;display:inline;letter-spacing:0}
+.st27 .value{font:650 clamp(30px,4cqw,45px)/1.14 var(--sans);letter-spacing:-1px}
+.st27 button.goal{justify-content:flex-start;padding-left:16px}
+.st27 .goal[aria-pressed=true]{background:var(--wine);color:#ffbeca;box-shadow:inset 0 0 0 1px #c7445e}
+.st27 button:enabled:active{transform:scale(.984)}
+@media(hover:hover){.st27 button:enabled:hover{filter:brightness(1.21)}}
+@media(pointer:coarse){.st27 button,.st27 .link,.st27 button.lang,.st27 .back,.st27 .try{min-height:44px}}
+@container app27 (max-width:780px){
+ .st27 .work{padding:18px}
+ .st27 .recovery{padding:10px 0 10px 4px}
+ .st27 .guide{gap:14px}
+ .st27 .exercise{gap:9px}
+ .st27 .mast{padding-inline:18px;gap:12px}
+ .st27 .photo{padding:20px}
+ .st27 .notice{gap:10px}
+ .st27 .route{padding:16px 12px;gap:11px}
+}
+@container app27 (max-width:665px){
+ .st27 .shell{min-height:895px}
+ .st27 .grid,.st27 .grid.even,.st27 .grid.reverse{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:start}
+ .st27 .photo{min-height:335px}
+ .st27 .spread{min-height:412px}
+ .st27 .head h1{font-size:34px}
+ .st27 .work{padding:16px}
+ .st27 .head{gap:10px}
+ .st27 .recovery{padding:8px 1px}
+ .st27 .centerbox{min-height:270px}
+ .st27 .guide{min-height:333px}
+ .st27 .guide .milestone{padding-bottom:3px}
+ .st27 .guide .milestone+.milestone{padding-top:15px}
+ .st27 .signalbox{padding-bottom:22px;gap:16px}
+ .st27 .radar,.st27 .radar>svg{min-height:118px;max-height:132px}
+ .st27 .logger{min-height:315px}
+ .st27 .placeholders{min-height:214px}
+ .st27 .exercise{padding-block:9px}
+ .st27 .mast{padding:12px 15px}
+ .st27 .access{padding-top:14px}
+ .st27 .notice{flex-wrap:wrap}
+ .st27 .notice .fill{flex-basis:175px}
+ .st27 .notice .try{margin-left:auto}
+}
+@container app27 (max-width:488px){
+ .st27 .mast .place{display:none}
+ .st27 .work{padding:15px 13px}
+ .st27 .box{padding:16px}
+ .st27 .photo{padding:17px}
+ .st27 .notice{padding:13px}
+ .st27 .head .group{gap:3px}
+ .st27 .photo .fine{font-size:14px}
+ .st27 .head .tag{font-size:11.5px}
+ .st27 .head h1{font-size:31px}
+ .st27 .logger{gap:20px}
+ .st27 .exercise{gap:8px}
+ .st27 .route .glyph{width:36px;height:36px}
+ .st27 .week .line{gap:6px}
+ .st27 .num{font-size:14px}
+ .st27 .v0 .notice{gap:8px}
+ .st27 .v0 .notice .try{min-height:42px}
+}
+@container app27 (max-width:354px){
+ .st27 .exercise .idx{display:none}
+ .st27 .mast{gap:7px;padding-inline:12px}
+ .st27 .photo .tag{font-size:11.5px}
+ .st27 .box{padding:14px}
+ .st27 .work{padding-inline:10px}
+ .st27 .tag{font-size:11.5px}
+ .st27 .mast .avatar{width:32px;height:32px}
+ .st27 .readout small{display:block}
+ .st27 .exercise .load,.st27 .exercise b{font-size:13px}
+}
+.st27 .shell.home{min-height:712px}
+.st27 .home .list .exercise{padding-block:9px}
+.st27 .home .spread{min-height:438px}
+.st27 .post+.post{padding-top:22px}
+.st27 .goal .glyph{flex:none}
+@container app27 (min-width:666px) and (max-width:809px){
+ .st27 .shell.home{min-height:739px}
+ .st27 .list{padding-inline:15px}
+ .st27 .guide{gap:13px}
+ .st27 .guide .rowbtn{padding:12px;gap:9px}
+ .st27 .guide .rowbtn .glyph{width:34px;height:34px}
+ .st27 .guide .milestone{padding-block:9px}
+ .st27 .guide .milestone+.milestone{padding-top:17px}
+}
+@container app27 (max-width:665px){
+ .st27 .shell.home{min-height:985px}
+ .st27 .home .grid{align-content:stretch}
+ .st27 .home.v1 .grid{grid-template-rows:minmax(425px,1.17fr) auto}
+ .st27 .home.v2 .grid{grid-template-rows:auto auto}
+ .st27 .home .spread{min-height:403px}
+ .st27 .shell:not(.home){min-height:768px}
+ .st27 .shell.editor .grid{align-content:stretch}
+ .st27 .shell.home.v2 .recovery{justify-content:flex-start;padding-block:14px}
+}
+@container app27 (max-width:488px){
+ .st27 .shell.home{min-height:1060px}
+ .st27 .head .tag{letter-spacing:0}
+}
+@container app27 (max-width:369px){
+ .st27 .shell.home{min-height:1112px}
+}
+@media(pointer:coarse){
+ .st27 .v0 .notice .try,.st27 button.back,.st27 button.drawer{min-height:44px}
+}
+</style>
+<script>
+(()=>{
+const ART = window.signatureIcons
+const safe=(n,length)=>Number.isInteger(n)&&n>=0&&n<length
+const icon=(name,n=17)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ART[name]}</svg>`
+const b=(cmd,what,cls="",pressed=null,aria="",off=false)=>`<button class="cursor-interaction ${cls}" type="button" data-do="${cmd}"${aria?` aria-label="${aria}"`:""}${pressed!==null?` aria-${cls==="drawer"?"expanded":"pressed"}="${pressed}"`:""}${off?" disabled":""}>${what}</button>`
+const tag=(str,c="")=>`<span class="tag ${c}">${str}</span>`
+const cap=(str,c="")=>`<span class="cap ${c}">${str}</span>`
+const fine=str=>`<span class="fine">${str}</span>`
+const sm=str=>`<small>${str}</small>`
+const row=(a,z,cls="")=>`<div class="line ${cls}">${a}${z}</div>`
+const pair=(k,v)=>`<div class="pair">${fine(k)}<strong>${v}</strong></div>`
+const group=x=>`<div class="group">${x}</div>`
+const box=(x,c="")=>`<div class="box ${c}">${x}</div>`
+const heading=t=>`<h3>${t}</h3>`
+const titles=(t,desc)=>`<span class="fill"><span class="title">${t}</span>${sm(desc)}</span>`
+const arrow=`<span class="fwd">${icon("ChevronRight",16)}</span>`
+const actRow=(cmd,ic,t,d,c="",cls="rowbtn")=>b(cmd,glyph(ic,c)+titles(t,d)+arrow,cls)
+const link=(cmd,str,ic="ChevronRight")=>b(cmd,str+icon(ic,15),"link")
+const primary=(cmd,str,ic="ArrowRight",off=false)=>b(cmd,str+icon(ic),"primary",null,"",off)
+const second=(cmd,str,ic="")=>b(cmd,(ic?icon(ic):"")+str,"second")
+const back=(cmd,str)=>b(cmd,icon("ChevronLeft",15)+str,"back")
+const ribbons=`<svg aria-hidden="true" viewBox="0 0 500 156" preserveAspectRatio="none" fill="none">${Array.from({length:31},(_,j)=>`<path d="M${150+j*6} 185 C${345+j*5} ${100-j*3} ${250+j*6} ${22+j*4} ${480+j*3} -10" stroke="#ff8395" opacity="${.14+.017*j}" stroke-width="1"/>`).join("")}</svg>`
+const glyph=(name,c="")=>`<span class="glyph ${c}">${icon(name,19)}</span>`
+const stack=body=>`<div class="stack">${body}</div>`
+const action=body=>`<div class="action">${body}</div>`
+const brand=`<div class="logo"><b>NEXTERA</b><span>FITNESS</span></div>`
+const message=(body,c="")=>`<div class="message ${c}"${c==="warn"?' role="alert"':""}>${icon(c==="ok"?"CircleCheck":c==="warn"?"CircleAlert":"Info",18)}<span class="fill">${body}</span></div>`
+const col=(a,c="")=>`<div class="col ${c}">${a}</div>`
+const grid=(l,r,cls="")=>`<div class="grid ${cls}">${l}${r}</div>`
+const top=(k,d,act="")=>`<div class="head">${group(cap(k,"rose")+`<h1>${d}</h1>`)}${act}</div>`
+const root=document.getElementById("ne-states-27"),hosts=Array.from(root.querySelectorAll(".st27"))
+const el=n=>root.querySelector("#st27-"+n),example=el("example"),reset=el("reset"),live=el("live"),finish=el("finish"),fail=el("fail")
+const scenes=["cached","slow","plan","new","empty","error","camera","session"]
+const pages=["home","machines","editor","coach","feed","challenge","account","mismatch"]
+const designs=["Continuity","First Step","Lifeline"]
+let scene="cached",s,timer=0,rev=0
+const is=(...list)=>list.includes(scene)
+const fresh=(es=false)=>({es,net:is("slow")?1:0,page:"home",station:0,weight:90,reps:10,started:false,saved:false,query:"",more:false,details:false,notify:false,joined:false,unlocked:false,drafted:false,goal:0,applied:false,fromSearch:false,retrying:false})
+const T=(a,b)=>s.es?b:a
+const esc=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")
+const network=()=>is("cached","slow","error"),loading=()=>s.net===1,ready=()=>s.net===3,locked=()=>is("session")&&!s.unlocked
+const available=()=>is("cached")||is("slow")&&ready()
+const community=()=>is("error","empty")
+const where=()=>is("plan")?T("Train","Entrenar"):is("new")?T("Progress","Progreso"):community()?T("Community","Comunidad"):is("camera")?T("Scan","Escanear"):is("session")?T("Workout","Entrenamiento"):T("Home","Inicio")
+const gym="Studio Norte"
+const equipment=[
+ ["NE-04","Lat pulldown","Jalón al pecho",90,10],
+ ["NE-12","Seated row","Remo sentado",80,10],
+ ["NE-16","Face pull","Jalón a la cara",35,12],
+ ["NE-20","Cable curl","Curl en polea",25,12]
+]
+const machine=(j=s.station)=>equipment[j]
+const nameOf=j=>T(machine(j)[1],machine(j)[2]),codeOf=j=>machine(j)[0]
+const target=j=>j===0&&((available()&&ready())||is("session"))?95:machine(j)[3]
+const number=(weight=s.weight,reps=s.reps)=>`${weight} lb × ${reps}`
+const unitRE=/[\u0300-\u036f]/g
+const norm=x=>x.normalize("NFD").replace(unitRE,"").toLowerCase().replace(/\s+/g," ").trim()
+const hits=()=>equipment.map((_,j)=>j).filter(j=>machine(j).slice(0,3).some((n,k)=>k?norm(n).includes(norm(s.query)):norm(n).replace("-","").includes(norm(s.query).replace(/[- ]/g,""))))
+const pull=()=>T("Pull day","Día de tirón"),week=()=>T("Week 03","Semana 03")
+const team=()=>T("Stronger together","Juntos somos más fuertes")
+const date=()=>T("Tue, Dec 15","Mar, 15 dic")
+const statusTime=()=>ready()?T("Updated just now","Al día"):T("Saved at 8:20 AM","Guardado a las 8:20 a. m.")
+const actLabel=cmd=>({
+ begin:s.started?resumeLabel():ready()?T("Start workout","Empezar rutina"):T("Start saved workout","Usar rutina guardada"),
+ retry:T("Try again","Reintentar"),find:T("Find a machine","Buscar máquina"),free:T("Start a free workout","Entrenar por mi cuenta"),first:T("Log your first set","Registrar mi primera serie"),
+ coach:s.drafted?T("Review draft","Ver borrador"):T("Ask for a program","Pedir un programa"),
+ alert:s.notify?T("Turn off alert","Desactivar aviso"):T("Notify me","Avísame"),
+ feed:T("See gym updates","Ver novedades"),details:T("View challenge","Ver reto"),
+ account:T("Sign in again","Volver a entrar"),recent:T("Use last machine","Usar última máquina"),resume:resumeLabel()
+})[cmd]
+function resumeLabel(){return s.saved?T("Review saved set","Ver serie guardada"):T("Resume set","Retomar serie")}
+const actIcon=cmd=>({begin:"Dumbbell",retry:"RefreshCw",find:"ScanLine",free:"Plus",first:"Dumbbell",coach:"MessageCircle",alert:s.notify?"Check":"BellRing",feed:"Newspaper",details:"Trophy",account:"LockKeyhole",recent:"History",resume:"PenLine"})[cmd]
+function hint(cmd){
+ const last=codeOf(1)+" · "+nameOf(1)
+ return ({
+  begin:s.started?codeOf()+" · "+number():T("4 exercises · 42 min","4 ejercicios · 42 min"),
+  retry:community()?T("Refresh challenges only","Actualizar solo los retos"):T("Check for a new plan","Buscar el plan más reciente"),
+  find:T("Enter a code or exercise name","Escribe un código o ejercicio"),
+  free:T("Choose a machine to begin","Elige una máquina para empezar"),
+  first:T("Pick a station and set your reps","Elige una máquina y las repeticiones"),
+  coach:T("Prepare a note for Sofía","Prepara una nota para Sofía"),
+  alert:T("One alert for the next challenge","Un aviso para el próximo reto"),
+  feed:T("Read the last two posts","Lee las dos últimas publicaciones"),
+  details:T("Team goal · Ends Dec 31","Meta grupal · Hasta el 31 dic"),
+  account:T("Use the account that started this set","Usa la cuenta que inició esta serie"),
+  recent:last,resume:nameOf()+" · "+number()
+ })[cmd]
+}
+function info(){
+ let a=(ic,tone,state,title,body,detail,cmds)=>({ic,tone,state,title,body,detail,cmds})
+ if(locked())return a("LockKeyhole","gold",T("Session expired","Sesión vencida"),T("Sign in to resume","Entra para continuar"),T("Your set is paused. Use the same account to pick up where you left off.","Tu serie está en pausa. Vuelve a entrar con la misma cuenta para retomarla."),T("The draft stays hidden until the original account returns. Nothing was submitted.","El borrador sigue oculto hasta que vuelvas con la cuenta original. No se ha enviado nada."),["account"])
+ if(is("session"))return a("ShieldCheck","mint",T("Account verified","Cuenta verificada"),T("Welcome back, Alex","Qué bueno verte, Alex"),T("Your set is ready to review.","Tu serie está lista para revisar."),T("Your previous values are intact.","Tus valores siguen intactos."),["resume"])
+ if(loading())return a("RefreshCw","",T("Updating","Actualizando"),is("error")?T("Loading challenges","Buscando retos"):is("cached")?T("Checking for changes","Buscando cambios"):T("Loading your plan","Cargando tu plan"),is("cached")?T("Keep training with the saved version.","Puedes seguir con la versión guardada."):is("slow")?T("You can choose a machine while you wait.","Puedes elegir una máquina mientras esperas."):T("You can read gym updates while you wait.","Puedes leer las novedades mientras esperas."),T("Only this section is updating. Your other actions stay in place.","Solo se actualiza esta sección. Se mantienen tus otros cambios."),[is("error")?"feed":is("cached")?"begin":"find"])
+ if(ready()&&available())return a("CircleCheck","mint",T("Up to date","Al día"),T("Today’s plan is ready","Tu plan está listo"),T("Lat pulldown target is now 95 lb × 10.","La nueva meta de jalón es 95 lb × 10."),T("Any set already in progress keeps your own values.","Una serie en curso conserva tus valores."),["begin"])
+ if(is("cached"))return a("CloudOff","gold",T("Saved plan","Plan guardado"),s.net===2?T("Update timed out","Se agotó el tiempo"):T("Couldn’t update your plan","No se pudo actualizar el plan"),T("You can still train with the plan saved at 8:20 AM.","Puedes usar el plan guardado a las 8:20 a. m."),T("The latest target is unknown. Updating won’t change a set you’ve started.","Falta confirmar la meta más reciente. Actualizar no cambia una serie que ya empezaste."),["begin","retry"])
+ if(is("slow"))return a("CloudOff","gold",T("Timed out","Tiempo agotado"),T("Your plan didn’t load","No se pudo cargar tu plan"),T("Try again or choose a machine to train on your own.","Vuelve a intentarlo o elige una máquina para entrenar por tu cuenta."),T("No copy of today’s plan is saved here. Recent machines are still available.","Aquí no hay una copia del plan de hoy. Aún puedes usar tus máquinas recientes."),["retry","find"])
+ if(is("plan"))return a("CalendarDays","rose",T("No program","Sin programa"),T("Choose your first workout","Elige tu primera rutina"),T("You don’t have an assigned program yet. You can still log sets.","Todavía no tienes un programa asignado. Puedes registrar tus series."),T("A free workout stays separate from future coach assignments.","Esta rutina se guarda aparte de los programas de tu entrenadora."),["free","coach"])
+ if(is("new"))return a("Activity","rose",T("First workout","Primera rutina"),T("Start your history","Empieza tu historial"),T("You haven’t logged a set yet. Your first one gives you a starting point.","Aún no tienes series registradas. La primera será tu punto de partida."),T("Compare the same exercise after another session. Your history starts with real sets.","Podrás comparar el mismo ejercicio tras otra sesión. Tu historial empieza con series reales."),["first"])
+ if(is("camera"))return a("ScanLine","gold",T("Camera off","Cámara desactivada"),T("Camera access is off","El acceso a la cámara está desactivado"),T("Enter a machine code or choose a recent station. No camera needed.","Escribe el código o elige una máquina reciente sin usar la cámara."),T("You can log sets without changing your camera settings.","Puedes registrar series sin cambiar los ajustes de la cámara."),["find","recent"])
+ if(is("empty"))return a(s.notify?"BellRing":"Flag",s.notify?"mint":"rose",s.notify?T("Alert on","Aviso activo"):T("All caught up","Al día"),T("No active challenges","No hay retos activos"),s.notify?T("We’ll alert you when the next challenge opens.","Te avisaremos cuando comience el próximo reto."):T("Get a one-time alert when your gym opens the next challenge.","Recibe un aviso cuando tu gimnasio publique el próximo reto."),T("Studio Norte has no open challenges today. Alerts are optional and don’t enroll you.","Studio Norte no tiene retos abiertos hoy. Activar el aviso no te inscribe."),["alert","feed"])
+ if(is("error")&&ready())return a("Users","mint",s.joined?T("Joined","Inscrito"):T("Open now","Disponible"),team(),T("364 of 500 team sets · Ends Dec 31","364 de 500 series grupales · Hasta el 31 dic"),T("Your participation is optional. Individual results stay private.","Participar es opcional. Tus resultados individuales son privados."),["details","feed"])
+ return a("CloudOff","gold",T("Unavailable","No disponible"),s.net===2?T("The request timed out","Se agotó el tiempo"):T("Challenges didn’t load","No se cargaron los retos"),T("We couldn’t check which challenges are open.","No pudimos comprobar qué retos están abiertos."),T("Only challenges are unavailable. Your memberships and results haven’t changed.","Solo faltan los retos. Tus inscripciones y resultados siguen igual."),["retry","feed"])
+}
+const mast=()=>`<div class="mast">${brand}${locked()?"":`<div class="place"><span class="monogram">N</span>${gym}</div>`}<div class="fill"></div>${b("lang",T("Español","English"),"lang",null,T("Cambiar a español","Switch to English"))}${locked()?icon("LockKeyhole",18):`<span class="avatar" aria-label="Alex Rivera">AR</span>`}</div>`
+const dated=()=>locked()?T("Account access","Acceso a la cuenta"):where()+" &nbsp;/&nbsp; "+date()
+const stageTitle=()=>locked()?T("Workout paused","Rutina en pausa"):is("plan")?T("My program","Mi programa"):is("new")?T("My progress","Mi progreso"):community()?T("Challenges","Retos"):is("camera")?T("Find a machine","Buscar máquina"):is("session")?T("My workout","Mi rutina"):T("Today","Hoy")
+const badge=d=>tag(icon(d.ic,15)+d.state,d.tone)
+const title=t=>`<h2>${t}</h2>`
+const btn=(cmd,cls="primary")=>b(cmd,icon(actIcon(cmd),18)+actLabel(cmd),cls)
+const next=cmd=>actRow(cmd,actIcon(cmd),actLabel(cmd),hint(cmd),"rose")
+const step=(n,t,desc,checked=false)=>`<div class="milestone">${checked?glyph("Check","mint"):`<span class="num">${String(n).padStart(2,"0")}</span>`}${titles(t,desc)}</div>`
+function sceneInfo(){
+ const d=info()
+ if(is("new")&&s.saved)return {ic:"Check",tone:"mint",state:T("First set logged","Primera serie registrada"),title:T("Your first set","Tu primera serie"),body:nameOf()+" · "+number(),detail:T("Repeat this exercise in another session to compare results.","Repite este ejercicio en otra sesión para comparar los resultados."),cmds:["resume"]}
+ if(s.drafted&&is("plan")){d.state=T("Request drafted","Borrador listo");d.body=T("Your note for Sofía is saved as a draft. You can train while you wait for a program.","Guardaste un borrador para Sofía. Puedes entrenar mientras esperas un programa.")}
+ if(s.started&&!locked())d.cmds=d.cmds.map(c=>["free","first","recent","begin","find"].includes(c)?"resume":c)
+ d.cmds=Array.from(new Set(d.cmds))
+ return d
+}
+function banner(d,compact=false){
+ const retry=d.cmds.includes("retry")
+ return `<div class="notice ${d.tone}">${icon(d.ic,20)}<div class="fill">${compact?`<b>${d.title}</b>`:titles(d.title,d.body)}</div>${retry?b("retry",icon("RefreshCw",16)+actLabel("retry"),"try"):""}</div>`
+}
+function photo(k,t,desc,cmd,cls=""){
+ return `<div class="photo grow ${cls}">${tag(icon(k[0],16)+k[1])}<div class="base">${group(title(t)+fine(desc))}${cmd?btn(cmd):""}</div></div>`
+}
+function exercises(){
+ return box(row(heading(T("Lineup","Ejercicios")),cap(T("12 sets","12 series")))+equipment.map((m,j)=>`<div class="exercise"><span class="idx">0${j+1}</span>${titles(nameOf(j),codeOf(j))}<b>3 × ${m[4]}</b><span class="load">${target(j)} lb</span></div>`).join(""),"list grow")
+}
+function weekGoal(){
+ return box(row(cap(T("Weekly goal","Meta semanal")),"<b>"+T("3 of 4 workouts","3 de 4 rutinas")+"</b>")+`<div class="segments" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i></i></div>`+sm(statusTime()),"week")
+}
+function skeleton(){
+ return `<div class="placeholders grow" aria-busy="true" aria-label="${T("Loading","Cargando")}">${icon("Clock3",24)}<div class="fill"></div><span></span><strong></strong><span></span><i></i></div>`
+}
+function posts(){
+ return box(row(cap(T("Gym updates","Novedades"),"rose"),icon("Newspaper",19))+`<div class="post">${titles("Sofía Reyes · "+T("Coach","Entrenadora"),T("The new pulling stations are in Zone B. Look for NE-04 and NE-12.","Las nuevas máquinas de tirón están en la zona B. Busca NE-04 y NE-12."))}${cap(T("Yesterday","Ayer"))}</div><div class="post">${titles(gym,T("Our training floor opens at 6 AM this Saturday.","Este sábado abrimos la sala de pesas a las 6 a. m."))}${cap(T("Dec 12","12 dic"))}</div>`,"grow")
+}
+function recent(showSearch=true){
+ return box(row(cap(T("Recent machines","Máquinas recientes")),icon("History",18))+[1,0].map(j=>stationButton(j)).join("")+(showSearch&&!s.started?link("find",T("Find another machine","Buscar otra máquina")):""),"recent")
+}
+function availablePanel(d){
+ if(available())return exercises()
+ if(community())return posts()
+ if(is("camera","slow")&&!s.started)return recent()
+ if(locked())return box(glyph("ShieldCheck","mint")+heading(T("Your draft is protected","Tu borrador está protegido"))+fine(d.detail),"centerbox grow")
+ if(is("plan"))return box(glyph("MessageCircle","rose")+heading(T("Prefer a plan?","¿Prefieres un programa?"))+fine(T("Tell your coach what you want to work on.","Cuéntale a tu entrenadora qué te gustaría trabajar."))+action(btn("coach","second")),"grow centerbox")
+ if(is("new")&&!s.started)return box(cap(T("Get started","Primeros pasos"),"rose")+step(1,T("Find a machine","Elige una máquina"),T("Enter its code or name.","Escribe su código o nombre."))+step(2,T("Log one set","Registra una serie"),T("Save the weight and reps.","Guarda el peso y las repeticiones."))+step(3,T("Come back to compare","Vuelve para comparar"),T("Trends appear after another session.","Verás tendencias tras otra sesión.")),"grow")
+ return box(glyph("Dumbbell","rose")+heading(nameOf())+fine(codeOf()+" · "+number())+sm(s.saved?T("One set saved","Una serie guardada"):T("Draft on this device","Borrador en este dispositivo"))+action(btn("resume","second")),"grow centerbox")
+}
+function teamBar(){
+ return box(row(cap(T("Team sets","Series grupales")),`<b>364 / 500</b>`)+`<div class="bar" aria-hidden="true"><i style="width:72.8%"></i></div>`+sm(T("136 sets to go · Ends Dec 31","Faltan 136 series · Hasta el 31 dic")))
+}
+function continuity(d){
+ const head=top(dated(),stageTitle(),available()?tag(icon("CalendarDays",15)+week()+" · "+T("Strength","Fuerza")):badge(d))
+ if(available())return head+banner(d)+grid(photo(["Dumbbell",T("Today’s workout","Rutina de hoy")],pull(),T("4 exercises · 12 sets · 42 min","4 ejercicios · 12 series · 42 min"),d.cmds[0],"pull"),col(exercises()+weekGoal()))
+ if(is("camera")&&!s.started)return head+banner(d)+grid(col(searchPanel()),col(recent(false)+box(glyph("QrCode")+heading(T("Where’s the code?","¿Dónde está el código?"))+fine(T("Look below the QR sticker for a code like NE-12.","Busca un código como NE-12 debajo de la etiqueta QR.")),"grow")))
+ if(loading())return head+banner(d)+grid(skeleton(),col(availablePanel(d)+(s.started? "":is("error")?btn("feed","second"):"")))
+ if(is("error")&&ready())return head+grid(col(photo(["Users",gym],team(),d.detail,"details","team")+teamBar()),col(posts()+btn("feed","second")))
+ if(is("slow","error")&&s.net!==3)return head+grid(box(glyph(d.ic,"rose")+title(d.title)+fine(d.body)+action(btn("retry")+(is("error")?btn("feed","second"):"")),"grow centerbox"),availablePanel(d))
+ if(is("empty"))return head+grid(photo(["Flag",gym],d.title,d.body,"alert","team"),col(posts()+btn("feed","second")))
+ if(locked())return head+grid(box(glyph("LockKeyhole","rose")+title(d.title)+fine(d.body)+action(btn("account")),"grow centerbox"),availablePanel(d))
+ if(is("new")&&s.saved)return head+grid(box(cap(T("Workout history","Historial"))+title(date())+pair(nameOf(),number())+message(d.detail,"ok"),"grow centerbox"),availablePanel(d))
+ if(s.started&&!is("plan"))return head+grid(photo([d.ic,d.state],nameOf(),codeOf()+" · "+number(),"resume"),box(glyph("ShieldCheck","mint")+heading(T("On this device","En este dispositivo"))+fine(is("session")?d.detail:T("Resume with the weight and reps you chose.","Retoma la serie con el peso y las repeticiones que elegiste.")),"grow centerbox"))
+ return head+grid(photo([d.ic,d.state],d.title,d.body,d.cmds[0],"team"),availablePanel(d))
+}
+function guide(d){
+ if(s.started&&s.fromSearch)return step(1,nameOf(),codeOf()+" · "+number(),s.saved)+sm(d.detail)
+ if(available())return step(1,nameOf(0),codeOf(0)+" · "+number(target(0),10))+step(2,T("Follow your lineup","Sigue tu rutina"),T("4 exercises · 12 sets · 42 min","4 ejercicios · 12 series · 42 min"))+sm(d.detail)
+ if(is("camera"))return step(1,T("Find the sticker","Busca la etiqueta"),T("Look for NE and two digits.","Busca NE seguido de dos dígitos."))+step(2,T("Check the name","Verifica el nombre"),T("Choose the matching station before logging a set.","Elige la máquina correcta antes de registrar una serie."))
+ if(locked())return step(1,T("Choose your account","Elige tu cuenta"),T("Use the one you started with.","Usa la cuenta original."))+step(2,T("Review your set","Revisa tu serie"),d.detail)
+ if(community())return is("error")&&ready()?teamBar()+fine(d.detail):step(1,is("empty")?T("One alert only","Un solo aviso"):T("Check again","Vuelve a comprobar"),d.detail,is("empty")&&s.notify)
+ if(is("new")&&s.saved)return message(d.detail,"ok")
+ if(is("slow"))return step(1,T("Choose a station","Elige una máquina"),d.detail)+step(2,T("Keep your place","Guarda tu lugar"),T("A plan update won’t replace a set in progress.","Una actualización no reemplaza una serie en curso."))
+ if(s.started)return step(1,nameOf(),number(),s.saved)+sm(d.detail)
+ return step(1,T("Choose a machine","Elige una máquina"),T("Search in English or Spanish.","Busca en español o inglés."))+step(2,T("Log your first set","Registra la primera serie"),d.detail)
+}
+function firstStep(d){
+ const h=loading()||s.net===2?d.title:available()&&!ready()?T("Keep your rhythm.","Sigue a tu ritmo."):is("plan")&&!s.started?T("Make it your own.","Entrena a tu manera."):is("new")&&!s.started?T("One set to start.","Todo empieza con una serie."):is("camera")?T("Skip the scan.","Sin escanear."):d.title
+ const body=available()?pull()+" · "+(ready()||loading()||s.net===2?d.body:T("Your 8:20 AM plan is ready. New targets are unavailable.","Puedes usar el plan de las 8:20 a. m. Faltan las metas nuevas.")):d.body
+ const alt=d.cmds.slice(1)
+ const drawer=alt.length?`<div class="push choices">${b("more",T("More options","Más opciones")+icon(s.more?"ChevronUp":"ChevronDown",17),"drawer",s.more)}${s.more?alt.map(c=>next(c)).join(""):""}</div>`:""
+ return grid(`<div class="photo spread ${community()||locked()?"team":""}">${tag(icon(d.ic)+d.state)}<div class="base">${group(cap(dated())+`<h1>${h}</h1>`+fine(body))}${btn(d.cmds[0])}</div></div>`,box(cap(stageTitle(),"rose")+title(s.started?T("Your next move","Tu próximo paso"):T("What’s next","Siguiente paso"))+guide(d)+drawer,"guide"))
+}
+function signal(d){
+ return `<div class="radar ${d.tone}" aria-hidden="true"><svg viewBox="0 0 340 168" fill="none" preserveAspectRatio="xMidYMid meet">${[33,50,68,85,103,122,142,162,182].map((r,j)=>`<circle cx="170" cy="84" r="${r}" stroke="currentColor" stroke-opacity="${.58/(1+j*.64)}" ${j%2===0?'stroke-dasharray="2 4"':""}/>`).join("")}<path d="M0 84h92l13 -10 13 10h104l14 -10 14 10h90" stroke="currentColor" opacity=".45"/><circle cx="105" cy="74" r="3" fill="currentColor"/><circle cx="236" cy="74" r="3" fill="currentColor"/></svg><span>${icon(d.ic,25)}</span></div>`
+}
+function lifeline(d){
+ const cmds=d.cmds.includes("retry")?["retry",...d.cmds.filter(x=>x!=="retry")]:d.cmds
+ const choices=cmds.map((c,j)=>actRow(c,actIcon(c),actLabel(c),hint(c),j?"":"rose","rowbtn route"+(j?"":" lead"))).join("")
+ const availableText=available()?pull()+" · "+statusTime():is("slow")?T("Your recent machines","Tus máquinas recientes"):community()?T("Gym updates","Novedades del gimnasio"):is("camera")?T("Manual entry · Recent machines","Código manual · Máquinas recientes"):is("session")?locked()?T("Sign-in only","Solo acceso a la cuenta"):T("Your previous set","Tu serie anterior"):T("Free workout","Rutina libre")
+ const details=b("explain",icon("Info",16)+`<span class="fill">${T("What happens to my data?","¿Qué pasa con mis datos?")}</span>`+icon(s.details?"ChevronUp":"ChevronDown",16),"drawer",s.details)
+ return top(dated(),stageTitle(),badge(d))+grid(box(signal(d)+group(title(d.title)+fine(d.body))+`<div class="push access">${cap(T("Available now","Disponible ahora"),"mint")}${heading(availableText)}</div>`,"signalbox"),col(cap(T("Choose an action","Elige una acción"))+choices+(s.details?fine(d.detail):"")+details,"recovery"),"even")
+}
+const stationButton=j=>actRow("pick:"+j,"Dumbbell",nameOf(j),codeOf(j)+" · "+T(machine(j)[2],machine(j)[1]),"","rowbtn station")
+const results=()=>hits().map(stationButton).join("")||box(heading(T("No matching machine","No hay coincidencias"))+fine(T("Try a name like “row” or a code like NE-12.","Prueba con “remo” o con un código como NE-12."))+second("clear",T("Show all machines","Ver todas las máquinas")),"nomatch")
+function searchPanel(){
+ return box(`<label class="searchfield">${cap(T("Code or exercise","Código o ejercicio"))}<input type="search" maxlength="50" value="${esc(s.query)}" autocomplete="off" spellcheck="false" placeholder="${T("NE-12, row, remo…","NE-12, remo, row…")}"></label><div class="choices" data-results>${results()}</div>`,"grow search")
+}
+const subhead=(t,k,cmd="home",label=stageTitle())=>`<div class="head">${group(back(cmd,label)+`<h1>${t}</h1>`)}${k}</div>`
+function machines(i,d){
+ const intro=T("Search by code or exercise. Both English and Spanish work here.","Busca por código o ejercicio en español o inglés.")
+ const aside=is("camera","slow")?recent(false):box(glyph("QrCode","rose")+heading(T("Match the code","Verifica el código"))+fine(T("Check the letters and numbers under the QR label before starting.","Comprueba las letras y los números debajo de la etiqueta QR antes de empezar.")),"grow centerbox")
+ const data=is("slow")?banner(d):""
+ const panel=col(data+box(cap(gym,"rose")+fine(intro))+aside)
+ return subhead(T("Choose a machine","Elige una máquina"),tag(icon("ScanLine")+T("Manual entry","Código manual")))+grid(searchPanel(),panel,"even")
+}
+function stepper(k,n,caption,unit,low,high){
+ return `<div class="adjust">${cap(caption)}<div class="adjustrow">${b(k+"-",icon("Minus",20),"adjustbtn",null,T("Decrease ","Reducir ")+caption,n<=low)}<span class="readout">${n} <small>${unit}</small></span>${b(k+"+",icon("Plus",20),"adjustbtn",null,T("Increase ","Aumentar ")+caption,n>=high)}</div></div>`
+}
+function editor(i,d){
+ const w=stepper("w",s.weight,T("Weight","Peso"),"lb",5,200)
+ const r=stepper("r",s.reps,T("Repetitions","Repeticiones"),T("reps","rep."),1,30)
+ const updated=available()&&ready()&&s.station===0&&s.applied===false
+ const offline=network()&&!ready()
+ const status=s.saved?offline?T("Saved on this device","Guardada en este dispositivo"):T("Set saved","Serie guardada"):T("Draft","Borrador")
+ const done=group(cap(T("Set 01","Serie 01"),"mint")+`<strong class="value">${number()}</strong>`+fine(T("1 set · ","1 serie · ")+String(s.weight*s.reps)+T(" lb volume"," lb de volumen")))
+ const edit=box(row(cap(codeOf()+" · "+T("Set 01","Serie 01")),tag(icon(s.saved?"CircleCheck":"PenLine",15)+status,s.saved?"mint":""))+(s.saved?done:w+r)+action(s.saved?second("undo",T("Undo last set","Deshacer serie"),"Undo2"):primary("save",T("Log set","Guardar serie"),"Check")),"logger grow")
+ const sync=network()?banner(ready()&&s.station!==0?{...d,body:T("Your active exercise is unchanged.","Tu ejercicio actual sigue igual.")}:d):""
+ const context=updated?box(cap(T("New coach target","Nueva meta de tu entrenadora"),"mint")+heading("95 lb × 10")+fine(s.saved?T("The set you saved hasn’t changed.","Tu serie guardada sigue igual."):T("Your draft hasn’t changed. Use this target only if you want to replace both values.","Tu borrador sigue igual. Usa la nueva meta solo si quieres reemplazar los dos valores."))+(!s.saved&&number()!=="95 lb × 10"?second("apply",T("Use new target","Usar nueva meta"),"Target"):"")):box(cap(gym,"rose")+pair(T("Machine","Máquina"),codeOf())+pair(T("Plate step","Incremento"),"5 lb")+(available()||is("session")?pair(T("Target","Meta"),number(target(s.station),machine()[4])):"")+sm(T("Also listed as ","También aparece como ")+T(machine()[2],machine()[1])),"machine")
+ const extra=locked()?"":is("session")?message(T("Alex Rivera · Your paused set was restored.","Alex Rivera · Recuperamos la serie en pausa."),"ok"):offline&&s.saved?message(T("This set will sync once when you reconnect.","Esta serie se sincronizará una sola vez cuando vuelvas a conectarte.")):is("new")&&s.saved?message(d.detail,"ok"):""
+ const contextBlock=col(sync+context+extra)
+ return subhead(nameOf(),tag(icon("Dumbbell",16)+T("Workout","Entrenamiento")))+grid(edit,contextBlock,i===0?"":"even")
+}
+function account(){
+ const mismatch=s.page==="mismatch"
+ const bannerText=mismatch?T("Different account","Otra cuenta"):T("Resume your workout","Retoma tu rutina")
+ const options=box(cap(T("Demo accounts","Cuentas de prueba"),"rose")+(mismatch?message(T("This account can’t open the paused set. The original draft is still hidden.","Esta cuenta no puede abrir la serie. El borrador original sigue oculto."),"warn"):"")+actRow("verify","UserRound","Alex Rivera",T("Original account","Cuenta original"),"mint")+(mismatch?second("home",T("Keep locked","Mantener bloqueado"),"LockKeyhole"):actRow("guest","UserRound",T("Guest","Invitado"),T("Different account","Otra cuenta"))),"centerbox")
+ return subhead(bannerText,tag(icon("LockKeyhole")+T("Locked","Bloqueado")))+grid(options,box(signal({ic:"ShieldCheck",tone:"mint"})+heading(T("Your workout stays private","Tu rutina sigue siendo privada"))+fine(T("Only the account that started the workout can open it.","Solo la cuenta que inició la rutina puede abrirla.")),"centerbox"),"even")
+}
+function coach(){
+ const goals=[T("Build strength","Ganar fuerza"),T("Learn the machines","Aprender a usar las máquinas"),T("Build a habit","Crear un hábito")]
+ const goalsText=[T("build strength","ganar fuerza"),T("learn how to use the machines","aprender a usar las máquinas"),T("train more consistently","entrenar con más constancia")]
+ const note=T("Hi Sofía, I’d like to ","Hola Sofía, quisiera ")+goalsText[s.goal]+T(". Could you help me plan my first week?",". ¿Me ayudarías a planificar mi primera semana?")
+ return subhead(T("Request a program","Pedir un programa"),tag(icon("PenLine")+T("Draft only","Solo borrador")))+grid(box(cap(T("Choose a goal","Elige una meta"),"rose")+goals.map((t,j)=>b("goal:"+j,icon(s.goal===j?"CircleCheck":"Target")+t,"second goal",s.goal===j)).join(""),"centerbox"),box(cap(T("To Sofía Reyes","Para Sofía Reyes"))+title(note)+action((s.drafted?message(T("Draft saved. Nothing was sent.","Borrador guardado. No se envió nada."),"ok"):primary("draft",T("Save draft","Guardar borrador"),"Save"))+link("home",T("Back to Train","Volver a Entrenar"))),"centerbox"),"even")
+}
+function social(d){
+ const viewing=s.page==="challenge"
+ const state=network()&&!ready()?banner(d):""
+ const aside=box(glyph("Users","rose")+title(d.title)+fine(d.body)+action((!viewing?d.cmds.filter(c=>c!=="feed"&&c!=="retry").map(c=>btn(c)).join(""):"")+link("home",T("Back to challenges","Volver a retos"))),"centerbox grow")
+ const join=box(cap(gym,"rose")+heading(T("Team challenge","Reto grupal"))+fine(T("Contribute your sets to the gym total. Your name and individual numbers won’t appear on a leaderboard.","Aporta tus series al total del gimnasio. Tu nombre y tus resultados individuales no se mostrarán en una clasificación."))+teamBar()+action((s.joined?message(T("You joined the team.","Te uniste al equipo."),"ok")+second("join",T("Leave challenge","Salir del reto")):primary("join",T("Join privately","Unirme en privado"),"ShieldCheck"))),"grow")
+ return subhead(viewing?team():T("Gym updates","Novedades del gimnasio"),badge(d))+(viewing?grid(join,posts(),"even"):grid(posts(),col(state||aside),"even"))
+}
+function screen(i){
+ const d=sceneInfo()
+ let page
+ switch(s.page){
+  case "machines":page=machines(i,d);break
+  case "editor":page=editor(i,d);break
+  case "account":case "mismatch":page=account();break
+  case "coach":page=coach();break
+  case "feed":case "challenge":page=social(d);break
+  default:page=[continuity,firstStep,lifeline][i](d)
+ }
+ return `<div lang="${T("en","es-PR")}" class="shell v${i} ${s.page}">${mast()}<div class="work">${page}</div></div>`
+}
+const snapshot=()=>({v:27,scene,s:{...s}})
+function remember(){
+ const modelContent={phase:27,scenario:scene,language:s.es?"Español":"English",page:s.page,condition:sceneInfo().state}
+ window.signaturePreview?.setWidgetState?.({modelContent,privateContent:snapshot()})?.catch(()=>{})
+}
+function validate(raw){
+ const z=fresh()
+ if(!raw||typeof raw!=="object")return z
+ for(const k of Object.keys(z))if(typeof z[k]==="boolean"&&typeof raw[k]==="boolean")z[k]=raw[k]
+ if(network()&&safe(raw.net,4))z.net=raw.net
+ if(is("slow")&&!z.net)z.net=1
+ z.retrying=z.net===1&&z.retrying
+ if(safe(raw.station,equipment.length))z.station=raw.station
+ if(Number.isInteger(raw.weight)&&raw.weight>=5&&raw.weight<=200&&raw.weight%5===0)z.weight=raw.weight
+ if(Number.isInteger(raw.reps)&&raw.reps>=1&&raw.reps<=30)z.reps=raw.reps
+ if(safe(raw.goal,3))z.goal=raw.goal
+ if(typeof raw.query==="string")z.query=raw.query.slice(0,50)
+ if(pages.includes(raw.page))z.page=raw.page
+ if(is("session")&&!z.unlocked){
+  const page=["account","mismatch"].includes(z.page)?z.page:"home"
+  return {...fresh(z.es),page,details:z.details}
+ }
+ if(z.page==="account"||z.page==="mismatch"||z.page==="feed"&&!community()||z.page==="challenge"&&(!is("error")||z.net!==3)||z.page==="coach"&&!is("plan")||z.page==="machines"&&(z.started||community()||is("session"))||z.page==="editor"&&(!z.started||community()))z.page="home"
+ if(!z.started)z.saved=false
+ return z
+}
+function cancel(){
+ rev++
+ if(timer)window.clearTimeout?.(timer)
+ timer=0
+}
+function settle(success){
+ if(!network()||!loading())return
+ cancel()
+ s.net=success?3:2
+ s.retrying=false
+ s.more=false
+ paint(success?"success":"timeout")
+ remember()
+}
+function attempt(){
+ cancel()
+ const id=rev
+ timer=window.setTimeout?.(()=>{if(id===rev)settle(true)},4200)
+}
+function pick(j,manual){
+ if(!safe(j,4)||s.started)return
+ s.station=j
+ s.weight=target(j)
+ s.reps=machine()[4]
+ s.started=true
+ s.applied=ready()
+ s.fromSearch=manual
+ s.page="editor"
+}
+function act(cmd){
+ const [key,n]=cmd.split(":")
+ const j=Number(n)
+ if(locked()&&!["lang","account","verify","guest","home","explain"].includes(key))return
+ if(!["lang","more","explain"].includes(key)){s.more=false;s.details=false}
+ switch(key){
+  case "lang":s.es=!s.es;break
+  case "more":s.more=!s.more;break
+  case "explain":s.details=!s.details;break
+  case "home":s.page="home";break
+  case "retry":
+   if(!network()||loading()||ready())return
+   s.net=1;s.retrying=true;attempt();break
+  case "begin":pick(0,false);break
+  case "recent":pick(1,true);break
+  case "free":case "first":case "find":s.page="machines";break
+  case "clear":s.query="";break
+  case "pick":pick(j,true);break
+  case "resume":if(s.started)s.page="editor";break
+  case "w+":case "w-":if(!s.saved)s.weight=Math.max(5,Math.min(200,s.weight+(key==="w+"?5:-5)));break
+  case "r+":case "r-":if(!s.saved)s.reps=Math.max(1,Math.min(30,s.reps+(key==="r+"?1:-1)));break
+  case "save":if(s.started&&!s.saved)s.saved=true;break
+  case "undo":s.saved=false;break
+  case "apply":if(available()&&ready()&&!s.saved){s.weight=target(s.station);s.reps=machine()[4];s.applied=true}break
+  case "account":s.page="account";break
+  case "guest":s.page="mismatch";break
+  case "verify":
+   if(is("session")&&["account","mismatch"].includes(s.page)){
+    s.unlocked=true;s.started=true;s.station=0;s.weight=95;s.reps=9;s.page="editor"
+   }break
+  case "alert":s.notify=!s.notify;break
+  case "feed":s.page="feed";break
+  case "details":if(is("error")&&ready())s.page="challenge";break
+  case "join":s.joined=!s.joined;break
+  case "coach":s.page="coach";break
+  case "goal":if(safe(j,3)&&j!==s.goal){s.goal=j;s.drafted=false}break
+  case "draft":s.drafted=true;break
+ }
+}
+function spoken(cmd,i){
+ const d=sceneInfo()
+ if(s.page==="editor"){
+  if(["retry","success","timeout"].includes(cmd))return d.title+". "+d.body+" "+number()
+  return nameOf()+" · "+number()+" · "+(s.saved?T("Set saved","Serie guardada"):T("Draft","Borrador"))
+ }
+ if(s.page==="coach"&&s.drafted)return T("Draft saved","Borrador guardado")
+ if(s.page==="mismatch")return T("Different account. Set still locked.","Otra cuenta. Serie bloqueada.")
+ if(cmd==="more")return s.more?d.cmds.slice(1).map(actLabel).join(", "):T("Options closed","Opciones cerradas")
+ if(cmd==="explain"&&s.details)return d.detail
+ return d.title+". "+d.state+". "+d.body
+}
+function paint(cmd="",i=-1){
+ const active=docActive(),wasSearch=active?.matches?.('input[type="search"]'),pos=active?.selectionStart
+ const origin=i<0?hosts.findIndex(h=>h.contains(active)):i
+ const focused=active?.dataset?.do
+ const keep=active===finish||active===fail
+ for(const item of [finish,fail]){
+  item.hidden=!loading()
+  if(item.style)item.style.display=loading()?"":"none"
+ }
+ hosts.forEach((h,j)=>{h.innerHTML=screen(j)})
+ if(cmd)live.textContent=spoken(cmd,origin)
+ if(keep&&!loading()){example.focus?.({preventScroll:true});return}
+ if(origin<0||!cmd)return
+ const h=hosts[origin]
+ const get=k=>k&&/^[A-Za-z0-9:+-]+$/.test(k)?h.querySelector(`button[data-do="${k}"]:not(:disabled)`):null
+ const input=h.querySelector('input[type="search"]')
+ let nextFocus
+ if(wasSearch&&input||input&&["clear","find","first","free"].includes(cmd))nextFocus=input
+ else{
+  const target={save:"undo",undo:"save",alert:"alert",verify:"save",guest:"verify",apply:"save",account:"verify",coach:"goal:0",draft:"home",retry:"begin",timeout:"retry",more:"more",begin:"home",recent:"home",resume:"home"}
+  nextFocus=get(focused)||get(target[cmd])||h.querySelector('.work button:not(:disabled)')
+ }
+ nextFocus?.focus?.({preventScroll:true})
+ if(wasSearch&&nextFocus&&nextFocus===input&&Number.isInteger(pos))input.setSelectionRange?.(pos,pos)
+ if(!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches&&["verify","success","save","apply","guest","pick","begin","account","free","first","find"].includes(cmd.split(":")[0]))h.querySelector(".work")?.animate?.([{opacity:.8,transform:"translateY(3px)"},{opacity:1,transform:"translateY(0)"}],{duration:190,easing:"ease-out"})
+}
+function docActive(){return document.activeElement||null}
+function restart(){
+ cancel()
+ scene=scenes.includes(example.value)?example.value:"cached"
+ s=fresh(!!s?.es)
+ paint("restart")
+ remember()
+}
+function restore(input){
+ const p=input?.privateContent
+ if(s&&p&&JSON.stringify(p)===JSON.stringify(snapshot()))return
+ cancel()
+ const ok=p?.v===27&&scenes.includes(p.scene)
+ scene=ok?p.scene:"cached"
+ s=ok?validate(p.s):fresh()
+ example.value=scene
+ paint()
+ if(s.retrying)attempt()
+}
+hosts.forEach((host,i)=>{
+ host.addEventListener("click",e=>{
+  const btn=e.target.closest("button[data-do]")
+  if(!btn||btn.disabled)return
+  act(btn.dataset.do)
+  paint(btn.dataset.do,i)
+  remember()
+ })
+ host.addEventListener("input",e=>{
+  if(!e.target.matches('input[type="search"]'))return
+  s.query=e.target.value.slice(0,50)
+  hosts.forEach(h=>{
+   const area=h.querySelector("[data-results]"),input=h.querySelector('input[type="search"]')
+   if(input&&input!==e.target)input.value=s.query
+   if(area)area.innerHTML=results()
+  })
+  live.textContent=hits().length+T(" results."," resultados.")
+  remember()
+ })
+})
+example.addEventListener("change",restart)
+reset.addEventListener("click",restart)
+finish.addEventListener("click",()=>settle(true))
+fail.addEventListener("click",()=>settle(false))
+window.addEventListener("signature:restore",e=>{
+ const g=e.detail?.globals
+ if(g&&"widgetState" in g)restore(g.widgetState)
+})
+restore(window.signaturePreview?.widgetState)
+if(globalThis.Tweak)hosts.forEach((host,i)=>{
+ const opts={radius:16,gap:16,shade:78}
+ const apply=()=>{
+  host.style.setProperty("--r",opts.radius+"px")
+  host.style.setProperty("--gap27",opts.gap+"px")
+  host.style.setProperty("--shade27",opts.shade/100)
+ }
+ apply()
+ const tweak=new Tweak({container:host,onChange:apply})
+ tweak.addSlider(opts,"radius",{label:"Panel corners",min:8,max:24,unit:"px"})
+ tweak.addSlider(opts,"gap",{label:"Panel spacing",min:10,max:24,unit:"px"})
+ if(i!==2)tweak.addSlider(opts,"shade",{label:"Photo shading",min:63,max:95,unit:"%"})
+})
+// STATES27
+})()
+</script>
+</main>
+</body>
+</html>

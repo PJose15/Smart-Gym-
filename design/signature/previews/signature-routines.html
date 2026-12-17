@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>36 · Saved routines | Next Era Fitness</title>
+<link rel="stylesheet" href="../review.css">
+<script src="icons.js"></script>
+<script src="../review.js"></script>
+</head>
+<body data-default="Snapshot">
+<header class="reviewHeader">
+  <a href="../index.html#phase-signature-routines">← All phases</a>
+  <strong>36 / Saved routines</strong>
+  <span>Interactive study · Sample data</span>
+</header>
+<main class="reviewStage">
+<p class="decisionText">Snapshot for saving, Shelf for personal routines and Remix for customization.</p>
+<nav id="variantMenu" aria-label="Design variations"></nav>
+<details class="options" hidden><summary>Appearance</summary><div id="controls"></div></details>
+<div id="ne-routines-36">
+ <div class="viz-row" style="margin-bottom:12px">
+  <label class="form-label" style="flex:1 1 214px;max-width:304px">
+   <span class="sr-only">Routine scenario</span>
+   <select class="form-select" id="sr36-example">
+    <option value="recent">After a free workout</option>
+    <option value="first">First saved routine</option>
+    <option value="early">Finished early</option>
+    <option value="coach">Trainer’s program</option>
+    <option value="name">Name already in use</option>
+    <option value="active">Workout in progress</option>
+   </select>
+  </label>
+  <button class="btn btn-ghost" type="button" id="sr36-reset">Restart example</button>
+ </div>
+ <div class="viz-carousel" aria-label="Signature saved routine designs">
+  <section data-variant="Snapshot" aria-label="Snapshot, keep a routine from a completed workout">
+   <div class="sr36" aria-label="Snapshot"></div>
+  </section>
+  <section data-variant="Shelf" aria-label="Shelf, choose a personal routine">
+   <div class="sr36" aria-label="Shelf"></div>
+  </section>
+  <section data-variant="Remix" aria-label="Remix, adjust a routine for today or for future visits">
+   <div class="sr36" aria-label="Remix"></div>
+  </section>
+ </div>
+ <div class="sr-only" id="sr36-live" aria-live="polite" aria-atomic="true"></div>
+</div>
+<style>
+#ne-routines-36{container:app36 / inline-size}
+.sr36{--black:#0c0c0f;--tile:#19191d;--raised:#25252b;--stroke:#333339;--white:#fbf9f6;--silver:#c1c0c9;--faint:#aaa9b0;--accent:#d71132;--rose:#ff7485;--wine:#43151f;--mint:#86e4bc;--gold:#f3c989;--r:16px;--pace:220ms;--serif:"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--cond:"Avenir Next Condensed","Arial Narrow",Impact,"Helvetica Neue",sans-serif;--mono:Menlo,Consolas,"Liberation Mono",monospace;--editorial:url("../reviews/assets/pull-day.webp");--action:url("../reviews/Signature/assets/kinetic.webp");font:14px/1.35 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;color-scheme:dark;color:var(--white);text-align:left;-webkit-font-smoothing:antialiased}
+.sr36 *{box-sizing:border-box;min-width:0}
+.sr36 :is(p,h1,h2,h3,button){font:inherit;color:inherit;padding:0;margin:0;border:none;background:none;text-align:left;letter-spacing:normal}
+.sr36 :is(p,h1,h2,h3,span,small,button,b,strong){overflow-wrap:anywhere}
+.sr36 h1,.sr36 h2{font:500 clamp(32px,4.4cqw,46px)/1.05 var(--serif);letter-spacing:-1.35px;text-wrap:balance}
+.sr36 h2{font-size:clamp(26px,3.2cqw,34px);letter-spacing:-.85px}
+.sr36 h3{font:620 17px/1.26 var(--sans);letter-spacing:-.2px}
+.sr36 b,.sr36 strong{font-weight:620}
+.sr36 em{font-weight:400}
+.sr36 svg{flex:none;vertical-align:middle}
+.sr36 .cap{font:550 11px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--silver)}
+.sr36 .rose{color:var(--rose)}
+.sr36 .mint{color:var(--mint)}
+.sr36 .fine,.sr36 small{font:400 14px/1.5 var(--sans);color:var(--silver)}
+.sr36 small{display:block;font-size:12.5px}
+.sr36 .fill{flex:1}
+.sr36 .fwd{display:flex;color:#bbb8c0}
+.sr36 .shell{background:var(--black);border-radius:21px;overflow:hidden;display:flex;flex-direction:column;min-height:628px}
+.sr36 .logo{display:inline-grid;gap:3px;text-align:center;align-self:flex-start;flex:none}
+.sr36 .logo b{font:500 21px/1.14 var(--serif);letter-spacing:3.9px}
+.sr36 .logo span{font:620 9px/1 var(--sans);letter-spacing:5.3px}
+.sr36 .line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.sr36 .group,.sr36 .stack,.sr36 .box,.sr36 .action,.sr36 .choices{display:flex;flex-direction:column;gap:9px}
+.sr36 .group{gap:7px}
+.sr36 .stack{gap:17px}
+.sr36 .action{gap:10px}
+.sr36 .box{background:var(--tile);border-radius:var(--r);padding:17px;gap:12px}
+.sr36 .pair{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.sr36 .pair+.pair{padding-top:10px;border-top:1px solid #ffffff15}
+.sr36 .tag{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border-radius:99px;font:540 12px/1.3 var(--sans);background:#29292f;color:#e3e1eb;max-width:100%}
+.sr36 .tag.rose{background:var(--wine);color:#ffb5be}
+.sr36 .tag.mint{background:#15372e;color:#b4f1d4}
+.sr36 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:570 14px/1.32 var(--sans);min-height:39px;transition:background-color var(--pace),filter var(--pace),transform var(--pace)}
+.sr36 button:disabled{opacity:.43}
+.sr36 :is(.primary,.second){padding:13px 16px;width:100%;min-height:51px;border-radius:calc(var(--r) - 3px);text-align:center;color:#fff;background:var(--accent);font-weight:630;font-size:15px;gap:10px}
+.sr36 .second{background:#2a2a30}
+.sr36 .link{color:#ffa4b2;font-size:13.5px}
+.sr36 .back{gap:3px;color:#d0ced6;font-size:13px;min-height:36px}
+.sr36 .glyph{width:41px;height:41px;display:inline-grid;place-items:center;flex:none;border-radius:calc(var(--r) * .75);background:#36363e;color:#e6e5eb}
+.sr36 .glyph.rose{color:#ff9caa;background:#4b1b27}
+.sr36 .glyph.mint{background:#173d32;color:#a6eaca}
+.sr36 .rowbtn,.sr36 .item,.sr36 .role{display:flex;align-items:center;gap:12px;justify-content:flex-start;width:100%;padding:14px 15px;border-radius:var(--r);text-align:left;background:var(--tile)}
+.sr36 .title{display:block;font:590 15px/1.3 var(--sans)}
+.sr36 .title+small{margin-top:3px}
+.sr36 .message{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.48;background:#28282e;padding:13px 14px;border-radius:13px;color:#e5e4eb}
+.sr36 .message svg{margin-top:1px}
+.sr36 .message.warn{color:#ffdcad;background:#3e2d1c}
+.sr36 .message.ok{color:#b4f0d0;background:#15372e}
+@media(prefers-reduced-motion:reduce){.sr36 *{transition:none!important;animation:none!important}}
+.sr36 .mast{display:flex;align-items:center;gap:17px;padding:12px 23px;background:#111114;border-bottom:1px solid #ffffff12}
+.sr36 .logo{align-self:center}
+.sr36 .logo b{font-size:18px;letter-spacing:3.4px}
+.sr36 .logo span{font-size:8px;letter-spacing:4.5px}
+.sr36 .place{display:flex;align-items:center;gap:9px;padding-left:17px;border-left:1px solid var(--stroke);color:var(--silver);font-weight:520;font-size:13px}
+.sr36 .avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(125deg,#623241,#321c28);color:#ffe9ed;font-size:12px;font-weight:650}
+.sr36 .work{display:flex;flex-direction:column;flex:1;gap:17px;padding:21px 23px 25px}
+.sr36 .head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sr36 .head .group{gap:5px}
+.sr36 .head h1{font-size:clamp(34px,4.45cqw,46px)}
+.sr36 .head .link{border-radius:12px;background:#1b1b20;color:#ece9ed;padding:10px 14px;gap:7px;font-size:13px}
+.sr36 .grid{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(300px,1fr);gap:17px;flex:1}
+.sr36 .grid.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sr36 .grid.reverse{grid-template-columns:minmax(300px,1fr) minmax(0,1.22fr)}
+.sr36 .col{display:flex;flex-direction:column;gap:14px}
+.sr36 .box .action:last-child,.sr36 .push{margin-top:auto}
+.sr36 .link{gap:4px;min-height:35px}
+.sr36 .primary,.sr36 .second{min-height:48px;padding:12px;font-size:14px}
+.sr36 .action .link{align-self:center}
+.sr36 .photo{min-height:338px;border-radius:var(--r);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px;position:relative;isolation:isolate;overflow:hidden;background:#23151b;padding:24px}
+.sr36 .photo:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#09080aff 0%,#09080acf 23%,transparent 72%),linear-gradient(110deg,#0b080ac7 0%,transparent 59%),var(--editorial) 63% 29% /cover}
+.sr36 .photo .tag{background:#17141bd9;color:#f9e7eb;padding:7px 11px;gap:7px}
+.sr36 .photo .tag svg{color:#ff97a9}
+.sr36 .photo .cap,.sr36 .photo .fine{color:#f7e6e8}
+.sr36 .photo .fine{font-size:15px}
+.sr36 .photo h2 em{color:#ffc4cd}
+.sr36 .photo .group{gap:8px}
+.sr36 .photo .base{width:100%;display:flex;flex-direction:column;gap:21px}
+.sr36 .gold,.sr36 .tag.gold{color:#ffdb96}
+.sr36 .tag.gold{background:#403021}
+.sr36 .choiceBar{display:flex;gap:4px;align-items:stretch;padding:4px;background:#101013;border-radius:12px}
+.sr36 .choiceBar button{flex:1;font-size:13px;color:var(--silver);text-align:center;min-height:36px;padding:7px 9px;border-radius:9px;gap:5px}
+.sr36 .choiceBar button[aria-pressed=true]{background:#37373e;color:#fff}
+.sr36{--gap36:16px;--shade36:.78}
+
+.sr36 .work,.sr36 .grid,.sr36 .col{gap:var(--gap36)}
+.sr36 .grow{flex:1}
+.sr36 .centerbox{justify-content:center;align-items:flex-start;padding:clamp(20px,3.6cqw,36px)}
+.sr36 .centerbox .action{margin-top:9px;width:100%}
+.sr36 .monogram{font:italic 800 18px/1 var(--sans);letter-spacing:-2px;color:#10211a;background:#abe0bd;display:inline-grid;place-items:center;width:24px;height:24px;transform:skewX(-9deg);border-radius:4px;padding-right:2px}
+.sr36 button.lang{background:#242429;min-height:35px;font-size:13px;padding:8px 13px;border-radius:22px}
+.sr36 .photo:before{background:linear-gradient(0deg,#0b0a0cff 0%,rgb(10 8 10 / var(--shade36)) 28%,transparent 85%),linear-gradient(115deg,#0b080aac 0%,transparent 50%),var(--editorial) 62% 25% /cover}
+.sr36 .who{font-size:13px;color:var(--silver)}
+.sr36 .mast{gap:14px}
+.sr36 .mast .lang,.sr36 button.back,.sr36 .pen,.sr36 .cancel{min-height:36px;padding:7px 12px;border-radius:10px;font-size:13px}
+.sr36 .mast .lang{background:var(--raised)}
+.sr36 .back{background:#ffffff0d}
+.sr36 .work{padding:21px 23px 23px}
+.sr36 .nextHero{display:flex;flex-direction:column;justify-content:flex-end;position:relative;isolation:isolate;min-height:204px;flex:.7;border-radius:var(--r);overflow:hidden;background:#241319}
+.sr36 .nextHero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(12 7 10/var(--shade36)) 0%,#0c070a4f 68%,transparent),linear-gradient(0deg,#23070c88,transparent),var(--action) center 42%/cover}
+.sr36 .nextBody{display:flex;align-items:flex-start;flex-direction:column;padding:24px;gap:10px}
+.sr36 .nextBody .cap{color:#ffe2e5}
+.sr36 .nextBody h2{font:italic 500 clamp(43px,5.7cqw,60px)/1.04 var(--serif);letter-spacing:-1.3px}
+.sr36 .nextBody .tag{background:#0d090add;color:#f8e9eb}
+.sr36 .step{display:flex;align-items:center;justify-content:space-between;padding:7px;background:#101013;border-radius:calc(var(--r)*.85);gap:8px}
+.sr36 .step .group{gap:1px;text-align:center}
+.sr36 .step strong{font:640 23px/1.14 var(--sans);letter-spacing:-.5px}
+.sr36 .square{height:46px;width:46px;background:#2d2d34;border-radius:calc(var(--r)*.65)}
+.sr36 button:active:enabled{transform:scale(.985)}
+@media (hover:hover){.sr36 button:enabled:hover{filter:brightness(1.17)}.sr36 .link:hover,.sr36 .drawer:hover{color:var(--white)}}
+.sr36 .work{padding:21px 23px 23px}
+.sr36 .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sr36 .box{gap:16px;padding:clamp(17px,2.25cqw,24px)}
+.sr36 .mast .avatar{flex:none}
+.sr36 .photo:before{background:linear-gradient(0deg,#08080afe 0%,rgb(12 9 11 / var(--shade36)) 31%,transparent 85%),linear-gradient(115deg,#120b11a8 0%,transparent 65%),var(--editorial) 63% 26%/cover}
+.sr36 .photo h2{font:500 clamp(45px,6.55cqw,68px)/.97 var(--serif);letter-spacing:-.045em}
+.sr36 .photo .base{gap:24px}
+.sr36 .photo .group{gap:11px}
+.sr36 .history{gap:11px}
+.sr36 .drawer{justify-content:space-between;color:#ffacb7;gap:8px;border-top:1px solid var(--stroke);padding:12px 0 0;min-height:34px;font-size:13px}
+.sr36 .choiceBar button{padding-inline:6px}
+.sr36 .choiceBar button svg{color:#ffadbb}
+.sr36 .result{font:620 clamp(26px,3.5cqw,36px)/1.1 var(--sans);letter-spacing:-.04em;overflow-wrap:anywhere}
+.sr36 .opts{display:flex;flex-direction:column;gap:10px;flex:1}
+.sr36 .option{width:100%;background:#24242a;border-radius:calc(var(--r)*.85);display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:9px;text-align:left;padding:15px 18px;flex:1}
+.sr36 .option .group{gap:3px}
+.sr36 .option strong{font:500 clamp(22px,2.7cqw,28px)/1.1 var(--serif);letter-spacing:-.65px}
+.sr36 .option .glyph{width:33px;height:33px;border-radius:10px}
+.sr36 .option .cap{font-size:11px;letter-spacing:.7px}
+.sr36 .hole{width:18px;height:18px;border-radius:50%;border:1px solid #84848a}
+.sr36 .option[aria-pressed=true]{background:#3c1c25;box-shadow:inset 0 0 0 1px #c65269}
+.sr36 .option[aria-pressed=true] .cap,.sr36 .option[aria-pressed=true] svg{color:#ffacb8}
+.sr36 .option[aria-pressed=true] .glyph{background:#69283a}
+@container app36 (max-width:840px){
+ .sr36 .mast{padding:12px 17px;gap:12px}
+ .sr36 .mast .who{display:none}
+ .sr36 .work{padding:18px}
+ .sr36 .box{padding:16px;gap:14px}
+ .sr36 .grid,.sr36 .grid.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sr36 .head h1{font-size:34px}
+ .sr36 .photo{padding:18px}
+ .sr36 .choiceBar button{font-size:12px;gap:4px;padding-inline:4px}
+ .sr36 .option{padding:14px 15px}
+ .sr36 .pair{font-size:13px}
+ .sr36 .pair .fine{font-size:13px}
+ .sr36 .nextBody{padding:18px}
+}
+@container app36 (max-width:665px){
+ .sr36 .mast{padding:11px 16px;gap:9px}
+ .sr36 .mast .place{display:none}
+ .sr36 .mast .who{display:block}
+ .sr36 .work,.sr36 .col,.sr36 .grid{gap:12px}
+ .sr36 .work{padding:16px}
+ .sr36 .grid,.sr36 .grid.even{display:flex;flex-direction:column}
+ .sr36 .photo{min-height:233px;padding:17px;gap:26px}
+ .sr36 .photo .base{gap:15px}
+ .sr36 .photo h2{font-size:45px}
+ .sr36 .photo .group{gap:8px}
+ .sr36 .box{padding:17px}
+ .sr36 .opts{gap:8px}
+ .sr36 .choiceBar button{font-size:13px}
+ .sr36 .nextHero{min-height:171px}
+}
+@container app36 (max-width:464px){
+ .sr36 .mast .who{display:none}
+ .sr36 .mast{padding:11px 14px;gap:8px}
+ .sr36 .work{padding:16px 13px}
+ .sr36 .mast button.lang{padding:7px 10px}
+ .sr36 .box{padding:15px}
+ .sr36 .head h1{font-size:30px}
+ .sr36 .head .tag{font-size:11.5px}
+ .sr36 .photo h2{font-size:42px}
+ .sr36 .choiceBar button{font-size:12px}
+ .sr36 .head{gap:7px}
+ .sr36 .choiceBar button svg{width:13px}
+}
+@container app36 (max-width:365px){
+ .sr36 .mast{gap:6px;padding:11px}
+ .sr36 .mast .avatar{width:29px;height:29px;font-size:11px}
+ .sr36 .logo b{font-size:15px;letter-spacing:2.4px}
+ .sr36 .logo span{font-size:7px;letter-spacing:3.5px}
+ .sr36 .work{padding:13px 10px}
+ .sr36 .box{padding:13px}
+ .sr36 .head h1{font-size:27px}
+ .sr36 .photo h2{font-size:37px}
+ .sr36 .choiceBar button{padding-inline:3px;gap:3px}
+}
+@media(pointer:coarse){
+ .sr36 button:not(:disabled),.sr36 .decision .action .link,.sr36 .choiceBar button,.sr36 button.back,.sr36 .mast button.lang{min-width:44px;min-height:44px}
+}
+.sr36 .shell{min-height:780px}
+.sr36 .list{display:flex;flex-direction:column}
+.sr36 .movement{display:flex;gap:12px;align-items:center;justify-content:flex-start;padding:13px 0;inline-size:100%;text-align:left;color:var(--white)}
+.sr36 .movement+.movement,.sr36 .logline+.logline,.sr36 .itemline+.itemline{border-top:1px solid var(--stroke)}
+.sr36 .movement[aria-pressed=true] .title,.sr36 .movement[aria-pressed=true]>svg,.sr36 .on{color:#ff99a9}
+.sr36 .stamp{display:grid;place-content:center;width:45px;height:45px;flex:none;border-radius:calc(var(--r)*.72);background:#2c2c32;gap:1px;text-align:center;font:600 17px/1.1 var(--mono);color:#f5f5fa}
+.sr36 .stamp small{font:600 10px/1.2 var(--mono);color:#babac3;letter-spacing:1px}
+.sr36 .stamp.check,.sr36 .movement[aria-pressed=true] .stamp{color:#ffb8c1;background:#4a1b27}
+.sr36 .stamp.check small,.sr36 .movement[aria-pressed=true] .stamp small{color:inherit}
+.sr36 .moving{display:flex;align-items:center;gap:7px}
+.sr36 .circle{border-radius:90px;width:30px;height:30px;display:grid;place-items:center;flex:none;background:#303038;color:#ecebf0}
+.sr36 button.movement:hover .title{color:#ffb5bf}
+.sr36 .photo{min-height:375px;flex:1}
+.sr36 .photo .primary{width:100%}
+.sr36 .photo .base{gap:19px}
+.sr36 .photo h2{font-size:clamp(48px,6.85cqw,72px)}
+.sr36 .photo .fine{color:#fce8ee}
+.sr36 .photo .tag{border:1px solid #fff1f01f}
+.sr36 .photo .tag svg{color:#ff91a2}
+.sr36 .group .cap{line-height:1.35}
+.sr36 .fun{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(107deg,#40131f,#601a2c);border-radius:calc(var(--r)*.85);padding:18px;display:grid;gap:5px}
+.sr36 .fun svg{position:absolute;right:0;top:0;height:100%;width:96%;z-index:-1}
+.sr36 .fun .cap{color:#ffc7d1}
+.sr36 .fun h2{font-size:clamp(29px,3.6cqw,39px)}
+.sr36 .fun .fine{color:#fff2f4;font-size:13px}
+.sr36 .compact{gap:12px}
+.sr36 .compact .list{margin-block:-4px}
+.sr36 .nextHero{min-height:213px;justify-content:flex-end;flex:1}
+.sr36 .nextBody{gap:9px}
+.sr36 .nextBody h2{text-shadow:0 1px 6px #080305a6}
+.sr36 .nextBody .tag{background:#100d11e8}
+.sr36 .tick{width:21px;height:21px;border:1px solid #888590;border-radius:7px;display:grid;place-items:center;flex:none}
+.sr36 .tick.yes{background:var(--rose);border-color:transparent;color:#320410}
+.sr36 .step input{background:transparent;color:var(--white);font:640 clamp(28px,3.75cqw,39px)/1.15 var(--sans);border:0;width:100%;text-align:center;padding:3px;border-radius:8px;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}
+.sr36 .step input::-webkit-inner-spin-button,.sr36 .step input::-webkit-outer-spin-button{appearance:none;margin:0}
+.sr36 .step .field{flex:1;display:grid;text-align:center;gap:2px}
+.sr36 .step input::placeholder{color:var(--faint)}
+.sr36 .step .square{flex:none}
+.sr36 .invalid{font:500 13px/1.5 var(--sans);color:#ffcb9e}
+.sr36 [hidden]{display:none!important}
+.sr36 .single{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sr36 .single button{flex:1}
+.sr36 .hgroup{display:flex;align-items:center;gap:6px}
+.sr36 .lap{border-radius:var(--r);display:grid;justify-items:center;padding:20px;background:#25151d;gap:11px}
+.sr36 .lap strong{font:600 50px/1 var(--sans);letter-spacing:-1.7px}
+.sr36 .lap .line{justify-content:center}
+.sr36 .lap .link{background:#4b202d;color:#ffc3ce;padding:9px 12px;border-radius:11px}
+.sr36 .total{font:620 clamp(36px,5cqw,58px)/1 var(--sans);letter-spacing:-.045em}
+.sr36 .sums{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-block:8px}
+.sr36 .doneArt{display:grid;gap:14px}
+.sr36 .inset{background:#101013;border-radius:calc(var(--r)*.85);padding:11px 14px}
+.sr36 .line.sub{justify-content:flex-start;gap:6px}
+.sr36 .end{margin-top:auto}
+.sr36 .muted{color:var(--silver)}
+@container app36 (max-width:840px){
+ .sr36 .shell{min-height:738px}
+ .sr36 .movement{gap:9px}
+ .sr36 .fun{padding:14px}
+ .sr36 .stamp{width:39px;height:41px}
+ .sr36 .mast .lang{padding:8px 10px}
+}
+@container app36 (max-width:665px){
+ .sr36 .shell{min-height:1150px}
+ .sr36 .photo{min-height:300px;gap:36px}
+ .sr36 .photo h2{font-size:44px}
+ .sr36 .work .box{flex:1}
+ .sr36 .nextHero{min-height:160px}
+ .sr36 .movement{padding:11px 0}
+ .sr36 .entry .action,.sr36 .compact .action{margin-top:5px}
+ .sr36 .shell.inner{min-height:0}
+ .sr36 .shell.inner .work .box{flex:0 1 auto}
+}
+@container app36 (max-width:400px){
+ .sr36 .movement .title{font-size:14px}
+ .sr36 .head .tag{font-size:11.5px}
+ .sr36 .nextBody h2{font-size:40px}
+ .sr36 .photo{min-height:274px}
+}
+.sr36 .shell{min-height:785px}
+.sr36 .box{gap:15px}
+.sr36 .head .link{color:#ffa6b3}
+.sr36 .tight{gap:10px}
+.sr36 .tiny{font:530 12px/1.4 var(--sans);color:var(--silver)}
+.sr36 .photo{min-height:322px}
+.sr36 .photo h2{font-size:clamp(42px,6.1cqw,66px);text-wrap:balance}
+.sr36 .photo .base{gap:14px}
+.sr36 .photo .marks{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:7px 16px;padding:13px 0 0;border-top:1px solid #ffffff40}
+.sr36 .photo .marks div{display:grid;gap:3px;flex:1}
+.sr36 .marks strong{font-size:24px;font-weight:590;line-height:1.18;letter-spacing:-.65px}
+.sr36 .photo .marks .cap{font-size:11px;color:#decdd4;letter-spacing:1px}
+.sr36 .marks div:last-child{flex:1.28}
+.sr36 .photo .marks .mass{font-size:15px;letter-spacing:0;color:#ffbfca}
+.sr36 .details{gap:10px}
+.sr36 .historyItem{background:#28282e;padding:12px;border-radius:11px;display:grid;gap:4px}
+.sr36 .historyItem small{font-size:13px}
+.sr36 .formName{display:grid;gap:7px}
+.sr36 .formName label{display:grid;gap:6px;color:var(--silver);font-size:13px}
+.sr36 .formName input{width:100%;border-radius:11px;padding:12px 13px;border:1px solid #47474f;color:var(--white);background:#101013;font:520 16px/1.36 var(--sans);min-height:46px}
+.sr36 .formName input[aria-invalid=true]{border-color:var(--gold)}
+.sr36 .formName .error{color:var(--gold);font-size:13px;line-height:1.4}
+.sr36 .formName .link{justify-self:start;min-height:31px}
+.sr36 .line>strong{font-size:15px}
+.sr36 .group .cap{font-size:11px}
+.sr36 .movement{padding-block:11px;gap:11px}
+.sr36 .movement .right{text-align:right;font-size:13px;font-weight:550;color:#e0dfe6}
+.sr36 .movement[aria-pressed=true] .title{color:var(--white)}
+.sr36 .movement[aria-pressed=false].pick .title,.sr36 .movement[aria-pressed=false].pick .right{color:var(--faint)}
+.sr36 .movement .stamp{width:38px;height:38px;font-size:14px}
+.sr36 .movement[aria-pressed=true] .stamp{color:#ffc1cb}
+.sr36 .movement .title{font-size:15px;letter-spacing:-.15px}
+.sr36 .movement small{font-size:12.5px}
+.sr36 button.pin{width:100%;text-align:left;justify-content:flex-start;color:var(--silver);font-weight:500}
+.sr36 button.pin[aria-pressed=true]{color:#ffb6c1}
+.sr36 .pin .tick{margin-left:auto}
+.sr36 .decision .action{gap:9px}
+.sr36 .rowbtn{background:#24242a;padding:12px;border-radius:calc(var(--r)*.75)}
+.sr36 .thumb{width:69px;height:74px;flex:none;display:grid;place-items:center;background:#28282f;border-radius:10px;overflow:hidden;justify-content:center;color:#ffe0e4}
+.sr36 .art0{background:linear-gradient(10deg,#12030872,transparent),var(--editorial) 72% 45% /cover}
+.sr36 .art1{background:linear-gradient(0deg,#34081840,transparent),var(--action) 73% 46% /cover}
+.sr36 .art2{background:linear-gradient(145deg,#364642,#1f272a);color:#b2e5d0}
+.sr36 .art3{background:linear-gradient(145deg,#7c3242,#34111d)}
+.sr36 .gallery{gap:12px}
+.sr36 .gallery .rowbtn{border:1px solid transparent}
+.sr36 .gallery .rowbtn[aria-pressed=true]{background:#361d24;border-color:#bf4c65}
+.sr36 .gallery .rowbtn[aria-pressed=true] .sel{color:#ff9aab}
+.sr36 .gallery .rowbtn .title{font:500 clamp(22px,2.5cqw,27px)/1.1 var(--serif);letter-spacing:-.65px}
+.sr36 .gallery .rowbtn small{margin-top:7px}
+.sr36 .gallery .rowbtn .cap{font-size:10px;display:flex;align-items:center;gap:5px;letter-spacing:1px;color:#ffb1bd;margin-bottom:4px}
+.sr36 .gallery .list{gap:9px}
+.sr36 .gallery .choiceBar button{font-size:13px}
+.sr36 .collection{grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr)}
+.sr36 .feature{border-radius:var(--r);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:22px;min-height:205px;flex:1;isolation:isolate}
+.sr36 .feature:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(75deg,rgb(13 8 11 / var(--shade36)),transparent 90%),linear-gradient(0deg,#080509e6,transparent 90%)}
+.sr36 .feature>.group{gap:10px}
+.sr36 .feature .cap{color:#f9cdd4}
+.sr36 .feature h2{font:italic 500 clamp(36px,4.5cqw,48px)/1.03 var(--serif);letter-spacing:-1.4px}
+.sr36 .feature .fine{color:#f8e4e6}
+.sr36 .feature>svg{position:absolute;right:0;top:0;z-index:-1;width:98%;height:100%}
+.sr36 .feature.art0{background-position:50% 37%}
+.sr36 .feature.art1{background-position:center 38%}
+.sr36 .travel,.sr36 .tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sr36 .travel button,.sr36 .tools button{min-height:40px;border-radius:10px;padding:8px 11px;font-size:13px;gap:6px;flex:1;background:#2b2b32;text-align:center}
+.sr36 .tools button{font-size:12px;gap:4px;padding-inline:7px}
+.sr36 .tools button:last-child{color:#ffb1bd}
+.sr36 .action .single{flex-wrap:nowrap}
+.sr36 .single .link{color:#ffaeb8}
+.sr36 .step .square{width:41px;height:41px;flex:none}
+.sr36 .step{padding:6px 7px}
+.sr36 .step .group{gap:2px}
+.sr36 .step .cap{font-size:11px}
+.sr36 .step strong{font-size:21px}
+.sr36 .splitstep{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.sr36 .splitstep .step{display:grid;grid-template-columns:auto 1fr auto;gap:3px;padding:5px}
+.sr36 .step label{display:grid;text-align:center;gap:2px;flex:1}
+.sr36 .step input{font-size:22px;line-height:1.12;letter-spacing:-.9px;padding:1px 0}
+.sr36 .step input[aria-invalid=true]{color:var(--gold)}
+.sr36 .step .group,.sr36 .step label{padding:2px 0}
+.sr36 .values{padding-bottom:12px;gap:8px}
+.sr36 .editor{gap:10px}
+.sr36 .editor .itemline .movement{padding-block:12px}
+.sr36 .editor .itemline.active .movement .title{color:#ff98a8}
+.sr36 .editor .itemline.active{border-color:#5c333a}
+.sr36 .editor .line h2{font-size:clamp(25px,3.1cqw,32px)}
+.sr36 .apply .option{gap:7px;flex:auto;display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:14px;column-gap:11px}
+.sr36 .apply .option small{font-size:13px}
+.sr36 .apply .option strong{font:590 16px/1.2 var(--sans);letter-spacing:-.25px}
+.sr36 .apply .option[aria-pressed=true] small{color:#e8d7de}
+.sr36 .apply .option[aria-pressed=true] .glyph{background:#672838;color:#ffb2bb}
+.sr36 .apply .opts{gap:8px}
+.sr36 .apply .fun{padding:17px}
+.sr36 .apply .fun h2{font-size:clamp(25px,3.3cqw,35px)}
+.sr36 .diff{display:grid;grid-template-columns:1.05fr 1fr 1fr;align-items:center;gap:11px;font-size:13px;padding:14px 0}
+.sr36 .diff+.diff{border-top:1px solid var(--stroke)}
+.sr36 .diff .new{color:#ffafbb}
+.sr36 .diff span:not(:first-child){text-align:right}
+.sr36 .err{color:#ffcf8d;font-size:13px}
+.sr36 .infoPair{display:grid;gap:4px;border-top:1px solid var(--stroke);padding-top:10px}
+.sr36 .faded{color:var(--silver)}
+.sr36 .session .step input{font-size:32px}
+.sr36 .session .step{padding:11px}
+.sr36 .session .square{height:48px;width:48px}
+.sr36 .session .action{gap:9px}
+.sr36 .rank{font-size:24px;letter-spacing:-.5px;font-weight:600}
+.sr36 .plus{display:flex;justify-content:center;align-items:center;gap:5px}
+.sr36 .message .link{display:flex;margin-top:5px}
+@container app36 (max-width:840px){
+ .sr36 .collection{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sr36 .shell{min-height:765px}
+ .sr36 .splitstep{grid-template-columns:1fr}
+ .sr36 .photo .marks{gap:8px}
+ .sr36 .marks strong{font-size:21px}
+ .sr36 .movement small,.sr36 .movement .right{font-size:12px}
+ .sr36 .movement .title{font-size:14px}
+ .sr36 .movement{gap:9px}
+ .sr36 .feature{min-height:175px;padding:18px}
+ .sr36 .gallery .rowbtn{gap:9px;padding:10px}
+ .sr36 .gallery .rowbtn .title{font-size:21px}
+ .sr36 .thumb{width:53px;height:68px}
+ .sr36 .gallery .choiceBar button{font-size:12px;padding-inline:4px}
+ .sr36 .apply .option{padding:11px;gap:8px}
+ .sr36 .apply .option small{font-size:12.5px}
+ .sr36 .apply .option .glyph{width:30px;height:32px}
+ .sr36 .tools button{padding-inline:4px}
+}
+@container app36 (max-width:665px){
+ .sr36 .shell{min-height:1176px}
+ .sr36 .collection{display:flex}
+ .sr36 .photo{min-height:256px;gap:28px}
+ .sr36 .photo h2{font-size:43px}
+ .sr36 .work .box.editor,.sr36 .work .box.gallery,.sr36 .work .box.details{flex:0 1 auto}
+ .sr36 .splitstep{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sr36 .feature{min-height:155px;flex:0 1 auto}
+ .sr36 .gallery .rowbtn{padding:9px 12px}
+ .sr36 .thumb{height:57px;width:54px}
+ .sr36 .editor .itemline .movement{padding-block:10px}
+ .sr36 .movement{padding-block:10px}
+ .sr36 .marks strong{font-size:20px}
+ .sr36 .gallery .list{gap:7px}
+ .sr36 .apply .option{padding:12px}
+ .sr36 .apply .option .glyph{width:34px;height:34px}
+}
+@container app36 (max-width:392px){
+ .sr36 .splitstep{grid-template-columns:1fr}
+ .sr36 .movement .stamp{width:33px;height:34px}
+ .sr36 .thumb{width:43px;height:54px}
+ .sr36 .gallery .rowbtn{padding:8px}
+ .sr36 .apply .option .glyph{display:none}
+ .sr36 .apply .option{grid-template-columns:minmax(0,1fr) auto}
+ .sr36 .photo h2{font-size:37px}
+ .sr36 .tools button{padding:8px 4px;flex-direction:column}
+ .sr36 .choiceBar button{font-size:12px}
+ .sr36 .movement .right{max-width:38%}
+}
+@media(pointer:coarse){.sr36 .step .square{width:44px;height:44px}.sr36 .travel button,.sr36 .tools button,.sr36 button.pin{min-height:44px}}
+</style>
+<script>
+(()=>{
+const ART = window.signatureIcons
+const safe=(n,length)=>Number.isInteger(n)&&n>=0&&n<length
+const icon=(name,n=17)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ART[name]}</svg>`
+const b=(cmd,what,cls="",pressed=null,aria="",off=false)=>`<button class="cursor-interaction ${cls}" type="button" data-do="${cmd}"${aria?` aria-label="${aria}"`:""}${pressed!==null?` aria-${cls==="drawer"?"expanded":"pressed"}="${pressed}"`:""}${off?" disabled":""}>${what}</button>`
+const tag=(str,c="")=>`<span class="tag ${c}">${str}</span>`
+const cap=(str,c="")=>`<span class="cap ${c}">${str}</span>`
+const fine=str=>`<span class="fine">${str}</span>`
+const sm=str=>`<small>${str}</small>`
+const row=(a,z,cls="")=>`<div class="line ${cls}">${a}${z}</div>`
+const pair=(k,v)=>`<div class="pair">${fine(k)}<strong>${v}</strong></div>`
+const group=x=>`<div class="group">${x}</div>`
+const box=(x,c="")=>`<div class="box ${c}">${x}</div>`
+const heading=t=>`<h3>${t}</h3>`
+const titles=(t,desc)=>`<span class="fill"><span class="title">${t}</span>${sm(desc)}</span>`
+const arrow=`<span class="fwd">${icon("ChevronRight",16)}</span>`
+const actRow=(cmd,ic,t,d,c="",cls="rowbtn")=>b(cmd,glyph(ic,c)+titles(t,d)+arrow,cls)
+const link=(cmd,str,ic="ChevronRight")=>b(cmd,str+icon(ic,15),"link")
+const primary=(cmd,str,ic="ArrowRight",off=false)=>b(cmd,str+icon(ic),"primary",null,"",off)
+const second=(cmd,str,ic="")=>b(cmd,(ic?icon(ic):"")+str,"second")
+const back=(cmd,str)=>b(cmd,icon("ChevronLeft",15)+str,"back")
+const ribbons=`<svg aria-hidden="true" viewBox="0 0 500 156" preserveAspectRatio="none" fill="none">${Array.from({length:31},(_,j)=>`<path d="M${150+j*6} 185 C${345+j*5} ${100-j*3} ${250+j*6} ${22+j*4} ${480+j*3} -10" stroke="#ff8395" opacity="${.14+.017*j}" stroke-width="1"/>`).join("")}</svg>`
+const glyph=(name,c="")=>`<span class="glyph ${c}">${icon(name,19)}</span>`
+const stack=body=>`<div class="stack">${body}</div>`
+const action=body=>`<div class="action">${body}</div>`
+const brand=`<div class="logo"><b>NEXTERA</b><span>FITNESS</span></div>`
+const message=(body,c="")=>`<div class="message ${c}"${c==="warn"?' role="alert"':""}>${icon(c==="ok"?"CircleCheck":c==="warn"?"CircleAlert":"Info",18)}<span class="fill">${body}</span></div>`
+const col=(a,c="")=>`<div class="col ${c}">${a}</div>`
+const grid=(l,r,cls="")=>`<div class="grid ${cls}">${l}${r}</div>`
+const top=(k,d,act="")=>`<div class="head">${group(cap(k,"rose")+`<h1>${d}</h1>`)}${act}</div>`
+const T=(a,b)=>s.es?b:a
+const esc=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")
+const root=document.getElementById("ne-routines-36"),hosts=Array.from(root.querySelectorAll(".sr36"))
+const el=n=>root.querySelector("#sr36-"+n),example=el("example"),reset=el("reset"),live=el("live")
+const title=t=>`<h2>${t}</h2>`
+const pull=()=>T("Pull day","Día de tirón"),lat=()=>T("Lat pulldown","Jalón al pecho"),set=k=>T("Set ","Serie ")+k
+const unit=()=>s.kg?"kg":"lb"
+const num=n=>s.kg?String(Math.round(n*.45359237*10)/10):String(n)
+const wt=n=>num(n)+" "+unit()
+const wr=(w,r)=>wt(w)+" × "+r
+const chip=(ic,txt,c="")=>tag(icon(ic,14)+txt,c)
+const choices=(cmd,opts,selected)=>`<div class="choiceBar">${opts.map((txt,j)=>b(`${cmd}:${j}`,(selected===j?icon("Check",14):"")+txt,"",selected===j)).join("")}</div>`
+const smallTitle=(k,t)=>group(cap(k,"rose")+title(t))
+const mast=()=>`<header class="mast">${brand}<div class="place"><span class="monogram">N</span> Studio Norte</div><span class="fill"></span><span class="who">Alex Rivera</span><span class="avatar ">AR</span>${b("unit",unit(),"lang",null,T("Switch to ","Cambiar a ")+(s.kg?"lb":"kg"))}${b("lang",T("ES","EN"),"lang",null,T("Ver en español","View in English"))}</header>`
+const wrap=(cls,v)=>`<div class="${cls}">${v}</div>`
+const number=(v,suffix)=>`<span class="number">${v}<em>${suffix}</em></span>`
+const mini=(cmd,ic,label,off=false)=>b(cmd,icon(ic,19),"square",null,label,off)
+const iconText=(ic,body,cls="")=>`<div class="hgroup ${cls}">${icon(ic,17)}<span>${body}</span></div>`
+const lifts=[
+ ["Lat pulldown","Jalón al pecho","04","Back","Espalda",95,10],
+ ["Seated row","Remo sentado","12","Back","Espalda",80,10],
+ ["Face pull","Jalón a la cara","16","Shoulders","Hombros",35,12],
+ ["Cable curl","Curl en polea","20","Arms","Brazos",25,12],
+ ["Chest press","Press de pecho","03","Chest","Pecho",75,10],
+ ["Leg press","Prensa de piernas","07","Legs","Piernas",150,10],
+ ["Shoulder press","Press de hombros","13","Shoulders","Hombros",45,10],
+ ["Triceps extension","Extensión de tríceps","16","Arms","Brazos",30,12],
+ ["Goblet squat","Sentadilla goblet","","Legs","Piernas",0,0],
+ ["Dumbbell pullover","Pullover con mancuerna","","Back","Espalda",0,0],
+ ["Overhead extension","Extensión sobre la cabeza","","Arms","Brazos",0,0],
+ ["Push-up","Flexión","","Chest","Pecho",0,0],
+ ["Air squat","Sentadilla sin peso","","Legs","Piernas",0,0],
+ ["Glute bridge","Puente de glúteos","","Glutes","Glúteos",0,0],
+ ["Sit-up","Abdominal","","Core","Abdomen",0,0]
+]
+const sections=[[0,1,2,3,4,5,6,7],[8,9,10],[11,12,13,14]]
+const catOf=i=>i>=11?2:i>=8?1:0
+const body=i=>catOf(i)===2
+const label=i=>T(lifts[i][0],lifts[i][1])
+const muscle=i=>T(lifts[i][3],lifts[i][4])
+const station=i=>catOf(i)===0?"NE-"+lifts[i][2]:body(i)?T("Bodyweight","Peso corporal"):T("One dumbbell","Una mancuerna")
+const count=n=>n+(n===1?T(" set"," serie"):T(" sets"," series"))
+const moves=n=>n+(n===1?T(" exercise"," ejercicio"):T(" exercises"," ejercicios"))
+const tally=q=>q.reduce((a,x)=>a+x[1],0)
+const total=q=>moves(q.length)+" · "+count(tally(q))
+const loadText=(i,w,r)=>body(i)?r+" reps":wr(w,r)
+const converted=n=>(s.kg&&n?"≈ ":"")+Number(num(n)).toLocaleString("en-US",{maximumFractionDigits:1})+" "+unit()
+const idMark=i=>catOf(i)===0?'<span class="stamp"><small>NE</small>'+lifts[i][2]+'</span>':glyph(body(i)?"Activity":"Dumbbell")
+const tick=on=>'<span class="tick '+(on?"yes":"")+'">'+(on?icon("Check",15):"")+'</span>'
+const marker=(n,on)=>'<span class="stamp '+(on?"check":"")+'">'+String(n).padStart(2,"0")+'</span>'
+const scenes=["recent","first","early","coach","name","active"]
+const home=["snap","shelf","edit"]
+const design=["Snapshot","Shelf","Remix"]
+const variants=()=>T(["After a free workout","First saved routine","Finished early","Trainer’s program","Name already in use","Workout in progress"],["Tras una rutina libre","Primera rutina guardada","Fin anticipado","Programa de la entrenadora","Nombre en uso","Rutina en curso"])
+const copy=q=>q.map(x=>x.slice())
+const lineData=(i,n=3,w=lifts[i][5],r=lifts[i][6]||10)=>[i,n,w,r]
+const make=(id,name,q,art,pin=false,arch=false)=>({id,name,q:copy(q),art,pin,arch})
+const seed=()=>[
+ make(1,"Back & arms",[lineData(0),lineData(1),lineData(3)],1,true),
+ make(2,"Push day",[lineData(4),lineData(6),lineData(7)],3),
+ make(3,"No equipment",[lineData(11,3,0,10),lineData(12,3,0,12),lineData(13,2,0,12)],2),
+ make(4,"Quick curls",[lineData(3,2,20,10)],3,false,true)]
+let s
+const items=()=>s.items
+const get=id=>items().find(x=>x.id===id)
+const source=()=>s.scene==="early"?[lineData(0,2),lineData(1,1)]:s.scene==="coach"?[lineData(0),lineData(1),lineData(2),lineData(3)]:[lineData(0),lineData(1),lineData(2,2)]
+const picked=()=>source().filter(([i])=>s.keep.includes(i)).map(([i,n,w,r])=>[i,n,s.blank?0:w,r])
+const totalLoad=q=>q.reduce((a,[i,n,w,r])=>a+n*w*r,0)
+const stats=q=>total(q)
+const sortActive=()=>items().filter(x=>!x.arch).sort((a,b)=>Number(b.pin)-Number(a.pin)||b.id-a.id)
+const matches=()=>s.filter===2?items().filter(x=>x.arch):sortActive().filter(x=>!s.filter||x.pin)
+const selected=()=>matches().find(x=>x.id===s.sel)||matches()[0]
+const current=()=>get(s.edit?.id)
+const activeEdit=()=>current()&&!current().arch
+const different=()=>Boolean(current())&&JSON.stringify(s.edit.q)!==JSON.stringify(current().q)
+const clean=value=>value.trim().replace(/\s+/g," ")
+const keyFor=value=>clean(value).normalize("NFC").toLocaleLowerCase()
+const duplicate=n=>items().some(x=>keyFor(x.name)===keyFor(n))
+const suggest=n=>{
+ const prefix=clean(n).slice(0,25)||T("New routine","Rutina nueva")
+ let k=2
+ while(duplicate(prefix+" "+k))k++
+ return prefix+" "+k
+}
+const errorName=n=>!clean(n)?T("Enter a routine name.","Escribe un nombre."):duplicate(n)?T("That name is already in your routines.","Ya tienes una rutina con este nombre."):""
+const groupOf=(v)=>v===0?T("Today only","Solo hoy"):v===1?T("Save a copy","Guardar copia"):T("Update original","Actualizar original")
+const initEdit=x=>x?{id:x.id,q:copy(x.q),index:0,scope:0,name:suggest(x.name),cat:0}:null
+function newRun(name,q){
+ return {name,q:copy(q),draft:q.map(v=>v.slice(2)),at:0,logs:[],rest:0}
+}
+function init(scene,es=false,kg=false){
+ s={scene,es,kg,items:scene==="first"?[]:seed(),routes:home.slice(),filter:0,sel:1,
+    name:scene==="name"?"Back & arms":scene==="coach"?"Pull day":scene==="early"?"Quick pull":"Pull express",
+    keep:[],pin:true,blank:false,details:false,made:0,edit:null,dialog:null,run:null,undo:null,archived:0}
+ s.keep=source().map(v=>v[0])
+ s.edit=initEdit(selected())
+ if(scene==="active"){
+  const u=newRun(T("Free workout","Rutina libre"),[lineData(0),lineData(1)])
+  u.logs=[[0,95,10],[0,95,10],[0,90,10],[1,80,10]]
+  u.at=1;u.draft[1]=[85,9];s.run=u
+ }
+}
+const starting=([i,n,w,r])=>body(i)?r+" reps":w?wr(w,r):T("Set at gym","En el gym")+" · "+r+" reps"
+const rowTxt=v=>station(v[0])+" · "+count(v[1])
+const right=str=>'<span class="right">'+str+'</span>'
+const lineItem=(v,n)=>wrap("movement",marker(n+1,false)+titles(label(v[0]),rowTxt(v))+right(starting(v)))
+const overview=q=>wrap("list",q.map(lineItem).join(""))
+const makeTitle=(str,amount)=>row(heading(str),tag(amount))
+const desk=(left,mid,right)=>wrap("diff","<span>"+left+"</span><span>"+mid+"</span><span>"+right+"</span>")
+const newName=(field,val)=>{
+ const issue=errorName(val)
+ return '<div class="formName"><label>'+T("Routine name","Nombre de rutina")+'<input type="text" maxlength="30" autocomplete="off" data-name="'+field+'" value="'+esc(val)+'" aria-invalid="'+Boolean(issue)+'"></label><span role="alert" class="error" data-issue'+(!issue?" hidden":"")+'>'+issue+'</span><div data-offer'+(!duplicate(val)?" hidden":"")+'>'+link("suggest:"+field,T("Use “","Usar “")+esc(suggest(val))+"”","PenLine")+'</div></div>'
+}
+function recap(){
+ const q=source(),early=s.scene==="early",coach=s.scene==="coach"
+ const sub=coach?T("Jan 19 / Strength foundations","19 ene / Bases de fuerza"):T("Jan 25 / Freestyle","25 ene / Freestyle")
+ const label=coach?T("Pull <em>day</em>","Día de <em>tirón</em>"):T("Free <em>workout</em>","Rutina <em>libre</em>")
+ const mark=(n,txt)=>wrap("metric","<strong>"+n+"</strong>"+cap(txt))
+ const measures=wrap("marks",mark(q.length,T("Exercises","Ejercicios"))+mark(tally(q),T("Sets","Series"))+mark(converted(totalLoad(q)).split(" ")[0]+'<span class="mass"> '+unit()+"</span>",T("Volume","Volumen")))
+ const photo=wrap("photo",chip("CircleCheck",early?T("Finished early","Fin anticipado"):T("Workout complete","Rutina completada"))+wrap("base",group(cap(sub)+title(label))+measures))
+ const note=early?T("You logged 3 of 8 planned sets. Only those 3 are available to save.","Registraste 3 de 8 series. Solo esas 3 se pueden guardar."):coach?T("Your copy is private. Sofía’s assigned program stays the same.","Tu copia es privada. El programa de Sofía se mantiene igual."):T("The saved routine is separate from your workout history.","Tu rutina y tu historial se guardan por separado.")
+ const details=b("details",T("View logged sets","Ver series registradas")+icon(s.details?"ChevronUp":"ChevronDown",16),"drawer",s.details)
+ return col(photo+box(row(heading(T("Original workout","Rutina original")),chip("Check","Studio Norte","mint"))+fine(note)+details+(s.details?overview(q):""),"details"))
+}
+function capture(){
+ const q=picked()
+ const check=source().map(v=>{
+  const on=s.keep.includes(v[0])
+  const detail=on?(s.blank?v[3]+" reps":starting(v)):T("Excluded","Excluido")
+  return b("select:"+v[0],tick(on)+titles(label(v[0]),rowTxt(v))+right(detail),"movement pick",on)
+ }).join("")
+ const inForm=newName("snap",s.name)+group(cap(T("Starting weights","Pesos iniciales"))+choices("carry",T(["Use first sets","Leave blank"],["Primera serie","En blanco"]),Number(s.blank)))
+ const pin=b("pinNew",icon("Pin",16)+T("Pin to Train","Fijar en Entrenar")+tick(s.pin),"pin",s.pin)
+ const list=group(row(heading(T("Exercises to keep","Ejercicios a guardar")),tag(count(tally(q)),"rose"))+wrap("list",check))
+ const save=action((!q.length?sm(T("Choose at least one exercise.","Elige al menos un ejercicio.")):"")+primary("save",T("Save routine","Guardar rutina"),"Save",!q.length||Boolean(errorName(s.name))))
+ return box(inForm+list+pin+save,"decision")
+}
+function savedPanel(x){
+ const label=x.arch?T("Routine archived","Rutina archivada"):T("Saved to My routines","En Mis rutinas")
+ return box(row(glyph(x.arch?"Inbox":"CircleCheck","mint"),chip("LockKeyhole",T("Only you","Solo tú")))+smallTitle(label,esc(x.name))+row(fine(stats(x.q)),x.pin&&!x.arch?chip("Pin",T("Pinned","Fijada"),"rose"):"")+overview(x.q)+action(primary("shelf:"+x.id,T("View in My routines","Ver en Mis rutinas"))+(!x.arch?link("edit:"+x.id,T("Customize routine","Personalizar rutina"),"PenLine"):"")),"decision")
+}
+const snap=()=>grid(recap(),s.made?savedPanel(get(s.made)):capture())
+const artIcon=x=>x.art<2?"":icon(x.art===2?"Activity":"Dumbbell",25)
+const cover=(x,k)=>wrap("feature art"+x.art,(x.art>1?ribbons:"")+group(cap(k)+title(esc(x.name))+fine(stats(x.q))))
+const pill=x=>x.arch?T("Archived","Archivada"):x.pin?T("Pinned to Train","Fijada en Entrenar"):T("My routines","Mis rutinas")
+const addRecent=()=>s.made?link("snap",T("View saved workout","Ver rutina guardada"),"History"):link("snap",T("Save last workout","Guardar última rutina"),"Plus")
+const goLatest=()=>s.made?primary("shelf:"+s.made,T("Open saved routine","Ver rutina guardada")):primary("snap",T("Save last workout","Guardar última rutina"),"Save")
+function empty(){
+ const has=items().length>0
+ return grid(recap(),box(glyph("Library","rose")+title(has?T("No active routines","Sin rutinas activas"):T("Keep a favorite","Guarda tu favorita"))+fine(T("Save a workout once and start with the same exercises on another visit.","Guarda una rutina y reutiliza sus ejercicios en otra visita."))+action(goLatest()+(has?second("archives",T("View archived","Ver archivadas"),"Inbox"):"")),"centerbox decision"))
+}
+function gallery(){
+ const x=selected()
+ const list=matches().map(m=>{
+  const chosen=m.id===x.id
+  const hdr=m.pin&&!m.arch?'<span class="cap">'+icon("Pin",12)+T("Pinned","Fijada")+'</span>':""
+  const art='<span class="thumb art'+m.art+'">'+artIcon(m)+'</span>'
+  return b("show:"+m.id,art+titles(hdr+esc(m.name),stats(m.q))+'<span class="sel">'+icon(chosen?"CircleCheck":"ChevronRight",18)+'</span>',"rowbtn",chosen)
+ }).join("")
+ const filter=choices("filter",T(["All","Pinned","Archived"],["Todas","Fijadas","Archivo"]),s.filter)
+ const result=wrap("list",list)
+ return box(row(heading(T("Saved routines","Rutinas guardadas")),tag(String(matches().length)))+filter+(list?result:sm(T("Nothing here yet.","Todavía no hay rutinas aquí.")))+action(addRecent()),"gallery")
+}
+const micro=(cmd,ic,t,off=false)=>b(cmd,icon(ic,15)+t,"",null,"",off)
+const launchLabel=()=>s.run?T("Resume workout","Continuar rutina"):T("Start workout","Empezar rutina")
+function shelf(){
+ if(!items().length)return empty()
+ const x=selected()
+ if(!x){
+  const hint=s.filter===1?T("Pin a routine to find it here and in Train.","Fija una rutina para verla aquí y en Entrenar."):s.filter===2?T("An archived routine can be restored here.","Podrás restaurar las rutinas archivadas aquí."):T("Your routines are in the archive.","Tus rutinas están en el archivo.")
+  return grid(gallery(),box(glyph(s.filter===1?"Pin":"Inbox","rose")+title(T("No routines here","Sin rutinas aquí"))+fine(hint)+(s.filter?primary("filter:0",T("All routines","Ver todas")):primary("filter:2",T("View archive","Ver archivo"))),"centerbox decision"),"collection")
+ }
+ const tools=wrap("travel",micro("edit:"+x.id,"PenLine",T("Edit","Editar"))+micro("togglePin:"+x.id,x.pin?"PinOff":"Pin",x.pin?T("Unpin","Desfijar"):T("Pin","Fijar"))+micro("archive:"+x.id,"Inbox",T("Archive","Archivar")))
+ const controls=x.arch?primary("recover:"+x.id,T("Restore routine","Restaurar rutina"),"RotateCcw"):tools+primary("start:"+x.id,launchLabel(),s.run?"History":"ArrowRight")
+ const notice=s.run&&!x.arch?sm(T("In progress · ","En curso · ")+esc(s.run.name)+" · "+count(s.run.logs.length)):""
+ const detail=box(cap(T("Starting values","Valores iniciales"))+overview(x.q)+action(notice+controls),"decision tight")
+ return grid(gallery(),col(cover(x,pill(x))+detail),"collection")
+}
+const absent=()=>!s.edit||!activeEdit()
+const changesAllowed=()=>s.edit&&s.edit.q.length&&s.edit.q.every(v=>goodRow(v))
+const ready=()=>changesAllowed()&&!(s.edit.scope===1&&errorName(s.edit.name))&&!(s.edit.scope===2&&!different())&&!(s.edit.scope===0&&s.run)
+const goodRow=([i,n,w,r])=>safe(i,lifts.length)&&safe(n-1,8)&&safe(w,501)&&w%5===0&&(!body(i)||w===0)&&safe(r-1,100)
+const integerEdit=(which,val,cls="")=>{
+ const diff=which===1?5:1,max=diff*100
+ const txt=which===1?T("Weight","Peso")+" · lb":T("Reps","Reps")
+ const plain=which===1?T("Blank","Vacío"):"—"
+ const input='<label>'+cap(txt)+'<input data-val="'+which+'" aria-label="'+txt+'" type="number" inputmode="numeric" value="'+(val||"")+'" placeholder="'+plain+'" step="'+diff+'" min="'+(which===1?0:1)+'" max="'+max+'"></label>'
+ return wrap("step "+cls,mini("minus:"+which,"Minus",T("Decrease ","Reducir ")+txt,val<=(which===1?0:1))+input+mini("plus:"+which,"Plus",T("Increase ","Aumentar ")+txt,val>=max))
+}
+const rule=(i,w,r,editing)=>{
+ if(!r||r>100)return T("Enter 1–100 reps.","Ingresa entre 1 y 100 reps.")
+ if(body(i))return T("Repetitions only","Solo repeticiones")
+ if(w>500||w%5)return T("Use increments of 5 lb, up to 500 lb.","Usa incrementos de 5 lb hasta 500 lb.")
+ if(!w)return editing?T("Choose the weight at the gym.","Elige el peso en el gym."):T("Enter the weight in lb to log this set.","Ingresa el peso en lb para guardar la serie.")
+ return (s.kg?w+" lb ≈ "+wt(w)+" · ":"")+T("5 lb steps","Pasos de 5 lb")
+}
+function fields(i,w,r,editing){
+ const inputs=(body(i)?"":integerEdit(1,w))+integerEdit(2,r)
+ return (editing&&!body(i)?wrap("splitstep",inputs):inputs)+'<small data-rule aria-live="polite">'+rule(i,w,r,editing)+'</small>'
+}
+function editor(){
+ const d=s.edit
+ const list=d.q.map((v,j)=>{
+  const [i,n,w,r]=v
+  const active=j===d.index
+  const select=b("row:"+j,marker(j+1,active)+titles(label(i),rowTxt(v))+(!active?right(starting(v)):"")+icon(active?"ChevronUp":"ChevronDown",16),"movement",active)
+  if(!active)return wrap("itemline",select)
+  const step=wrap("step",mini("minus:0","Minus",T("Remove a set","Quitar una serie"),n<=1)+"<strong>"+count(n)+"</strong>"+mini("plus:0","Plus",T("Add a set","Añadir serie"),n>=8))
+  const tools=wrap("tools",micro("up","ArrowUp",T("Up","Subir"),!j)+micro("down","ArrowDown",T("Down","Bajar"),j===d.q.length-1)+micro("remove","Trash2",T("Remove","Quitar")))
+  return wrap("itemline active",select+wrap("group values",step+fields(i,w,r,true)+tools))
+ }).join("")
+ const add=link("add",T("Add exercise","Añadir ejercicio"),"Plus")
+ return box(row(title(esc(current().name)),tag(count(tally(d.q)),"rose"))+(list?wrap("list",list):fine(T("Add at least one exercise.","Añade al menos un ejercicio.")))+row(add,'<span data-reset>'+(different()?link("reset",T("Reset edits","Deshacer cambios"),"RotateCcw"):"")+'</span>'),"editor")
+}
+const scopeNote=n=>[
+ T("Use these edits for one workout. Keep the original.","Usa los cambios solo hoy. Conserva el original."),
+ T("Keep both versions in My routines.","Conserva ambas versiones en Mis rutinas."),
+ T("Use these edits for future starts. Past workouts stay intact.","Usa los cambios en el futuro. Tu historial se conserva.")
+][n]
+const effectTitle=n=>T(["Try it today","Save another version","Change your routine"],["Probar hoy","Guardar otra versión","Cambiar tu rutina"])[n]
+const revisionTitle=()=>T("Review changes","Revisar cambios")
+function decision(){
+ const d=s.edit,prior=current().q
+ const summary=wrap("fun",ribbons+cap(T("Planned sets","Series previstas"))+title(tally(prior)===tally(d.q)?count(tally(d.q)):count(tally(prior))+" → "+count(tally(d.q)))+fine(moves(d.q.length)))
+ const options=[0,1,2].map(n=>{
+  const sel=n===d.scope
+  return b("scope:"+n,glyph(["Clock3","Copy","Save"][n])+group("<strong>"+groupOf(n)+"</strong>"+sm(scopeNote(n)))+(sel?icon("CircleCheck",18):'<span class="hole"></span>'),"option",sel)
+ }).join("")
+ const form=d.scope===1?newName("copy",d.name):""
+ let note=""
+ if(d.scope===0&&s.run)note=sm(T("Finish the open workout before starting another.","Termina tu rutina actual antes de comenzar otra."))
+ else if(d.scope===2)note='<span data-advice'+(different()?" hidden":"")+'>'+sm(T("Adjust an exercise before updating.","Modifica un ejercicio antes de actualizar."))+'</span>'
+ const cta=primary("review",d.scope===0?T("Review today’s workout","Revisar rutina de hoy"):revisionTitle(),"ArrowRight",!ready())
+ return box(summary+heading(T("Where should edits apply?","¿Dónde aplicamos los cambios?"))+wrap("opts",options)+form+action(note+cta),"apply decision")
+}
+function edit(){
+ if(!items().length)return empty()
+ if(absent())return grid(gallery(),box(glyph("PenLine","rose")+title(T("Choose a routine","Elige una rutina"))+fine(T("Restore an archived routine or pick another one to edit.","Restaura una rutina archivada o elige otra para editar."))+primary("shelf",T("My routines","Mis rutinas")),"decision centerbox"))
+ return grid(editor(),decision())
+}
+function add(){
+ const d=s.edit
+ const match=sections[d.cat].filter(i=>!d.q.some(x=>x[0]===i))
+ const buttons=match.map(i=>b("insert:"+i,idMark(i)+titles(label(i),station(i))+"<span>"+icon("Plus",18)+"</span>","movement")).join("")
+ return grid(box(title(esc(current().name))+overview(d.q)+back("back",T("Back to edits","Seguir editando"))),
+  box(heading(T("Add to your routine","Añadir a tu rutina"))+choices("cat",T(["Machines","Weights","Bodyweight"],["Máquinas","Pesas","Sin equipo"]),d.cat)+(buttons?wrap("list",buttons):fine(T("All are already included.","Ya los incluiste todos."))),"decision"))
+}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+function changeList(){
+ const before=current().q,after=s.edit.q
+ const ids=Array.from(new Set(after.concat(before).map(v=>v[0])))
+ const text=(v,k)=>v?"<b>"+(k+1)+" · "+count(v[1])+"</b>"+sm(starting(v)):"—"
+ const table=ids.map(i=>{
+  const j=before.findIndex(v=>v[0]===i),k=after.findIndex(v=>v[0]===i)
+  const diff=j!==k||!same(before[j],after[k])
+  return desk(label(i),text(before[j],j),'<span class="'+(diff?"new":"")+'">'+text(after[k],k)+'</span>')
+ })
+ return box(smallTitle(T("Order and starting values","Orden y valores iniciales"),esc(current().name))+wrap("list",desk(cap(T("Exercise","Ejercicio")),cap(T("Saved","Original")),cap(T("Draft","Borrador")))+table.join(""))+pair(T("Total sets","Series"),tally(before)+" → "+tally(after)))
+}
+function review(){
+ const d=s.edit,n=d.scope
+ const body=(n===1?pair(T("New name","Nombre nuevo"),esc(clean(d.name))):"")+pair(T("Exercises","Ejercicios"),d.q.length)+pair(T("Past workouts changed","Rutinas pasadas modificadas"),0)
+ const cta=n===0?launchLabel():n===1?T("Save new copy","Guardar copia"):T("Confirm update","Confirmar cambios")
+ return grid(changeList(),box(smallTitle(groupOf(n),effectTitle(n))+body+message(scopeNote(n))+action(primary("commit",cta,n===0?"ArrowRight":"Check",!ready())+back("back",T("Keep editing","Seguir editando"))),"decision"))
+}
+function result(id,mode){
+ const x=get(id)
+ const text=mode==="updated"?T("Future workouts will use these values. Existing entries are unchanged.","Estos valores aplicarán a rutinas futuras. Los registros anteriores no cambian."):T("Both versions are saved. Your original is unchanged.","Guardaste dos versiones. Tu original sigue igual.")
+ const undo=s.undo?.id===id?link("undo",T("Undo update","Deshacer cambio"),"Undo2"):""
+ return grid(col(cover(x,pill(x))+box(overview(x.q))),box(glyph("CircleCheck","mint")+title(mode==="updated"?T("Routine updated","Rutina actualizada"):T("Copy saved","Copia guardada"))+message(text,"ok")+action(primary("shelf:"+id,T("My routines","Mis rutinas"))+second("edit:"+id,T("Edit routine","Editar rutina"),"PenLine")+undo),"decision"))
+}
+function archive(x){
+ const pending=current()?.id===x.id&&different()
+ const consequence=pending?message(T("Archiving discards unsaved edits to this routine.","Al archivar se pierden los cambios sin guardar de esta rutina."),"warn"):""
+ return grid(col(cover(x,pill(x))+box(overview(x.q))),box(glyph("Inbox","rose")+title(T("Archive this routine?","¿Archivar esta rutina?"))+fine(T("This removes its shortcut from Train. You can restore it from Archived. Workout history and any open session stay as they are.","Se quitará su acceso de Entrenar. Puedes restaurarla desde Archivo. Tu historial y la sesión activa no cambian."))+consequence+action(primary("confirmArchive:"+x.id,pending?T("Discard edits and archive","Descartar y archivar"):T("Archive routine","Archivar rutina"),"Inbox")+back("back",T("Cancel","Cancelar"))),"decision"))
+}
+function discard(x){
+ return grid(box(smallTitle(T("Current draft","Borrador actual"),esc(current().name))+overview(s.edit.q)),box(glyph("PenLine","rose")+title(T("Keep your edits?","¿Conservar los cambios?"))+fine(T("You have unsaved changes to ","Hay cambios pendientes en ")+esc(current().name)+". "+T("Opening ","Si abres ")+esc(x.name)+T(" will discard them."," se perderán."))+action(primary("continue",T("Keep editing","Seguir editando"))+second("discard:"+x.id,T("Discard and switch","Descartar y cambiar"))),"decision"))
+}
+const runTotal=()=>s.run.logs.reduce((v,a)=>v+a[1]*a[2],0)
+const loggedReps=()=>s.run.logs.reduce((sum,row)=>sum+row[2],0)
+const workMeasure=()=>runTotal()?converted(runTotal()):loggedReps()+" reps"
+const byId=i=>s.run.logs.filter(a=>a[0]===i).length
+const validLog=()=>{
+ const r=s.run,j=r.at,[i,n]=r.q[j],[w,reps]=r.draft[j]
+ return byId(i)<n&&goodRow([i,n,w,reps])&&(body(i)||w>0)
+}
+const nextIndex=()=>{
+ const r=s.run
+ for(let z=1;z<=r.q.length;z++){
+  const k=(z+r.at)%r.q.length,[i,n]=r.q[k]
+  if(byId(i)<n)return k
+ }
+ return -1
+}
+const until=()=>Math.max(0,Math.ceil((s.run.rest-Date.now())/1000))
+const timerText=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0")
+function focusSide(){
+ const r=s.run
+ const list=r.q.map(([i,n],k)=>{
+  const checked=byId(i)===n
+  return b("move:"+k,(checked?glyph("Check","mint"):marker(k+1,r.at===k))+titles(label(i),station(i)+" · "+byId(i)+" / "+count(n))+(r.at===k?tag(T("Current","Actual"),"rose"):arrow),"movement",r.at===k)
+ }).join("")
+ const logged=r.logs.length
+ return box(smallTitle(T("This workout","Esta sesión"),esc(r.name))+wrap("list",list)+pair(T("Logged","Guardadas"),count(logged)+" · "+workMeasure())+action((logged?primary("finish",T("Review workout","Revisar rutina")):"")+
+  back("leave",logged?T("Pause and return","Pausar y volver"):T("Exit without logging","Salir sin registrar"))),"tight")
+}
+function focus(){
+ const r=s.run,[i,n]=r.q[r.at],ct=byId(i),next=nextIndex()
+ const last=r.logs.at(-1)
+ const undo=last?link("unlog",T("Undo last set","Deshacer serie"),"Undo2"):""
+ let left
+ if(until()){
+  const t=wrap("lap",cap(T("Rest","Descanso"))+'<strong data-timer>'+timerText(until())+'</strong>'+link("skip",T("Skip rest","Omitir descanso"),"ArrowRight"))
+  left=smallTitle(T("Set logged","Serie registrada"),label(last[0]))+message(loadText(...last),"ok")+t+action(undo)
+ }else if(ct===n){
+  left=smallTitle(station(i),label(i))+message(T("All sets logged for this exercise.","Todas las series están guardadas."),"ok")+action((next<0?fine(T("Review your workout to finish.","Revisa la rutina para terminar.")):primary("move:"+next,T("Next · ","Sigue · ")+label(r.q[next][0])))+undo)
+ }else{
+  const draft=r.draft[r.at]
+  left=smallTitle(station(i)+" / "+set(ct+1)+" "+T("of ","de ")+n,label(i))+fields(i,...draft,false)+sm(T("Your starting values are editable. Logging here leaves the routine unchanged.","Puedes ajustar los valores. Registrar series no cambia la rutina guardada."))+action(primary("log",T("Log set","Guardar serie"),"Check",!validLog())+undo)
+ }
+ return grid(box(left,"session decision"),focusSide())
+}
+function finish(){
+ const r=s.run,left=tally(r.q)-r.logs.length
+ const list=r.logs.map(([i,w,reps],k)=>row(sm((k+1)+" · "+label(i)),"<b>"+loadText(i,w,reps)+"</b>")).join("")
+ const notice=left?T(count(left)+" still planned. Only logged sets count.",count(left)+" pendientes. Solo cuentan las series guardadas."):T("All planned sets are logged.","Se registraron todas las series.")
+ return grid(box(title(esc(r.name))+group(list)+pair(runTotal()?T("Weighted volume","Volumen con peso"):T("Bodyweight reps","Reps sin carga"),workMeasure())),box(smallTitle(count(r.logs.length),T("Finish this workout?","¿Terminar la rutina?"))+message(notice,left?"warn":"ok")+action(primary("confirmEnd",T("Finish workout","Terminar rutina"),"Check")+back("resume",T("Keep training","Seguir entrenando"))),"decision"))
+}
+function completed(){
+ const h=s.dialog
+ return grid(box(smallTitle(T("New workout","Rutina nueva"),esc(h.name))+pair(T("Sets logged","Series guardadas"),h.num)+pair(h.w?T("Weighted volume","Volumen con peso"):T("Bodyweight reps","Reps sin carga"),h.w?converted(h.w):h.reps+" reps")),box(glyph("Check","mint")+title(T("Workout complete","Rutina completada"))+fine(T("Your saved routine and earlier workouts are unchanged.","Tu rutina guardada y tu historial anterior no cambiaron."))+action(primary("shelf",T("Back to My routines","Volver a Mis rutinas"))),"decision"))
+}
+function pageInfo(j){
+ const overlay=s.dialog?.j===j?s.dialog.k:null
+ const page=overlay||s.routes[j]
+ const name={
+  snap:s.made?T("Routine saved","Rutina guardada"):T("Save as routine","Guardar como rutina"),
+  shelf:T("My routines","Mis rutinas"),
+  edit:absent()?T("Customize a routine","Personaliza una rutina"):T("Edit routine","Editar rutina"),
+  add:T("Add an exercise","Añade un ejercicio"),review:revisionTitle(),
+  archived:T("Archive routine","Archivar rutina"),discard:T("Switch routines","Cambiar rutina"),
+  updated:T("Changes saved","Cambios guardados"),copied:T("New routine","Rutina nueva"),
+  focus:T("Free workout","Rutina libre"),finish:T("Review workout","Revisar rutina"),done:T("Workout recap","Resumen de rutina")
+ }[page]
+ const badge=overlay?chip("LockKeyhole",T("Private","Privada")):s.run&&page!=="shelf"?link("resume",T("Resume workout","Continuar rutina"),"History"):s.routes[j]!==home[j]?back("home",design[j]):page==="edit"&&activeEdit()?link("shelf",T("My routines","Mis rutinas"),"Library"):chip("LockKeyhole",T("Only you","Solo tú"))
+ return {page,name,badge,overlay}
+}
+function screen(j){
+ const {page,name,badge,overlay}=pageInfo(j)
+ const content={snap,shelf,edit,add,review,archived:()=>archive(get(s.dialog.id)),discard:()=>discard(get(s.dialog.id)),updated:()=>result(s.dialog.id,"updated"),copied:()=>result(s.dialog.id,"copied"),focus,finish,done:completed}[page]()
+ const header=top(page==="snap"?T("Recap / Private copy","Resumen / Copia privada"):T("Train / Personal","Entrenar / Personal"),name,badge)
+ return '<div class="shell '+(overlay?"inner":"landing")+'" lang="'+T("en","es")+'">'+mast()+'<main class="work">'+header+content+'</main></div>'
+}
+const open=(j,k,id=0)=>{s.dialog={j,k,id}}
+function route(j,page){
+ s.routes[j]=page
+ s.dialog=null
+}
+function choose(x){
+ s.sel=x.id
+ s.filter=x.arch?2:0
+}
+function fromShelf(j,x){
+ choose(x);route(j,"shelf")
+}
+function pickEdit(j,x){
+ if(!activeEdit()||current().id!==x.id)s.edit=initEdit(x)
+ route(j,"edit")
+}
+function addNew(name,q,art,pin){
+ const id=Math.max(0,...items().map(x=>x.id))+1
+ const x=make(id,clean(name),q,art,pin)
+ items().push(x);choose(x)
+ return x
+}
+function valuePair(){
+ if(s.dialog?.k==="focus")return s.run.draft[s.run.at]
+ return s.edit.q[s.edit.index]
+}
+function step(k,idx){
+ const delta=idx===1?5:1,at=s.dialog?.k==="focus"?idx-1:idx+1
+ const x=valuePair()
+ const before=x[at],limit=idx===0?8:delta*100
+ const value=k==="plus"?Math.floor(before/delta)*delta+delta:Math.ceil(before/delta)*delta-delta
+ x[at]=Math.min(limit,Math.max(idx===1?0:1,value))
+}
+function update(cmd,j){
+ const [k,z]=cmd.split(":"),n=Number(z)
+ if(k==="unit"){s.kg=!s.kg;return}
+ if(k==="lang"){s.es=!s.es;return}
+ const h=s.dialog?.j===j?s.dialog:null
+ s.dialog=h
+ const x=get(n),d=s.edit,u=s.run
+ switch(k){
+ case "home":route(j,home[j]);break
+ case "back":s.dialog=null;break
+ case "snap":route(j,"snap");break
+ case "shelf":if(x)choose(x);else if(!selected())s.filter=0;route(j,"shelf");break
+ case "archives":s.filter=2;route(j,"shelf");break
+ case "details":s.details=!s.details;break
+ case "carry":s.blank=n===1;break
+ case "select":s.keep=s.keep.includes(n)?s.keep.filter(i=>i!==n):s.keep.concat(n);break
+ case "pinNew":s.pin=!s.pin;break
+ case "suggest":if(z==="snap")s.name=suggest(s.name);else d.name=suggest(d.name);break
+ case "save":{
+  if(s.made||!picked().length||errorName(s.name))break
+  const item=addNew(s.name,picked(),0,s.pin)
+  s.made=item.id
+  if(!different()||absent())s.edit=initEdit(item)
+  break
+ }
+ case "show":s.sel=n;break
+ case "filter":s.filter=n;s.sel=selected()?.id||0;break
+ case "togglePin":x.pin=!x.pin;break
+ case "archive":open(j,"archived",n);break
+ case "confirmArchive":
+  x.arch=true
+  if(d?.id===n)s.edit=initEdit(sortActive()[0])
+  fromShelf(j,x);break
+ case "recover":
+  x.arch=false;fromShelf(j,x)
+  if(!activeEdit())s.edit=initEdit(x)
+  break
+ case "edit":
+  if(activeEdit()&&d.id!==n&&different())open(j,"discard",n)
+  else pickEdit(j,x)
+  break
+ case "discard":pickEdit(j,x);break
+ case "continue":route(j,"edit");break
+ case "reset":s.edit=initEdit(current());break
+ case "add":open(j,"add");break
+ case "cat":d.cat=n;break
+ case "insert":
+  if(!d.q.some(v=>v[0]===n)){d.q.push(lineData(n));d.index=d.q.length-1}
+  s.dialog=null;break
+ case "row":d.index=d.index===n?-1:n;break
+ case "up":case "down":{
+  const to=d.index+(k==="up"?-1:1)
+  if(safe(to,d.q.length)){
+   const moving=d.q.splice(d.index,1)[0]
+   d.q.splice(to,0,moving);d.index=to
+  }
+  break
+ }
+ case "remove":d.q.splice(d.index,1);d.index=Math.min(d.index,d.q.length-1);break
+ case "plus":case "minus":step(k,n);break
+ case "scope":d.scope=n;break
+ case "review":if(ready())open(j,"review");break
+ case "commit":
+  if(!ready())break
+  if(d.scope===0){
+   s.run=newRun(current().name,d.q)
+   s.edit=initEdit(current())
+   open(j,"focus")
+  }else if(d.scope===1){
+   const item=addNew(d.name,d.q,current().art,false)
+   s.edit=initEdit(item)
+   open(j,"copied",item.id)
+  }else{
+   const item=current()
+   s.undo={id:item.id,q:copy(item.q)}
+   item.q=copy(d.q)
+   choose(item);s.edit=initEdit(item);open(j,"updated",item.id)
+  }
+  break
+ case "undo":
+  if(s.undo){const item=get(s.undo.id);item.q=copy(s.undo.q);s.undo=null;s.edit=initEdit(item);fromShelf(j,item)}
+  break
+ case "start":if(!s.run)s.run=newRun(x.name,x.q);open(j,"focus");break
+ case "resume":if(u)open(j,"focus");break
+ case "leave":if(!u.logs.length)s.run=null;s.dialog=null;break
+ case "move":u.at=n;u.rest=0;break
+ case "skip":u.rest=0;break
+ case "log":
+  if(!validLog()||until()>0)break
+  u.logs.push([u.q[u.at][0],...u.draft[u.at]])
+  u.rest=nextIndex()===-1?0:Date.now()+60000;break
+ case "unlog":{
+  const [id,w,r]=u.logs.pop()
+  u.at=u.q.findIndex(v=>v[0]===id);u.draft[u.at]=[w,r];u.rest=0
+  break
+ }
+ case "finish":u.rest=0;open(j,"finish");break
+ case "confirmEnd":
+  if(u.logs.length){s.dialog={j,k:"done",name:u.name,num:u.logs.length,w:runTotal(),reps:loggedReps()};s.run=null}
+  break
+ }
+}
+const snapshot=()=>({v:36,...s})
+function remember(){
+ if(!window.signaturePreview?.setWidgetState)return
+ const modelContent={phase:36,example:s.scene,views:s.routes,language:T("English","Español"),units:unit(),saved:items().filter(x=>!x.arch).length,pinned:items().filter(x=>x.pin&&!x.arch).length,fromRecap:!!s.made,editScope:s.edit?groupOf(s.edit.scope):null,openWorkout:s.run?.logs.length??null}
+ const data={modelContent,privateContent:snapshot()}
+ if(new TextEncoder().encode(JSON.stringify(data)).length<=16000)window.signaturePreview.setWidgetState(data).catch(()=>{})
+}
+const okText=v=>typeof v==="string"&&v.length<=30
+const goodNumber=(i,max)=>Number.isInteger(i)&&i>=0&&i<=max
+const validRow=x=>Array.isArray(x)&&x.length===4&&goodRow(x)
+const validQ=(q,allowEmpty=false)=>Array.isArray(q)&&q.length<=lifts.length&&(allowEmpty||q.length>0)&&q.every(validRow)&&q.length===new Set(q.map(a=>a[0])).size
+function valid(a){
+ if(!a||a.v!==36||!scenes.includes(a.scene)||!Array.isArray(a.items)||!okText(a.name)||!Array.isArray(a.keep)||!a.keep.every(k=>safe(k,4)))return false
+ const find=id=>a.items.some(x=>x.id===id)
+ if(!a.items.every(x=>x&&okText(x.name)&&validQ(x.q)&&safe(x.art,4)&&safe(x.id-1,5000)&&typeof x.pin==="boolean"&&typeof x.arch==="boolean"))return false
+ if(!Array.isArray(a.routes)||a.routes.length!==3||!a.routes.every(x=>home.includes(x))||!safe(a.filter,3)||a.made&&!find(a.made))return false
+ const d=a.edit,u=a.run,h=a.dialog
+ if(d&&(!find(d.id)||!validQ(d.q,true)||!okText(d.name)||!safe(d.scope,3)||!safe(d.cat,3)||!safe(d.index+1,d.q.length+1)))return false
+ if(u){
+  if(!okText(u.name)||!validQ(u.q)||!safe(u.at,u.q.length)||!Array.isArray(u.draft)||u.draft.length!==u.q.length||!Number.isSafeInteger(u.rest))return false
+  if(!u.draft.every((v,i)=>Array.isArray(v)&&v.length===2&&validRow([u.q[i][0],1,...v])))return false
+  if(!Array.isArray(u.logs)||u.logs.length>120||!u.logs.every(v=>Array.isArray(v)&&v.length===3&&validRow([v[0],1,v[1],v[2]])&&u.q.some(x=>x[0]===v[0])))return false
+  if(u.rest&&!u.logs.length)return false
+ }
+ if(h){
+  if(!safe(h.j,3)||!["focus","finish","done","archived","discard","add","review","copied","updated"].includes(h.k))return false
+  if(["focus","finish"].includes(h.k)&&!u||["add","review","discard"].includes(h.k)&&!d)return false
+  if(["discard","archived","updated","copied"].includes(h.k)&&!find(h.id))return false
+  if(h.k==="done"&&(!okText(h.name)||!goodNumber(h.num,120)||!goodNumber(h.w,6000000)||!goodNumber(h.reps,12000)))return false
+ }
+ if(a.undo&&(!find(a.undo.id)||!validQ(a.undo.q)))return false
+ return true
+}
+function restore(value){
+ const a=value?.privateContent
+ if(s&&same(snapshot(),a))return
+ if(valid(a)){
+  const {v,...ready}=JSON.parse(JSON.stringify(a));s=ready
+ }else init("recent")
+ draw()
+}
+function draw(idx=-1,cmd=""){
+ example.value=s.scene
+ if(example.options)Array.from(example.options).forEach((o,i)=>{o.textContent=variants()[i]})
+ reset.textContent=T("Restart example","Reiniciar ejemplo")
+ hosts.forEach((h,j)=>{h.innerHTML=screen(j)})
+ if(idx<0)return
+ const h=hosts[idx]
+ const target=h.querySelector('[data-do="'+cmd+'"]:not(:disabled)')||h.querySelector(".decision .primary:enabled,.decision .second,.decision .link,.editor button,.decision input,.gallery button")
+ target?.focus({preventScroll:true})
+ const view=pageInfo(idx)
+ const status=view.page==="snap"?stats(picked()):view.page==="shelf"?selected()?.name||"":view.page==="edit"&&s.edit?stats(s.edit.q):s.run?count(s.run.logs.length):""
+ live.textContent=view.name+". "+status+". "+(h.querySelector(".decision .message")?.textContent||"")
+ if(!window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches||/^(plus|minus|unit|lang|suggest)/.test(cmd))return
+ const animated=h.querySelector(cmd.startsWith("show:")?".feature":cmd==="up"||cmd==="down"?".itemline.active":".decision")
+ animated?.animate?.([{opacity:.8,transform:"translateY(5px)"},{opacity:1,transform:"translateY(0px)"}],{duration:185,easing:"ease-out"})
+}
+function typed(h,j,input){
+ const kind=input.dataset.name
+ const k=Number(input.dataset.val)
+ if(!kind&&![1,2].includes(k))return
+ if(s.dialog?.j!==j&&s.dialog){const prev=s.dialog.j;s.dialog=null;hosts[prev].innerHTML=screen(prev)}
+ if(kind){
+  const val=input.value.slice(0,30)
+  if(kind==="snap")s.name=val
+  else s.edit.name=val
+  const error=errorName(val),helper=h.querySelector("[data-offer]"),msg=h.querySelector("[data-issue]")
+  input.setAttribute("aria-invalid",String(Boolean(error)))
+  if(msg){msg.textContent=error;msg.hidden=!error}
+  if(helper){helper.hidden=!duplicate(val);helper.innerHTML=link("suggest:"+kind,T("Use “","Usar “")+esc(suggest(val))+"”","PenLine")}
+  const action=h.querySelector(kind==="snap"?'[data-do="save"]':'[data-do="review"]')
+  if(action)action.disabled=kind==="snap"?!!error||!picked().length:!ready()
+ }else{
+  const logging=s.dialog?.k==="focus",entry=valuePair(),i=logging?s.run.q[s.run.at][0]:entry[0]
+  const at=logging?k-1:k+1
+  const n=input.valueAsNumber
+  const ok=Number.isInteger(n)&&n>=(k===1?0:1)&&n<=(k===1?500:100)&&(k!==1||n%5===0)
+  const blank=k===1&&input.value===""
+  if(ok||blank)entry[at]=blank?0:n
+  input.setAttribute("aria-invalid",String(!ok&&!blank))
+  const invalid=h.querySelector('input[data-val][aria-invalid="true"]')
+  const hint=h.querySelector("[data-rule]")
+  if(hint)hint.textContent=invalid?T("Weight in 5 lb steps. Reps from 1 to 100.","Peso cada 5 lb. Reps de 1 a 100."):rule(i,...entry.slice(-2),!logging)
+  const submit=h.querySelector(logging?'[data-do="log"]':'[data-do="review"]')
+  if(submit)submit.disabled=!!invalid||!(logging?validLog():ready())
+  if(!logging){
+   const note=h.querySelector("[data-advice]"),resetArea=h.querySelector("[data-reset]")
+   if(note)note.hidden=different()
+   if(resetArea)resetArea.innerHTML=different()?link("reset",T("Reset edits","Deshacer cambios"),"RotateCcw"):""
+  }
+  for(const c of ["minus","plus"]){
+   const btn=h.querySelector('[data-do="'+c+':'+k+'"]')
+   if(btn)btn.disabled=c==="minus"?entry[at]<=(k===1?0:1):entry[at]>=(k===1?500:100)
+  }
+ }
+ remember()
+}
+function restart(){
+ init(scenes.includes(example.value)?example.value:"recent",s.es,s.kg)
+ draw();live.textContent=example.selectedOptions?.[0]?.textContent||s.scene;remember()
+}
+example.addEventListener("change",restart)
+reset.addEventListener("click",restart)
+hosts.forEach((h,j)=>{
+ h.addEventListener("input",e=>typed(h,j,e.target))
+ h.addEventListener("click",e=>{
+  const btn=e.target.closest("button[data-do]")
+  if(!btn||btn.disabled)return
+  const cmd=btn.dataset.do
+  update(cmd,j);draw(j,cmd);remember()
+ })
+})
+restore(window.signaturePreview?.widgetState)
+window.addEventListener("signature:restore",e=>{
+ const g=e.detail?.globals
+ if(g&&"widgetState" in g)restore(g.widgetState)
+})
+if(window.setInterval)window.setInterval(()=>{
+ if(!s.run?.rest||s.dialog?.k!=="focus")return
+ const h=hosts[s.dialog.j],clock=h.querySelector("[data-timer]")
+ if(!clock)return
+ const secs=until()
+ if(secs>0)clock.textContent=timerText(secs)
+ else{
+  s.run.rest=0;h.innerHTML=screen(s.dialog.j)
+  if(h.getClientRects().length)live.textContent=T("Rest complete","Descanso terminado")
+ }
+},500)
+// ROUTINES36
+if(globalThis.Tweak)hosts.forEach((h,j)=>{
+ const opts={radius:16,gap:16,shade:78,accent:"#d71132"}
+ const apply=()=>{
+  h.style.setProperty("--r",opts.radius+"px")
+  h.style.setProperty("--gap36",opts.gap+"px")
+  h.style.setProperty("--shade36",opts.shade/100)
+  h.style.setProperty("--accent",opts.accent)
+ }
+ apply()
+ const tweak=new Tweak({container:h,onChange:apply})
+ tweak.addSlider(opts,"radius",{label:"Panel corners",min:8,max:24,unit:"px"})
+ tweak.addSlider(opts,"gap",{label:"Panel spacing",min:10,max:24,unit:"px"})
+ tweak.addColorPicker(opts,"accent",{label:"Primary action",reference:"--accent"})
+ if(j!==2)tweak.addSlider(opts,"shade",{label:"Photo shading",min:62,max:94,unit:"%"})
+})
+
+})()
+</script>
+</main>
+</body>
+</html>

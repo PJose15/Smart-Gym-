@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13 · Platform administration | Next Era Fitness</title>
+<link rel="stylesheet" href="../review.css">
+<script src="icons.js"></script>
+<script src="../review.js"></script>
+</head>
+<body data-default="Command">
+<header class="reviewHeader">
+  <a href="../index.html#phase-signature-platform">← All phases</a>
+  <strong>13 / Platform administration</strong>
+  <span>Interactive study · Sample data</span>
+</header>
+<main class="reviewStage">
+<p class="decisionText">Command for status, Atlas for gyms and people and Ledger for revenue and AI costs.</p>
+<nav id="variantMenu" aria-label="Design variations"></nav>
+<details class="options" hidden><summary>Appearance</summary><div id="controls"></div></details>
+<div id="ne-platform-13">
+  <div class="viz-row" style="margin-bottom:10px">
+    <div style="flex:1 1 170px;max-width:232px">
+      <select id="pc13-example" class="form-select" aria-label="Platform example">
+        <option value="open">Two open incidents</option>
+        <option value="clear">All systems healthy</option>
+        <option value="budget">AI budget exceeded</option>
+        <option value="failed">Change fails once</option>
+      </select>
+    </div>
+    <button type="button" id="pc13-reset" class="btn btn-ghost">Restart example</button>
+  </div>
+  <div class="viz-carousel" aria-label="Signature platform administration dashboards">
+    <section data-variant="Command" aria-label="Command, operations and service health">
+      <div class="pc13" aria-label="Command"></div>
+    </section>
+    <section data-variant="Atlas" aria-label="Atlas, gyms and member directory" hidden>
+      <div class="pc13" aria-label="Atlas"></div>
+    </section>
+    <section data-variant="Ledger" aria-label="Ledger, subscription revenue and AI costs" hidden>
+      <div class="pc13" aria-label="Ledger"></div>
+    </section>
+  </div>
+  <div class="sr-only" id="pc13-live" aria-live="polite"></div>
+</div>
+<style>
+#ne-platform-13{container:platform / inline-size}
+.pc13{--black:#0c0c0f;--tile:#19191d;--raised:#25252b;--stroke:#333339;--white:#fbf9f6;--silver:#c1c0c9;--faint:#aaa9b0;--accent:#d71132;--rose:#ff7485;--wine:#43151f;--mint:#86e4bc;--gold:#f3c989;--r:16px;--pace:220ms;--serif:"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--cond:"Avenir Next Condensed","Arial Narrow",Impact,"Helvetica Neue",sans-serif;--mono:Menlo,Consolas,"Liberation Mono",monospace;--editorial:url("../reviews/assets/pull-day.webp");--action:url("../reviews/Signature/assets/kinetic.webp");font:14px/1.35 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;color-scheme:dark;color:var(--white);text-align:left;-webkit-font-smoothing:antialiased}
+.pc13 *{box-sizing:border-box;min-width:0}
+.pc13 :is(h1,h2,h3,p){margin:0;font:inherit;color:inherit}
+.pc13 :is(button,input){font:inherit;color:inherit;letter-spacing:0;text-align:left;border:0;background:none;padding:0;margin:0}
+.pc13 button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:41px;font-size:13px;font-weight:560;line-height:1.28;transition:background-color var(--pace),filter var(--pace),transform var(--pace)}
+.pc13 button:disabled{opacity:.48}
+.pc13 svg{flex:none;vertical-align:middle}
+.pc13 :is(h1,h2,h3,b,strong,p,small,button){overflow-wrap:anywhere}
+.pc13 h1,.pc13 h2,.pc13 .serif{font:500 clamp(32px,4.55cqw,46px)/1.06 var(--serif);letter-spacing:-1.25px}
+.pc13 h2{font-size:28px;letter-spacing:-.7px}
+.pc13 h3{font:620 17px/1.25 var(--sans);letter-spacing:-.25px}
+.pc13 :is(strong,b){font-weight:620}
+.pc13 .cap{font:550 11px/1.4 var(--mono);letter-spacing:1.15px;text-transform:uppercase;color:var(--silver)}
+.pc13 .fine,.pc13 small{color:var(--silver);font:400 13px/1.4 var(--sans)}
+.pc13 small{display:block;font-size:12px}
+.pc13 .rose{color:var(--rose)}
+.pc13 .mint{color:var(--mint)}
+.pc13 .gold{color:var(--gold)}
+.pc13 .fill{flex:1}
+.pc13 .row,.pc13 .line,.pc13 .links{display:flex;align-items:center;gap:10px}
+.pc13 .line{justify-content:space-between;flex-wrap:wrap;gap:8px}
+.pc13 .links{flex-wrap:wrap;gap:6px}
+.pc13 .stack,.pc13 .group,.pc13 .actions,.pc13 .box,.pc13 .col{display:flex;flex-direction:column;gap:14px}
+.pc13 .group{gap:7px}
+.pc13 .actions{gap:7px;margin-top:auto;padding-top:6px}
+.pc13 .shell{display:flex;flex-direction:column;background:var(--black);border-radius:20px;overflow:hidden;min-height:699px}
+.pc13 .mast{display:flex;align-items:center;gap:19px;background:#131317;padding:12px 23px;border-bottom:1px solid #ffffff10}
+.pc13 .logo{display:grid;gap:3px;text-align:center;flex:none}
+.pc13 .logo b{font:500 18px/1.1 var(--serif);letter-spacing:3px}
+.pc13 .logo span{font:650 8px/1 var(--sans);letter-spacing:4.5px}
+.pc13 .gym{display:flex;align-items:center;border-left:1px solid var(--stroke);padding-left:18px;gap:10px;font-size:13px}
+.pc13 .gym small{font-size:11px;color:var(--faint)}
+.pc13 nav{margin-left:auto;display:flex;align-items:center;gap:5px}
+.pc13 nav button{padding:7px 13px;border-radius:11px;color:var(--silver)}
+.pc13 nav button[aria-pressed=true]{background:var(--raised);color:var(--white);box-shadow:inset 0 -2px var(--rose)}
+.pc13 .avatar,.pc13 .glyph{width:39px;height:39px;flex:none;border-radius:50%;display:inline-grid;place-items:center;letter-spacing:.25px;font-weight:640;font-size:13px;background:#38343c;color:#eeeaf0}
+.pc13 .glyph{border-radius:12px;color:#ff9dac;background:var(--wine)}
+.pc13 .glyph.mint{background:#153729;color:var(--mint)}
+.pc13 .glyph.gray{background:#303036;color:#e1e1e6}
+.pc13 .glyph.gold{background:#392817;color:var(--gold)}
+.pc13 .work{display:flex;flex:1;flex-direction:column;gap:18px;padding:22px 24px 23px}
+.pc13 .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pc13 .head h1 em{font-weight:400}
+.pc13 .grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:16px;flex:1}
+.pc13 .col{gap:16px}
+.pc13 .box{background:var(--tile);border-radius:var(--r);padding:19px;container:pcpanel / inline-size}
+.pc13 .box .box{background:var(--raised);padding:13px}
+.pc13 .rowbtn,.pc13 .person,.pc13 .entry{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:13px 0;width:100%;text-align:left;font-weight:400}
+.pc13 .rowbtn+.rowbtn,.pc13 .entry+.entry,.pc13 .pair+.pair{border-top:1px solid var(--stroke)}
+.pc13 .title{display:block;font-size:14px;font-weight:600;line-height:1.32}
+.pc13 .title+small{margin-top:4px}
+.pc13 .fwd{display:inline-flex;color:var(--faint)}
+.pc13 .pair{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-block:11px}
+.pc13 .pair strong{font-size:14px}
+.pc13 .tag{display:inline-flex;align-items:center;gap:5px;max-width:100%;background:#303038;border-radius:20px;font-size:12px;font-weight:560;line-height:1.3;color:#efedf2;padding:6px 10px}
+.pc13 .tag.gold{background:#3d2e1e;color:var(--gold)}
+.pc13 .tag.mint{background:#193b32;color:var(--mint)}
+.pc13 .tag.rose{background:var(--wine);color:#ffbac2}
+.pc13 .primary,.pc13 .second{width:100%;padding:11px 13px;min-height:46px;background:var(--accent);color:#fff;border-radius:calc(var(--r) - 3px);font-weight:650;font-size:14px;text-align:center;gap:9px}
+.pc13 .second{background:#303036;color:var(--white)}
+.pc13 .link{color:#ff97a5;gap:5px;font-size:13px;min-height:36px}
+.pc13 .back{color:var(--silver);min-height:33px;gap:4px}
+.pc13 .toggle{display:flex;gap:5px;background:#101013;border-radius:13px;padding:4px}
+.pc13 .toggle button{flex:1;padding:6px 12px;min-height:36px;text-align:center;border-radius:10px;font-weight:540;font-size:13px;color:var(--silver)}
+.pc13 .toggle button[aria-pressed=true]{background:#35343b;color:var(--white);box-shadow:0 2px 5px #0002}
+.pc13 .head .toggle{background:var(--tile)}
+.pc13 .head .toggle button{white-space:nowrap}
+.pc13 .notice{display:flex;gap:10px;align-items:flex-start;padding:13px;border-radius:12px;background:#27272e;color:#dddce4;font-size:13px;line-height:1.48}
+.pc13 .notice.ok{color:#b2f2d5;background:#15362c}
+.pc13 .notice.fail{color:#ffcad2;background:var(--wine)}
+.pc13 .blank{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:25px 12px;min-height:180px;text-align:center;flex:1}
+.pc13 .hero{position:relative;isolation:isolate;border-radius:var(--r);background:#261820;overflow:hidden;display:flex;flex-direction:column;gap:11px;align-items:flex-start;justify-content:space-between;padding:22px;min-height:234px}
+.pc13 .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#09090ef5,#0c071191 54%,#0c061412 87%),linear-gradient(0deg,#100911a8,transparent 55%),var(--editorial) 66% 30% /cover}
+.pc13 .hero .fine{color:#eee8ec}
+.pc13 .hero .cap{color:#f7e9ed}
+.pc13 .hero .serif{font:italic 500 24px/1.06 var(--serif);letter-spacing:-.6px}
+.pc13 .display{font:520 36px/1.08 var(--sans);letter-spacing:-1.3px}
+.pc13 .banner{border-radius:var(--r);background:radial-gradient(ellipse at 120% 110%,#b91a39,transparent 70%),linear-gradient(110deg,#2a121b,#190c16);overflow:hidden;position:relative;isolation:isolate;padding:17px 19px;display:flex;flex-direction:column;gap:7px}
+.pc13 .banner svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.pc13 .banner .cap{color:#ffd0d9}
+.pc13 .banner h2{font-size:27px}
+.pc13 .choice{display:flex;align-items:center;gap:11px;border-radius:12px;background:#25252b;padding:12px}
+.pc13 .choice[aria-pressed=true]{background:#421a24;box-shadow:inset 0 0 0 1px #aa354e}
+.pc13 .choice .fwd{margin-left:auto}
+.pc13 .moving{animation:pc13in var(--pace) ease-out}
+@keyframes pc13in{from{transform:translateY(5px);opacity:.62}to{transform:none;opacity:1}}
+@media(hover:hover){.pc13 button:enabled:hover{filter:brightness(1.18)}.pc13 .rowbtn:enabled:hover .title,.pc13 .link:hover{color:#ffb5c0}}
+@media(prefers-reduced-motion:reduce){.pc13 *{animation:none!important;transition:none!important}}
+@media(pointer:coarse){.pc13 :is(button,.link,.back,.toggle button){min-height:44px}}
+.pc13 .shell{min-height:744px}
+.pc13 .mast{padding:12px 20px;gap:16px}
+.pc13 .mast .gym{padding-left:16px;min-width:0}
+.pc13 .mast .gym strong{font-size:14px}
+.pc13 .mast .gym small{font-size:12px}
+.pc13 .mast .avatar{background:var(--wine);color:#ffacbb}
+.pc13 .mast .scope{margin-left:auto}
+.pc13 .mast .scope small{text-align:right}
+.pc13 .mast .menu{display:none}
+.pc13 .work{padding:19px;gap:16px;container:pcbody / inline-size}
+.pc13 .main{display:flex;align-items:stretch;flex:1}
+.pc13 .rail{background:#131316;border-right:1px solid #29292e;flex:0 0 173px;display:flex;flex-direction:column;align-items:stretch;padding:20px 12px 15px;gap:4px;margin:0}
+.pc13 .rail .cap{margin:19px 10px 5px;font-size:11px;color:#b0aeb9}
+.pc13 .rail .cap:first-child{margin-top:0}
+.pc13 .rail button{justify-content:flex-start;padding:10px;min-height:43px;gap:10px;font-weight:510;color:#cbc9d2;font-size:13px;line-height:1.32}
+.pc13 .rail button[aria-pressed=true]{box-shadow:inset 2px 0 0 var(--rose);background:#3c1a23;color:#ffe2e7;font-weight:620}
+.pc13 .rail .badge{display:inline-grid;place-items:center;border-radius:7px;background:#49212b;font-size:11px;min-width:20px;padding:2px 5px;margin-left:auto;color:#ffacb7}
+.pc13 .rail .audit{margin-top:auto}
+.pc13 .rail button:hover{background-color:#35343a}
+.pc13 .work h1{font-size:clamp(30px,5cqw,43px);letter-spacing:-1.1px;text-wrap:balance}
+.pc13 .work h2{font-size:clamp(25px,8cqw,33px);text-wrap:balance}
+.pc13 .work .hero h2{font-size:clamp(25px,7.4cqw,37px);letter-spacing:-1px}
+.pc13 .work .hero{min-height:158px}
+.pc13 .grid{grid-template-columns:minmax(0,1.25fr) minmax(274px,1fr);gap:14px}
+.pc13 .grid.equal{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pc13 .col{gap:14px}
+.pc13 .box{padding:16px;gap:13px}
+.pc13 .bodytext{font-size:14px;line-height:1.46;color:#ebebef}
+.pc13 .fine,.pc13 .small,.pc13 .tag,.pc13 .title,.pc13 .bodytext{overflow-wrap:anywhere}
+.pc13 .title{font-size:14px}
+.pc13 .tight{gap:8px}
+.pc13 .grow{flex:1}
+.pc13 .push{margin-top:auto}
+.pc13 .line .link{min-height:30px}
+.pc13 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pc13 .stat{align-items:stretch;flex-direction:column;justify-content:space-between;text-align:left;gap:10px;padding:15px;background:var(--tile);border-radius:var(--r)}
+.pc13 .stat .line{gap:6px}
+.pc13 .stat svg{color:#bbb8c5}
+.pc13 .stat .statname{font-size:13px;color:#d1cfd7}
+.pc13 .stat .number{font:550 clamp(26px,4.2cqw,38px)/1 var(--sans);letter-spacing:-1.4px}
+.pc13 .number{font:540 clamp(32px,12cqw,52px)/1.07 var(--sans);letter-spacing:-1.6px}
+.pc13 .signal{isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse at 112% 0%,#9f1736,transparent 67%),linear-gradient(120deg,#37151f,#1c111a);border-radius:var(--r);padding:19px;display:flex;flex-direction:column;gap:13px;container:pcpanel / inline-size}
+.pc13 .signal.ok{background:radial-gradient(ellipse at 112% 0%,#275b48,transparent 67%),#14221e}
+.pc13 .signal .ribbons{position:absolute;inset:0;width:100%;height:100%;opacity:.65;z-index:-1}
+.pc13 .signal .cap,.pc13 .signal .fine{color:#f6e0e5}
+.pc13 .signal .tag{background:#130e16c9;color:#fff1f3;font-size:11.5px}
+.pc13 .signal .primary{align-self:flex-start;width:auto;padding-inline:17px}
+.pc13 .signal .primary,.pc13 .signal .second{margin-top:auto}
+.pc13 .signal h2{font-size:clamp(26px,8cqw,35px)}
+.pc13 .signal .info{display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:90%}
+.pc13 .signal .mini{display:flex;align-items:center;gap:7px;color:#fbdae0;font-size:13px}
+.pc13 .signal.ok .fine,.pc13 .signal.ok .cap{color:#cbeedc}
+.pc13 .dot{height:8px;width:8px;background:var(--mint);border-radius:50%;display:inline-block;flex-shrink:0}
+.pc13 .dot.gold{background:var(--gold)}
+.pc13 .dot.rose{background:var(--rose)}
+.pc13 .status{display:flex;gap:7px;align-items:center;font-size:12px;font-weight:580}
+.pc13 .service{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:9px;min-height:57px;padding:10px 0;width:100%}
+.pc13 .service+.service{border-top:1px solid var(--stroke)}
+.pc13 .service .title{font-size:13.5px}
+.pc13 .service .status{flex-shrink:0}
+.pc13 .list{display:flex;flex-direction:column;gap:7px}
+.pc13 .pick,.pc13 .short{justify-content:flex-start;text-align:left;align-items:center;background:#24242a;border-radius:12px;min-height:58px;width:100%;padding:11px;gap:10px}
+.pc13 .pick[aria-pressed=true]{background:#381c24;box-shadow:inset 0 0 0 1px #b0334a;color:#fff}
+.pc13 .pick[aria-pressed=true] .avatar{background:#94213b;color:#fff}
+.pc13 .pick .avatar{height:34px;width:34px;font-size:12px;border-radius:11px}
+.pc13 .pick .title,.pc13 .short .title{font-size:13.5px}
+.pc13 .pick .tag{font-size:11.5px;padding:5px 8px;white-space:nowrap}
+.pc13 .short{background:var(--tile);min-height:70px;padding:13px}
+.pc13 .shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pc13 .rowbtn{gap:9px}
+.pc13 .rowbtn:last-child{padding-bottom:5px}
+.pc13 .rowbtn:first-child{padding-top:5px}
+.pc13 .num{font:530 14px/1.3 var(--mono);letter-spacing:-.35px}
+.pc13 .alert{background:#392919;color:#ffdda0}
+.pc13 .panelTitle{display:flex;flex-direction:column;gap:5px}
+.pc13 .subbox{border-radius:12px;background:#24242a;padding:4px 13px}
+.pc13 .subbox .pair{padding:10px 0}
+.pc13 .subbox .fine{font-size:12.5px}
+.pc13 .subbox b,.pc13 .subbox strong{font-size:13px}
+.pc13 .scopebox{display:flex;gap:11px;align-items:center;border-radius:12px;padding:13px;background:var(--wine)}
+.pc13 .scopebox .glyph{background:#5e1d2b}
+.pc13 .scopebox .title{color:#ffecf1}
+.pc13 .scopebox small{color:#ffc7ce}
+.pc13 .search,.pc13 .picker{display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--silver);font-weight:510}
+.pc13 .search input,.pc13 .picker select{border:1px solid #414149;padding-inline:12px;background:#111115;color:var(--white);width:100%;min-height:44px;border-radius:10px;font:450 14px var(--sans)}
+.pc13 input::placeholder{color:#afadb8}
+.pc13 .picker select{text-overflow:ellipsis}
+.pc13 .hero{padding:16px;min-height:151px}
+.pc13 .hero.hot:before{background:linear-gradient(90deg,#0c0a10df,#1308104d 64%),linear-gradient(0deg,#0b090de7,transparent 84%),var(--action) 63% 34%/cover}
+.pc13 .hero .tag{background:#110e14dc;color:var(--white)}
+.pc13 .hero .tag.mint{color:var(--mint)}
+.pc13 .hero .tag.gold{color:var(--gold)}
+.pc13 .hero small{color:#f7e8ec}
+.pc13 .hero .cap{color:#fff3f6}
+.pc13 .lane{display:flex;flex-direction:column;gap:12px}
+.pc13 .spark{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.pc13 .spark button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;text-align:center;background:#212126;border-radius:10px;gap:8px;min-height:171px;padding:10px 4px;font:510 12px/1.2 var(--sans)}
+.pc13 .spark button[aria-pressed=true]{background:#481b26;color:#ffdae0}
+.pc13 .spark small{font-weight:520;color:#e1dfe7}
+.pc13 .spark button[aria-pressed=true] small{color:#ffbcc6}
+.pc13 .spark .frame{height:112px;display:flex;justify-content:center;align-items:flex-end}
+.pc13 .spark i{width:63%;max-width:34px;display:block;border-radius:5px 5px 1px 1px;background:#8d8998;transition:height var(--pace)}
+.pc13 .spark button[aria-pressed=true] i{background:var(--rose)}
+.pc13 .track{display:block;height:7px;background:#35353d;border-radius:9px;overflow:hidden}
+.pc13 .track i{height:100%;display:block;background:var(--rose);border-radius:9px;transition:width var(--pace)}
+.pc13 .budget{width:100%;text-align:left;flex-direction:column;gap:10px;align-items:stretch;padding:13px;background:#26262d;border-radius:12px}
+.pc13 .budget .amount{font:520 25px/1.14 var(--sans);letter-spacing:-.8px}
+.pc13 .budget .track i{background:var(--mint)}
+.pc13 .budget.over .track i{background:var(--gold)}
+.pc13 .flagToggle{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;border-radius:13px;background:#2b2b32;padding:14px;width:100%}
+.pc13 .toggleTrack{width:46px;flex:none;height:26px;background:#656471;border-radius:20px;padding:4px;display:flex;align-items:center}
+.pc13 .toggleTrack i{display:block;background:white;border-radius:50%;height:18px;width:18px;transition:transform var(--pace)}
+.pc13 .flagToggle[aria-checked=true] .toggleTrack{background:var(--accent)}
+.pc13 .flagToggle[aria-checked=true] .toggleTrack i{transform:translateX(20px)}
+.pc13 .flagToggle .title{font-size:13px}
+.pc13 .log{min-height:54px;padding:10px 0;display:flex;align-items:center;gap:11px}
+.pc13 .log+.log{border-top:1px solid var(--stroke)}
+.pc13 .log .title{font-size:13.5px}
+.pc13 .log .glyph{width:32px;height:32px}
+.pc13 .smallOnly{display:none}
+.pc13 .mast .menu{background:#2b2a30;border-radius:11px;padding:9px 12px}
+.pc13 .smallOnly>button:not(.back){width:100%}
+.pc13 :is(button,select,input):focus-visible{outline:2px solid #ffe8ec;outline-offset:2px}
+@container platform (max-width:940px){
+.pc13 .rail{flex-basis:146px;padding-inline:9px}
+.pc13 .rail button{gap:7px;font-size:12.5px;padding:8px}
+.pc13 .rail .cap{margin-inline:7px;font-size:10.5px}
+.pc13 .work{padding:16px;gap:14px}
+.pc13 .box{padding:14px;gap:12px}
+.pc13 .grid{gap:12px;grid-template-columns:minmax(0,1.19fr) minmax(260px,1fr)}
+.pc13 .stat{padding:13px}
+.pc13 .signal{padding:16px}
+.pc13 .rail .badge{padding:2px 4px}
+}
+@container platform (max-width:813px){
+.pc13 .mast .menu{display:inline-flex}
+.pc13 .mast{padding-inline:15px;gap:11px}
+.pc13 .rail{display:none}
+.pc13 .main.menus .rail{display:grid;grid-template-columns:1fr 1fr;gap:7px;flex:1;padding:16px;align-content:start}
+.pc13 .main.menus .rail .cap{grid-column:1/-1;margin-block:10px 3px}
+.pc13 .main.menus .rail button{background:#202025;padding:12px}
+.pc13 .main.menus .rail button[aria-pressed=true]{background:var(--wine)}
+.pc13 .main.menus .work{display:none}
+.pc13 .rail .audit{margin-top:0}
+.pc13 .mast .gym{padding-left:11px}
+.pc13 .mast .avatar{display:none}
+}
+@container platform (max-width:658px){
+.pc13 .grid,.pc13 .grid.equal{display:flex;flex-direction:column}
+.pc13 .smallOnly{display:flex}
+.pc13 .wideOnly,.pc13 .work .wideOnly{display:none}
+.pc13 .grid.split:not(.opened) .detail,.pc13 .grid.split.opened .master{display:none}
+.pc13 .grid.split .master,.pc13 .grid.split .detail{flex:1}
+.pc13 .grid.split .detail .actions{margin-top:10px}
+.pc13 .shell{min-height:856px}
+.pc13 .mast .scope small,.pc13 .mast .gym svg{display:none}
+.pc13 .mast .scope{margin-left:auto}
+.pc13 .work{padding:13px;gap:12px}
+.pc13 .work h1{font-size:31px}
+.pc13 .shortcuts{gap:9px}
+.pc13 .head{gap:8px}
+.pc13 .signal{gap:10px}
+.pc13 .signal .info{max-width:100%}
+.pc13 .service{min-height:46px;padding:7px 0}
+.pc13 .short .glyph{display:none}
+.pc13 .short{min-height:59px;padding:11px 12px}
+.pc13 .stat{gap:8px}
+.pc13 .kpis{gap:8px}
+.pc13 .stat svg{display:none}
+.pc13 .stat .statname{font-size:12px}
+.pc13 .stat .number{font-size:26px}
+.pc13 .stat small{font-size:11px}
+.pc13 .col{gap:12px}
+.pc13 .kpis .stat{padding:12px 10px}
+.pc13 .spark .frame{height:97px}
+.pc13 .spark button{min-height:153px}
+.pc13 .budget{gap:8px}
+.pc13 .amount{font-size:21px}
+.pc13 .work .hero{min-height:135px}
+}
+@container platform (max-width:520px){
+.pc13 .mast .scope{display:none}
+.pc13 .mast .menu{margin-left:auto;padding:9px}
+.pc13 .mast .gym{padding:0;border:0}
+.pc13 .mast .gym strong{font-size:12.5px}
+.pc13 .mast .gym small{font-size:11px}
+.pc13 .logo b{font-size:15px;letter-spacing:2.1px}
+.pc13 .logo span{font-size:8px;letter-spacing:3px}
+.pc13 .mast{gap:10px;padding:10px 12px}
+.pc13 .head h1{font-size:29px}
+.pc13 .link{font-size:12.5px}
+.pc13 .shell{min-height:882px}
+.pc13 .short .fwd{display:none}
+.pc13 .short .title{font-size:13px}
+.pc13 .pick .tag{font-size:11px}
+.pc13 .work .head .toggle{flex:1 1 100%}
+}
+@container platform (max-width:368px){
+.pc13 .mast .menu svg{display:none}
+.pc13 .kpis .stat{padding:11px 8px}
+.pc13 .stat .statname{font-size:11.5px}
+.pc13 .stat .number{font-size:23px}
+.pc13 .shortcuts .short{padding:10px}
+.pc13 .work{padding:11px}
+.pc13 .box{padding:12px}
+.pc13 .pick{padding:10px 8px;gap:8px}
+.pc13 .shell{min-height:913px}
+}
+@container pcpanel (max-width:340px){
+.pc13 .pick .avatar{width:31px;height:31px;font-size:11px}
+.pc13 .pick{gap:8px;padding-inline:10px}
+.pc13 .toggle button{padding-inline:6px;white-space:normal}
+.pc13 .rowbtn .glyph{width:32px;height:32px}
+.pc13 .pick .tag{font-size:11px}
+.pc13 .service .title{font-size:13px}
+.pc13 .service .status{font-size:11.5px}
+}
+@media(pointer:coarse){
+.pc13 :is(.link,.back,.rail button,.toggle button,.line .link,.mast .menu){min-height:44px}
+.pc13 :is(.picker select,.search input){font-size:16px}
+}
+</style>
+<script>
+(()=>{
+const ART = window.signatureIcons
+const safe=(n,length)=>Number.isInteger(n)&&n>=0&&n<length
+const icon=(name,n=17)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ART[name]}</svg>`
+const b=(cmd,what,cls="",pressed=null,aria="",off=false)=>`<button class="cursor-interaction ${cls}" type="button" data-do="${cmd}"${aria?` aria-label="${aria}"`:""}${pressed!==null?` aria-pressed="${pressed}"`:""}${off?" disabled":""}>${what}</button>`
+const tag=(str,c="")=>`<span class="tag ${c}">${str}</span>`
+const cap=(str,c="")=>`<span class="cap ${c}">${str}</span>`
+const fine=str=>`<span class="fine">${str}</span>`
+const sm=str=>`<small>${str}</small>`
+const row=(a,z,cls="")=>`<div class="line ${cls}">${a}${z}</div>`
+const pair=(k,v)=>`<div class="pair">${fine(k)}<strong>${v}</strong></div>`
+const group=x=>`<div class="group">${x}</div>`
+const box=(x,c="")=>`<div class="box ${c}">${x}</div>`
+const heading=t=>`<h3>${t}</h3>`
+const titles=(t,desc)=>`<span class="fill"><span class="title">${t}</span>${sm(desc)}</span>`
+const arrow=`<span class="fwd">${icon("ChevronRight",16)}</span>`
+const glyph=(name,c="")=>`<span class="glyph ${c}">${icon(name,18)}</span>`
+const actRow=(cmd,ic,t,d,c="",cls="rowbtn")=>b(cmd,glyph(ic,c)+titles(t,d)+arrow,cls)
+const link=(cmd,str,ic="ChevronRight")=>b(cmd,str+icon(ic,15),"link")
+const primary=(cmd,str,ic="ArrowRight",off=false)=>b(cmd,str+icon(ic),"primary",null,"",off)
+const second=(cmd,str,ic="")=>b(cmd,(ic?icon(ic):"")+str,"second")
+const back=(cmd,str)=>b(cmd,icon("ChevronLeft",15)+str,"back")
+const actions=str=>`<div class="actions">${str}</div>`
+const toggle=(cmd,options,index)=>`<div class="toggle">${options.map((label,k)=>b(cmd+":"+k,label,"",k===index)).join("")}</div>`
+const notice=(text,kind="")=>`<div class="notice ${kind}"${kind==="fail"?' role="alert"':""}>${icon(kind==="fail"?"CloudOff":kind==="ok"?"CircleCheck":"Info")}<span class="fill">${text}</span></div>`
+const blank=(ic,t,d,a="")=>`<div class="blank">${glyph(ic,"gray")}<h2>${t}</h2>${fine(d)}${a}</div>`
+const progress=p=>`<span class="track" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></span>`
+const grid=(left,right,cls="")=>`<div class="grid ${cls}">${left}${right}</div>`
+const ribbons=`<svg aria-hidden="true" viewBox="0 0 500 156" preserveAspectRatio="none" fill="none">${Array.from({length:31},(_,j)=>`<path d="M${150+j*6} 185 C${345+j*5} ${100-j*3} ${250+j*6} ${22+j*4} ${480+j*3} -10" stroke="#ff8395" opacity="${.14+.017*j}" stroke-width="1"/>`).join("")}</svg>`
+const root=document.getElementById("ne-platform-13")
+const el=s=>root.querySelector("#pc13-"+s)
+const hosts=Array.from(root.querySelectorAll(".pc13")),example=el("example"),live=el("live")
+const designs=["Command","Atlas","Ledger"]
+const scenes=["open","clear","budget","failed"]
+const gyms=[
+ ["Studio Norte","San Juan",186,24,0,"SN"],
+ ["Bahía Club","Ponce",142,31,0,"BC"],
+ ["Isla Strength","Carolina",76,13,1,"IS"],
+ ["Studio Sur","Caguas",264,47,0,"SS"],
+ ["Arena Fit","Bayamón",98,16,0,"AF"],
+ ["Monte Gym","Aguadilla",34,9,1,"MG"]
+]
+const members=[
+ ["Alex Rivera",0,"M-1074","Dec 14"],["Maya Lee",0,"M-1086","Dec 12"],
+ ["Alex Rivera",1,"M-2051","Dec 15"],["Luz Torres",1,"M-2059","Dec 11"],
+ ["Rafa Cruz",2,"M-3027","Dec 13"],["Nora León",3,"M-4066","Dec 15"],
+ ["Liam Reyes",4,"M-5002","Dec 12"],["Emma Soto",5,"M-6017","Dec 13"]
+]
+const services=["Workout sync","Program drafts","Sign-in","QR scans"]
+const incidents=[
+ ["Workout sync delayed",0,"9:31 AM","14 sets are waiting to sync. Members can still see their saved entries on the device.","The pending queue is empty. All 14 sets reached the gym record."],
+ ["Program drafts delayed",1,"9:37 AM","Four Coauthor requests are waiting. Manual editing in Canvas is available.","All four sample requests finished processing."]
+]
+const features=[["Weekly recap","Show a weekly summary in member Progress."],["Guided scan","Offer a machine guide before the first set."]]
+const agents=[
+ ["Program assistant","Creates a draft when a coach requests one.","On request","9:37 AM","9:24 AM"],
+ ["Activity digest","Compiles a daily owner summary.","Daily","8:30 AM","Dec 14 · 8:30 AM"]
+]
+const labels={home:"Dashboard",health:"Service health",issues:"Errors",gyms:"Gyms",members:"Members",billing:"Billing",costs:"AI costs",agents:"Agents",flags:"Features",history:"Change log"}
+const periods=["Jul","Aug","Sep","Oct","Nov","Dec"]
+const tiers=["Studio","Pro"],rates=[49,89],initial=[1,0,0,1,0,1]
+const statuses=["Active","Trial"]
+const changeTypes=["plan","agent","flag"]
+let scene="open",states=[]
+function fresh(){
+ return {page:"home",menu:false,opened:false,mode:"",gym:0,gfilter:0,gquery:"",person:0,mquery:"",scope:6,service:0,issue:0,status:scene==="clear"?[2,2]:[0,0],issueTab:scene==="clear"?1:0,plans:initial.slice(),month:5,period:1,agent:0,agentTab:0,enabled:[1,1],flags:[[0,0,0,0,0,0],[1,1,1,1,1,1]],flag:0,target:0,draft:0,touched:false,review:false,fail:false,tried:false,log:[],notice:""}
+}
+const page=i=>states[i].page
+const esc=x=>String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")
+const copy=x=>JSON.parse(JSON.stringify(x))
+const gym=k=>gyms[k][0]
+const location=k=>gyms[k][1]
+const teamTotal=gyms.reduce((n,x)=>n+x[2],0)
+const money=x=>"$"+Number(x).toFixed(2)
+const qty=(n,name,plural=name+"s")=>n+" "+(n===1?name:plural)
+const openKeys=s=>[0,1].filter(j=>s.status[j]<2)
+const hasProblem=(s,j)=>j<2&&s.status[j]!==2
+const story=s=>openKeys(s).length
+const active=s=>s.plans.reduce((n,p,k)=>n+(gyms[k][4]?0:rates[p]),0)
+const stateLabel=x=>x?"On":"Off"
+const stamp=s=>s.status.some(x=>x===2)&&scene!=="clear"?"9:45 AM":"9:42 AM"
+const summary=x=>`<div class="subbox">${x}</div>`
+const panel=(t,desc)=>`<div class="panelTitle"><h2>${t}</h2>${desc?fine(desc):""}</div>`
+const block=(a,c)=>group(cap(a)+c)
+const mobile=x=>`<div class="smallOnly">${x}</div>`
+const wide=x=>`<div class="wideOnly">${x}</div>`
+const split=(s,l,r)=>grid(box(l,"master"),box(r,"detail"),"split"+(s.opened?" opened":""))
+const rightHead=(t,go="close",backText="Back to list")=>mobile(back(go,backText))+cap(t,"rose")
+const warn=t=>`<div class="notice alert">${icon("CircleAlert")}<span class="fill">${t}</span></div>`
+const dot=(label,c="mint")=>`<span class="status ${c}"><i class="dot ${c}"></i>${label}</span>`
+const profile=(ic,t,d)=>`<div class="scopebox">${glyph(ic)}${titles(t,d)}</div>`
+const header=(s,title,right="",eyebrow="Platform · All gyms")=>`<div class="head">${group(cap(eyebrow,"rose")+`<h1>${title}</h1>`)}${right}</div>`
+const pick=(cmd,l,r,on)=>b(cmd,l+r,"pick",on)
+const select=(key,title,opts,selected)=>`<label class="picker">${title}<select class="cursor-interaction" data-field="${key}">${opts.map((t,k)=>`<option value="${k}"${selected===k?" selected":""}>${t}</option>`).join("")}</select></label>`
+const search=(key,label,desc,q)=>`<label class="search">${label}<input type="search" data-field="${key}" maxlength="48" autocomplete="off" placeholder="${desc}" value="${esc(q)}"></label>`
+const shortcuts=(a,z)=>`<div class="shortcuts">${[a,z].map(args=>actRow(...args,"short")).join("")}</div>`
+const oneGym=(k,role="Selected gym")=>profile("Building2",gym(k),role+" · "+location(k))
+const reportBad=s=>s.fail?notice("Save failed. The previous setting is still in place. Retry or cancel.","fail"):""
+function mast(s){
+ const label=s.menu?"Close":"Menu"
+ return `<div class="mast"><div class="logo"><b>NEXTERA</b><span>FITNESS</span></div><div class="gym">${icon("Layers",18)}<div><strong>Platform admin</strong>${sm("All gyms · Demo")}</div></div><div class="scope">${sm("Dec 15, 2026 · "+stamp(s)+" AST")}</div>${b("menu",icon("Layers",16)+label,"menu",s.menu)}<span class="avatar" aria-label="Demo administrator">AD</span></div>`
+}
+function rail(s){
+ const item=(name,glyph)=>b("nav:"+name,icon(glyph,16)+labels[name]+(name==="issues"&&story(s)?`<span class="badge">${story(s)}</span>`:""),name==="history"?"audit":"",s.page===name)
+ return `<nav class="rail" aria-label="Platform administration">${cap("Operations")}${item("home","Layers")}${item("health","Focus")}${item("issues","CircleAlert")}${cap("Accounts")}${item("gyms","Building2")}${item("members","UserRound")}${cap("Business")}${item("billing","NotebookPen")}${item("costs","Sparkles")}${cap("Controls")}${item("agents","Settings2")}${item("flags","SlidersHorizontal")}${item("history","RotateCcw")}</nav>`
+}
+function servicesList(s,selectable=false){
+ return `<div>${services.map((name,j)=>{
+ const bad=hasProblem(s,j)
+ const badge=dot(bad?"Delayed":"Healthy",bad?(j?"gold":"rose"):"mint")
+ if(selectable)return pick("service:"+j,titles(name,bad?gym(j):"All gyms"),badge,s.service===j)
+ return b("health:"+j,titles(name,bad?gym(j):"")+badge,"service")
+ }).join("")}</div>`
+}
+function command(s){
+ const n=story(s),j=openKeys(s)[0],problem=incidents[j]
+ const stat=(cmd,title,value,desc)=>b("nav:"+cmd,row(`<span class="statname">${title}</span>`,icon("ArrowUpRight",15))+`<span class="number">${value}</span>`+sm(desc),"stat")
+ const strip=`<div class="kpis">${stat("gyms","Gyms",gyms.length,"4 paid · 2 trial")}${stat("members","Members",teamTotal,"All gyms")}${stat("billing","Revenue","$"+active(s),"Monthly · USD")}</div>`
+ const callout=n?`<div class="signal">${ribbons}${row(cap("Priority incident"),tag(qty(n,"open issue")))}<div class="info"><h2>${problem[0]}</h2>${fine(gym(j)+" · Since "+problem[2])}</div><span class="mini">${icon("CircleAlert")}${s.status[j]?"Under review":"Needs attention"}</span>${primary("incident:"+j,"Review incident")}</div>`:
+ `<div class="signal ok">${row(cap("Platform health"),tag("No open issues"))}<h2>All services <em>healthy.</em></h2>${fine("Four services checked at "+stamp(s)+" AST.")}${second("nav:issues","View resolved issues","CircleCheck")}</div>`
+ const extra=scene==="budget"?actRow("nav:costs","Sparkles","AI budget exceeded","Review daily and monthly spend","gold"):actRow("nav:flags","SlidersHorizontal","Feature access","Review scope before a change","gray")
+ const left=`<div class="col">${callout}${box(heading("Admin shortcuts")+`<div>${extra}${actRow("nav:agents","Settings2","Automations","Configuration and run history","gray")}</div>`,"grow")}</div>`
+ const right=box(row(heading("Service health"),tag((4-n)+"/4 healthy",n?"gold":"mint"))+sm("Last checked · "+stamp(s)+" AST")+servicesList(s)+actions(second("nav:issues",n?"Open error list":"Resolved issues","CircleAlert")),"grow")
+ return header(s,"Platform <em>today.</em>",tag("December 2026"),"Command · All gyms")+strip+grid(left,right)
+}
+function health(s){
+ const j=s.service,bad=hasProblem(s,j)
+ const left=row(heading("Services"),tag((4-story(s))+" healthy","mint"))+`<div class="list">${servicesList(s,true)}</div>`+
+ actions(fine("Last check · Dec 15 at "+stamp(s)+" AST")+mobile(second("inspect","View service details")))
+ const right=rightHead("Service detail")+panel(services[j],"Last checked · "+stamp(s)+" AST")+dot(bad?"Delayed":"Healthy",bad?"gold":"mint")+
+ (bad?oneGym(j,"Affected gym")+fine(incidents[j][3])+actions(primary("incident:"+j,"Open related issue")):
+ notice("No unresolved issues for this service.","ok")+actions(j<2?second("incident:"+j,"View resolved issue"):second("nav:issues","Browse all issues")))
+ return header(s,"Service <em>health.</em>",tag("All 6 gyms"))+split(s,left,right)
+}
+function issues(s){
+ const j=s.issue,state=s.status[j],list=[0,1].filter(k=>(s.status[k]===2)===!!s.issueTab),empty=!list.length
+ const indicator=k=>[tag("Open","rose"),tag("In review","gold"),tag("Resolved","mint")][s.status[k]]
+ const left=toggle("issueTab",["Open · "+story(s),"Resolved · "+(2-story(s))],s.issueTab)+
+ (empty?blank("CircleCheck",s.issueTab?"No resolved issues":"All caught up",s.issueTab?"Resolved incidents will appear here.":"No open service errors.",link("issueTab:"+(1-s.issueTab),s.issueTab?"Show open":"Show resolved")):
+ `<div class="list">${list.map(k=>pick("issue:"+k,titles(incidents[k][0],gym(k)+" · "+incidents[k][2]),indicator(k),j===k)).join("")}</div>`+
+ mobile(second("inspect","Open incident")))+actions(link("nav:health","All services","Focus"))
+ const right=empty?blank("Layers","No issue selected","Choose a different status to inspect an incident."):
+ rightHead("Incident · "+(413+j))+row(cap("Dec 15 · "+incidents[j][2]),indicator(j))+panel(incidents[j][0])+oneGym(j,"Affected gym")+
+ fine(state===2?incidents[j][4]:incidents[j][3])+
+ (state===1?notice("Acknowledged. The issue stays open until the sample recovery check passes."):state===2?notice("Recovery confirmed at "+stamp(s)+" AST.","ok"):"")+
+ actions(state===0?primary("ack","Acknowledge","Check"):state===1?primary("recheck","Simulate recovery check","RotateCcw"):story(s)?primary("incident:"+openKeys(s)[0],"Next open issue"):second("nav:home","Return to dashboard"))
+ return header(s,"Service <em>errors.</em>",tag(qty(story(s),"open issue"),story(s)?"gold":"mint"))+split(s,left,right)
+}
+const normalize=q=>q.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()
+const gymKeys=s=>gyms.map((_,j)=>j).filter(j=>(s.gfilter===0||gyms[j][4]===s.gfilter-1)&&normalize(gym(j)+" "+location(j)).includes(normalize(s.gquery)))
+const memberKeys=s=>members.map((_,j)=>j).filter(j=>(s.scope===6||members[j][1]===s.scope)&&normalize([members[j][0],gym(members[j][1]),members[j][2]].join(" ")).includes(normalize(s.mquery)))
+const logNote=s=>s.notice?notice(esc(s.notice),"ok"):""
+const gymHero=(s,k)=>`<div class="hero${k%2?" hot":""}">${row(tag(statuses[gyms[k][4]],gyms[k][4]?"gold":"mint"),"")}<div>${cap(location(k))}<h2>${gym(k)}</h2></div></div>`
+function atlas(s,home=false){
+ const keys=gymKeys(s),k=s.gym,g=gyms[k]
+ const left=search("gquery","Find a gym","Gym or city",s.gquery)+toggle("gfilter",["All","Active","Trial"],s.gfilter)+
+ (keys.length?`<div class="list">${keys.map(j=>pick("gym:"+j,`<span class="avatar">${gyms[j][5]}</span>`+titles(gym(j),location(j)+" · "+tiers[s.plans[j]]),tag(statuses[gyms[j][4]],gyms[j][4]?"gold":"mint"),k===j)).join("")}</div>`+mobile(second("inspect","View "+gym(k))):blank("Building2","No matching gyms","Try another city or status.",link("clearGym","Show all gyms")))
+ const right=keys.length?rightHead("Gym account","close","Back to gyms")+gymHero(s,k)+
+ summary(pair("Plan",tiers[s.plans[k]])+pair("Members",g[2])+pair("Machines",g[3]))+
+ (hasProblem(s,k)?link("incident:"+k,incidents[k][0],"CircleAlert"):"")+logNote(s)+
+ actions(primary("gymMembers","Find a member","UserRound")+second("editPlan","Change plan","NotebookPen")+link("gymFlags","Manage feature access","SlidersHorizontal")):
+ blank("Building2","No gym selected","A selected gym and its plan will appear here.")
+ return header(s,home?"Gym <em>network.</em>":"Gym <em>directory.</em>",tag(keys.length+" of 6 gyms"),home?"Atlas · All gyms":"Accounts · All gyms")+split(s,left,right)
+}
+function directory(s){
+ const keys=memberKeys(s),m=members[s.person]
+ const left=search("mquery","Member search","Name, gym or member ID",s.mquery)+
+ select("scope","Gym",gyms.map(x=>x[0]).concat("All gyms"),s.scope)+
+ (keys.length?`<div class="list">${keys.map(k=>pick("person:"+k,titles(members[k][0],gym(members[k][1])+" · "+members[k][2]),arrow,k===s.person)).join("")}</div>`+mobile(second("inspect","Open member")):blank("UserRound","No matching members","Change the search or selected gym.",link("clearMember","Clear search and gym")))+sm("Sample directory · 8 example records")
+ const right=keys.length?rightHead("Member account","close","Back to results")+panel(m[0],m[2])+oneGym(m[1],"Member at")+
+ summary(pair("Account","Active")+pair("Last visit",m[3])+pair("Gym plan",tiers[s.plans[m[1]]]))+
+ notice("Member details are limited to this account and gym. Training logs and private messages stay out of this view.")+
+ actions(primary("memberGym","View "+gym(m[1]),"Building2")):
+ blank("UserRound","No member selected","Search by name or member ID.")
+ return header(s,"Member <em>directory.</em>",tag(qty(keys.length,"match","matches")),s.scope===6?"All gyms · Accounts":"Accounts · "+gym(s.scope))+split(s,left,right)
+}
+function editPlan(s){
+ const k=s.gym,g=gyms[k],old=s.plans[k],p=s.draft
+ const blocked=p===0&&(g[2]>250||g[3]>40)
+ const context=box(gymHero(s,k)+summary(pair("Current plan",tiers[old])+pair("Members",g[2])+pair("Machines",g[3]))+fine("Only "+gym(k)+" is in scope."),"wideOnly")
+ const detail=box(cap(s.review?"Confirm change":"Plan options","rose")+oneGym(k)+
+ (s.review?summary(pair("Current",tiers[old])+pair("Proposed",tiers[p])):toggle("draft",tiers,p))+
+ summary(pair("Example price","$"+rates[p]+" / month")+pair("Member limit",p?500:250)+pair("Machine limit",p?80:40))+
+ (blocked?warn(gym(k)+" exceeds the Studio limits. Keep Pro to cover the existing members and machines."):
+ g[4]?notice("The gym stays on trial. Current recurring revenue stays unchanged."):
+ fine("Monthly recurring revenue · $"+active(s)+" → $"+(active(s)-rates[old]+rates[p])+" USD in this demo."))+
+ reportBad(s)+actions(changeActions(s,p===old||blocked)))
+ return header(s,"Change <em>plan.</em>",back("cancel","Gym account"),"One gym · Demo")+grid(context,detail,"equal")
+}
+const revenueData=s=>[[1,0],[1,1],[2,1],[3,1],[3,1],[0,1].map(t=>s.plans.filter((p,k)=>p===t&&!gyms[k][4]).length)]
+const monthTotals=s=>revenueData(s).map(x=>x[0]*rates[0]+x[1]*rates[1])
+const asof=k=>k===5?"Dec 15, 2026":periods[k]+" 2026 · Month end"
+function costData(k){
+ const raw=scene==="budget"?[[7.8,4.5,2.1],[96.4,57.6,30.6]]:[[4.2,2.7,1.5],[51.2,29.4,18]]
+ const parts=raw[k],spent=Number(parts.reduce((a,b)=>a+b,0).toFixed(2)),budget=k?180:12
+ return {parts,spent,budget,diff:Number((budget-spent).toFixed(2)),when:k?"Dec 1–15":"Dec 15",period:k?"Monthly":"Daily"}
+}
+function budgetCard(k){
+ const {spent,budget,diff,when,period}=costData(k)
+ return b("cost:"+k,row(fine(period+" · "+when),icon("ArrowUpRight",15))+row(`<span class="amount">${money(spent)}</span>`,sm("of $"+budget))+progress(spent*100/budget)+`<span class="${diff>=0?"mint":"gold"}">${money(Math.abs(diff))} ${diff>=0?"remaining":"over budget"}</span>`,"budget"+(diff<0?" over":""))
+}
+function revenue(s){
+ const values=monthTotals(s),m=s.month,v=values[m],max=Math.max(...values),prev=values[m-1]
+ const series=`<div class="spark" role="group" aria-label="Monthly recurring revenue in USD">${values.map((a,k)=>b("month:"+k,`<strong>$${a}</strong><span class="frame"><i style="height:${100*a/max}%"></i></span>`+sm(periods[k]),"",k===m,asof(k)+" · "+a+" USD")).join("")}</div>`
+ return row(cap("Monthly recurring revenue"),tag("USD"))+row(`<span class="number">$${v}</span>`,m?tag(prev===v?"Unchanged":(v>prev?"+":"−")+"$"+Math.abs(v-prev)+" vs "+periods[m-1],v>=prev?"mint":"gold"):tag("First month"))+fine(asof(m))+series
+}
+function planMix(s){
+ const [a,b]=revenueData(s)[s.month]
+ return group(heading("Paid subscriptions")+fine(asof(s.month)))+
+ summary(pair("Studio · "+a+" × $49","$"+a*49)+pair("Pro · "+b+" × $89","$"+b*89)+pair("Monthly total","$"+monthTotals(s)[s.month]+" USD"))+
+ (s.month===5?fine("Four paying gyms. The other two gyms are on trial."):fine("Historical snapshot. Demo plan changes only affect December."))+
+ actions(primary("paid","View active gyms","Building2"))
+}
+function ledger(s,home=true){
+ const left=box(revenue(s)+actions(home?second("breakdown","View plan breakdown","Layers"):fine("Each bar shows monthly subscription revenue at that point in time. Select a month to review its plans.")))
+ const right=home?box(row(heading("AI spending"),tag("USD"))+budgetCard(0)+budgetCard(1)+actions(link("nav:costs","Review usage","Sparkles"))):box(planMix(s))
+ const bottom=home?shortcuts(["paid","Building2","4 paid gyms","Review subscriptions","gray"],["trials","CalendarDays","2 trials","Inspect gym accounts","gray"]):shortcuts(["nav:costs","Sparkles","AI costs","Usage and budget","gray"],["nav:history","RotateCcw","Change log","Plan and feature changes","gray"])
+ return header(s,home?"Business <em>performance.</em>":"Subscription <em>billing.</em>",tag("USD · 2026"),home?"Ledger · All gyms":"Business · All gyms")+grid(left,right)+bottom
+}
+function costs(s){
+ const {parts,spent,budget,diff,when,period}=costData(s.period)
+ const left=box(cap(period+" AI spend · "+when,"rose")+row(`<span class="number">${money(spent)}</span>`,tag("USD"))+progress(100*spent/budget)+
+ summary(pair(period+" budget",money(budget))+pair(diff>=0?"Remaining":"Over budget",money(Math.abs(diff))))+
+ (diff<0?warn("This sample is over its "+period.toLowerCase()+" budget. Review the breakdown before changing an automation."):notice("This period is within its sample budget.","ok")))
+ const right=box(group(heading("Spend by use")+fine(when+", 2026 · USD"))+
+ ["Program drafts","Check-in summaries","Owner digests"].map((label,j)=>group(row(fine(label),`<b>${money(parts[j])}</b>`)+progress(parts[j]*100/spent))).join("")+
+ actions(second("nav:agents","Review agents","Settings2")+link("nav:billing","Subscription revenue")))
+ return header(s,"AI <em>costs.</em>",toggle("period",["Daily","Monthly"],s.period),"All gyms · Dec 15, 2026")+grid(left,right,"equal")
+}
+const changeActions=(s,blocked=false)=>s.review?primary("confirm",s.fail?"Retry demo change":"Confirm demo change","Check",blocked)+second("revise","Edit selection","PencilLine")+link("cancel","Cancel change","ChevronLeft"):primary("review","Review change","ArrowRight",blocked)+link("cancel",s.mode==="flag"?"Reset selection":"Cancel","ChevronLeft")
+const toggleState=(label,v)=>`<button class="cursor-interaction flagToggle" type="button" data-do="flip" role="switch" aria-checked="${!!v}" aria-label="${label}">${titles(label,"Proposed · "+stateLabel(v))}<span aria-hidden="true" class="toggleTrack"><i></i></span></button>`
+const affected=s=>s.flags[s.flag].reduce((n,v,k)=>n+Number((s.target===6||s.target===k)&&v!==s.draft),0)
+function flagState(s){
+ const f=s.flags[s.flag],n=f.reduce((a,v)=>a+v,0)
+ return s.target===6?(n===6?"On for all":n===0?"Off for all":n+" on · "+(6-n)+" off"):stateLabel(f[s.target])
+}
+function flags(s){
+ const j=s.flag,feature=features[j],n=affected(s)
+ const list=features.map(([t],k)=>pick("flag:"+k,titles(t,s.flags[k].filter(Boolean).length+" of 6 gyms enabled"),arrow,j===k)).join("")
+ const left=box(cap("Feature flags","rose")+`<div class="list">${list}</div>`+
+ block("Current access",`<div>${gyms.map((g,k)=>row(fine(g[0]),dot(stateLabel(s.flags[j][k]),s.flags[j][k]?"mint":"gold"),"access")).join("")}</div>`)+mobile(primary("inspect","Edit "+feature[0])),"master")
+ const scope=s.target===6?"All 6 gyms":gym(s.target)
+ const affectedNames=gyms.filter((g,k)=>(s.target===6||s.target===k)&&s.flags[j][k]!==s.draft).map(g=>g[0]).join(", ")
+ const selectScope=select("target","Apply to",gyms.map(x=>x[0]).concat("All 6 gyms"),s.target)
+ const right=box(rightHead(s.review?"Review feature change":"Feature access",s.review?"revise":"close","Back")+
+ panel(feature[0],feature[1])+
+ (s.review?profile("Layers",scope,qty(n,"gym")+" will change")+summary(pair("Current",flagState(s))+pair("Proposed",stateLabel(s.draft))):
+ selectScope+pair("Current",flagState(s))+toggleState(feature[0],s.draft))+
+ (s.target===6?warn(s.review?"Changing access for "+affectedNames+".":s.touched?qty(n,"gym")+" would change across the platform.":"All six gyms are in scope. Choose the proposed setting before review."):fine("Only "+scope+" can change. The other five gyms keep their settings."))+
+ reportBad(s)+logNote(s)+actions(changeActions(s,!s.touched||n===0)),"detail")
+ return header(s,"Feature <em>access.</em>",tag(s.target===6?"All gyms":"One gym",s.target===6?"gold":""))+grid(left,right,"split"+(s.opened?" opened":""))
+}
+function agentPage(s){
+ const j=s.agent,[title,desc,rule,latest,earlier]=agents[j],status=stateLabel(s.enabled[j])
+ const list=agents.map((a,k)=>pick("agent:"+k,titles(a[0],a[2]),tag(stateLabel(s.enabled[k]),s.enabled[k]?"mint":""),j===k)).join("")
+ const left=cap("Automation","rose")+`<div class="list">${list}</div>`+notice("Configuration controls future runs. Past results remain in run history.")+mobile(primary("inspect","Open agent"))+actions(link("nav:costs","Review AI costs","Sparkles"))
+ const history=group(cap("Recorded outcomes · AST")+`<div>${pair("Dec 15 · "+latest,j===0?"Delayed":"Completed")}${pair((j===0?"Dec 15 · ":"")+earlier,"Completed")}</div>`+
+ (j===0?link("incident:1","Related draft incident","CircleAlert"):"")+sm("These are sample runs. No jobs are sent."))
+ const config=summary(pair("Scope","All 6 gyms")+pair("Schedule",rule)+pair("Configuration",status))+actions(primary("editAgent","Edit configuration","Settings2"))
+ const edit=profile("Layers","All 6 gyms","Future runs only")+(s.review?summary(pair("Current",status)+pair("Proposed",stateLabel(s.draft))):toggleState(title,s.draft))+reportBad(s)+actions(changeActions(s,s.draft===s.enabled[j]))
+ const right=rightHead(s.review?"Review change":"Agent",s.mode?"cancel":"close","Back")+panel(title,desc)+(s.mode?edit:toggle("agentTab",["Configuration","Run history"],s.agentTab)+logNote(s)+(s.agentTab?history:config))
+ return header(s,"Platform <em>agents.</em>",tag("All gyms"))+split(s,left,right)
+}
+function changes(s){
+ const recent=s.log.slice(0,8)
+ const body=recent.length?`<div>${recent.map(([title,detail],j)=>`<div class="log">${glyph("CircleCheck","mint")}${titles(esc(title),esc(detail))}${j===0?tag("Latest","mint"):""}</div>`).join("")}</div>`:blank("RotateCcw","No changes yet","Reviewed changes and incident updates will appear here.")
+ return header(s,"Change <em>log.</em>",tag("Demo only"))+box(row(heading("Recent activity"),cap("Last 8 updates"))+body,"grow")+
+ shortcuts(["nav:flags","SlidersHorizontal","Feature access","Review scope","gray"],["nav:gyms","Building2","Gym plans","Review a gym","gray"])
+}
+function present(i){
+ const s=states[i]
+ if(s.mode==="plan")return editPlan(s)
+ switch(s.page){
+ case "home":return i===0?command(s):i===1?atlas(s,true):ledger(s)
+ case "health":return health(s)
+ case "issues":return issues(s)
+ case "gyms":return atlas(s)
+ case "members":return directory(s)
+ case "billing":return ledger(s,false)
+ case "costs":return costs(s)
+ case "agents":return agentPage(s)
+ case "flags":return flags(s)
+ case "history":return changes(s)
+ }
+}
+function draw(i,cmd="",move=false){
+ const s=states[i],host=hosts[i],focused=host.contains(document.activeElement)
+ host.innerHTML=`<div class="shell">${mast(s)}<div class="main${s.menu?" menus":""}">${rail(s)}<div class="work${move?" moving":""}" aria-label="${labels[s.page]}">${present(i)}</div></div></div>`
+ if(cmd&&focused){
+ const visible=Array.from(host.querySelectorAll("button:not(:disabled),input,select")).filter(e=>e.getClientRects().length)
+ const prev=visible.find(e=>e.dataset.do===cmd||e.dataset.field===cmd)
+ const first=visible.find(e=>e.closest(s.menu?".rail":s.opened?".detail":".work"))
+ const to=(!move&&prev)||first||prev||visible[0]
+ to?.focus({preventScroll:true})
+ }
+}
+const paint=()=>hosts.forEach((_,i)=>draw(i))
+function selectFirst(s,list,key){
+ if(!list.includes(s[key]))s[key]=list[0]??0
+}
+function pickIssue(s,j){
+ s.issue=j;s.issueTab=Number(s.status[j]===2)
+}
+function resetDraft(s){
+ s.fail=false;s.review=false;s.notice=""
+ s.mode="flag";s.touched=false
+ const values=s.flags[s.flag]
+ s.draft=s.target===6?Number(values.every(Boolean)):values[s.target]
+}
+function go(s,p){
+ if(!Object.hasOwn(labels,p))return
+ s.page=p;s.mode="";s.menu=false;s.fail=false;s.opened=false;s.review=false;s.notice=""
+ if(p==="flags"){if(s.target===6)s.target=s.gym;resetDraft(s)}
+ if(p==="issues"){
+  s.issueTab=story(s)?0:1
+  s.issue=openKeys(s)[0]??0
+ }
+ if(p==="members")selectFirst(s,memberKeys(s),"person")
+ if(p==="gyms"||p==="home")selectFirst(s,gymKeys(s),"gym")
+}
+function addLog(s,title,detail){
+ s.log.unshift([title,detail])
+ s.log=s.log.slice(0,8)
+}
+function applicable(s){
+ if(s.mode==="plan")return s.draft!==s.plans[s.gym]&&(s.draft===1||gyms[s.gym][2]<=250&&gyms[s.gym][3]<=40)
+ if(s.mode==="agent")return s.draft!==s.enabled[s.agent]
+ if(s.mode==="flag")return s.touched&&affected(s)>0
+ return false
+}
+function commit(s){
+ if(!s.review||!applicable(s))return
+ if(scene==="failed"&&!s.tried){s.fail=true;s.tried=true;return}
+ const v=s.draft
+ let msg=""
+ if(s.mode==="plan"){
+  msg=gym(s.gym)+" · "+tiers[s.plans[s.gym]]+" → "+tiers[v]
+  s.plans[s.gym]=v
+  addLog(s,"Plan changed",msg)
+ }else if(s.mode==="agent"){
+  msg=agents[s.agent][0]+" · "+stateLabel(v)+" for all gyms"
+  s.enabled[s.agent]=v
+  addLog(s,"Agent updated",msg)
+ }else{
+  msg=features[s.flag][0]+" · "+stateLabel(v)+" · "+(s.target===6?"All 6 gyms":gym(s.target))
+  addLog(s,"Feature changed",msg+" · "+qty(affected(s),"gym")+" updated")
+  s.flags[s.flag]=s.flags[s.flag].map((value,k)=>s.target===6||s.target===k?v:value)
+ }
+ s.review=false;s.mode=s.page==="flags"?"flag":""
+ s.notice=msg;s.opened=true;s.fail=false
+}
+function act(i,cmd){
+ const s=states[i],[op,arg]=cmd.split(":"),k=Number(arg),was=s.page,open=s.opened,wasEdit=s.mode,hadReview=s.review
+ let msg=""
+ switch(op){
+ case "menu":s.menu=!s.menu;break
+ case "nav":go(s,arg);break
+ case "close":s.opened=false;s.notice="";break
+ case "inspect":s.opened=true;break
+ case "health":go(s,"health");s.service=k;s.opened=true;break
+ case "service":s.service=k;s.opened=true;break
+ case "incident":go(s,"issues");pickIssue(s,k);s.opened=true;break
+ case "issue":pickIssue(s,k);s.opened=true;break
+ case "issueTab":s.issueTab=k;s.opened=false;s.issue=Math.max(0,s.status.findIndex(x=>Number(x===2)===k));break
+ case "ack":if(s.page!=="issues"||s.status[s.issue]!==0)return
+  s.status[s.issue]=1;addLog(s,"Acknowledged",incidents[s.issue][0]+" · "+gym(s.issue));msg="Acknowledged. Issue remains open.";break
+ case "recheck":if(s.page!=="issues"||s.status[s.issue]!==1)return
+  s.status[s.issue]=2;s.issueTab=1;addLog(s,"Recovery verified",incidents[s.issue][0]+" · "+gym(s.issue));msg="Sample check passed. "+story(s)+" open.";break
+ case "gym":s.gym=k;s.opened=true;s.mode="";s.notice="";break
+ case "gfilter":case "clearGym":
+  if(op==="clearGym")s.gquery=""
+  s.gfilter=op==="clearGym"?0:k;s.opened=false;s.notice="";selectFirst(s,gymKeys(s),"gym");break
+ case "paid":case "trials":
+  s.gfilter=op==="paid"?1:2;s.gquery="";go(s,"gyms");break
+ case "gymMembers":
+  if(s.scope!==s.gym)s.mquery="";s.scope=s.gym;go(s,"members");break
+ case "memberGym":{
+  const j=members[s.person][1]
+  if(!gymKeys(s).includes(j)){s.gquery="";s.gfilter=0}
+  s.gym=j;go(s,"gyms");s.opened=true;break
+ }
+ case "scope":case "clearMember":
+  s.scope=op==="scope"?k:6
+  if(op==="clearMember")s.mquery=""
+  s.opened=false;selectFirst(s,memberKeys(s),"person");break
+ case "person":s.person=k;s.opened=true;break
+ case "gymFlags":s.target=s.gym;go(s,"flags");s.opened=true;break
+ case "editPlan":s.mode="plan";s.draft=1-s.plans[s.gym];s.opened=true;s.notice="";s.review=false;break
+ case "month":s.month=k;msg=asof(k)+" · $"+monthTotals(s)[k];break
+ case "breakdown":go(s,"billing");break
+ case "cost":go(s,"costs");s.period=k;break
+ case "period":s.period=k;break
+ case "flag":s.flag=k;resetDraft(s);s.opened=true;break
+ case "target":s.target=k;resetDraft(s);break
+ case "agent":s.agent=k;s.mode="";s.fail=false;s.review=false;s.opened=true;s.notice="";break
+ case "agentTab":s.agentTab=k;s.notice="";break
+ case "editAgent":s.draft=s.enabled[s.agent];s.mode="agent";s.review=false;s.notice="";s.opened=true;break
+ case "draft":s.draft=k;s.fail=false;s.review=false;break
+ case "flip":if(s.review||!["agent","flag"].includes(s.mode))return
+  s.draft=1-s.draft;s.touched=true;s.fail=false;s.notice="";msg="Proposed state "+stateLabel(s.draft);break
+ case "review":if(!applicable(s))return
+  s.review=true;s.opened=true;s.notice="";break
+ case "revise":s.review=false;s.fail=false;break
+ case "cancel":s.review=false;s.fail=false;s.notice=""
+  if(s.page==="flags")resetDraft(s)
+  else s.mode=""
+  break
+ case "confirm":commit(s);break
+ default:return
+ }
+ draw(i,cmd,was!==s.page||open!==s.opened||s.mode!==wasEdit||hadReview!==s.review||op==="menu")
+ live.textContent=designs[i]+" · "+(s.fail?"Change failed":msg||s.notice||labels[s.page])
+ remember()
+}
+function remember(){
+ const modelContent={phase:"Platform administration",example:scene,designs:states.map((s,i)=>({design:designs[i],page:labels[s.page],openIssues:story(s),changes:s.log.length,scope:s.page==="flags"?(s.target===6?"All gyms":"One gym"):null,reviewing:s.review}))}
+ const privateContent={v:13,scene,states:copy(states)}
+ window.signaturePreview?.setWidgetState?.({modelContent,privateContent})?.catch(()=>{})
+}
+const vector=(a,n,max=2)=>Array.isArray(a)&&a.length===n&&a.every(x=>safe(x,max))
+function checked(s){
+ if(!s||typeof s.page!=="string"||!Object.hasOwn(labels,s.page)||!["",...changeTypes].includes(s.mode))return false
+ const bounds={gym:6,gfilter:3,person:members.length,scope:7,service:4,issue:2,issueTab:2,month:6,period:2,agent:2,agentTab:2,flag:2,target:7,draft:2}
+ if(!Object.entries(bounds).every(([key,n])=>safe(s[key],n)))return false
+ if(!["menu","opened","fail","tried","review","touched"].every(key=>typeof s[key]==="boolean"))return false
+ if(!["gquery","mquery","notice"].every(key=>typeof s[key]==="string"&&s[key].length<=120))return false
+ if(!vector(s.status,2,3)||!vector(s.plans,6)||!vector(s.enabled,2)||!Array.isArray(s.flags)||s.flags.length!==2||!s.flags.every(v=>vector(v,6)))return false
+ if(!Array.isArray(s.log)||s.log.length>8||!s.log.every(x=>Array.isArray(x)&&x.length===2&&x.every(v=>typeof v==="string"&&v.length<=160)))return false
+ if(s.review&&!applicable(s))return false
+ if(s.mode==="flag"&&s.page!=="flags"||s.mode==="plan"&&!["gyms","home"].includes(s.page)||s.mode==="agent"&&s.page!=="agents")return false
+ return true
+}
+function restore(raw){
+ const v=raw?.privateContent
+ if(v?.v!==13||!scenes.includes(v.scene)||!Array.isArray(v.states)||v.states.length!==3||!v.states.every(checked))return false
+ if(scene===v.scene&&JSON.stringify(v.states)===JSON.stringify(states))return false
+ scene=v.scene;example.value=scene;states=copy(v.states)
+ return true
+}
+function init(){
+ scene=scenes.includes(example.value)?example.value:"open"
+ states=designs.map(()=>fresh());paint()
+}
+function restart(){init();remember();live.textContent="All three dashboards restarted"}
+hosts.forEach((h,i)=>{
+ h.addEventListener("click",e=>{
+  const button=e.target.closest("button[data-do]")
+  if(button&&!button.disabled)act(i,button.dataset.do)
+ })
+ h.addEventListener("change",e=>{
+  const key=e.target.dataset.field
+  if(["scope","target"].includes(key))act(i,key+":"+Number(e.target.value))
+ })
+ h.addEventListener("input",e=>{
+  if(e.isComposing)return
+  const key=e.target.dataset.field,s=states[i]
+  if(!["gquery","mquery"].includes(key))return
+  const start=e.target.selectionStart,end=e.target.selectionEnd
+  s[key]=e.target.value.slice(0,48);s.opened=false;s.notice=""
+  const keys=key==="gquery"?gymKeys(s):memberKeys(s)
+  selectFirst(s,keys,key==="gquery"?"gym":"person")
+  draw(i)
+  const input=h.querySelector('input[data-field="'+key+'"]')
+  input?.focus({preventScroll:true})
+  if(start!=null&&end!=null)input?.setSelectionRange(start,end)
+  live.textContent=qty(keys.length,"match","matches")
+  remember()
+ })
+})
+example.addEventListener("change",restart)
+el("reset").addEventListener("click",restart)
+if(restore(window.signaturePreview?.widgetState))paint()
+else init()
+window.addEventListener("signature:restore",e=>{if(restore(e.detail?.globals?.widgetState))paint()})
+if(globalThis.Tweak)hosts.forEach(host=>{
+ const opts={radius:16,accent:"#d71132",pace:220}
+ const update=()=>{
+  host.style.setProperty("--r",opts.radius+"px")
+  host.style.setProperty("--accent",opts.accent)
+  host.style.setProperty("--pace",opts.pace+"ms")
+ }
+ const tweak=new Tweak({container:host,onChange:update})
+ tweak.addSlider(opts,"radius",{label:"Panel corners",min:7,max:24,unit:"px"})
+ tweak.addColorPicker(opts,"accent",{label:"Action color",reference:"--accent"})
+ tweak.addSlider(opts,"pace",{label:"Transition",min:0,max:400,step:10,unit:"ms"})
+})
+// PLATFORM
+})()
+</script>
+</main>
+</body>
+</html>

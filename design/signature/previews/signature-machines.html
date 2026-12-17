@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21 · Equipment | Next Era Fitness</title>
+<link rel="stylesheet" href="../review.css">
+<script src="icons.js"></script>
+<script src="../review.js"></script>
+</head>
+<body data-default="Finder">
+<header class="reviewHeader">
+  <a href="../index.html#phase-signature-machines">← All phases</a>
+  <strong>21 / Equipment</strong>
+  <span>Interactive study · Sample data</span>
+</header>
+<main class="reviewStage">
+<p class="decisionText">Finder for the directory, Compass for navigation and Switch for alternatives.</p>
+<nav id="variantMenu" aria-label="Design variations"></nav>
+<details class="options" hidden><summary>Appearance</summary><div id="controls"></div></details>
+<div id="ne-machines-21">
+  <div class="viz-row" style="margin-bottom:10px">
+    <div style="flex:1 1 174px;max-width:252px">
+      <select id="mc21-example" class="form-select" aria-label="Gym example for all three designs">
+        <option value="active">Pull day · Find a station</option>
+        <option value="busy">Lat pulldown busy</option>
+        <option value="camera">Camera unavailable</option>
+        <option value="draft">Workout in progress</option>
+        <option value="service">Station out of service</option>
+        <option value="blocked">Both pulldowns unavailable</option>
+        <option value="first">First visit</option>
+      </select>
+    </div>
+    <button type="button" id="mc21-reset" class="btn btn-ghost">Restart example</button>
+  </div>
+  <div class="viz-carousel" aria-label="Signature machine discovery and switching">
+    <section data-variant="Finder" aria-label="Finder, search machines and save favorites">
+      <div class="mc21" aria-label="Finder"></div>
+    </section>
+    <section data-variant="Compass" aria-label="Compass, locate stations on the gym floor" hidden>
+      <div class="mc21" aria-label="Compass"></div>
+    </section>
+    <section data-variant="Switch" aria-label="Switch, compare stations and keep your draft" hidden>
+      <div class="mc21" aria-label="Switch"></div>
+    </section>
+  </div>
+  <div id="mc21-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+</div>
+<style>
+#ne-machines-21{container:app21 / inline-size}
+.mc21{--black:#0c0c0f;--tile:#19191d;--raised:#25252b;--stroke:#333339;--white:#fbf9f6;--silver:#c1c0c9;--faint:#aaa9b0;--accent:#d71132;--rose:#ff7485;--wine:#43151f;--mint:#86e4bc;--gold:#f3c989;--r:16px;--pace:220ms;--serif:"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--cond:"Avenir Next Condensed","Arial Narrow",Impact,"Helvetica Neue",sans-serif;--mono:Menlo,Consolas,"Liberation Mono",monospace;--editorial:url("../reviews/assets/pull-day.webp");--action:url("../reviews/Signature/assets/kinetic.webp");font:14px/1.35 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;color-scheme:dark;color:var(--white);text-align:left;-webkit-font-smoothing:antialiased}
+.mc21 *{box-sizing:border-box;min-width:0}
+.mc21 :is(p,h1,h2,h3,button){font:inherit;color:inherit;padding:0;margin:0;border:none;background:none;text-align:left;letter-spacing:normal}
+.mc21 :is(p,h1,h2,h3,span,small,button,b,strong){overflow-wrap:anywhere}
+.mc21 h1,.mc21 h2{font:500 clamp(32px,4.4cqw,46px)/1.05 var(--serif);letter-spacing:-1.35px;text-wrap:balance}
+.mc21 h2{font-size:clamp(26px,3.2cqw,34px);letter-spacing:-.85px}
+.mc21 h3{font:620 17px/1.26 var(--sans);letter-spacing:-.2px}
+.mc21 b,.mc21 strong{font-weight:620}
+.mc21 em{font-weight:400}
+.mc21 svg{flex:none;vertical-align:middle}
+.mc21 .cap{font:550 11px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--silver)}
+.mc21 .rose{color:var(--rose)}
+.mc21 .mint{color:var(--mint)}
+.mc21 .fine,.mc21 small{font:400 14px/1.5 var(--sans);color:var(--silver)}
+.mc21 small{display:block;font-size:12.5px}
+.mc21 .fill{flex:1}
+.mc21 .fwd{display:flex;color:#bbb8c0}
+.mc21 .shell{background:var(--black);border-radius:21px;overflow:hidden;display:flex;flex-direction:column;min-height:628px}
+.mc21 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(325px,.98fr);flex:1}
+.mc21 .logo{display:inline-grid;gap:3px;text-align:center;align-self:flex-start;flex:none}
+.mc21 .logo b{font:500 21px/1.14 var(--serif);letter-spacing:3.9px}
+.mc21 .logo span{font:620 9px/1 var(--sans);letter-spacing:5.3px}
+.mc21 .line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.mc21 .group,.mc21 .stack,.mc21 .box,.mc21 .action,.mc21 .choices{display:flex;flex-direction:column;gap:9px}
+.mc21 .group{gap:7px}
+.mc21 .stack{gap:17px}
+.mc21 .action{gap:10px}
+.mc21 .box{background:var(--tile);border-radius:var(--r);padding:17px;gap:12px}
+.mc21 .pair{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.mc21 .pair+.pair{padding-top:10px;border-top:1px solid #ffffff15}
+.mc21 .tag{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border-radius:99px;font:540 12px/1.3 var(--sans);background:#29292f;color:#e3e1eb;max-width:100%}
+.mc21 .tag.rose{background:var(--wine);color:#ffb5be}
+.mc21 .tag.mint{background:#15372e;color:#b4f1d4}
+.mc21 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:570 14px/1.32 var(--sans);min-height:39px;transition:background-color var(--pace),filter var(--pace),transform var(--pace)}
+.mc21 button:focus-visible{outline:2px solid #ffc2ce;outline-offset:3px}
+.mc21 button:disabled{opacity:.43}
+.mc21 :is(.primary,.second){padding:13px 16px;width:100%;min-height:51px;border-radius:calc(var(--r) - 3px);text-align:center;color:#fff;background:var(--accent);font-weight:630;font-size:15px;gap:10px}
+.mc21 .second{background:#2a2a30}
+.mc21 .link{color:#ffa4b2;font-size:13.5px}
+.mc21 .back{gap:3px;color:#d0ced6;font-size:13px;min-height:36px}
+.mc21 .glyph{width:41px;height:41px;display:inline-grid;place-items:center;flex:none;border-radius:calc(var(--r) * .75);background:#36363e;color:#e6e5eb}
+.mc21 .glyph.rose{color:#ff9caa;background:#4b1b27}
+.mc21 .glyph.mint{background:#173d32;color:#a6eaca}
+.mc21 .rowbtn,.mc21 .item,.mc21 .role{display:flex;align-items:center;gap:12px;justify-content:flex-start;width:100%;padding:14px 15px;border-radius:var(--r);text-align:left;background:var(--tile)}
+.mc21 .title{display:block;font:590 15px/1.3 var(--sans)}
+.mc21 .title+small{margin-top:3px}
+.mc21 .rowbtn[aria-pressed=true],.mc21 .role[aria-pressed=true],.mc21 .pill[aria-pressed=true]{background:linear-gradient(105deg,#431a26,#27141d);box-shadow:inset 0 0 0 1px #a9314b}
+.mc21 [aria-pressed=true] .glyph{background:#9e1737;color:white}
+.mc21 [aria-pressed=true]>svg{color:#ff9aae}
+.mc21 .part{width:100%;display:flex;flex-direction:column;justify-content:center;gap:21px;padding:clamp(25px,4cqw,44px);background:#121215}
+.mc21 .banner{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:21px;align-items:flex-start;border-radius:var(--r);overflow:hidden;background:radial-gradient(ellipse at 109% 131%,#ab1635,transparent 68%),linear-gradient(110deg,#29101a,#160b14);padding:20px}
+.mc21 .banner>svg{position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+.mc21 .banner .cap{color:#ffd3d9}
+.mc21 .banner .fine{color:#f9e1e5}
+.mc21 .banner h2{font-size:clamp(27px,3.9cqw,43px);line-height:1.04}
+.mc21 .banner .glyph{background:#5e2332;color:#ffd5dd}
+.mc21 .message{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.48;background:#28282e;padding:13px 14px;border-radius:13px;color:#e5e4eb}
+.mc21 .message svg{margin-top:1px}
+.mc21 .message.warn{color:#ffdcad;background:#3e2d1c}
+.mc21 .message.ok{color:#b4f0d0;background:#15372e}
+.mc21 .pills{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+.mc21 .pill{flex:1 1 auto;background:#27272e;padding:10px 9px;border-radius:12px;min-height:45px;gap:6px;font-size:13px;text-align:center}
+.mc21 .step{border-radius:50%;width:39px;min-height:39px;color:#fff;background:#36363d}
+.mc21 .moving{animation:arrive21 var(--pace) ease-out}
+@keyframes arrive21{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(hover:hover){.mc21 button:enabled:hover{filter:brightness(1.18)}.mc21 .role:hover,.mc21 .rowbtn:hover{background-color:#27272e}}
+@media(prefers-reduced-motion:reduce){.mc21 *{transition:none!important;animation:none!important}}
+.mc21 .banner{padding:16px}
+.mc21 .mast{display:flex;align-items:center;gap:17px;padding:12px 23px;background:#111114;border-bottom:1px solid #ffffff12}
+.mc21 .logo{align-self:center}
+.mc21 .logo b{font-size:18px;letter-spacing:3.4px}
+.mc21 .logo span{font-size:8px;letter-spacing:4.5px}
+.mc21 .place{display:flex;align-items:center;gap:9px;padding-left:17px;border-left:1px solid var(--stroke);color:var(--silver);font-weight:520;font-size:13px}
+.mc21 .avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(125deg,#623241,#321c28);color:#ffe9ed;font-size:12px;font-weight:650}
+.mc21 .work{display:flex;flex-direction:column;flex:1;gap:17px;padding:21px 23px 25px}
+.mc21 .head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mc21 .head .group{gap:5px}
+.mc21 .head h1{font-size:clamp(34px,4.45cqw,46px)}
+.mc21 .head .link{border-radius:12px;background:#1b1b20;color:#ece9ed;padding:10px 14px;gap:7px;font-size:13px}
+.mc21 .grid{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(300px,1fr);gap:17px;flex:1}
+.mc21 .grid.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mc21 .grid.reverse{grid-template-columns:minmax(300px,1fr) minmax(0,1.22fr)}
+.mc21 .col{display:flex;flex-direction:column;gap:14px}
+.mc21 .box{gap:15px;padding:18px}
+.mc21 .box .rowbtn,.mc21 .box .item{background:#28282f;padding:12px}
+.mc21 .box .action:last-child,.mc21 .push{margin-top:auto}
+.mc21 .grow{flex:1}
+.mc21 .minor{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.mc21 .link{gap:4px;min-height:35px}
+.mc21 .line .link{min-height:32px}
+.mc21 .line .cap{letter-spacing:1px}
+.mc21 .primary,.mc21 .second{min-height:48px;padding:12px;font-size:14px}
+.mc21 .action .link{align-self:center}
+.mc21 .photo{min-height:338px;border-radius:var(--r);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px;position:relative;isolation:isolate;overflow:hidden;background:#23151b;padding:24px}
+.mc21 .photo:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#09080aff 0%,#09080acf 23%,transparent 72%),linear-gradient(110deg,#0b080ac7 0%,transparent 59%),var(--editorial) 63% 29% /cover}
+.mc21 .photo .tag{background:#17141bd9;color:#f9e7eb;padding:7px 11px;gap:7px}
+.mc21 .photo .tag svg{color:#ff97a9}
+.mc21 .photo .cap,.mc21 .photo .fine{color:#f7e6e8}
+.mc21 .photo .fine{font-size:15px}
+.mc21 .photo h2{font:500 clamp(47px,6.2cqw,65px)/1.02 var(--serif);letter-spacing:-2px;text-wrap:balance}
+.mc21 .photo h2 em{color:#ffc4cd}
+.mc21 .photo .group{gap:8px}
+.mc21 .photo .base{width:100%;display:flex;flex-direction:column;gap:21px}
+.mc21 .buttons{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.mc21 .buttons .primary{flex:1.45 1 150px}
+.mc21 .buttons .second{flex:1 1 106px;background:#29292ff5}
+.mc21 .segments{display:flex;gap:6px}
+.mc21 .segments i{flex:1;height:8px;background:#3a393f;border-radius:6px}
+.mc21 .segments i.done{background:var(--rose)}
+.mc21 .tags{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mc21 .summary{font:530 clamp(32px,4.1cqw,44px)/1.08 var(--sans);letter-spacing:-1.5px}
+.mc21 .summary small{display:inline;font-size:15px;letter-spacing:0}
+.mc21 .statline{display:flex;gap:13px;align-items:center;justify-content:space-between}
+.mc21 .statline .data{display:flex;align-items:center;gap:15px}
+.mc21 .data strong{font:520 31px/1 var(--sans);letter-spacing:-1px}
+.mc21 .step{width:43px;min-height:43px}
+.mc21 .step:enabled:hover{background:#4b4b56}
+.mc21 .bar{height:7px;border-radius:8px;overflow:hidden;background:#35353c}
+.mc21 .bar i{display:block;height:100%;border-radius:8px;background:var(--rose)}
+.mc21 .sublabel{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.mc21 .wrap{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mc21 .gold,.mc21 .tag.gold{color:#ffdb96}
+.mc21 .tag.gold{background:#403021}
+.mc21 .quote{font:italic 500 23px/1.35 var(--serif);letter-spacing:-.5px}
+.mc21 .banner{padding:20px;gap:20px}
+.mc21 .choiceBar{display:flex;gap:4px;align-items:stretch;padding:4px;background:#101013;border-radius:12px}
+.mc21 .choiceBar button{flex:1;font-size:13px;color:var(--silver);text-align:center;min-height:36px;padding:7px 9px;border-radius:9px;gap:5px}
+.mc21 .choiceBar button[aria-pressed=true]{background:#37373e;color:#fff}
+.mc21 .mobileOnly{display:none}
+.mc21 .mast{gap:16px}
+.mc21 nav{display:flex;align-items:center;gap:6px;margin-left:auto}
+.mc21 .navitem,.mc21 .sub{padding:10px 14px;border-radius:12px;color:var(--silver);font-size:13px;font-weight:560}
+.mc21 .navitem[aria-pressed=true]{background:#37202a;color:#ffe4e7}
+.mc21 .navitem[aria-pressed=true] svg{color:#ff8fa1}
+.mc21 .navitem:hover,.mc21 .sub:hover{background-color:#252529}
+.mc21 .sub{padding:7px 0;min-height:30px;gap:5px;color:#ffacb8}
+.mc21 .avatar{flex:none}
+.mc21 .divide{height:1px;background:var(--stroke)}
+.mc21 .change{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mc21 .change strong{font:540 44px/1 var(--sans);letter-spacing:-1.5px}
+.mc21 .logger .step{border-radius:14px;width:53px;min-height:50px}
+.mc21 .logger .action small{text-align:center}
+.mc21 .shell{min-height:691px}
+.mc21 .place{padding-left:14px}
+.mc21 .mast{gap:14px;padding:12px 22px}
+.mc21 .logbtn{padding:9px 13px;gap:6px;min-height:39px;border-radius:11px;background:#29292e;font-size:13px}
+.mc21 .sub{padding:5px 0;gap:6px;font-weight:560;min-height:34px;color:#ffadba}
+.mc21 .sub:hover{background:none}
+.mc21 .work{gap:15px;padding:21px 22px 23px}
+.mc21 .grid.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:21px}
+.mc21 .grid.atlas{grid-template-columns:minmax(0,1.44fr) minmax(302px,1fr)}
+.mc21 .box{padding:18px}
+.mc21 .spanall{width:100%}
+.mc21 .directory{gap:15px;padding:7px 0 0}
+.mc21 .directory h1,.mc21 .mapcol h1,.mc21 .switchboard h1{font-size:clamp(34px,4.5cqw,48px)}
+.mc21 .search{display:flex;gap:10px;align-items:center;color:var(--silver);background:#1c1c21;border:1px solid #37373d;border-radius:calc(var(--r) - 4px);min-height:53px;padding:0 8px 0 16px}
+.mc21 .search:focus-within{outline:2px solid #e6657c;outline-offset:1px}
+.mc21 .search input{flex:1;font:440 16px/1.25 var(--sans);min-width:0;color:var(--white);background:transparent;border:0;padding:9px 0;appearance:none}
+.mc21 .search input::placeholder{color:#aaa8b5}
+.mc21 .search input::-webkit-search-cancel-button{display:none}
+.mc21 .clear{width:39px;border-radius:10px}
+.mc21 .search input:placeholder-shown+.clear{display:none}
+.mc21 .filters,.mc21 .loads{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mc21 .chip{border-radius:25px;min-height:36px;padding:8px 14px;font-size:13px;gap:5px;background:#222227;color:#dfdee5}
+.mc21 .chip[aria-pressed=true]{background:#491825;color:#ffcad2;box-shadow:inset 0 0 0 1px #952942}
+.mc21 [data-results],.mc21 .resultlist,.mc21 .alternatives{display:flex;flex-direction:column;gap:9px;flex:1}
+.mc21 .found{min-height:32px}
+.mc21 .result,.mc21 .alternative{display:flex;gap:12px;align-items:center;justify-content:flex-start;text-align:left;width:100%;padding:12px 15px 12px 11px;min-height:77px;flex:1;border-radius:var(--r);background:#1b1b20}
+.mc21 .result[aria-pressed=true],.mc21 .alternative[aria-pressed=true]{background:linear-gradient(106deg,#421722,#25171e);box-shadow:inset 0 0 0 1.15px #a92b46}
+.mc21 .result .title,.mc21 .alternative .title{font-size:16px}
+.mc21 .result .favor{display:grid;place-items:center;color:#ffc7d0}
+.mc21 .favor svg,.mc21 .star[aria-pressed=true] svg{fill:#fc5871;color:#fc5871}
+.mc21 .rig{width:100%;height:auto;display:block}
+.mc21 .miniature,.mc21 .altart{display:grid;place-items:center;width:64px;flex:none}
+.mc21 .dock,.mc21 .selected{display:flex;flex-direction:column;flex:1;gap:13px}
+.mc21 .emptyspot{flex:1;min-height:230px;background:var(--tile);border-radius:var(--r);display:flex;align-items:flex-start;justify-content:center;padding:24px;flex-direction:column;gap:18px}
+.mc21 .photo.cover{padding:19px;gap:37px;min-height:228px;flex:1}
+.mc21 .cover:before{background:linear-gradient(0deg,#09090cfc 0%,#100b0fc5 25%,transparent 72%),linear-gradient(120deg,#0c090c7a,transparent 68%),var(--editorial) 66% 32% /cover}
+.mc21 .cover.rower:before{background:linear-gradient(0deg,#0a080bfa 0%,#09080b8c 29%,transparent 77%),linear-gradient(130deg,#0b080973,transparent 60%),var(--action) 62% 29% /cover}
+.mc21 .cover.drawn:before{background:linear-gradient(15deg,#110a0e,transparent 60%),repeating-linear-gradient(120deg,#ffffff08 0 1px,transparent 1px 19px),radial-gradient(ellipse at 80% 0%,#7a1b32,#3a111f 60%,#160e18)}
+.mc21 .cover.drawn>.rig{position:absolute;height:75%;width:69%;right:7%;bottom:18%;z-index:-1;filter:drop-shadow(0 6px 8px #0d050a59)}
+.mc21 .cover.drawn:after{content:"";position:absolute;inset:38% 0 0 0;background:linear-gradient(0deg,#0d0b0df7 6%,#0d0b0d91 47%,transparent);z-index:-1}
+.mc21 .photo.cover h2{font:500 clamp(31px,4.5cqw,48px)/1.04 var(--serif);letter-spacing:-1.3px}
+.mc21 .cover .cap{color:#ffcbd4;letter-spacing:1.3px}
+.mc21 .cover .tag{font:560 13px/1.25 var(--mono)}
+.mc21 .cover .star{border-radius:50%;width:42px;min-height:42px;background:#171419eb;color:#f7f6fb}
+.mc21 .facts{gap:14px}
+.mc21 .facts .infoarea{min-height:62px;display:flex;flex-direction:column;justify-content:center}
+.mc21 .facts .pair{gap:4px}
+.mc21 .facts .pair .fine{font-size:13px}
+.mc21 .facts .pair+.pair{padding-top:8px}
+.mc21 .twolinks{justify-content:space-around}
+.mc21 .facts .action,.mc21 .keep{gap:8px}
+.mc21 .choiceBar button{padding:7px 5px}
+.mc21 .mapcol{gap:17px}
+.mc21 .mapfloor{isolation:isolate;position:relative;min-height:400px;flex:1;border-radius:var(--r);overflow:hidden;border:1px solid #424147;background:linear-gradient(#ffffff08 1px,transparent 1px) 50% 50% /20px 20px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 50% 50% /20px 20px,#16161a}
+.mc21 .room{display:flex;position:absolute;width:41.5%;height:35%;left:3%;top:4%;align-items:flex-start;justify-content:center;background:#24242b;border-radius:9px 9px 1px 1px;border:1px solid #383842;border-top:3px solid #65646d;color:#cdccd5}
+.mc21 .room:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,#ffffff08 49.8% 50.2%,transparent 50.2%);pointer-events:none}
+.mc21 .room span{font:560 11.5px/1.35 var(--mono);text-transform:uppercase;letter-spacing:1px;padding-top:9px;text-align:center}
+.mc21 .room.q1,.mc21 .room.q3{left:55.5%}
+.mc21 .room.q2,.mc21 .room.q3{top:51%;height:31%}
+.mc21 .paths{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+.mc21 .walk{stroke-dasharray:100;animation:walk21 calc(1.65 * var(--pace)) ease-out both}
+@keyframes walk21{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.mc21 .water,.mc21 .entry{position:absolute;color:#d4d3db;font-size:12px;font-weight:520;line-height:1;letter-spacing:.1px}
+.mc21 .water{top:40.5%;left:3%}
+.mc21 .entry{top:92.5%;left:55%}
+.mc21 .marker{position:absolute;transform:translate(-50%,-50%);width:12px;height:12px;border-radius:50%;background:#ffb3c1;border:3px solid #bd1434;box-shadow:0 0 0 5px #cc34522e}
+.mc21 .machinepoint{position:absolute;transform:translate(-50%,-50%);width:17%;max-width:89px}
+.mc21 .location{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;padding:6px 2px 7px;gap:1px;width:100%;color:#eae8f0;background:#303039}
+.mc21 .outlineart{display:block;width:85%;max-width:61px}
+.mc21 .location .tagcode{font:600 13px/1.2 var(--mono);display:flex;gap:4px;align-items:center}
+.mc21 .location.taken{background:#463522;color:#ffe2ad}
+.mc21 .location.closed{background:#4e2730;color:#ffc2cf}
+.mc21 .location[aria-pressed=true]{background:#9c1733;color:white;box-shadow:0 0 0 2px #ff889d}
+.mc21 .location[aria-pressed=true] svg{color:white}
+.mc21 .from .choiceBar{background:#202025;min-width:184px}
+.mc21 .from .choiceBar button{flex:1 1 auto}
+.mc21 .from h3{font-size:15px}
+.mc21 .direction .group{gap:11px}
+.mc21 .direction h3{font-size:21px}
+.mc21 .direction .fine{font-size:14px;line-height:1.54}
+.mc21 .direction{gap:19px}
+.mc21 .direction .cap{letter-spacing:.8px}
+.mc21 .switchboard{justify-content:space-between;gap:16px}
+.mc21 .switchboard .action{margin-top:0;gap:11px}
+.mc21 .alternative{padding:11px 14px 11px 8px;gap:10px;background:#27272e;min-height:70px;flex:0 1 auto}
+.mc21 .altart{width:53px}
+.mc21 .alternative .title{font-size:15px}
+.mc21 .photo.bold h2{font:730 italic clamp(35px,5.2cqw,57px)/.98 var(--cond);letter-spacing:-1.5px;text-transform:uppercase}
+.mc21 .keep{padding:18px;gap:12px}
+.mc21 .keep .line>b{font-size:18px}
+.mc21 .checkpanel,.mc21 .logger,.mc21 .recap,.mc21 .listpanel{justify-content:space-between;gap:17px;padding:21px}
+.mc21 .track{display:flex;align-items:center;gap:12px;background:var(--raised);border-radius:13px;padding:14px 12px;justify-content:flex-start;flex:1}
+.mc21 .idx{font:530 15px/1 var(--mono);width:28px;flex:none;text-align:center;color:#ff94a6}
+.mc21 .loads .chip{background:#32323b;border-radius:10px;flex:1 1 auto;font-size:13px}
+.mc21 .logger .action{text-align:center}
+.mc21 .logger .link{justify-content:center}
+.mc21 .checkpanel .title{font-size:14px}
+.mc21 .work .primary,.mc21 .work .second{min-height:49px}
+@media(hover:hover){
+ .mc21 .location:enabled:hover,.mc21 .result:enabled:hover,.mc21 .alternative:enabled:hover{filter:brightness(1.28)}
+}
+@container app21 (max-width:830px){
+ .mc21 .work{padding:17px}
+ .mc21 .grid.even,.mc21 .grid.atlas{gap:14px}
+ .mc21 .grid.atlas{grid-template-columns:minmax(0,1.17fr) minmax(283px,1fr)}
+ .mc21 .mast{gap:12px;padding:12px 16px}
+ .mc21 .mast .place{display:none}
+ .mc21 .navitem{padding:9px 11px}
+ .mc21 .box{padding:15px;gap:13px}
+ .mc21 .directory{gap:13px}
+ .mc21 .filters{gap:5px}
+ .mc21 .chip{padding:8px 11px;font-size:12.5px}
+ .mc21 .result,.mc21 .alternative{padding:10px;gap:9px}
+ .mc21 .miniature{width:51px}
+ .mc21 .altart{width:43px}
+ .mc21 .result .title{font-size:15px}
+ .mc21 .alternative .title{font-size:14px}
+ .mc21 .photo.cover{padding:16px}
+ .mc21 .choiceBar button{font-size:12px;gap:4px}
+ .mc21 .from .choiceBar{min-width:166px}
+ .mc21 .room span{font-size:11px}
+ .mc21 .twolinks{gap:6px;justify-content:space-between}
+ .mc21 .sub{font-size:12.5px;gap:4px}
+ .mc21 .direction .line .cap{font-size:10.5px}
+ .mc21 .direction .group{gap:8px}
+ .mc21 .keep .line>b{font-size:16px}
+ .mc21 .facts .pair strong{font-size:13.5px}
+ .mc21 .facts .pair .fine{font-size:12.5px}
+ .mc21 .track{gap:8px;padding:11px}
+}
+@container app21 (max-width:675px){
+ .mc21 .mast{flex-wrap:wrap;gap:10px}
+ .mc21 .mast nav{order:3;width:100%;gap:4px}
+ .mc21 .mast .logbtn,.mc21 .mast>.tag{margin-left:auto}
+ .mc21 .navitem{flex:1 1 auto;padding:8px 4px;gap:6px}
+ .mc21 .shell{min-height:978px}
+ .mc21 .work{padding:14px;gap:14px}
+ .mc21 .grid,.mc21 .grid.atlas,.mc21 .grid.even{grid-template-columns:minmax(0,1fr);gap:14px;flex:0}
+ .mc21 .directory{padding-top:0;gap:10px}
+ .mc21 .directory h1,.mc21 .mapcol h1,.mc21 .switchboard h1{font-size:33px}
+ .mc21 .search{min-height:46px}
+ .mc21 .chip{padding:8px 13px}
+ .mc21 .found{min-height:28px}
+ .mc21 [data-results],.mc21 .resultlist{gap:6px}
+ .mc21 .resultlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mc21 .resultlist .fine{grid-column:1/-1}
+ .mc21 .result{min-height:69px;gap:6px;padding:9px}
+ .mc21 .result .favor,.mc21 .result>.fwd{display:none}
+ .mc21 .result .miniature{width:37px}
+ .mc21 .result .title{font-size:14px}
+ .mc21 .result small{font-size:12px}
+ .mc21 .photo.cover{min-height:185px;gap:24px}
+ .mc21 .photo.cover h2{font-size:36px}
+ .mc21 .dock,.mc21 .selected,.mc21 .mapcol{gap:11px}
+ .mc21 .facts{gap:12px}
+ .mc21 .facts .pair .fine{font-size:13.5px}
+ .mc21 .facts .choiceBar button{font-size:13px}
+ .mc21 .mapfloor{min-height:375px}
+ .mc21 .location{max-width:72px;margin:auto}
+ .mc21 .location .outlineart{max-width:49px}
+ .mc21 .room span{padding-top:6px}
+ .mc21 .mapcol>.line:first-child .tag{font-size:11.5px}
+ .mc21 .switchcol{gap:10px}
+ .mc21 .switchboard{gap:15px}
+ .mc21 .keep{gap:7px}
+ .mc21 .alternative{min-height:69px}
+ .mc21 .alternative .title{font-size:15px}
+ .mc21 .logger{min-height:387px}
+ .mc21 .checkpanel{min-height:357px}
+ .mc21 .listpanel,.mc21 .recap{gap:12px}
+ .mc21 .track{min-height:61px}
+ .mc21 .review.drawn>.rig{height:84%;bottom:13%}
+ .mc21 .direction .group{gap:8px}
+}
+@container app21 (max-width:471px){
+ .mc21 .resultlist{grid-template-columns:minmax(0,1fr)}
+ .mc21 .result{min-height:56px;gap:11px;padding:7px 12px}
+ .mc21 .result .miniature{width:43px}
+ .mc21 .result .favor,.mc21 .result>.fwd{display:flex}
+ .mc21 .result .title+small{margin-top:1px}
+ .mc21 .photo.cover{min-height:171px;padding:13px}
+ .mc21 .photo.cover h2{font-size:32px}
+ .mc21 .work{padding:12px}
+ .mc21 .mast{padding:11px 12px}
+ .mc21 .search{padding-left:13px;gap:7px}
+ .mc21 .chip{font-size:12px;padding:8px 10px;gap:3px}
+ .mc21 .sub{font-size:12px}
+ .mc21 .title{font-size:14px}
+ .mc21 .mapfloor{min-height:344px}
+ .mc21 .mapcol>.line:first-child .tag{display:none}
+ .mc21 .room span{font-size:10.5px;letter-spacing:.4px}
+ .mc21 .location .outlineart{max-width:40px}
+ .mc21 .location{border-radius:9px}
+ .mc21 .location .tagcode{font-size:12px}
+ .mc21 .machinepoint{width:16.5%}
+ .mc21 .water,.mc21 .entry{font-size:11px}
+ .mc21 .grid.atlas{gap:12px}
+ .mc21 .photo.bold h2{font-size:36px}
+ .mc21 .alternative{min-height:62px;padding:7px 10px;gap:10px}
+ .mc21 .recap .pair .fine{font-size:12px}
+ .mc21 .recap .pair strong{font-size:13px}
+ .mc21 .idx{width:20px}
+}
+@container app21 (max-width:361px){
+ .mc21 .work{padding:10px}
+ .mc21 .box{padding:13px}
+ .mc21 .filters{gap:4px}
+ .mc21 .chip{padding:8px 9px}
+ .mc21 .navitem{font-size:12.5px}
+ .mc21 .facts .choiceBar button{font-size:12px;padding:6px 3px}
+ .mc21 .facts .pair .fine{font-size:12px}
+ .mc21 .facts .pair strong{font-size:13px}
+ .mc21 .facts .tag{font-size:11px}
+ .mc21 .alternative .title{font-size:14px}
+ .mc21 .alternative small{font-size:12px}
+ .mc21 .altart{width:40px}
+}
+@media(pointer:coarse){
+ .mc21 button,.mc21 .line .link,.mc21 .sub,.mc21 .choiceBar button,.mc21 .chip,.mc21 .logbtn,.mc21 .navitem,.mc21 .cover .star,.mc21 .action .link{min-height:44px}
+ .mc21 .clear,.mc21 .cover .star{min-width:44px}
+}
+</style>
+<script>
+(()=>{
+const ART = window.signatureIcons
+const safe=(n,length)=>Number.isInteger(n)&&n>=0&&n<length
+const icon=(name,n=17)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ART[name]}</svg>`
+const b=(cmd,what,cls="",pressed=null,aria="",off=false)=>`<button class="cursor-interaction ${cls}" type="button" data-do="${cmd}"${aria?` aria-label="${aria}"`:""}${pressed!==null?` aria-pressed="${pressed}"`:""}${off?" disabled":""}>${what}</button>`
+const tag=(str,c="")=>`<span class="tag ${c}">${str}</span>`
+const cap=(str,c="")=>`<span class="cap ${c}">${str}</span>`
+const fine=str=>`<span class="fine">${str}</span>`
+const sm=str=>`<small>${str}</small>`
+const row=(a,z,cls="")=>`<div class="line ${cls}">${a}${z}</div>`
+const pair=(k,v)=>`<div class="pair">${fine(k)}<strong>${v}</strong></div>`
+const group=x=>`<div class="group">${x}</div>`
+const box=(x,c="")=>`<div class="box ${c}">${x}</div>`
+const heading=t=>`<h3>${t}</h3>`
+const titles=(t,desc)=>`<span class="fill"><span class="title">${t}</span>${sm(desc)}</span>`
+const arrow=`<span class="fwd">${icon("ChevronRight",16)}</span>`
+const actRow=(cmd,ic,t,d,c="",cls="rowbtn")=>b(cmd,glyph(ic,c)+titles(t,d)+arrow,cls)
+const link=(cmd,str,ic="ChevronRight")=>b(cmd,str+icon(ic,15),"link")
+const primary=(cmd,str,ic="ArrowRight",off=false)=>b(cmd,str+icon(ic),"primary",null,"",off)
+const second=(cmd,str,ic="")=>b(cmd,(ic?icon(ic):"")+str,"second")
+const back=(cmd,str)=>b(cmd,icon("ChevronLeft",15)+str,"back")
+const ribbons=`<svg aria-hidden="true" viewBox="0 0 500 156" preserveAspectRatio="none" fill="none">${Array.from({length:31},(_,j)=>`<path d="M${150+j*6} 185 C${345+j*5} ${100-j*3} ${250+j*6} ${22+j*4} ${480+j*3} -10" stroke="#ff8395" opacity="${.14+.017*j}" stroke-width="1"/>`).join("")}</svg>`
+const glyph=(name,c="")=>`<span class="glyph ${c}">${icon(name,19)}</span>`
+const list=body=>`<div class="choices">${body}</div>`
+const stack=body=>`<div class="stack">${body}</div>`
+const action=body=>`<div class="action">${body}</div>`
+const item=(ic,a,z,c="")=>`<div class="item">${glyph(ic,c)}${titles(a,z)}</div>`
+const minor=body=>`<div class="minor">${body}</div>`
+const brand=`<div class="logo"><b>NEXTERA</b><span>FITNESS</span></div>`
+const divider=`<div class="divide"></div>`
+const head=(a,z="")=>group(`<h2>${a}</h2>`+(z?fine(z):""))
+const message=(body,c="")=>`<div class="message ${c}"${c==="warn"?' role="alert"':""}>${icon(c==="ok"?"CircleCheck":c==="warn"?"CircleAlert":"Info",18)}<span class="fill">${body}</span></div>`
+const pills=(cmd,labels,v)=>`<div class="pills">${labels.map((l,i)=>b(cmd+":"+i,(v===i?icon("Check",15):"")+l,"pill",v===i)).join("")}</div>`
+const banner=(k,t,d,ic="")=>`<div class="banner">${ribbons}${ic?glyph(ic):cap(k)}${group((ic?cap(k):"")+`<h2>${t}</h2>`+(d?fine(d):""))}</div>`
+const card=(cmd,t,d,ic,on)=>b(cmd,glyph(ic)+titles(t,d)+(on?icon("CircleCheck",18):arrow),"rowbtn",on)
+const moves=[
+ {name:"Lat pulldown",code:"04",reps:10,lb:90,goal:95},
+ {name:"Seated row",code:"12",reps:10,lb:80,goal:80},
+ {name:"Face pull",code:"16",reps:12,lb:35,goal:35},
+ {name:"Cable curl",code:"20",reps:12,lb:25,goal:25}
+]
+const volume=s=>s.logs.reduce((sum,[,w,r])=>sum+w*r,0)
+const number=n=>n.toLocaleString("en-US")
+const exercise=j=>moves[j].name
+const station=j=>"NE-"+moves[j].code
+const amount=(n,t)=>n+" "+t+(n===1?"":"s")
+const col=(a,c="")=>`<div class="col ${c}">${a}</div>`
+const grid=(l,r,cls="")=>`<div class="grid ${cls}">${l}${r}</div>`
+const buttons=(a,z="")=>`<div class="buttons">${a}${z}</div>`
+const top=(k,d,act="")=>`<div class="head">${group(cap(k,"rose")+`<h1>${d}</h1>`)}${act}</div>`
+const toggle=(cmd,a,v)=>`<div class="choiceBar">${a.map((t,i)=>b(cmd+":"+i,(i===v?icon("Check",14):"")+t,"",v===i)).join("")}</div>`
+const mobile=x=>`<div class="mobileOnly">${x}</div>`
+const wide=x=>`<div class="wide">${x}</div>`
+const change=x=>`<div class="change">${x}</div>`
+const root=document.getElementById("ne-machines-21"),hosts=Array.from(root.querySelectorAll(".mc21"))
+const el=n=>root.querySelector("#mc21-"+n),example=el("example"),reset=el("reset"),live=el("live")
+const scenes=["active","busy","camera","draft","service","blocked","first"]
+const designs=["Finder","Compass","Switch"],views=["Find","Map","Switch","Check station","Log set","Session log"]
+const filters=["All","In plan","Recent","Saved"],tabs=["Overview","Setup","History"]
+Object.assign(ART,{
+ Search:`<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>`,
+ Map:`<path d="M2 5 9 2l6 3 7-3v17l-7 3-6-3-7 3Z M9 2v17m6-14v17"/>`,
+ Locate:`<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>`,
+ Close:`<path d="m6 6 12 12M6 18 18 6"/>`,
+ Route:`<circle cx="5" cy="18" r="3"/><circle cx="19" cy="6" r="3"/><path d="M8 18h10a3 3 0 0 0 0-6H6a3 3 0 0 1 0-6h10"/>`
+})
+moves.push({name:"Lat pulldown",code:"05",reps:10},{name:"Chest press",code:"03",reps:10,lb:75},{name:"Leg press",code:"07",reps:10,lb:150},{name:"Shoulder press",code:"13",reps:10,lb:45})
+const zones=["A · Pull","B · Cables","C · Strength","D · Press"]
+const positions=[[14,24],[35,24],[65,24],[86,24],[14,69],[35,69],[65,69],[86,69]]
+const muscles=["Back","Back","Shoulders","Arms","Back","Chest","Legs","Shoulders"]
+const kit=["Wide bar","Close grip","Rope","Straight bar","Split handles","Horizontal grips","Footplate","Vertical grips"]
+const cues=["High pulley · Thigh pad","Low pulley · Footrests","Dual cable tower · Rope","Low cable · Short bar","Separate arms · Seat lever","Seat lever · Two grips","Slide rail · Back pad","Upright backrest · Handles"]
+const ids=moves.map((_,i)=>i),slot=j=>j===4?0:j,zone=j=>zones[Math.floor(j/2)]
+const fmt=a=>a[0]?a[0]+" lb × "+a[1]:"Choose weight · "+a[1]+" reps"
+const escaped=t=>t.replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+const prior=j=>scene!=="first"&&moves[j].lb?[moves[j].lb,moves[j].reps]:null
+const prescribed=(s,j)=>j<4?[j===0&&hereLogs(s,0).length>0?90:moves[j].goal,moves[j].reps]:null
+const draft=(s,j)=>s.drafts[j]??prescribed(s,j)??prior(j)??[0,moves[j].reps]
+const out=j=>scene==="service"&&j===0||scene==="blocked"&&j===4
+const usable=(s,j)=>!out(j)&&!s.busy[j]
+const count=(s,j)=>s.logs.filter(x=>slot(x[0])===slot(j)).length
+const finished=(s,j)=>count(s,j)>=3
+const hereLogs=(s,j)=>s.logs.filter(x=>x[0]===j)
+const planned=s=>s.order.reduce((n,j)=>n+count(s,j),0)
+const source=(s,j)=>finished(s,j)&&hereLogs(s,j).length?"Last logged":s.drafts[j]?"Your draft":j<4?"Plan target":prior(j)?"Last visit":"New station"
+const label=(s,j)=>out(j)?"Out of service":s.busy[j]?"Marked busy":finished(s,j)?"Complete":j<4?"In plan":j===4?"Alternative":"Extra exercise"
+const normalize=t=>t.toLowerCase().replace(/[^a-z0-9]/g,"")
+const recents=s=>Array.from(new Set([...s.logs.slice().reverse().map(x=>x[0]),...scene==="first"?[]:[6,5,0,1]]))
+function matches(s){
+ const q=normalize(s.query).replace(/^ne([0-9])$/, "ne0$1")
+ return [ids,[0,1,2,3],recents(s),ids.filter(j=>s.saved[j])][s.filter].filter(j=>!q||[station(j),exercise(j),muscles[j],kit[j],zone(j)].some(t=>normalize(t).includes(q)))
+}
+function syncResults(s,keep=false){
+ const list=matches(s)
+ if(keep&&list.includes(s.pick))s.offset=Math.floor(list.indexOf(s.pick)/4)
+ else {s.offset=0;if(list.length)s.pick=list[0]}
+}
+function options(s){
+ const j=s.pick,dup=j===0?4:j===4?0:-1
+ const others=s.order.filter(k=>k!==slot(j)&&!finished(s,k)&&usable(s,k))
+ if(dup>=0&&usable(s,dup)&&!finished(s,j))others.unshift(dup)
+ return others
+}
+const suggestion=s=>options(s)[0]??-1
+const candidate=s=>s.page===2?s.to:s.pick
+const other=(a,z)=>slot(a)===slot(z)
+const blocks=s=>s.busy.filter(Boolean).length
+let scene="active",states=[]
+function fresh(i){
+ const active=scene==="draft",j=active?1:0
+ const s={page:i,from:i,pick:j,to:-1,mapFrom:-1,priorOrder:[0,1,2,3],filter:0,query:"",offset:0,panel:0,origin:0,order:[0,1,2,3],saved:ids.map(k=>scene!=="first"&&[0,2].includes(k)),busy:ids.map(k=>k===0&&["busy","blocked"].includes(scene)),drafts:ids.map(()=>null),logs:active?[[0,95,10],[0,90,10],[0,90,10],[1,80,10]]:[],focus:j,undo:false,notice:0}
+ if(active)s.drafts[1]=[85,9]
+ s.to=suggestion(s)
+ return s
+}
+function checked(x,i){
+ const f=fresh(i)
+ if(!x)return f
+ for(const [k,n] of Object.entries({page:6,from:3,pick:8,filter:4,offset:2,panel:3,origin:2,focus:8,notice:5}))if(!safe(x[k],n))return f
+ if(!Number.isInteger(x.to)||!safe(x.to+1,9)||typeof x.undo!=="boolean"||typeof x.query!=="string"||x.query.length>52)return f
+ if(!Array.isArray(x.order)||x.order.length!==4||![0,1,2,3].every(j=>x.order.includes(j)))return f
+ if(!Number.isInteger(x.mapFrom)||!safe(x.mapFrom+1,9)||!Array.isArray(x.priorOrder)||x.priorOrder.length!==4||![0,1,2,3].every(j=>x.priorOrder.includes(j)))return f
+ for(const k of ["busy","saved","drafts"])if(!Array.isArray(x[k])||x[k].length!==8)return f
+ if([...x.busy,...x.saved].some(a=>typeof a!=="boolean"))return f
+ const pair=d=>Array.isArray(d)&&d.length===2&&safe(d[0],506)&&safe(d[1],100)&&d[1]>0
+ if(x.drafts.some(d=>d!==null&&!pair(d)))return f
+ if(!Array.isArray(x.logs)||x.logs.length>21||x.logs.some(x=>!Array.isArray(x)||!safe(x[0],8)||!x[1]||!pair(x.slice(1))))return f
+ if(ids.some(j=>count(x,j)>3)||x.undo&&!x.logs.length)return f
+ if(x.page===2&&!(x.to===-1?!options(x).length:options(x).includes(x.to)))return f
+ if([3,4].includes(x.page)&&(!usable(x,x.focus)||finished(x,x.focus)))return f
+ for(const k of Object.keys(f))f[k]=Array.isArray(x[k])?x[k].map(v=>Array.isArray(v)?v.slice():v):x[k]
+ return f
+}
+function changePage(s,n){
+ if(!safe(n,3))return
+ if(n===0){
+  if(!matches(s).includes(s.pick)){s.filter=0;s.query=""}
+  syncResults(s,true)
+ }
+ s.mapFrom=-1
+ if(n===2)s.to=suggestion(s)
+ s.page=n;s.from=n;s.panel=0
+}
+function choose(s,j){
+ if(!safe(j,8))return
+ s.mapFrom=-1;s.pick=j;s.panel=0;s.to=suggestion(s)
+}
+function changeQuery(s,q){
+ s.query=q.slice(0,52);s.notice=0;s.panel=0
+ syncResults(s)
+}
+function log(s){
+ const j=s.focus,d=draft(s,j)
+ if(s.page!==4||finished(s,j)||!usable(s,j)||!d[0])return
+ const before=s.pick
+ s.priorOrder=s.order.slice()
+ s.logs.push([j,...d]);s.drafts[j]=j===0&&count(s,j)<3?null:d.slice()
+ if(!other(before,j)&&slot(before)<4&&!finished(s,before)&&slot(j)<4&&s.from===2){
+  s.order=s.order.filter(z=>z!==slot(before))
+  s.order.push(slot(before))
+ }
+ s.undo=true;s.notice=1;s.page=5
+}
+function act(s,cmd){
+ const [op,r]=cmd.split(":"),n=Number(r),j=s.pick
+ s.notice=0
+ if(op==="tab")changePage(s,n)
+ else if(op==="backAlt"&&s.mapFrom>=0){const old=s.mapFrom;choose(s,old);changePage(s,2);s.to=j}
+ else if(op==="pick")choose(s,n)
+ else if(op==="filter"&&safe(n,4)){s.filter=n;s.panel=0;syncResults(s)}
+ else if(op==="more"){s.offset=1-s.offset;choose(s,matches(s)[s.offset*4])}
+ else if(op==="clear")changeQuery(s,"")
+ else if(op==="all"){s.filter=0;changeQuery(s,"")}
+ else if(op==="save"){
+  s.saved[j]=!s.saved[j];s.notice=s.saved[j]?2:3
+  if(s.page===0&&s.filter===3)syncResults(s,true)
+ }else if(op==="panel"&&safe(n,3))s.panel=n
+ else if(op==="origin"&&safe(n,2))s.origin=n
+ else if(op==="busy"&&!out(j)){
+  s.busy[j]=!s.busy[j]
+  if(s.busy[j])changePage(s,2)
+  else s.to=suggestion(s)
+ }else if(op==="alt"&&options(s).includes(n))s.to=n
+ else if(op==="mapAlt"&&s.to>=0){choose(s,s.to);changePage(s,1);s.mapFrom=j}
+ else if(op==="review"&&s.page<3){
+  const k=candidate(s)
+  if(s.page===1&&s.mapFrom>=0){const old=s.mapFrom;choose(s,old);changePage(s,2);s.to=k}
+  if(safe(k,8)&&usable(s,k)&&!finished(s,k)){s.focus=k;s.from=s.page;s.page=3}
+ }else if(op==="confirm"&&s.page===3&&usable(s,s.focus))s.page=4
+ else if(op==="cancel"){s.page=s.from;if(s.page===0)syncResults(s,true);if(s.page===2)s.to=options(s).includes(s.to)?s.to:suggestion(s)}
+ else if(op==="revise"&&s.page===4)s.page=3
+ else if(op==="weight"||op==="reps"||op==="load"){
+  const d=draft(s,s.focus).slice()
+  if(op==="load"&&[10,25,50,75].includes(n))d[0]=n
+  else if(op==="weight"&&[-5,5].includes(n))d[0]=Math.max(5,Math.min(505,d[0]+n))
+  else if(op==="reps"&&[-1,1].includes(n))d[1]=Math.max(1,Math.min(99,d[1]+n))
+  s.drafts[s.focus]=d
+ }else if(op==="log")log(s)
+ else if(op==="session"&&s.page<3){s.from=s.page;s.page=5}
+ else if(op==="undo"&&s.undo&&s.page===5){
+  const row=s.logs.pop();s.focus=row[0];s.drafts[row[0]]=row.slice(1)
+  s.undo=false;s.notice=4;s.order=s.priorOrder.slice()
+ }else if(op==="return"){changePage(s,0)}
+ else if(op==="open"&&safe(n,8)){choose(s,n);changePage(s,0)}
+}
+const badge=(ic,t,c="")=>tag(icon(ic,14)+t,c)
+const sub=(cmd,t,ic)=>b(cmd,(ic?icon(ic,15):"")+t,"sub")
+const face=(j)=>`<span class="serial">${moves[j].code}</span>`
+const statusTag=(s,j)=>badge(out(j)?"CircleAlert":s.busy[j]?"Clock3":finished(s,j)?"CircleCheck":j<4?"ListChecks":"Dumbbell",label(s,j),out(j)?"rose":s.busy[j]?"gold":finished(s,j)?"mint":"")
+function mast(s){
+ const nav=`<nav aria-label="Machines">${["Search","Map","ArrowLeftRight"].map((ic,k)=>b("tab:"+k,icon(ic,16)+views[k],"navitem",(s.page<3?s.page:s.from)===k)).join("")}</nav>`
+ const total=s.logs.length
+ return `<header class="mast">${brand}<span class="place">${icon("Building2",16)}Studio Norte</span>${nav}${s.page<3?b("session",icon("ListChecks",17)+amount(total,"set"),"logbtn",null,"See session log with "+amount(total,"set")):tag(amount(total,"set"))}</header>`
+}
+function machineArt(j,mini=false){
+ const cable=j===2||j===3
+ const frame=`<path d="M15 83h35l23 11h35M21 81V14l24-4v71M27 15v62M39 13v65" stroke="#c5bfc7" stroke-width="3.8"/><path d="M22 14l6 4 18-4M22 82l7 5 18-5" stroke="#eee9e7" stroke-width="2"/><path d="M29 19v57l15-3V16z" fill="#222329" stroke="#817d85"/><path d="M31 41l10-2m-10 7 10-2m-10 7 10-2m-10 7 10-2m-10 7 10-2m-10 7 10-2m-10 7 10-2" stroke="#9f9ca5" stroke-width="2.4"/><path d="M32 54l7-1" stroke="#ff5d73" stroke-width="3"/>`
+ const seat=`<path d="M58 87l10-28 18 35M67 61l-13-6" stroke="#c0bbc1" stroke-width="4"/><path d="M55 56l17-4 17 7-16 5-18-5z" fill="#da2343" stroke="#ff8493" stroke-width="1.4"/><path d="M57 61l16 6 14-4" stroke="#85142e" stroke-width="3.5"/>`
+ const pulldown=`<path d="M35 12l24-6 25 10-30 1-10-3" stroke="#ccc8cf" stroke-width="3.8"/><path d="M35 43V14l24-7 24 10v14" stroke="#77737e" stroke-width="1.6"/><circle cx="83" cy="17" r="3.6" fill="#17171c" stroke="#beb8c2"/><path d="${j===4?"M62 43l1-19 20-5 18 5-2 18M57 42h9m29 0h9":"M58 40l8-6 17-4 19-4 11 3"}" stroke="#fc5270" stroke-width="4"/><path d="M52 43l16 5v9m-2-10 12-3" stroke="#b3b1ba" stroke-width="3"/>`
+ const press=`<path d="M58 54l-9-27 12-3 7 29Z" fill="#841831" stroke="#f83a60" stroke-width="2"/><path d="${j===7?"M45 17l24-5 22 7-9 21M50 15l-2 20":"M45 17l24 5 19 24M45 17l10 28"}" stroke="#ccc7cc" stroke-width="4"/><path d="M49 41h11m22 0h12" stroke="#fb4260" stroke-width="4"/>`
+ const rower=`<path d="M48 78l49 5m-39-4 6-26 12 2 16 27M46 59l7 1 9-16" stroke="#bdbac1" stroke-width="3"/><path d="M57 52l25-2 19 7-25 5Z" fill="#d32a48" stroke="#ff657c" stroke-width="2"/><path d="M73 61v15M99 58v23M30 72l22-20 26-15" stroke="#bcb8be" stroke-width="2"/><path d="M71 34l16 6" stroke="#ff5c70" stroke-width="5"/>`
+ const leg=`<path d="M46 79l42-52M58 89l43-54M85 24l18 11" stroke="#d3ced6" stroke-width="4"/><path d="M75 38l18-21 17 11-18 21z" fill="#43414a" stroke="#ddd7dd" stroke-width="2"/><path d="M48 62l13 12 12-6M48 62l-2-19" stroke="#ef3152" stroke-width="6"/>`
+ const tower=`<path d="M45 12l18 3v67l-18-2M63 15l24 8v52l-22 6M51 21h7v54h-7" stroke="#cbc6ce" stroke-width="3"/><circle cx="85" cy="${j===2?25:74}" r="4" stroke="#c5c3cc" fill="#1d1d21"/><path d="${j===2?"M85 25l9 14-5 14m5-14 10 9":"M85 74l8-24m-12-4 24 9"}" stroke="#ff486b" stroke-width="4"/>`
+ return `<svg class="rig${mini?" mini":""}" viewBox="0 0 128 104" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="63" cy="89" rx="57" ry="8" fill="#08080b" opacity=".48"/>${frame}${cable?tower:j===1?rower:j===6?leg:seat+(j===0||j===4?pulldown:press)}</svg>`
+}
+function saveBtn(s,j){
+ return b("save",icon("Star",19),"star",s.saved[j],(s.saved[j]?"Remove ":"Save ")+station(j)+(s.saved[j]?" from favorites":" to favorites"))
+}
+function hero(s,j,mode=""){
+ const image=j===0||j===1
+ const cls=image?(j===0?"lat":"rower"):"drawn"
+ return `<div class="photo cover ${mode} ${cls}">${image?"":machineArt(j)}${row(badge("Locate",station(j)),j===s.pick?saveBtn(s,j):"","spanall")}<div class="base">${group(cap(zone(j)+" / "+muscles[j])+`<h2>${exercise(j)}</h2>`)}</div></div>`
+}
+function profile(s,j){
+ const latest=hereLogs(s,j).at(-1)?.slice(1)??prior(j)
+ const overview=finished(s,j)?group(pair("Completed",amount(count(s,j),"set"))+pair("Last on "+station(j),latest?fmt(latest):"No history")):group(pair(source(s,j),fmt(draft(s,j)))+pair("Last on "+station(j),latest?fmt(latest):"No history"))
+ const setup=group(pair("Equipment",kit[j])+fine(cues[j])+sm("Check the station label for the setup guide."))
+ const hist=hereLogs(s,j).slice(-2).reverse().map(x=>pair("Today",fmt(x.slice(1)))).join("")+(prior(j)?pair("Previous visit",fmt(prior(j))):"")
+ const history=hist?group(hist):message("No sets recorded on this station yet.")
+ return toggle("panel",tabs,s.panel)+`<div class="infoarea">${[overview,setup,history][s.panel]}</div>`
+}
+function useActions(s,j,map=false){
+ const main=finished(s,j)?second("session","View session","ListChecks"):usable(s,j)?primary("review","Use "+station(j)):primary("tab:2","Find an alternative","ArrowLeftRight")
+ const extra=out(j)||finished(s,j)?"":sub("busy",s.busy[j]?"It’s free now":"Machine busy",s.busy[j]?"Check":"Clock3")
+ return action(main+row(extra,map?sub("tab:0","Details","Info"):sub("tab:1","Show on map","Map"),"twolinks"))
+}
+function detail(s){
+ if(!matches(s).length){
+  const topic=s.query?"No matching stations.":s.filter===3?"No saved stations.":s.filter===2?"No recent visits.":"No matching stations."
+  const copy=s.query?"Try a shorter name or check the printed code.":s.filter===3?"Star a machine to find it quickly on your next visit.":"Log a set to start your station history."
+  return `<div class="emptyspot">${glyph(s.query?"Search":s.filter===3?"Star":"History","rose")}${head(topic,copy)}${second("all","Show all machines","ListChecks")}</div>`
+ }
+ const j=s.pick
+ return col(hero(s,j)+box(row(heading("Station details"),statusTag(s,j))+profile(s,j)+useActions(s,j),"facts"),"selected")
+}
+function resultLine(s,j){
+ const suffix=out(j)?"Out of service":s.busy[j]?"Busy":muscles[j]
+ return b("pick:"+j,`<span class="miniature">${machineArt(j,true)}</span>`+titles(exercise(j),station(j)+" · "+suffix)+(s.saved[j]?`<span class="favor">${icon("Star",14)}</span>`:"")+(s.pick===j?icon("CircleCheck",19):arrow),"result",s.pick===j)
+}
+function results(s){
+ const list=matches(s),start=s.offset*4
+ const pager=list.length>4?sub("more",s.offset?"Previous":"More",s.offset?"ChevronLeft":"ChevronRight"):""
+ const rows=list.slice(start,start+4).map(j=>resultLine(s,j)).join("")
+ const text=s.query?"Try another search.":"No stations in this view."
+ return row(cap(amount(list.length,"station")),pager,"found")+`<div class="resultlist">${rows||fine(text)}</div>`
+}
+function finder(s){
+ const field=`<div class="search">${icon("Search",19)}<input type="search" autocomplete="off" aria-label="Search by name, muscle or station code" placeholder="Name, muscle or code" maxlength="52" value="${escaped(s.query)}">${b("clear",icon("Close",17),"clear",null,"Clear search")}</div>`
+ const mode=`<div class="filters">${filters.map((t,k)=>b("filter:"+k,(s.filter===k?icon("Check",14):"")+t,"chip",s.filter===k)).join("")}</div>`
+ const intro=group(cap("Studio Norte / 8 stations","rose")+`<h1>Find a <em>machine.</em></h1>`)
+ const alert=scene==="camera"?message("Camera unavailable. Enter the printed code below.","warn"):""
+ return grid(col(intro+alert+field+mode+`<div data-results>${results(s)}</div>`,"directory"),`<div class="dock" data-detail>${detail(s)}</div>`,"even")
+}
+function plotFloor(s){
+ const j=s.pick,[x,y]=positions[j],top=y<40,left=x<50
+ const start=s.origin?[4,46]:[50,94]
+ const path=s.origin?(top?`M4 46H${x}V24`:`M4 46H50V85H${x}V69`):`M50 94V${top?46:85}H${x}V${y}`
+ const room=zones.map((z,i)=>`<span class="room q${i}"><span>${z}</span></span>`).join("")
+ const stations=ids.map(k=>{
+  const [px,py]=positions[k],cls=out(k)?"closed":s.busy[k]?"taken":""
+  const symbol=out(k)?icon("CircleAlert",13):s.busy[k]?icon("Clock3",13):k===j?icon("Check",14):""
+  return `<div class="machinepoint" style="left:${px}%;top:${py}%">${b("pick:"+k,`<span class="outlineart">${machineArt(k,true)}</span><span class="tagcode">${symbol}${moves[k].code}</span>`,"location "+cls,j===k,station(k)+" "+exercise(k)+", "+zone(k)+", "+label(s,k))}</div>`
+ }).join("")
+ const p=`<svg class="paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 46H98 M50 2V94 M3 85H97" fill="none" stroke="#47474f" stroke-width="1" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/><path class="walk" d="${path}" pathLength="100" fill="none" stroke="#ff6980" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`
+ return `<div class="mapfloor">${room}${p}<span class="entry">Entrance</span><span class="water">Water</span><i class="marker" style="left:${start[0]}%;top:${start[1]}%"></i>${stations}</div>`
+}
+function instructions(s,j){
+ const [x,y]=positions[j],top=y<40,left=x<50
+ const walk=s.origin?(top?"From water, follow the rear aisle.":"From water, turn down the center aisle."):(top?"Go straight to the rear aisle.":"Take the first aisle by the entrance.")
+ return group(row(cap("Route from "+(s.origin?"water":"entrance"),"rose"),statusTag(s,j))+heading(zone(j))+fine(walk+" Look for "+station(j)+" on the "+(left?"left":"right")+"."))
+}
+function compass(s){
+ const j=s.pick
+ const hdr=row(group(cap("Studio Norte / Sample floor","rose")+`<h1>Gym <em>map.</em></h1>`),s.mapFrom<0?badge("Map","Level 1"):back("backAlt","Switch options"))
+ const route=row(heading("Start from"),toggle("origin",["Entrance","Water"],s.origin),"from")
+ const panel=col(hdr+plotFloor(s)+route,"mapcol")
+ const dock=col(hero(s,j,"compact")+box(instructions(s,j)+useActions(s,j,true),"facts direction"),"selected")
+ return grid(panel,dock,"atlas")
+}
+const messageFor=(s,j,k)=>{
+ if(k<0)return "There are no other open choices in this plan."
+ if(other(j,k))return "Same exercise, different equipment. Check the load at "+station(k)+"."
+ return j<5?"Move "+exercise(j).toLowerCase()+" later for this workout. Your original draft stays on "+station(j)+".":"Return to a planned exercise. Keep the draft for "+station(j)+"."
+}
+function alternative(s,k){
+ const match=other(s.pick,k)
+ return b("alt:"+k,`<span class="altart">${machineArt(k,true)}</span>`+titles(exercise(k),station(k)+" · "+(match?"Same exercise":"In today’s plan"))+(s.to===k?icon("CircleCheck",20):arrow),"alternative",s.to===k)
+}
+function switcher(s){
+ const j=s.pick,k=s.to,opts=options(s)
+ const tagLine=row(cap("Current station / "+station(j),"rose"),statusTag(s,j))
+ const badgeText=out(j)?"Station closed by staff":s.busy[j]?"Only you see this busy marker.":"Choose another station for today."
+ const note=[0,4].includes(j)&&!opts.some(z=>other(z,j))&&!finished(s,j)?message("The other pulldown is unavailable. Pick a different exercise from your plan.","warn"):""
+ const preview=box(tagLine+row(heading(source(s,j)),`<b>${fmt(draft(s,j))}</b>`)+sm(badgeText)+row(sub("tab:0","Station details","Info"),s.busy[j]&&!out(j)?sub("busy","It’s free now","Check"):sub("session","Session log","ListChecks")),"keep")
+ const left=col(hero(s,j,"bold")+preview,"switchcol")
+ const title=group(cap("Pull day / Today only","rose")+`<h1>Switch <em>stations.</em></h1>`)
+ const list=opts.map(id=>alternative(s,id)).join("")
+ const change=k>=0?action(fine(messageFor(s,j,k))+primary("review","Review "+station(k),"ArrowLeftRight")+link("mapAlt","Locate "+station(k)+" on map","Map")):action(message("No more planned alternatives. Check your session or browse all machines.")+primary("tab:0","Browse stations","Search"))
+ return grid(left,box(title+note+`<div class="alternatives">${list}</div>`+change,"switchboard"),"even")
+}
+function confirm(s){
+ const j=s.pick,k=s.focus,changed=j!==k
+ const title=top("Studio Norte / "+(changed?"Switch":"Equipment"),"Check the <em>label.</em>",back("cancel","Back"))
+ const compare=changed?group(pair("From",station(j)+" · "+exercise(j))+pair("To",station(k)+" · "+exercise(k))):group(pair("Station",station(k))+pair("Area",zone(k)))
+ const next=draft(s,k),tagline=changed?messageFor(s,j,k):"Match the printed code before logging."
+ const controls=box(heading(exercise(k))+compare+divider+group(pair(source(s,k),fmt(next))+fine(tagline))+(changed?item("PenLine",station(j)+" draft stays here",fmt(draft(s,j)),"mint"):"")+action(primary("confirm","Confirm "+station(k),"Check")+link("cancel","Cancel")),"checkpanel")
+ return title+grid(hero(s,k,"review"),controls,"even")
+}
+function meter(s,index){
+ const d=draft(s,s.focus),v=d[index],step=index?1:5,cmd=index?"reps":"weight"
+ const ctrl=plus=>b(cmd+":"+(plus?step:-step),icon(plus?"Plus":"Minus",20),"step",null,(plus?"Increase ":"Decrease ")+(index?"reps":"weight"),plus?v>=(index?99:505):v<=1)
+ return group(cap(index?"Reps":"Weight · lb")+change(ctrl(false)+`<strong>${v||"–"}</strong>`+ctrl(true)))
+}
+function logger(s){
+ const j=s.focus,d=draft(s,j)
+ const title=top(station(j)+" / "+zone(j),"Log a <em>set.</em>",back("revise","Check station"))
+ const options=!d[0]?group(sm("Set the weight shown on this machine.")+`<div class="loads">${[10,25,50,75].map(n=>b("load:"+n,n+" lb","chip")).join("")}</div>`):""
+ const editor=box(row(heading("Set "+(count(s,j)+1)+" of 3"),tag(source(s,j)))+meter(s,0)+options+meter(s,1)+action(primary("log","Log set","Check",!d[0])+link("cancel","Keep draft & go back","Undo2")),"logger")
+ return title+grid(hero(s,j,"review"),editor,"even")
+}
+function session(s){
+ const title=top("Pull day / "+planned(s)+" of 12 planned sets","Session <em>log.</em>",back("cancel","Back"))
+ const order=box(heading("Today’s order")+s.order.map((j,i)=>{
+  const targetId=j===0&&s.logs.some(x=>x[0]===4)&&!s.logs.some(x=>x[0]===0)?4:j
+  const n=count(s,j)
+  const desc=s.logs.filter(x=>slot(x[0])===j).map(x=>station(x[0])).filter((v,k,a)=>a.indexOf(v)===k).join(" + ")
+  return b("open:"+targetId,`<span class="idx">${i+1}</span>`+titles(exercise(j),desc||station(targetId))+tag(n+"/3",n===3?"mint":"")+arrow,"track")
+ }).join(""),"listpanel")
+ const logs=s.logs.slice(-3).reverse().map(x=>pair(station(x[0])+" · "+exercise(x[0]),fmt(x.slice(1)))).join("")
+ const returnLabel=s.from===2?"Return to "+station(s.pick):"Find another machine"
+ const body=box(row(heading("Logged volume"),tag(amount(s.logs.length,"set")))+`<div class="summary">${number(volume(s))} <small>lb</small></div>`+(s.notice===1?message("One set added on "+station(s.focus)+".","ok"):s.notice===4?message("Set undone. Your draft is ready.","ok"):"")+group(logs||fine("No sets logged yet."))+action(s.undo?second("undo","Undo last set","Undo2"):"")+primary("return",returnLabel,"Search"),"recap")
+ return title+grid(order,body,"even")
+}
+const templates=[finder,compass,switcher,confirm,logger,session]
+function announce(s,cmd){
+ const j=s.page===3||s.page===4?s.focus:s.page===2&&s.to!==-1?s.to:s.pick
+ const updates=["","Set added.","Station saved.","Removed from favorites.","Set undone."]
+ const msg=s.page===5?`${amount(s.logs.length,"set")}, ${number(volume(s))} lb.`:s.page===0&&!matches(s).length?"No matches.":`${station(j)} ${exercise(j)}. ${label(s,j)}. ${s.page===4?fmt(draft(s,j)):s.page===1?zone(j)+" from "+(s.origin?"water":"entrance"):cmd.startsWith("panel:")?tabs[s.panel]:""}`
+ live.textContent=views[s.page]+". "+updates[s.notice]+" "+msg
+}
+function draw(i,cmd="",moved=false){
+ const h=hosts[i],s=states[i],focused=h.contains(document.activeElement)
+ const body=templates[s.page](s)
+ h.innerHTML=`<div class="shell">${mast(s)}<div class="work${moved?" moving":""}">${body}</div></div>`
+ if(focused){
+  const same=moved?null:cmd==="clear"?h.querySelector("input"):h.querySelector(`[data-do="${cmd}"]`)
+  const choices=[same,h.querySelector(".work .primary"),h.querySelector(".work .back"),h.querySelector(".work .result"),h.querySelector('nav button[aria-pressed="true"]')]
+  choices.find(k=>k&&!k.disabled&&k.getClientRects().length)?.focus({preventScroll:true})
+ }
+ if(cmd)announce(s,cmd)
+}
+const snapshot=()=>({v:21,scene,states})
+function remember(){
+ const modelContent={phase:"Machine discovery",example:scene,designs:states.map((s,i)=>({design:designs[i],view:views[s.page],station:station(s.pick),choice:s.page===2&&s.to!==-1?station(s.to):s.page>=3?station(s.focus):null,sets:s.logs.length,saved:ids.filter(j=>s.saved[j]).map(station)}))}
+ window.signaturePreview?.setWidgetState?.({modelContent,privateContent:JSON.parse(JSON.stringify(snapshot()))})?.catch(()=>{})
+}
+function restore(value){
+ const p=value?.privateContent
+ const valid=p?.v===21&&scenes.includes(p.scene)&&Array.isArray(p.states)&&p.states.length===3
+ if(valid&&JSON.stringify(p)===JSON.stringify(snapshot()))return
+ scene=valid?p.scene:"active"
+ states=hosts.map((_,i)=>valid?checked(p.states[i],i):fresh(i))
+ example.value=scene
+ hosts.forEach((_,i)=>draw(i))
+}
+function restart(){
+ scene=scenes.includes(example.value)?example.value:"active"
+ states=hosts.map((_,i)=>fresh(i))
+ hosts.forEach((_,i)=>draw(i))
+ live.textContent="All three designs restarted."
+ remember()
+}
+hosts.forEach((host,i)=>{
+ host.addEventListener("click",e=>{
+  const btn=e.target.closest("button[data-do]")
+  if(!btn||btn.disabled)return
+  const cmd=btn.dataset.do,s=states[i],page=s.page
+  act(s,cmd)
+  draw(i,cmd,page!==s.page)
+  remember()
+ })
+ host.addEventListener("input",e=>{
+  if(!e.target.matches('input[type="search"]'))return
+  const s=states[i]
+  changeQuery(s,e.target.value)
+  host.querySelector("[data-results]").innerHTML=results(s)
+  host.querySelector("[data-detail]").innerHTML=detail(s)
+  live.textContent=amount(matches(s).length,"station")+" found."
+  remember()
+ })
+})
+example.addEventListener("change",restart)
+reset.addEventListener("click",restart)
+window.addEventListener("signature:restore",e=>{
+ const g=e.detail?.globals
+ if(g&&"widgetState" in g)restore(g.widgetState)
+})
+restore(window.signaturePreview?.widgetState)
+if(globalThis.Tweak)hosts.forEach((host,i)=>{
+ const opts={radius:16,accent:"#d71132",pace:[360,420,220][i]}
+ const update=()=>{
+  host.style.setProperty("--r",opts.radius+"px")
+  host.style.setProperty("--accent",opts.accent)
+  host.style.setProperty("--pace",opts.pace+"ms")
+ }
+ update()
+ const tweak=new Tweak({container:host,onChange:update})
+ tweak.addSlider(opts,"radius",{label:"Panel corners",min:7,max:24,unit:"px"})
+ tweak.addColorPicker(opts,"accent",{label:"Action color",reference:"--accent"})
+ tweak.addSlider(opts,"pace",{label:"Transition",min:0,max:500,step:10,unit:"ms"})
+})
+// MACHINES21
+})()
+</script>
+</main>
+</body>
+</html>

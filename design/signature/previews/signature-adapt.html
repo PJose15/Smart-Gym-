@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>32 · Adjusting a visit | Next Era Fitness</title>
+<link rel="stylesheet" href="../review.css">
+<script src="icons.js"></script>
+<script src="../review.js"></script>
+</head>
+<body data-default="Timebox">
+<header class="reviewHeader">
+  <a href="../index.html#phase-signature-adapt">← All phases</a>
+  <strong>32 / Adjusting a visit</strong>
+  <span>Interactive study · Sample data</span>
+</header>
+<main class="reviewStage">
+<p class="decisionText">Timebox for shorter sessions, Essentials for manual changes and Raincheck for unfinished work.</p>
+<nav id="variantMenu" aria-label="Design variations"></nav>
+<details class="options" hidden><summary>Appearance</summary><div id="controls"></div></details>
+<div id="ne-adapt-32">
+ <div class="viz-row" style="margin-bottom:12px">
+  <label class="form-label" style="flex:1 1 214px;max-width:290px">
+   <span class="sr-only">Workout scenario</span>
+   <select class="form-select" id="ad32-example">
+    <option value="late">Late start · 25 min</option>
+    <option value="rush">Quick visit · 15 min</option>
+    <option value="mid">4 sets saved · 12 min left</option>
+    <option value="stop">Leaving now · Draft in progress</option>
+    <option value="conflict">Friday fills up at confirmation</option>
+    <option value="full">Full workout · 42 min</option>
+   </select>
+  </label>
+  <button class="btn btn-ghost" type="button" id="ad32-reset">Restart example</button>
+ </div>
+ <div class="viz-carousel" aria-label="Signature workout adaptations">
+  <section data-variant="Timebox" aria-label="Timebox, fit training into available minutes">
+   <div class="ad32" aria-label="Timebox"></div>
+  </section>
+  <section data-variant="Essentials" aria-label="Essentials, decide which sets to keep" hidden>
+   <div class="ad32" aria-label="Essentials"></div>
+  </section>
+  <section data-variant="Raincheck" aria-label="Raincheck, split or move the workout" hidden>
+   <div class="ad32" aria-label="Raincheck"></div>
+  </section>
+ </div>
+ <div class="sr-only" id="ad32-live" aria-live="polite" aria-atomic="true"></div>
+</div>
+<style>
+#ne-adapt-32{container:app32 / inline-size}
+.ad32{--black:#0c0c0f;--tile:#19191d;--raised:#25252b;--stroke:#333339;--white:#fbf9f6;--silver:#c1c0c9;--faint:#aaa9b0;--accent:#d71132;--rose:#ff7485;--wine:#43151f;--mint:#86e4bc;--gold:#f3c989;--r:16px;--pace:220ms;--serif:"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--cond:"Avenir Next Condensed","Arial Narrow",Impact,"Helvetica Neue",sans-serif;--mono:Menlo,Consolas,"Liberation Mono",monospace;--editorial:url("../reviews/assets/pull-day.webp");--action:url("../reviews/Signature/assets/kinetic.webp");font:14px/1.35 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;color-scheme:dark;color:var(--white);text-align:left;-webkit-font-smoothing:antialiased}
+.ad32 *{box-sizing:border-box;min-width:0}
+.ad32 :is(p,h1,h2,h3,button){font:inherit;color:inherit;padding:0;margin:0;border:none;background:none;text-align:left;letter-spacing:normal}
+.ad32 :is(p,h1,h2,h3,span,small,button,b,strong){overflow-wrap:anywhere}
+.ad32 h1,.ad32 h2{font:500 clamp(32px,4.4cqw,46px)/1.05 var(--serif);letter-spacing:-1.35px;text-wrap:balance}
+.ad32 h2{font-size:clamp(26px,3.2cqw,34px);letter-spacing:-.85px}
+.ad32 h3{font:620 17px/1.26 var(--sans);letter-spacing:-.2px}
+.ad32 b,.ad32 strong{font-weight:620}
+.ad32 em{font-weight:400}
+.ad32 svg{flex:none;vertical-align:middle}
+.ad32 .cap{font:550 11px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--silver)}
+.ad32 .rose{color:var(--rose)}
+.ad32 .mint{color:var(--mint)}
+.ad32 .fine,.ad32 small{font:400 14px/1.5 var(--sans);color:var(--silver)}
+.ad32 small{display:block;font-size:12.5px}
+.ad32 .fill{flex:1}
+.ad32 .fwd{display:flex;color:#bbb8c0}
+.ad32 .shell{background:var(--black);border-radius:21px;overflow:hidden;display:flex;flex-direction:column;min-height:628px}
+.ad32 .logo{display:inline-grid;gap:3px;text-align:center;align-self:flex-start;flex:none}
+.ad32 .logo b{font:500 21px/1.14 var(--serif);letter-spacing:3.9px}
+.ad32 .logo span{font:620 9px/1 var(--sans);letter-spacing:5.3px}
+.ad32 .line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.ad32 .group,.ad32 .stack,.ad32 .box,.ad32 .action,.ad32 .choices{display:flex;flex-direction:column;gap:9px}
+.ad32 .group{gap:7px}
+.ad32 .stack{gap:17px}
+.ad32 .action{gap:10px}
+.ad32 .box{background:var(--tile);border-radius:var(--r);padding:17px;gap:12px}
+.ad32 .pair{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.ad32 .pair+.pair{padding-top:10px;border-top:1px solid #ffffff15}
+.ad32 .tag{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border-radius:99px;font:540 12px/1.3 var(--sans);background:#29292f;color:#e3e1eb;max-width:100%}
+.ad32 .tag.rose{background:var(--wine);color:#ffb5be}
+.ad32 .tag.mint{background:#15372e;color:#b4f1d4}
+.ad32 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:570 14px/1.32 var(--sans);min-height:39px;transition:background-color var(--pace),filter var(--pace),transform var(--pace)}
+.ad32 button:disabled{opacity:.43}
+.ad32 :is(.primary,.second){padding:13px 16px;width:100%;min-height:51px;border-radius:calc(var(--r) - 3px);text-align:center;color:#fff;background:var(--accent);font-weight:630;font-size:15px;gap:10px}
+.ad32 .second{background:#2a2a30}
+.ad32 .link{color:#ffa4b2;font-size:13.5px}
+.ad32 .back{gap:3px;color:#d0ced6;font-size:13px;min-height:36px}
+.ad32 .glyph{width:41px;height:41px;display:inline-grid;place-items:center;flex:none;border-radius:calc(var(--r) * .75);background:#36363e;color:#e6e5eb}
+.ad32 .glyph.rose{color:#ff9caa;background:#4b1b27}
+.ad32 .glyph.mint{background:#173d32;color:#a6eaca}
+.ad32 .rowbtn,.ad32 .item,.ad32 .role{display:flex;align-items:center;gap:12px;justify-content:flex-start;width:100%;padding:14px 15px;border-radius:var(--r);text-align:left;background:var(--tile)}
+.ad32 .title{display:block;font:590 15px/1.3 var(--sans)}
+.ad32 .title+small{margin-top:3px}
+.ad32 .message{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.48;background:#28282e;padding:13px 14px;border-radius:13px;color:#e5e4eb}
+.ad32 .message svg{margin-top:1px}
+.ad32 .message.warn{color:#ffdcad;background:#3e2d1c}
+.ad32 .message.ok{color:#b4f0d0;background:#15372e}
+@media(prefers-reduced-motion:reduce){.ad32 *{transition:none!important;animation:none!important}}
+.ad32 .mast{display:flex;align-items:center;gap:17px;padding:12px 23px;background:#111114;border-bottom:1px solid #ffffff12}
+.ad32 .logo{align-self:center}
+.ad32 .logo b{font-size:18px;letter-spacing:3.4px}
+.ad32 .logo span{font-size:8px;letter-spacing:4.5px}
+.ad32 .place{display:flex;align-items:center;gap:9px;padding-left:17px;border-left:1px solid var(--stroke);color:var(--silver);font-weight:520;font-size:13px}
+.ad32 .avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(125deg,#623241,#321c28);color:#ffe9ed;font-size:12px;font-weight:650}
+.ad32 .work{display:flex;flex-direction:column;flex:1;gap:17px;padding:21px 23px 25px}
+.ad32 .head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ad32 .head .group{gap:5px}
+.ad32 .head h1{font-size:clamp(34px,4.45cqw,46px)}
+.ad32 .head .link{border-radius:12px;background:#1b1b20;color:#ece9ed;padding:10px 14px;gap:7px;font-size:13px}
+.ad32 .grid{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(300px,1fr);gap:17px;flex:1}
+.ad32 .grid.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ad32 .grid.reverse{grid-template-columns:minmax(300px,1fr) minmax(0,1.22fr)}
+.ad32 .col{display:flex;flex-direction:column;gap:14px}
+.ad32 .box{gap:15px;padding:18px}
+.ad32 .box .action:last-child,.ad32 .push{margin-top:auto}
+.ad32 .link{gap:4px;min-height:35px}
+.ad32 .primary,.ad32 .second{min-height:48px;padding:12px;font-size:14px}
+.ad32 .action .link{align-self:center}
+.ad32 .photo{min-height:338px;border-radius:var(--r);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px;position:relative;isolation:isolate;overflow:hidden;background:#23151b;padding:24px}
+.ad32 .photo:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#09080aff 0%,#09080acf 23%,transparent 72%),linear-gradient(110deg,#0b080ac7 0%,transparent 59%),var(--editorial) 63% 29% /cover}
+.ad32 .photo .tag{background:#17141bd9;color:#f9e7eb;padding:7px 11px;gap:7px}
+.ad32 .photo .tag svg{color:#ff97a9}
+.ad32 .photo .cap,.ad32 .photo .fine{color:#f7e6e8}
+.ad32 .photo .fine{font-size:15px}
+.ad32 .photo h2 em{color:#ffc4cd}
+.ad32 .photo .group{gap:8px}
+.ad32 .photo .base{width:100%;display:flex;flex-direction:column;gap:21px}
+.ad32 .segments{display:flex;gap:6px}
+.ad32 .segments i{flex:1;height:8px;background:#3a393f;border-radius:6px}
+.ad32 .segments i.done{background:var(--rose)}
+.ad32 .bar{height:7px;border-radius:8px;overflow:hidden;background:#35353c}
+.ad32 .bar i{display:block;height:100%;border-radius:8px;background:var(--rose)}
+.ad32 .gold,.ad32 .tag.gold{color:#ffdb96}
+.ad32 .tag.gold{background:#403021}
+.ad32 .choiceBar{display:flex;gap:4px;align-items:stretch;padding:4px;background:#101013;border-radius:12px}
+.ad32 .choiceBar button{flex:1;font-size:13px;color:var(--silver);text-align:center;min-height:36px;padding:7px 9px;border-radius:9px;gap:5px}
+.ad32 .choiceBar button[aria-pressed=true]{background:#37373e;color:#fff}
+.ad32{--gap32:16px;--shade32:.78}
+
+.ad32 .work,.ad32 .grid,.ad32 .col{gap:var(--gap32)}
+.ad32 .grow{flex:1}
+.ad32 .centerbox{justify-content:center;align-items:flex-start;padding:clamp(20px,3.6cqw,36px)}
+.ad32 .centerbox .action{margin-top:9px;width:100%}
+.ad32 .monogram{font:italic 800 18px/1 var(--sans);letter-spacing:-2px;color:#10211a;background:#abe0bd;display:inline-grid;place-items:center;width:24px;height:24px;transform:skewX(-9deg);border-radius:4px;padding-right:2px}
+.ad32 button.lang{background:#242429;min-height:35px;font-size:13px;padding:8px 13px;border-radius:22px}
+.ad32 .photo:before{background:linear-gradient(0deg,#0b0a0cff 0%,rgb(10 8 10 / var(--shade32)) 28%,transparent 85%),linear-gradient(115deg,#0b080aac 0%,transparent 50%),var(--editorial) 62% 25% /cover}
+
+.ad32 .grid{grid-template-columns:minmax(0,1.16fr) minmax(310px,1fr)}
+.ad32 .grid.reverse{grid-template-columns:minmax(280px,.85fr) minmax(0,1.15fr)}
+.ad32 .work{padding:23px 24px 26px}
+.ad32 .who{font-size:13px;color:var(--silver)}
+.ad32 .mast{gap:14px}
+.ad32 .mast .lang,.ad32 button.back,.ad32 .pen,.ad32 .cancel{min-height:36px;padding:7px 12px;border-radius:10px;font-size:13px}
+.ad32 .mast .lang{background:var(--raised)}
+.ad32 .back{background:#ffffff0d}
+.ad32 .shell{min-height:734px}
+.ad32 .work{padding:21px 23px 23px}
+.ad32 .box{gap:16px;padding:clamp(17px,2.3cqw,25px)}
+.ad32 .drawer{color:var(--silver);border-top:1px solid var(--stroke);padding:9px 0 1px;min-height:33px;font-size:13px;width:100%}
+.ad32 .photo{min-height:311px;padding:clamp(18px,2.6cqw,28px);gap:30px}
+.ad32 .photo .base{gap:19px}
+.ad32 .heroNum{font:500 clamp(53px,7.7cqw,82px)/1 var(--serif);letter-spacing:-.052em;word-spacing:-.1em;overflow-wrap:anywhere}
+.ad32 .heroNum em{font:italic 400 .55em/1 var(--serif);letter-spacing:-.03em;color:#ffc4cd}
+.ad32 .nextHero{display:flex;flex-direction:column;justify-content:flex-end;position:relative;isolation:isolate;min-height:204px;flex:.7;border-radius:var(--r);overflow:hidden;background:#241319}
+.ad32 .nextHero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(12 7 10/var(--shade32)) 0%,#0c070a4f 68%,transparent),linear-gradient(0deg,#23070c88,transparent),var(--action) center 42%/cover}
+.ad32 .nextBody{display:flex;align-items:flex-start;flex-direction:column;padding:24px;gap:10px}
+.ad32 .nextBody .cap{color:#ffe2e5}
+.ad32 .nextBody h2{font:italic 500 clamp(43px,5.7cqw,60px)/1.04 var(--serif);letter-spacing:-1.3px}
+.ad32 .nextBody .tag{background:#0d090add;color:#f8e9eb}
+.ad32 .step{display:flex;align-items:center;justify-content:space-between;padding:7px;background:#101013;border-radius:calc(var(--r)*.85);gap:8px}
+.ad32 .step .group{gap:1px;text-align:center}
+.ad32 .step strong{font:640 23px/1.14 var(--sans);letter-spacing:-.5px}
+.ad32 .square{height:46px;width:46px;background:#2d2d34;border-radius:calc(var(--r)*.65)}
+.ad32 button:active:enabled{transform:scale(.985)}
+@media (hover:hover){.ad32 button:enabled:hover{filter:brightness(1.17)}.ad32 .link:hover,.ad32 .drawer:hover{color:var(--white)}}
+
+.ad32 .shell{min-height:778px}
+.ad32 .work{gap:var(--gap32)}
+.ad32 .box{padding:clamp(17px,2.2cqw,24px);gap:15px}
+.ad32 .grid.reverse{grid-template-columns:minmax(280px,.92fr) minmax(0,1.08fr)}
+.ad32 .number{display:inline-flex;align-items:baseline;gap:10px;font:520 clamp(56px,7cqw,76px)/1 var(--serif);letter-spacing:-.055em}
+.ad32 .number em{font:italic 400 .52em/1 var(--serif);letter-spacing:-.04em;color:#ffc3cd}
+.ad32 .photo{padding:clamp(18px,2.7cqw,30px)}
+.ad32 .photo:before{background:linear-gradient(0deg,#07070afa 0%,rgb(11 8 11 / var(--shade32)) 32%,transparent 82%),linear-gradient(112deg,#0b080aba 0%,transparent 60%),var(--editorial) 65% 24%/cover}
+.ad32 .photo .base{gap:24px}
+.ad32 .photo .group{gap:3px}
+.ad32 .photo .cap{text-align:center;letter-spacing:1.9px;font-size:12px}
+.ad32 .clock,.ad32 .budget,.ad32 .increment,.ad32 .hgroup,.ad32 .edge,.ad32 .stRow{display:flex;align-items:center;gap:10px}
+.ad32 .clock,.ad32 .budget,.ad32 .stRow{justify-content:space-between}
+.ad32 .clock .number{font-size:clamp(67px,9.7cqw,104px);font-variant-numeric:lining-nums}
+.ad32 .clock .square{height:50px;width:50px;border-radius:50%;background:#353338ef;flex:none}
+.ad32 .clock .square svg{width:23px;height:23px}
+.ad32 .clock .square:disabled{opacity:.5}
+.ad32 .timePicks{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.ad32 .timePick{font-size:14px;font-weight:630;min-height:42px;padding:5px 2px;background:#ffffff1c;border-radius:calc(var(--r)*.74)}
+.ad32 .timePick[aria-pressed=true]{background:var(--white);color:#19191e}
+.ad32 .strategy{gap:9px}
+.ad32 .choiceBar button[aria-pressed=true]{color:#fff1f3}
+.ad32 .choiceBar svg{color:#ff97a9}
+.ad32 .roster{display:grid}
+.ad32 .station{border-top:1px solid var(--stroke)}
+.ad32 .station:last-child{border-bottom:1px solid var(--stroke)}
+.ad32 button.drawer{border:0;justify-content:space-between;padding:11px 0;text-align:left;flex:1;min-height:67px;gap:7px;color:var(--white)}
+.ad32 .drawer[aria-expanded=true] .title{color:#ffb6c2}
+.ad32 .drawer small{font-size:12.5px}
+.ad32 .deferred .title{color:#cbcbd2}
+.ad32 .pips{display:flex;gap:4px;align-items:center}
+.ad32 .pips i{width:17px;height:8px;background:#44444b;border-radius:4px}
+.ad32 .pips i.on{background:var(--rose)}
+.ad32 .pips i.saved{background:var(--mint)}
+.ad32 .edge{color:#b7b7bd}
+.ad32 .more{padding:13px 15px;background:#101013;border-radius:12px;display:grid;gap:9px;margin:0 0 12px}
+.ad32 .more b{font-size:13px}
+.ad32 .hgroup{font-size:13px;line-height:1.48;gap:7px;color:var(--silver)}
+.ad32 .approved svg{color:var(--mint)}
+.ad32 .draft{color:#ffdda4}
+.ad32 .increment{gap:7px}
+.ad32 .increment .square{height:37px;min-height:37px;width:37px}
+.ad32 .increment b{width:17px;text-align:center;font-size:16px}
+.ad32 .budget{background:#101013;border-radius:calc(var(--r)*.87);padding:9px}
+.ad32 .budget .group{gap:2px;text-align:center}
+.ad32 .budget h3{font-size:21px}
+.ad32 .budget .cap{letter-spacing:.5px}
+.ad32 .mix{display:flex;min-height:16px;gap:3px;border-radius:5px;overflow:hidden;background:#313137;margin-top:8px}
+.ad32 .tone0{background:var(--rose)}
+.ad32 .tone1{background:#e9ad74}
+.ad32 .tone2{background:#a99cfa}
+.ad32 .tone3{background:#70d6c2}
+.ad32 .prep{background:#878794}
+.ad32 .key{display:grid;gap:9px;padding-top:10px}
+.ad32 .key span{display:flex;align-items:center;gap:9px;font-size:13px;color:#dedee4}
+.ad32 .key i{width:10px;height:10px;border-radius:3px}
+.ad32 .days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:6px 0}
+.ad32 .dateBtn{flex-direction:column;justify-content:flex-start;border-radius:calc(.72*var(--r));background:#2c2c32;gap:4px;padding:10px 2px;min-height:104px}
+.ad32 .dateBtn small{font-size:12px;text-align:center}
+.ad32 .dateBtn b{font-size:22px}
+.ad32 .dateBtn[aria-pressed=true]{background:var(--wine);box-shadow:inset 0 0 0 1px var(--rose)}
+.ad32 .dateBtn[aria-pressed=true] :is(small,svg){color:#ffc3ca}
+.ad32 .dateBtn:disabled{opacity:1;background:#17171a;color:#aaaab3}
+.ad32 .dateBtn:disabled b{text-decoration:line-through}
+.ad32 .dateBtn:disabled small{color:#a3a2ac}
+.ad32 .detail{padding-top:12px;border-top:1px solid var(--stroke)}
+.ad32 .values{line-height:1.65;font-size:13px;color:var(--silver);text-align:right}
+.ad32 .decision .action{padding-top:4px}
+.ad32 .decision .action .link{min-height:32px}
+.ad32 .nextBody{padding:clamp(18px,2.5cqw,28px)}
+.ad32 .step{gap:12px}
+.ad32 .mast .avatar{flex:none}
+.ad32 .nextHero{min-height:205px}
+@container app32 (max-width:860px){
+ .ad32 .grid,.ad32 .grid.even,.ad32 .grid.reverse{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ad32 .mast{gap:12px;padding-inline:17px}
+ .ad32 .work{padding:17px}
+ .ad32 .who{display:none}
+ .ad32 .box{padding:16px;gap:13px}
+ .ad32 .head h1{font-size:clamp(30px,4.3cqw,38px)}
+ .ad32 .pips i{width:13px}
+ .ad32 .clock .square{width:44px;height:44px}
+ .ad32 .days{gap:4px}
+ .ad32 .dateBtn small{font-size:11px}
+ .ad32 .dateBtn b{font-size:20px}
+ .ad32 .choiceBar button{padding:8px 4px;font-size:12px}
+ .ad32 .edge{gap:5px}
+ .ad32 .timePick{font-size:13px}
+ .ad32 .link{font-size:13px}
+ .ad32 .nextHero{min-height:175px}
+ .ad32 .title{font-size:14px}
+ .ad32 .detail .line{align-items:flex-start}
+ .ad32 .values{text-align:left}
+}
+@container app32 (max-width:665px){
+ .ad32 .shell{min-height:1060px}
+ .ad32 .grid,.ad32 .grid.even,.ad32 .grid.reverse{display:flex;flex-direction:column}
+ .ad32 .mast .place{display:none}
+ .ad32 .mast .who{display:block}
+ .ad32 .mast{gap:9px}
+ .ad32 .head h1{font-size:33px}
+ .ad32 .photo{min-height:247px;gap:36px;padding:16px 19px}
+ .ad32 .photo .base{gap:12px}
+ .ad32 .clock .number{font-size:62px}
+ .ad32 .number{font-size:54px}
+ .ad32 .strategy{gap:7px}
+ .ad32 .work,.ad32 .grid,.ad32 .col{gap:13px}
+ .ad32 .box{gap:13px}
+ .ad32 .stRow .drawer{min-height:59px;padding:9px 0}
+ .ad32 .title{font-size:15px}
+ .ad32 .key{display:flex;flex-wrap:wrap;gap:9px 14px}
+ .ad32 .nextHero{min-height:160px}
+ .ad32 .days{gap:7px}
+ .ad32 .dateBtn small{font-size:12px}
+ .ad32 .decision{flex:1}
+ .ad32 .choiceBar button{font-size:13px}
+}
+@container app32 (max-width:464px){
+ .ad32 .mast .who{display:none}
+ .ad32 .mast{padding:11px 14px;gap:8px}
+ .ad32 .work{padding:16px 13px}
+ .ad32 .head .tag{font-size:11.5px}
+ .ad32 .head h1{font-size:29px}
+ .ad32 .box{padding:15px}
+ .ad32 .number{font-size:48px}
+ .ad32 .clock .number{font-size:60px}
+ .ad32 .photo{padding:15px;min-height:232px}
+ .ad32 .timePicks{gap:5px}
+ .ad32 .mast button.lang{padding:7px 10px}
+ .ad32 .days{gap:5px}
+ .ad32 .dateBtn{min-height:102px}
+ .ad32 .dateBtn small{font-size:11px}
+ .ad32 .detail .line{flex-wrap:wrap}
+ .ad32 .head{gap:7px}
+ .ad32 .grid .link{font-size:12.5px}
+ .ad32 .shell{min-height:1100px}
+}
+@container app32 (max-width:365px){
+ .ad32 .mast{padding:11px;gap:6px}
+ .ad32 .mast .avatar{height:29px;width:29px;font-size:11px}
+ .ad32 .logo b{font-size:15px;letter-spacing:2.4px}
+ .ad32 .logo span{font-size:7px;letter-spacing:3.5px}
+ .ad32 .work{padding:13px 10px}
+ .ad32 .box{padding:13px}
+ .ad32 .title{font-size:14px}
+ .ad32 .days{gap:3px}
+ .ad32 .stRow{gap:6px}
+ .ad32 .dateBtn{padding:8px 1px}
+ .ad32 .choiceBar button,.ad32 .timePick{font-size:12px;gap:4px}
+ .ad32 .increment{gap:4px}
+ .ad32 .head h1{font-size:27px}
+ .ad32 .pips i{width:11px}
+}
+@media(pointer:coarse){
+ .ad32 button:not(:disabled),.ad32 .mast button.lang,.ad32 button.back,.ad32 .increment .square,.ad32 .choiceBar button,.ad32 .decision .action .link{min-height:44px;min-width:44px}
+ .ad32 .days .dateBtn{min-height:104px}
+}
+</style>
+<script>
+(()=>{
+const ART = window.signatureIcons
+const safe=(n,length)=>Number.isInteger(n)&&n>=0&&n<length
+const icon=(name,n=17)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ART[name]}</svg>`
+const b=(cmd,what,cls="",pressed=null,aria="",off=false)=>`<button class="cursor-interaction ${cls}" type="button" data-do="${cmd}"${aria?` aria-label="${aria}"`:""}${pressed!==null?` aria-${cls==="drawer"?"expanded":"pressed"}="${pressed}"`:""}${off?" disabled":""}>${what}</button>`
+const tag=(str,c="")=>`<span class="tag ${c}">${str}</span>`
+const cap=(str,c="")=>`<span class="cap ${c}">${str}</span>`
+const fine=str=>`<span class="fine">${str}</span>`
+const sm=str=>`<small>${str}</small>`
+const row=(a,z,cls="")=>`<div class="line ${cls}">${a}${z}</div>`
+const pair=(k,v)=>`<div class="pair">${fine(k)}<strong>${v}</strong></div>`
+const group=x=>`<div class="group">${x}</div>`
+const box=(x,c="")=>`<div class="box ${c}">${x}</div>`
+const heading=t=>`<h3>${t}</h3>`
+const titles=(t,desc)=>`<span class="fill"><span class="title">${t}</span>${sm(desc)}</span>`
+const arrow=`<span class="fwd">${icon("ChevronRight",16)}</span>`
+const actRow=(cmd,ic,t,d,c="",cls="rowbtn")=>b(cmd,glyph(ic,c)+titles(t,d)+arrow,cls)
+const link=(cmd,str,ic="ChevronRight")=>b(cmd,str+icon(ic,15),"link")
+const primary=(cmd,str,ic="ArrowRight",off=false)=>b(cmd,str+icon(ic),"primary",null,"",off)
+const second=(cmd,str,ic="")=>b(cmd,(ic?icon(ic):"")+str,"second")
+const back=(cmd,str)=>b(cmd,icon("ChevronLeft",15)+str,"back")
+const ribbons=`<svg aria-hidden="true" viewBox="0 0 500 156" preserveAspectRatio="none" fill="none">${Array.from({length:31},(_,j)=>`<path d="M${150+j*6} 185 C${345+j*5} ${100-j*3} ${250+j*6} ${22+j*4} ${480+j*3} -10" stroke="#ff8395" opacity="${.14+.017*j}" stroke-width="1"/>`).join("")}</svg>`
+const glyph=(name,c="")=>`<span class="glyph ${c}">${icon(name,19)}</span>`
+const stack=body=>`<div class="stack">${body}</div>`
+const action=body=>`<div class="action">${body}</div>`
+const brand=`<div class="logo"><b>NEXTERA</b><span>FITNESS</span></div>`
+const message=(body,c="")=>`<div class="message ${c}"${c==="warn"?' role="alert"':""}>${icon(c==="ok"?"CircleCheck":c==="warn"?"CircleAlert":"Info",18)}<span class="fill">${body}</span></div>`
+const col=(a,c="")=>`<div class="col ${c}">${a}</div>`
+const grid=(l,r,cls="")=>`<div class="grid ${cls}">${l}${r}</div>`
+const top=(k,d,act="")=>`<div class="head">${group(cap(k,"rose")+`<h1>${d}</h1>`)}${act}</div>`
+const T=(a,b)=>s.es?b:a
+const esc=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")
+const root=document.getElementById("ne-adapt-32"),hosts=Array.from(root.querySelectorAll(".ad32"))
+const el=n=>root.querySelector("#ad32-"+n),example=el("example"),reset=el("reset"),live=el("live")
+const title=t=>`<h2>${t}</h2>`
+const pull=()=>T("Pull day","Día de tirón"),lat=()=>T("Lat pulldown","Jalón al pecho"),set=k=>T("Set ","Serie ")+k
+const unit=()=>s.kg?"kg":"lb"
+const num=n=>s.kg?String(Math.round(n*.45359237*10)/10):String(n)
+const wt=n=>num(n)+" "+unit()
+const wr=(w,r)=>wt(w)+" × "+r
+const chip=(ic,txt,c="")=>tag(icon(ic,14)+txt,c)
+const choices=(cmd,opts,selected)=>`<div class="choiceBar">${opts.map((txt,j)=>b(`${cmd}:${j}`,(selected===j?icon("Check",14):"")+txt,"",selected===j)).join("")}</div>`
+const smallTitle=(k,t)=>group(cap(k,"rose")+title(t))
+const mast=()=>`<header class="mast">${brand}<div class="place"><span class="monogram">N</span> Studio Norte</div><span class="fill"></span><span class="who">Alex Rivera</span><span class="avatar ">AR</span>${b("unit",unit(),"lang",null,T("Switch to ","Cambiar a ")+(s.kg?"lb":"kg"))}${b("lang",T("ES","EN"),"lang",null,T("Ver en español","View in English"))}</header>`
+
+const scenarios={late:25,rush:15,mid:12,stop:0,conflict:25,full:42}
+const variants=["Timebox","Essentials","Raincheck"]
+const stages=["plan","date","review","ready","log","recap"]
+const stations=["NE-04","NE-12","NE-16","NE-20"]
+const order=Array.from({length:12},(_,j)=>j)
+const cost=[4,3,3,2]
+let scene="late",s={es:false,kg:false},plans=[],p,i
+const mid=()=>scene==="mid"||scene==="stop"
+const savedCount=()=>mid()?4:0
+const fixed=()=>mid()?[3,1,0,0]:[0,0,0,0]
+const all=()=>order.slice(savedCount())
+const machine=id=>Math.floor(id/3)
+const exercise=j=>[lat(),T("Seated row","Remo sentado"),T("Face pull","Jalón a la cara"),T("Cable curl","Curl en polea")][j]
+const goal=id=>[id===0?100:[90,80,35,25][machine(id)],id<6?10:12]
+const planned=id=>wr(...goal(id))
+const date=d=>T(["Tue, Dec 22","Wed, Dec 23","Thu, Dec 24","Fri, Dec 25","Sat, Dec 26","Sun, Dec 27"],["Mar, 22 dic","Mié, 23 dic","Jue, 24 dic","Vie, 25 dic","Sáb, 26 dic","Dom, 27 dic"])[d]
+const tally=n=>n+(n===1?T(" set"," serie"):T(" sets"," series"))
+const estimate=ids=>ids.length?2+new Set(ids.map(machine)).size+ids.reduce((a,id)=>a+cost[machine(id)],0):0
+const counts=ids=>stations.map((_,j)=>ids.filter(id=>machine(id)===j).length)
+function fit(limit,spread=false){
+ const sequence=spread?all().sort((a,z)=>a%3-z%3||a-z):all()
+ const out=[]
+ for(const id of sequence){
+  if(estimate([...out,id])<=limit)out.push(id)
+  else if(!spread)break
+ }
+ return counts(out)
+}
+const now=()=>all().filter(id=>id%3<fixed()[machine(id)]+p.keep[machine(id)])
+const left=()=>all().filter(id=>!now().includes(id))
+const dayOpen=d=>d===5||(d===3&&!p.conflict)
+const split=()=>left().length>0&&dayOpen(p.day)
+const hasDraft=()=>mid()&&left().includes(4)
+const later=()=>split()?left():[]
+const period=()=>T(["Morning","Evening"],["Mañana","Tarde"])[p.slot]
+const mins=()=>estimate(now())
+const over=()=>mins()>p.limit
+const both=()=>now().length>0&&split()
+const current=()=>p.visit===0?now():later()
+const unlogged=()=>current().filter(id=>!p.logs.some(x=>x.id===id))
+const first=()=>unlogged()[0]
+const totals=(logs=p.logs)=>logs.reduce((a,x)=>a+x.w*x.r,0)
+const fmtWeight=n=>Number(num(n)).toLocaleString("en-US",{maximumFractionDigits:1})+" "+unit()
+const local=()=>p.logs.filter(x=>p.visit===0?!later().includes(x.id):later().includes(x.id))
+const original=()=>T("Original · 12 sets · 42 min","Original · 12 series · 42 min")
+const saved=()=>savedCount()?chip("CircleCheck",tally(savedCount())+T(" saved"," guardadas"),"mint"):chip("Clock3",original())
+
+
+function fresh(j){
+ const limit=scenarios[scene],keep=fit(limit,j===1)
+ const schedule=scene==="conflict"||j===2||scene==="stop"
+ return {limit,keep,spread:j===1,day:schedule?3:0,slot:0,conflict:false,stage:"plan",expanded:-1,visit:0,
+ logs:order.slice(0,savedCount()).map(id=>({id,w:goal(id)[0],r:goal(id)[1]})),w:0,r:0}
+}
+const wrap=(cls,v)=>`<div class="${cls}">${v}</div>`
+const number=(v,suffix)=>`<span class="number">${v}<em>${suffix}</em></span>`
+const mini=(cmd,ic,label,off=false)=>b(cmd,icon(ic,19),"square",null,label,off)
+const iconText=(ic,body,cls="")=>`<div class="hgroup ${cls}">${icon(ic,17)}<span>${body}</span></div>`
+const summary=ids=>tally(ids.length)+" · "+estimate(ids)+" min"
+function lineItems(ids){
+ return counts(ids).map((v,j)=>v?pair(exercise(j),tally(v)):"").join("")
+}
+function details(ids){
+ return counts(ids).map((n,j)=>{
+  if(!n)return ""
+  const targets=ids.filter(x=>machine(x)===j).map(x=>`${set(x%3+1)} · ${planned(x)}`).join("<br>")
+  return wrap("detail",row(group(heading(exercise(j))+sm(stations[j])),`<span class="values">${targets}</span>`))
+ }).join("")
+}
+const approved=()=>iconText("ShieldCheck",mid()?T("First set saved at ","Primera serie guardada con ")+planned(0):T("Sofía’s target · ","Meta de Sofía · ")+lat()+" · "+planned(0),"approved")
+const draftFlag=()=>mid()?iconText("PenLine",T("Row draft · ","Borrador de remo · ")+wr(85,9)+" · "+(hasDraft()?(split()?date(p.day):T("Choose a date","Elige fecha")):T("Today","Hoy")),"draft"):""
+const unitBar=()=>[15,25,35,42].map(n=>b("limit:"+n,n+(n===42?T(" Full"," Total"):""),"timePick",n===p.limit,n+" min")).join("")
+function dial(){
+ const take=mini("time:-1","Minus",T("One minute less","Un minuto menos"),!p.limit)
+ const add=mini("time:1","Plus",T("One minute more","Un minuto más"),p.limit>=42)
+ return wrap("photo grow",chip("Clock3",original())+wrap("base",group(cap(T("I have","Tengo"))+wrap("clock",take+number(p.limit,"min")+add))+wrap("timePicks",unitBar())))
+}
+function segments(j){
+ return `<span class="pips" aria-hidden="true">${[0,1,2].map(n=>`<i class="${n<fixed()[j]?"saved":n<fixed()[j]+p.keep[j]?"on":""}"></i>`).join("")}</span>`
+}
+function rows(manual=false){
+ return wrap("roster",stations.map((code,j)=>{
+  const count=p.keep[j],prior=fixed()[j],no=prior===3
+  const label=no?T("Complete","Completo"):count?tally(count)+" · "+(count*cost[j]+1)+" min":split()?date(p.day):T("Set aside","Aparte")
+  const prefix=prior&&!no?tally(prior)+T(" saved · "," lista · "):""
+  const controls=no?chip("Check",T("Saved","Listo"),"mint"):manual?wrap("increment",mini("remove:"+j,"Minus",T("Remove a set of ","Quitar serie de ")+exercise(j),!count)+`<b>${count}</b>`+mini("add:"+j,"Plus",T("Add a set of ","Añadir serie de ")+exercise(j),count+prior===3)):wrap("edge",segments(j)+icon(p.expanded===j?"ChevronUp":"ChevronDown",15))
+  const name=`<span class="fill"><span class="title">${exercise(j)}</span>${sm((manual?"":code+" · ")+prefix+label)}</span>`
+  const open=b("expand:"+j,name+(manual||no?"":controls),"drawer",p.expanded===j,T("Show targets for ","Ver metas de ")+exercise(j))
+  const expanded=p.expanded===j?wrap("more",cap(code+" / "+T("Targets","Metas"))+group([0,1,2].map(n=>{
+   const id=j*3+n
+   return row(sm(set(n+1)+" · "+(id<savedCount()?T("Saved","Lista"):now().includes(id)?T("Today","Hoy"):split()?date(p.day):T("Set aside","Aparte"))),`<b>${planned(id)}</b>`)
+  }).join(""))):""
+  return wrap("station "+(!count&&!no?"deferred":""),wrap("stRow",open+(manual||no?controls:""))+expanded)
+ }).join(""))
+}
+function planNote(){
+ if(over())return message(T("Over by ","Exceso de ")+(mins()-p.limit)+T(" min. Remove sets or allow more time."," min. Quita series o aumenta el tiempo."),"warn")
+ if(!now().length)return sm(savedCount()?T("Your four logged sets stay on Tuesday.","Las cuatro series guardadas se quedan el martes."):T("No sets selected. Pick another day or adjust today’s plan.","No hay series. Elige otro día o ajusta la rutina de hoy."))
+ if(!left().length)return sm(T("All remaining sets fit. Rest stays the same.","Caben las series pendientes. El descanso se mantiene."))
+ return sm(tally(left().length)+(split()?T(" on "," el ")+date(p.day):T(" left out today."," fuera de la rutina de hoy.")))
+}
+const needDay=()=>left().length>0&&(i===2||!now().length||hasDraft()||p.conflict)
+function planActions(){
+ const need=needDay()&&!split()
+ const changeDay=left().length&&!need?link("date",split()?T("Change follow-up","Cambiar fecha"):T("Schedule remaining sets","Programar lo pendiente"),"CalendarDays"):""
+ const main=over()?primary("extend",T("Allow ","Usar ")+mins()+" min","Clock3"):need?primary("date",T("Choose another day","Elegir otro día"),"CalendarDays"):primary("review",T("Review changes","Revisar cambios"))
+ return action(main+changeDay)
+}
+function timebox(){
+ const opt=box(group(cap(T("How to fit the workout","Cómo ajustar la rutina"))+choices("spread",T(["In order","Spread sets"],["En orden","Repartir"]),Number(p.spread)))+sm(p.spread?T("Take one set per exercise before adding another round.","Una serie por ejercicio antes de añadir otra ronda."):T("Keep the original order and rest times.","Conserva el orden y los descansos originales.")),"strategy")
+ const meta=row(group(cap(T("Today’s lineup","Rutina de hoy"),"rose")+title(tally(now().length))+(now().length?sm(T("Includes 2 min of prep","Incluye 2 min de preparación")):"")),chip("Timer","≈ "+mins()+" min","mint"))
+ return grid(col(dial()+opt),box(meta+rows()+group(approved()+draftFlag()+planNote())+planActions(),"decision"))
+}
+function essentials(){
+ const n=mins(),gap=p.limit-n
+ const main=row(group(cap(T("Time estimate","Tiempo estimado"),"rose")+number(n,"min")),chip("Clock3",gap<0?"+"+(-gap)+" min":gap===0?T("Fits exactly","Tiempo justo"):gap+T(" min left"," min libres"),gap<0?"gold":"mint"))
+ const time=wrap("budget",mini("time:-1","Minus",T("One minute less","Un minuto menos"),p.limit===0)+group(cap(T("Time available","Disponible"))+heading(p.limit+" min"))+mini("time:1","Plus",T("One minute more","Un minuto más"),p.limit>=42))
+ const mix=wrap("mix",p.keep.map((k,j)=>!k?"":`<span class="tone${j}" style="flex:${k*cost[j]+1}"></span>`).join("")+(n?`<span class="prep" style="flex:2"></span>`:""))
+ const palette=wrap("key",p.keep.map((k,j)=>!k?"":`<span><i class="tone${j}"></i>${exercise(j)} · ${k*cost[j]+1}m</span>`).join("")+(n?`<span><i class="prep"></i>${T("Prep","Inicio")} · 2m</span>`:""))
+ const a=box(row(group(cap(T("Sets to do today","Series para hoy"),"rose")+title(tally(now().length))),link("full",T("All sets","Todas"),"Plus"))+rows(true)+group(approved()+draftFlag())+row(link("balance",T("Spread sets","Repartir series"),"SlidersHorizontal"),link("clear",T("Clear selection","Quitar selección"),"Minus")))
+ return grid(a,box(main+time+group(mix+palette)+planNote()+planActions(),"decision"),"even")
+}
+const moveCopy=()=>now().length?T("Split this workout","Dividir esta rutina"):savedCount()?T("Move remaining sets","Mover lo pendiente"):T("Move this workout","Mover esta rutina")
+function datePicker(){
+ const info=T(["Rest","Leg day","Open","Push day","Open"],["Descanso","Piernas","Libre","Empuje","Libre"])
+ const weekdays=T(["Wed","Thu","Fri","Sat","Sun"],["Mié","Jue","Vie","Sáb","Dom"])
+ const days=wrap("days",weekdays.map((d,j)=>{
+  const label=p.conflict&&j===2?T("Booked","Ocupado"):info[j]
+  return b("day:"+(j+1),sm(d)+`<b>${23+j}</b>`+sm(label)+(p.day===j+1?icon("Check",15):""),"dateBtn",p.day===j+1,date(j+1)+" · "+label,!dayOpen(j+1))
+ }).join(""))
+ const notice=p.conflict&&!split()?message(T("Friday just filled up. Your sets are intact. Sunday is still open.","El viernes ya se ocupó. Conservamos tus series. El domingo sigue libre."),"warn"):sm(T("Choose an open slot. Rest days and other workouts stay in place.","Elige un espacio libre. El descanso y las demás rutinas se mantienen."))
+ return group(row(cap(T("December / 2026","Diciembre / 2026"),"rose"),tag(T("Week 4","Semana 4")))+days+notice)+choices("slot",T(["Morning","Evening"],["Mañana","Tarde"]),p.slot)
+}
+function raincheck(datesOnly=false){
+ const qty=now().length,extra=left().length
+ const splitPlan=!datesOnly
+ const controls=splitPlan?wrap("budget",mini("fewer","Minus",T("One less set today","Una serie menos hoy"),!qty)+group(cap(T("Sets today","Series hoy"))+heading(qty+" / "+all().length))+mini("more","Plus",T("One more set today","Una serie más hoy"),!extra)):""
+ const note=extra?(qty?T("Remaining","Pendiente"):T("Move all remaining","Mover todo")):T("Full workout today","Rutina completa hoy")
+ const hero=wrap("nextHero",wrap("nextBody",cap(date(0)+" / "+pull())+title(qty?mins()+" min":T("Later","Después"))+chip("Dumbbell",qty?tally(qty)+T(" today"," hoy"):tally(savedCount())+T(" saved"," guardadas"))))
+ const controls2=splitPlan?row(link("move",T("Move all remaining","Mover todo"),"CalendarDays"),link("fit",T("Fit ","Ajustar a ")+p.limit+" min","Clock3")):""
+ const info=box(controls+group((qty?lineItems(now()):sm(T("Nothing else to log today.","No queda nada por registrar hoy.")))+draftFlag()+approved())+controls2,"grow")
+ const heading2=group(cap(note,"rose")+title(extra?summary(left()):summary(now())))
+ const clock=over()?message(T("Today needs ","Hoy se necesitan ")+mins()+T(" min. You have "," min. Tienes ")+p.limit+" min.","warn"):""
+ const fallback=extra?datePicker():message(T("The whole plan fits today. Reduce today’s set count to split it.","Todo el plan cabe hoy. Reduce las series de hoy para dividirlo."),"ok")
+ const buttons=action(over()?primary("extend",T("Allow ","Usar ")+mins()+" min","Clock3"):primary("review",T("Review changes","Revisar cambios"),"ArrowRight",extra>0&&!split())+(datesOnly?back("edit",T("Back to workout","Volver a la rutina")):"")+(!needDay()&&extra?link("unschedule",T("Leave unscheduled","Dejar sin fecha"),"Minus"):""))
+ return grid(col(hero+info),box(heading2+group(lineItems(left()))+clock+fallback+buttons,"decision"),"reverse")
+}
+function review(){
+ const keepToday=now().length>0
+ const add=split()?T("Schedule for ","Programar para ")+date(p.day):T("Set aside today","Apartar por hoy")
+ const titleText=split()?moveCopy():left().length?T("Shorter workout","Rutina más corta"):T("Keep the full workout","Rutina completa")
+ const groupA=group(cap(date(0)+" / "+pull(),"rose")+title(summary(now())))
+ const section=keepToday?details(now()):fine(T("No new sets today.","Sin series nuevas hoy."))
+ const changes=box(groupA+(savedCount()?pair(T("Already logged","Ya guardadas"),tally(savedCount())):"")+section+group(approved()+draftFlag()),"grow")
+ const note=split()?T("One follow-up is added to this week. Your original program stays the same.","Se añade una continuación esta semana. Tu programa original sigue igual."):left().length?T("These sets will stay unlogged. The rest of your program stays the same.","Estas series quedan sin registrar. El resto de tu programa sigue igual."):T("All planned sets are included.","Se incluyen todas las series del plan.")
+ const label=split()?(both()?T("Confirm split","Confirmar división"):T("Confirm move","Confirmar cambio")):T("Confirm workout","Confirmar rutina")
+ const result=box(smallTitle(T("Review / Week 4","Revisar / Semana 4"),titleText)+(left().length?group(cap(add)+(split()?fine(period()+" · "+summary(later())):"")+lineItems(left())):"")+message(note)+sm(T("Your log changes only when you record a set.","Tu registro solo cambia al guardar una serie."))+action(primary("confirm",label,"Check")+(left().length?link("date",split()?T("Change day","Cambiar día"):T("Schedule remaining sets","Programar lo pendiente"),"CalendarDays"):"")+back("edit",T("Edit workout","Editar rutina"))),"decision")
+ return grid(changes,result,"even")
+}
+function itinerary(){
+ const a=wrap("nextHero",wrap("nextBody",cap(p.visit?date(p.day):date(0))+title(pull())+chip("Clock3",summary(current()))))
+ const laterInfo=split()?pair(date(p.day)+" · "+period(),tally(later().length)):left().length?pair(T("Unscheduled","Sin fecha"),tally(left().length)):""
+ const remainingIds=unlogged()
+ const rows=group(pair(T("Tuesday · Planned","Martes · Plan"),tally(savedCount()+now().length))+laterInfo+pair(T("Logged across visits","Guardadas en total"),tally(p.logs.length)))
+ const head=remainingIds.length?group(cap(T("Up next","Siguiente"),"rose")+heading(exercise(machine(first()))+" · "+set(first()%3+1))+sm(stations[machine(first())]+" · "+planned(first()))):""
+ return col(a+box(rows+head+(!p.logs.some(x=>x.id===4)&&mid()?draftFlag():""),"grow"))
+}
+function ready(){
+ const isFirst=p.visit===0
+ const label=!isFirst?T("Follow-up ready","Continuación lista"):both()?T("Workout split","Rutina dividida"):T("Today’s plan is ready","El plan de hoy está listo")
+ const nav=action(primary("begin",isFirst&&mid()?T("Resume workout","Continuar rutina"):T("Start workout","Iniciar rutina"),"Dumbbell")+(p.logs.length===savedCount()?second("edit",T("Edit plan","Editar plan"),"Undo2"):""))
+ const desc=isFirst?T("Next week’s program is unchanged.","El programa de la próxima semana sigue igual."):T("Previewing the scheduled visit. No completed set is repeated.","Vista de la visita programada. Las series guardadas no se repiten.")
+ return grid(itinerary(),box(smallTitle(T("Confirmed","Confirmado"),label)+group(lineItems(current()))+message(desc,"ok")+nav,"decision"))
+}
+const logControl=(k,label,value,low,high)=>wrap("step",mini(k+":-1","Minus",T("Decrease ","Bajar ")+label,p[k]<=low)+group(cap(label)+`<strong>${value}</strong>`)+mini(k+":1","Plus",T("Increase ","Subir ")+label,p[k]>=high))
+const undoButton=()=>p.logs.length>savedCount()&&current().includes(p.logs[p.logs.length-1].id)?link("undo",T("Undo last set","Deshacer última serie"),"Undo2"):""
+function logger(){
+ const j=first(),draft=mid()&&j===4
+ const savedInfo=draft?message(T("Your row draft is back. Check it before logging.","Recuperamos el borrador de remo. Revísalo antes de guardar."),"ok"):""
+ const target=group(row(cap(stations[machine(j)]+" / "+set(j%3+1),"rose"),chip("Target",T("Target · ","Meta · ")+planned(j)))+title(exercise(machine(j))))
+ const log=group(logControl("w",T("Weight","Peso"),wt(p.w),5,250)+logControl("r","Reps",p.r,1,30))
+ return grid(itinerary(),box(target+savedInfo+log+sm(T("Actual set · 5 lb machine steps","Serie realizada · incrementos de 5 lb"))+action(primary("log",T("Log set","Guardar serie"),"Check")+undoButton()),"decision"))
+}
+function recap(){
+ const next=p.visit===0&&split()
+ const count=local().length
+ const body=smallTitle(date(p.visit?p.day:0),T("Visit complete","Visita completada"))+number(fmtWeight(totals(local())).split(" ")[0],unit())+fine(tally(count)+T(" logged this visit"," registradas en esta visita"))+pair(T("Total across visits","Total de las visitas"),fmtWeight(totals()))+pair(T("Unlogged","Sin registrar"),tally(12-p.logs.length))+(next?message(date(p.day)+" · "+period()+" · "+summary(later()),"ok"):message(T("Only logged sets count toward volume.","Solo cuentan las series registradas."),"ok"))
+ const buttons=action((next?primary("jump",T("Preview ","Ver ")+date(p.day),"CalendarDays"):"")+undoButton())
+ return grid(itinerary(),box(body+buttons,"decision"))
+}
+function screen(){
+ const titles=T(["Make time for Pull day","Choose your sets","Split the workout"],["Tiempo para tu rutina","Elige tus series","Divide la rutina"])
+ const labels={plan:titles[i],date:T("Find another day","Busca otro día"),review:T("Check the plan","Revisa el plan"),ready:T("Your lineup","Tu rutina"),log:T("In progress","En curso"),recap:T("Workout recap","Resumen")}
+ const view=({plan:[timebox,essentials,raincheck][i],date:()=>raincheck(true),review,ready,log:logger,recap})[p.stage]()
+ const preview=["plan","date","review"].includes(p.stage)
+ const stateTag=preview?(i===0&&p.stage==="plan"?(mid()?saved():chip("Dumbbell",T("4 exercises","4 ejercicios"))):saved()):chip("Check",tally(p.logs.length)+T(" logged"," registradas"),"mint")
+ const head=top(T("Train","Entrenar")+" / "+date(p.visit?p.day:0)+" / "+pull(),labels[p.stage],stateTag)
+ return `<div class="shell" lang="${T("en","es")}">${mast()}<main class="work">${head}${view}</main></div>`
+}
+function refill(){
+ p.keep=fit(p.limit,i===0&&p.spread)
+}
+function openSet(id,x){
+ const [w,r]=id===4&&mid()?[85,9]:goal(id)
+ p.w=x?x.w:w;p.r=x?x.r:r;p.stage="log"
+}
+function act(cmd){
+ const [k,arg]=cmd.split(":"),n=Number(arg)
+ switch(k){
+ case "lang":s.es=!s.es;return
+ case "unit":s.kg=!s.kg;return
+ case "time":case "limit":
+  p.limit=Math.max(0,Math.min(42,k==="time"?p.limit+n:n))
+  if(i===0)refill()
+  return
+ case "spread":p.spread=!!n;refill();return
+ case "expand":p.expanded=p.expanded===n?-1:n;return
+ case "clear":case "move":p.keep=[0,0,0,0];return
+ case "full":p.keep=counts(all());return
+ case "balance":p.keep=fit(p.limit,true);return
+ case "fit":refill();return
+ case "add":case "remove":p.keep[n]=Math.max(0,Math.min(3-fixed()[n],p.keep[n]+(k==="add"?1:-1)));return
+ case "fewer":case "more":p.keep=counts(all().slice(0,Math.max(0,now().length+(k==="more"?1:-1))));return
+ case "extend":p.limit=mins();return
+ case "day":if(dayOpen(n))p.day=n;return
+ case "slot":p.slot=n;return
+ case "date":p.stage="date";return
+ case "unschedule":if(!needDay()){p.day=0;p.stage="review"}return
+ case "review":
+  if(!over()&&(!needDay()||split()))p.stage="review"
+  return
+ case "edit":p.visit=0;p.stage="plan";return
+ case "confirm":
+  if(p.stage!=="review"||over()||(needDay()&&!split()))return
+  if(scene==="conflict"&&p.day===3&&split()){
+   p.conflict=true;p.day=0;p.stage="date";return
+  }
+  p.visit=now().length?0:1;p.stage="ready";return
+ case "begin":if(p.stage==="ready"&&unlogged().length)openSet(first());return
+ case "w":p.w=Math.max(5,Math.min(250,p.w+5*n));return
+ case "r":p.r=Math.max(1,Math.min(30,p.r+n));return
+ case "log":{
+  if(p.stage!=="log"||!unlogged().length)return
+  const id=first()
+  p.logs.push({id,w:p.w,r:p.r})
+  if(unlogged().length)openSet(first())
+  else p.stage="recap"
+  return
+ }
+ case "undo":{
+  if(p.logs.length<=savedCount()||!current().includes(p.logs[p.logs.length-1].id))return
+  const x=p.logs.pop()
+  openSet(x.id,x);return
+ }
+ case "jump":if(p.stage==="recap"&&!p.visit&&split()){p.visit=1;p.stage="ready"}return
+ }
+}
+function valid(){
+ if(!p||!stages.includes(p.stage)||!safe(p.limit,43)||!safe(p.slot,2)||!safe(p.visit,2)||![-1,0,1,2,3].includes(p.expanded))return false
+ if(typeof p.conflict!=="boolean"||typeof p.spread!=="boolean"||(!dayOpen(p.day)&&p.day!==0))return false
+ if(!Array.isArray(p.keep)||p.keep.length!==4||!p.keep.every((x,k)=>safe(x,4-fixed()[k])))return false
+ if(!Array.isArray(p.logs)||p.logs.length>12||p.logs.length<savedCount())return false
+ const xs=[...order.slice(0,savedCount()),...now(),...later()]
+ const good=x=>x&&safe(x.w,251)&&x.w>=5&&x.w%5===0&&safe(x.r,31)&&x.r>=1
+ if(p.logs.some((x,j)=>!good(x)||!safe(x.id,12)||x.id!==xs[j]||(j<savedCount()&&(x.w!==goal(j)[0]||x.r!==goal(j)[1]))))return false
+ if(!safe(p.w,251)||!safe(p.r,31))return false
+ if(["plan","date","review"].includes(p.stage))return p.visit===0&&p.logs.length===savedCount()
+ if(over()||(needDay()&&!split())||!current().length)return false
+ if(p.visit&&p.logs.length<savedCount()+now().length)return false
+ if(!p.visit&&p.logs.length>savedCount()+now().length)return false
+ if(p.stage==="log"&&!good(p))return false
+ return p.stage==="recap"?!unlogged().length:unlogged().length>0
+}
+function choose(index){i=index;p=plans[index]}
+const snapshot=()=>JSON.parse(JSON.stringify({v:32,scene,s,plans}))
+function remember(){
+ const modelContent={phase:32,example:scene,units:unit(),language:T("English","Spanish"),variations:plans.map((x,j)=>{
+  choose(j)
+  return {design:variants[j],minutes:p.limit,setsToday:now().length,followUp:split()?date(p.day):null,stage:p.stage,logged:p.logs.length}
+ })}
+ window.signaturePreview?.setWidgetState?.({modelContent,privateContent:snapshot()})?.catch(()=>{})
+}
+function paint(active=-1,cmd=""){
+ example.value=scene
+ hosts.forEach((h,j)=>{choose(j);h.innerHTML=screen()})
+ if(active<0)return
+ choose(active)
+ const host=hosts[active]
+ const next=host.querySelector(`[data-do="${cmd}"]:not(:disabled)`)||host.querySelector(".decision .primary:not(:disabled),.decision .dateBtn:not(:disabled),.decision .link")
+ next?.focus({preventScroll:true})
+ live.textContent=(host.querySelector("h1")?.textContent||"")+". "+(p.stage==="log"?exercise(machine(first()))+" · "+wr(p.w,p.r):p.stage==="recap"?tally(p.logs.length)+" · "+fmtWeight(totals()):summary(now())+(split()?" · "+date(p.day):""))
+ if(["review","edit","confirm","begin","log","date","jump"].includes(cmd)&&window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches)host.querySelector(".decision")?.animate?.([{opacity:.8,transform:"translateY(4px)"},{opacity:1,transform:"translateY(0)"}],{duration:180,easing:"ease-out"})
+}
+function restart(){
+ scene=Object.hasOwn(scenarios,example.value)?example.value:"late"
+ plans=variants.map((_,j)=>fresh(j));paint()
+ live.textContent=example.selectedOptions?.[0]?.textContent||scene;remember()
+}
+function restore(value){
+ const data=value?.privateContent
+ let ok=data?.v===32&&typeof data.scene==="string"&&Object.hasOwn(scenarios,data.scene)&&typeof data.s?.es==="boolean"&&typeof data.s.kg==="boolean"&&Array.isArray(data.plans)&&data.plans.length===3
+ if(ok){
+  if(plans.length&&JSON.stringify(data)===JSON.stringify(snapshot()))return
+  scene=data.scene
+  s={es:data.s.es,kg:data.s.kg};plans=JSON.parse(JSON.stringify(data.plans))
+  ok=variants.every((_,j)=>{choose(j);return valid()})
+ }
+ if(!ok){scene="late";s={kg:false,es:false};plans=variants.map((_,j)=>fresh(j))}
+ paint()
+}
+example.addEventListener("change",restart)
+reset.addEventListener("click",restart)
+hosts.forEach((h,j)=>h.addEventListener("click",ev=>{
+ const btn=ev.target.closest("button[data-do]")
+ if(!btn||btn.disabled)return
+ choose(j)
+ const cmd=btn.dataset.do
+ act(cmd);paint(j,cmd);remember()
+}))
+restore(window.signaturePreview?.widgetState)
+window.addEventListener("signature:restore",e=>{
+ const g=e.detail?.globals
+ if(g&&"widgetState" in g)restore(g.widgetState)
+})
+if(globalThis.Tweak)hosts.forEach((h,j)=>{
+ const opts={radius:16,gap:16,shade:78,accent:"#d71132"}
+ const apply=()=>{
+  h.style.setProperty("--r",opts.radius+"px")
+  h.style.setProperty("--gap32",opts.gap+"px")
+  h.style.setProperty("--shade32",opts.shade/100)
+  h.style.setProperty("--accent",opts.accent)
+ }
+ apply()
+ const tweak=new Tweak({container:h,onChange:apply})
+ tweak.addSlider(opts,"radius",{label:"Panel corners",min:8,max:24,unit:"px"})
+ tweak.addSlider(opts,"gap",{label:"Panel spacing",min:10,max:24,unit:"px"})
+ tweak.addColorPicker(opts,"accent",{label:"Primary action",reference:"--accent"})
+ if(j!==1)tweak.addSlider(opts,"shade",{label:"Photo shading",min:62,max:94,unit:"%"})
+})
+// ADAPT32
+})()
+</script>
+</main>
+</body>
+</html>

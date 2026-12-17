@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>29 · Search | Next Era Fitness</title>
+<link rel="stylesheet" href="../review.css">
+<script src="icons.js"></script>
+<script src="../review.js"></script>
+</head>
+<body data-default="Jump">
+<header class="reviewHeader">
+  <a href="../index.html#phase-signature-search">← All phases</a>
+  <strong>29 / Search</strong>
+  <span>Interactive study · Sample data</span>
+</header>
+<main class="reviewStage">
+<p class="decisionText">Jump for quick search, Refine for filters and Pins for frequent tasks.</p>
+<nav id="variantMenu" aria-label="Design variations"></nav>
+<details class="options" hidden><summary>Appearance</summary><div id="controls"></div></details>
+<div id="ne-search-29">
+  <div class="viz-row" style="margin-bottom:12px">
+    <label class="form-label" style="flex:1 1 234px;max-width:302px">
+      <span class="sr-only">Search example</span>
+      <select class="form-select" id="sr29-example">
+        <option value="member">Member · Across the app</option>
+        <option value="spanish">Member · Spanish exercise</option>
+        <option value="trainer">Trainer · Follow-ups</option>
+        <option value="staff">Staff · Unassigned members</option>
+        <option value="admin">Admin · Same name, two gyms</option>
+        <option value="empty">Member · No matches</option>
+        <option value="reassigned">Trainer · Reassigned client</option>
+        <option value="first">Member · First visit</option>
+      </select>
+    </label>
+    <button class="btn btn-ghost" type="button" id="sr29-reset">Restart example</button>
+  </div>
+  <div class="viz-carousel" aria-label="Signature search, filters and shortcuts">
+    <section data-variant="Jump" aria-label="Jump, search across my workspace">
+      <div class="sr29" aria-label="Jump"></div>
+    </section>
+    <section data-variant="Refine" aria-label="Refine, narrow results and sort a list" hidden>
+      <div class="sr29" aria-label="Refine"></div>
+    </section>
+    <section data-variant="Pins" aria-label="Pins, shortcuts and saved searches" hidden>
+      <div class="sr29" aria-label="Pins"></div>
+    </section>
+  </div>
+  <div class="sr-only" aria-live="polite" aria-atomic="true" id="sr29-live"></div>
+</div>
+<style>
+#ne-search-29{container:app29 / inline-size}
+.sr29{--black:#0c0c0f;--tile:#19191d;--raised:#25252b;--stroke:#333339;--white:#fbf9f6;--silver:#c1c0c9;--faint:#aaa9b0;--accent:#d71132;--rose:#ff7485;--wine:#43151f;--mint:#86e4bc;--gold:#f3c989;--r:16px;--pace:220ms;--serif:"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--cond:"Avenir Next Condensed","Arial Narrow",Impact,"Helvetica Neue",sans-serif;--mono:Menlo,Consolas,"Liberation Mono",monospace;--editorial:url("../reviews/assets/pull-day.webp");--action:url("../reviews/Signature/assets/kinetic.webp");font:14px/1.35 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;color-scheme:dark;color:var(--white);text-align:left;-webkit-font-smoothing:antialiased}
+.sr29 *{box-sizing:border-box;min-width:0}
+.sr29 :is(p,h1,h2,h3,button){font:inherit;color:inherit;padding:0;margin:0;border:none;background:none;text-align:left;letter-spacing:normal}
+.sr29 :is(p,h1,h2,h3,span,small,button,b,strong){overflow-wrap:anywhere}
+.sr29 h1,.sr29 h2{font:500 clamp(32px,4.4cqw,46px)/1.05 var(--serif);letter-spacing:-1.35px;text-wrap:balance}
+.sr29 h2{font-size:clamp(26px,3.2cqw,34px);letter-spacing:-.85px}
+.sr29 h3{font:620 17px/1.26 var(--sans);letter-spacing:-.2px}
+.sr29 b,.sr29 strong{font-weight:620}
+.sr29 em{font-weight:400}
+.sr29 svg{flex:none;vertical-align:middle}
+.sr29 .cap{font:550 11px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--silver)}
+.sr29 .rose{color:var(--rose)}
+.sr29 .mint{color:var(--mint)}
+.sr29 .fine,.sr29 small{font:400 14px/1.5 var(--sans);color:var(--silver)}
+.sr29 small{display:block;font-size:12.5px}
+.sr29 .fill{flex:1}
+.sr29 .fwd{display:flex;color:#bbb8c0}
+.sr29 .shell{background:var(--black);border-radius:21px;overflow:hidden;display:flex;flex-direction:column;min-height:628px}
+.sr29 .logo{display:inline-grid;gap:3px;text-align:center;align-self:flex-start;flex:none}
+.sr29 .logo b{font:500 21px/1.14 var(--serif);letter-spacing:3.9px}
+.sr29 .logo span{font:620 9px/1 var(--sans);letter-spacing:5.3px}
+.sr29 .line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.sr29 .group,.sr29 .stack,.sr29 .box,.sr29 .action,.sr29 .choices{display:flex;flex-direction:column;gap:9px}
+.sr29 .group{gap:7px}
+.sr29 .stack{gap:17px}
+.sr29 .action{gap:10px}
+.sr29 .box{background:var(--tile);border-radius:var(--r);padding:17px;gap:12px}
+.sr29 .pair{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.sr29 .pair+.pair{padding-top:10px;border-top:1px solid #ffffff15}
+.sr29 .tag{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border-radius:99px;font:540 12px/1.3 var(--sans);background:#29292f;color:#e3e1eb;max-width:100%}
+.sr29 .tag.rose{background:var(--wine);color:#ffb5be}
+.sr29 .tag.mint{background:#15372e;color:#b4f1d4}
+.sr29 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:570 14px/1.32 var(--sans);min-height:39px;transition:background-color var(--pace),filter var(--pace),transform var(--pace)}
+.sr29 button:disabled{opacity:.43}
+.sr29 :is(.primary,.second){padding:13px 16px;width:100%;min-height:51px;border-radius:calc(var(--r) - 3px);text-align:center;color:#fff;background:var(--accent);font-weight:630;font-size:15px;gap:10px}
+.sr29 .second{background:#2a2a30}
+.sr29 .link{color:#ffa4b2;font-size:13.5px}
+.sr29 .back{gap:3px;color:#d0ced6;font-size:13px;min-height:36px}
+.sr29 .glyph{width:41px;height:41px;display:inline-grid;place-items:center;flex:none;border-radius:calc(var(--r) * .75);background:#36363e;color:#e6e5eb}
+.sr29 .glyph.rose{color:#ff9caa;background:#4b1b27}
+.sr29 .glyph.mint{background:#173d32;color:#a6eaca}
+.sr29 .rowbtn,.sr29 .item,.sr29 .role{display:flex;align-items:center;gap:12px;justify-content:flex-start;width:100%;padding:14px 15px;border-radius:var(--r);text-align:left;background:var(--tile)}
+.sr29 .title{display:block;font:590 15px/1.3 var(--sans)}
+.sr29 .title+small{margin-top:3px}
+.sr29 .message{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.48;background:#28282e;padding:13px 14px;border-radius:13px;color:#e5e4eb}
+.sr29 .message svg{margin-top:1px}
+.sr29 .message.warn{color:#ffdcad;background:#3e2d1c}
+.sr29 .message.ok{color:#b4f0d0;background:#15372e}
+@media(prefers-reduced-motion:reduce){.sr29 *{transition:none!important;animation:none!important}}
+.sr29 .mast{display:flex;align-items:center;gap:17px;padding:12px 23px;background:#111114;border-bottom:1px solid #ffffff12}
+.sr29 .logo{align-self:center}
+.sr29 .logo b{font-size:18px;letter-spacing:3.4px}
+.sr29 .logo span{font-size:8px;letter-spacing:4.5px}
+.sr29 .place{display:flex;align-items:center;gap:9px;padding-left:17px;border-left:1px solid var(--stroke);color:var(--silver);font-weight:520;font-size:13px}
+.sr29 .avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(125deg,#623241,#321c28);color:#ffe9ed;font-size:12px;font-weight:650}
+.sr29 .work{display:flex;flex-direction:column;flex:1;gap:17px;padding:21px 23px 25px}
+.sr29 .head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sr29 .head .group{gap:5px}
+.sr29 .head h1{font-size:clamp(34px,4.45cqw,46px)}
+.sr29 .head .link{border-radius:12px;background:#1b1b20;color:#ece9ed;padding:10px 14px;gap:7px;font-size:13px}
+.sr29 .grid{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(300px,1fr);gap:17px;flex:1}
+.sr29 .grid.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sr29 .grid.reverse{grid-template-columns:minmax(300px,1fr) minmax(0,1.22fr)}
+.sr29 .col{display:flex;flex-direction:column;gap:14px}
+.sr29 .box{gap:15px;padding:18px}
+.sr29 .box .action:last-child,.sr29 .push{margin-top:auto}
+.sr29 .link{gap:4px;min-height:35px}
+.sr29 .primary,.sr29 .second{min-height:48px;padding:12px;font-size:14px}
+.sr29 .action .link{align-self:center}
+.sr29 .photo{min-height:338px;border-radius:var(--r);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px;position:relative;isolation:isolate;overflow:hidden;background:#23151b;padding:24px}
+.sr29 .photo:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#09080aff 0%,#09080acf 23%,transparent 72%),linear-gradient(110deg,#0b080ac7 0%,transparent 59%),var(--editorial) 63% 29% /cover}
+.sr29 .photo .tag{background:#17141bd9;color:#f9e7eb;padding:7px 11px;gap:7px}
+.sr29 .photo .tag svg{color:#ff97a9}
+.sr29 .photo .cap,.sr29 .photo .fine{color:#f7e6e8}
+.sr29 .photo .fine{font-size:15px}
+.sr29 .photo h2 em{color:#ffc4cd}
+.sr29 .photo .group{gap:8px}
+.sr29 .photo .base{width:100%;display:flex;flex-direction:column;gap:21px}
+.sr29 .segments{display:flex;gap:6px}
+.sr29 .segments i{flex:1;height:8px;background:#3a393f;border-radius:6px}
+.sr29 .segments i.done{background:var(--rose)}
+.sr29 .bar{height:7px;border-radius:8px;overflow:hidden;background:#35353c}
+.sr29 .bar i{display:block;height:100%;border-radius:8px;background:var(--rose)}
+.sr29 .gold,.sr29 .tag.gold{color:#ffdb96}
+.sr29 .tag.gold{background:#403021}
+.sr29 .choiceBar{display:flex;gap:4px;align-items:stretch;padding:4px;background:#101013;border-radius:12px}
+.sr29 .choiceBar button{flex:1;font-size:13px;color:var(--silver);text-align:center;min-height:36px;padding:7px 9px;border-radius:9px;gap:5px}
+.sr29 .choiceBar button[aria-pressed=true]{background:#37373e;color:#fff}
+.sr29{--gap29:16px;--shade29:.78}
+.sr29 .shell{min-height:658px}
+.sr29 .work,.sr29 .grid,.sr29 .col{gap:var(--gap29)}
+.sr29 .grow{flex:1}
+.sr29 .centerbox{justify-content:center;align-items:flex-start;padding:clamp(20px,3.6cqw,36px)}
+.sr29 .centerbox .action{margin-top:9px;width:100%}
+.sr29 .monogram{font:italic 800 18px/1 var(--sans);letter-spacing:-2px;color:#10211a;background:#abe0bd;display:inline-grid;place-items:center;width:24px;height:24px;transform:skewX(-9deg);border-radius:4px;padding-right:2px}
+.sr29 button.lang{background:#242429;min-height:35px;font-size:13px;padding:8px 13px;border-radius:22px}
+.sr29 .photo:before{background:linear-gradient(0deg,#0b0a0cff 0%,rgb(10 8 10 / var(--shade29)) 28%,transparent 85%),linear-gradient(115deg,#0b080aac 0%,transparent 50%),var(--editorial) 62% 25% /cover}
+.sr29 .shell{min-height:703px}
+.sr29 .grid{grid-template-columns:minmax(0,1.16fr) minmax(310px,1fr)}
+.sr29 .grid.reverse{grid-template-columns:minmax(280px,.85fr) minmax(0,1.15fr)}
+.sr29 .work{padding:23px 24px 26px}
+.sr29 .who{font-size:13px;color:var(--silver)}
+.sr29 .mast{gap:14px}
+.sr29 .mast .lang,.sr29 button.back,.sr29 .pen,.sr29 .cancel{min-height:36px;padding:7px 12px;border-radius:10px;font-size:13px}
+.sr29 .mast .lang{background:var(--raised)}
+.sr29 .back{background:#ffffff0d}
+.sr29 .shell{min-height:717px}
+.sr29 .work{padding:24px}
+.sr29 .output{display:flex;flex:1;flex-direction:column;gap:var(--gap29)}
+.sr29 .work,.sr29 .output,.sr29 .col,.sr29 .grid{gap:var(--gap29)}
+.sr29 .grid.jumpgrid{grid-template-columns:minmax(0,1.22fr) minmax(275px,1fr)}
+.sr29 .grid.refinegrid{grid-template-columns:minmax(228px,.59fr) minmax(0,1fr)}
+.sr29 .searchhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,1.31fr);align-items:center;gap:18px;margin:0 0 8px}
+.sr29 .searchhead h1{font-size:clamp(34px,4.5cqw,47px);letter-spacing:-1.45px}
+.sr29 .searchbox{display:flex;align-items:center;gap:11px;padding:4px 8px 4px 16px;background:#1c1c21;border:1px solid #45454f;border-radius:var(--r);min-height:54px;color:var(--silver)}
+.sr29 .searchbox:focus-within{border-color:#f17689}
+.sr29 .searchbox input{background:transparent;min-width:0;flex:1;color:var(--white);border:none;font:450 16px/1.4 var(--sans);padding:9px 0;margin:0}
+.sr29 .searchbox input::placeholder{color:#b3b1bc}
+.sr29 .searchbox input::-webkit-search-cancel-button{-webkit-appearance:none}
+.sr29 .searchbox span:empty{display:none}
+.sr29 .erase{width:36px;min-height:36px;background:#ffffff0f;border-radius:50%;flex:none}
+.sr29 .facetbar,.sr29 .applied{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.sr29 .applied:empty{display:none}
+.sr29 .facet,.sr29 .soft,.sr29 .saveview{background:#1f1f24;color:#dad9e0;border-radius:99px;padding:8px 13px;min-height:36px;font-weight:520;font-size:13px;gap:6px}
+.sr29 .facet[aria-pressed=true]{background:#f6f4f2;color:#18181c;font-weight:650}
+.sr29 .soft{background:#361a24;color:#ffb6c2;min-height:34px;border-radius:9px}
+.sr29 .saveview{background:#302129;color:#ffbac3;border-radius:11px;min-height:36px;gap:7px}
+.sr29 .saveview[aria-pressed=true]{background:#183a31;color:#aff3d3}
+.sr29 .listing,.sr29 .recents,.sr29 .views,.sr29 .shortlist{display:flex;flex-direction:column;background:var(--tile);gap:8px;border-radius:var(--r);padding:14px 18px}
+.sr29 .listing{flex:1}
+.sr29 .listing>.line:first-child{min-height:37px}
+.sr29 .rows{display:flex;flex:1;flex-direction:column}
+.sr29 .result,.sr29 .viewpair{display:flex;gap:9px;align-items:center;position:relative}
+.sr29 .result{flex:1;min-height:65px;max-height:101px}
+.sr29 .result+.result,.sr29 .viewpair+.viewpair{border-top:1px solid var(--stroke)}
+.sr29 :is(.resultbtn,.relatedbtn,.shortcutbtn,.recentbtn,.loadview){justify-content:flex-start;gap:13px;flex:1;padding:12px 0;text-align:left;min-height:60px}
+.sr29 .resultbtn .title,.sr29 .relatedbtn .title{font-size:15.5px}
+.sr29 .result .glyph,.sr29 .viewpair .glyph{height:39px;width:39px;border-radius:calc(var(--r) * .68);background:#2b2b33;color:#e2e1e8}
+.sr29 .result .glyph.rose,.sr29 .viewpair .glyph.rose{background:#411c27;color:#ff9caf}
+.sr29 .result small,.sr29 .viewpair small{font-weight:420;font-size:13px}
+.sr29 .result .fwd{color:#aaa8b4}
+.sr29 .result.visited .title{color:#ffadba}
+.sr29 .result.visited:before{content:"";position:absolute;left:-11px;top:28%;height:44%;width:3px;border-radius:4px;background:var(--rose)}
+.sr29 .pinbtn{min-height:37px;width:37px;flex:none;border-radius:11px;background:#26262c;color:#cccad6}
+.sr29 .pinbtn[aria-pressed=true],.sr29 .viewpair .pinbtn{color:#ff9ead;background:#41202a}
+.sr29 .pager{border-top:1px solid var(--stroke);padding-top:10px;font:500 12px/1.3 var(--mono);color:var(--silver)}
+.sr29 .pagebtn{padding:7px 10px;border-radius:10px;gap:4px;font-size:13px;background:#25252b;color:var(--white);min-height:35px}
+.sr29 .simple{font-size:13px;gap:5px;color:#ffabb7;min-height:35px}
+.sr29 .portrait{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;font:600 13px/1 var(--sans);color:#ffc2cd;background:#4b1e2b}
+.sr29 .portrait.sea{color:#adecd9;background:#193c36}
+.sr29 .portrait.violet{color:#ddd4ff;background:#39304b}
+.sr29 .photo.hero{min-height:386px;padding:clamp(20px,2.8cqw,30px);background:#24171a}
+.sr29 .hero h2,.sr29 .hero h1{font-size:clamp(38px,5.3cqw,56px);line-height:1.01;letter-spacing:-1.7px}
+.sr29 .hero .base{gap:25px}
+.sr29 .hero .group{gap:12px}
+.sr29 .hero .cap{color:#ffc0c9}
+.sr29 .hero .tag{font-size:12px;gap:8px}
+.sr29 .hero .primary,.sr29 .hero .second{min-height:51px;font-size:15px}
+.sr29 .hero:before{background:linear-gradient(0deg,#0c080bff 0%,rgb(10 8 10 / var(--shade29)) 36%,#0b0a0c00 77%),linear-gradient(118deg,#0c080a88 0%,transparent 57%),var(--editorial) 61% 29% /cover}
+.sr29 .hero.duo:before{background:linear-gradient(0deg,#110a0eff 0%,rgb(10 8 10 / var(--shade29)) 39%,transparent 95%),var(--action) 61% 31% /cover}
+.sr29 .hero.person:before{background:radial-gradient(ellipse at 65% 8%,#732537 0%,#391723 42%,#19161b 80%)}
+.sr29 .monoface{position:relative;display:grid;align-items:center;justify-items:center;isolation:isolate;width:100%;min-height:108px;flex:1}
+.sr29 .monoface svg{position:absolute;z-index:-1;left:-35%;top:-33%;height:169%;width:155%;opacity:.68}
+.sr29 .monoface strong{font:400 clamp(41px,5.2cqw,56px)/1 var(--serif);letter-spacing:-1.5px;display:grid;place-items:center;background:linear-gradient(150deg,#8a3545,#441b2a);box-shadow:0 0 0 1px #ffadbe55,0 10px 35px #17101552;color:#fff3f2;width:clamp(100px,13cqw,137px);aspect-ratio:1;border-radius:50%}
+.sr29 .comparebtn{display:flex;justify-content:flex-start;align-items:center;gap:12px;background:#2a2a30;border-radius:calc(var(--r) * .75);padding:14px 15px;width:100%}
+.sr29 .comparebtn .glyph{color:#ffafbf;background:#482532}
+.sr29 .match{padding:clamp(18px,2.7cqw,30px);gap:23px;justify-content:center}
+.sr29 .match .action{margin-top:6px}
+.sr29 .match .group{gap:12px}
+.sr29 .centerbox .choices{width:100%}
+.sr29 .none{display:flex;flex:1;flex-direction:column;gap:18px;justify-content:center;align-items:flex-start;padding:16px 8px;min-height:245px}
+.sr29 .none .group{gap:11px}
+.sr29 .filters{background:#17171b;gap:22px;padding:20px}
+.sr29 .filters .action:empty{display:none}
+.sr29 .filters .saveview{min-height:46px}
+.sr29 .filterset{display:grid;gap:11px}
+.sr29 .full{flex-direction:column;gap:4px;align-items:stretch}
+.sr29 .full .facet{justify-content:space-between;padding:9px 12px;width:100%;border-radius:calc(var(--r) * .66);min-height:42px;gap:9px;background:transparent;color:#d6d5de;font-size:14px}
+.sr29 .full .facet[aria-pressed=true]{background:#431e28;color:#ffd8de;box-shadow:inset 3px 0 var(--rose)}
+.sr29 .num{font:500 13px/1 var(--mono)}
+.sr29 .limit{padding:17px 0 0;gap:10px;justify-content:flex-start;border-top:1px solid var(--stroke);font-size:14px}
+.sr29 .tick{border:1px solid #84838e;display:grid;place-items:center;width:19px;height:19px;border-radius:5px;flex:none}
+.sr29 .limit[aria-pressed=true] .tick{background:#f3899c;border-color:#f3899c;color:#351820}
+.sr29 .sorter{display:flex;align-items:center;gap:6px;border-radius:10px;background:#28282e;padding:3px 9px;color:#f1eff4;max-width:100%}
+.sr29 .sorter select{display:block;max-width:100%;min-width:0;flex:1;font:500 13px/1.35 var(--sans);height:34px;padding:4px 0;color:var(--white);background:#28282e;border:none}
+.sr29 .choiceBar{background:#1c1c21;padding:5px;gap:5px}
+.sr29 .choiceBar button{min-height:38px}
+.sr29 .choiceBar button[aria-pressed=true]{background:#37373e;box-shadow:inset 0 -2px #ff8699}
+.sr29 .pinleft .hero{min-height:252px;padding:20px}
+.sr29 .pinleft .hero h2{font-size:clamp(31px,4.15cqw,44px)}
+.sr29 .pinleft .hero .base{gap:16px}
+.sr29 .pinleft .hero .group{gap:7px}
+.sr29 .pinleft .monoface{min-height:75px}
+.sr29 .pinleft .monoface strong{width:83px;font-size:35px}
+.sr29 .pinright>.line:has(.applied:empty):not(:has(button)){display:none}
+.sr29 .viewpair .loadview,.sr29 .mini button:not(.pinbtn){padding-block:10px}
+.sr29 .viewpair .title{font-size:14.5px}
+.sr29 .recents,.sr29 .views,.sr29 .shortlist{gap:4px}
+.sr29 .views{flex:1}
+.sr29 .viewpair{flex:1;min-height:66px;max-height:none}
+.sr29 .notice{display:flex;align-items:center;gap:11px;padding:8px 12px 8px 16px;background:#17382e;color:#b2f3d6;border-radius:var(--r);font-size:14px;line-height:1.4}
+.sr29 .notice.warn{background:#39291c;color:#ffe1aa}
+.sr29 .pick{justify-content:flex-start;padding:13px;background:#29292e;border-radius:12px}
+.sr29 .pick[aria-pressed=true]{background:#461d27;color:#ffc8d0;box-shadow:inset 0 0 0 1px #dc6578}
+.sr29 .grid.even>.box:not(.listing){padding:clamp(18px,2.6cqw,28px);gap:22px}
+.sr29 button:enabled:active{transform:scale(.988)}
+@media(hover:hover){
+ .sr29 button:enabled:hover{filter:brightness(1.21)}
+ .sr29 :is(.resultbtn,.loadview,.recentbtn,.relatedbtn,.shortcutbtn):hover .title{color:#ffb8c2}
+}
+@container app29 (max-width:824px){
+ .sr29 .work{padding:20px}
+ .sr29 .listing,.sr29 .recents,.sr29 .views,.sr29 .shortlist{padding:12px 14px}
+ .sr29 .result,.sr29 .viewpair{gap:7px}
+ .sr29 .grid.jumpgrid{grid-template-columns:1.2fr 1fr}
+ .sr29 .filters{padding:16px}
+ .sr29 .result :is(.glyph,.portrait){width:34px;height:34px}
+ .sr29 :is(.resultbtn,.relatedbtn,.shortcutbtn,.recentbtn,.loadview){gap:10px}
+ .sr29 .facet{font-size:12.5px;padding:8px 11px}
+ .sr29 .hero h1,.sr29 .hero h2{font-size:38px}
+ .sr29 .result .fwd{display:none}
+ .sr29 .shell{min-height:755px}
+}
+@container app29 (max-width:665px){
+ .sr29 .shell{min-height:946px}
+ .sr29 .work{padding:18px 15px}
+ .sr29 .grid,.sr29 .grid.jumpgrid,.sr29 .grid.refinegrid,.sr29 .grid.even{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:stretch}
+ .sr29 .searchhead{grid-template-columns:minmax(0,1fr);gap:15px;margin:0}
+ .sr29 .mast{gap:10px;padding:11px 15px}
+ .sr29 .mast .who{display:none}
+ .sr29 .searchhead h1{font-size:36px}
+ .sr29 .photo.hero{min-height:291px;gap:18px;padding:21px}
+ .sr29 .hero .group{gap:9px}
+ .sr29 .hero .base{gap:16px}
+ .sr29 .monoface{min-height:82px}
+ .sr29 .monoface strong{width:90px;font-size:37px}
+ .sr29 .result,.sr29 .viewpair{max-height:none}
+ .sr29 .full{flex-direction:row;gap:7px;flex-wrap:wrap}
+ .sr29 .full .facet{width:auto;min-height:36px;background:#28282d;font-size:13px;flex:auto;justify-content:space-between;padding:9px 11px}
+ .sr29 .filters{gap:14px}
+ .sr29 .filters .limit{padding-top:11px}
+ .sr29 .filters .action{margin:0}
+ .sr29 .listing>.line:first-child{min-height:34px}
+ .sr29 .pinleft .hero{min-height:244px}
+ .sr29 .pinsgrid:has(.pinright .listing) .pinright{grid-row:1}
+ .sr29 .pinsgrid:has(.pinright .listing) .pinleft{grid-row:2}
+ .sr29 .match{gap:15px}
+}
+@container app29 (max-width:485px){
+ .sr29 .shell{min-height:1055px}
+ .sr29 .mast .place{display:none}
+ .sr29 .work{padding:16px 12px}
+ .sr29 .result :is(.title,small),.sr29 .viewpair small{line-height:1.34}
+ .sr29 .result :is(.title),.sr29 .viewpair .title{font-size:14px}
+ .sr29 .listing,.sr29 .views,.sr29 .shortlist,.sr29 .recents{padding:12px}
+ .sr29 .result .glyph,.sr29 .portrait,.sr29 .viewpair .glyph{height:32px;width:32px}
+ .sr29 .searchbox{padding-left:12px;gap:8px}
+ .sr29 .result.visited:before{left:-8px}
+ .sr29 .pinbtn{width:35px}
+ .sr29 .viewpair,.sr29 .result{gap:5px}
+ .sr29 .hero h2,.sr29 .hero h1{font-size:35px}
+ .sr29 .photo.hero{padding:18px}
+ .sr29 .hero .fine{font-size:14px}
+ .sr29 .pair{gap:5px}
+ .sr29 .pager .pagebtn{padding:7px}
+ .sr29 .searchhead h1{font-size:33px}
+ .sr29 .full .facet{font-size:12.5px}
+ .sr29 .match .action{margin-top:0}
+}
+@container app29 (max-width:363px){
+ .sr29 .mast{gap:7px;padding-inline:11px}
+ .sr29 .work{padding-inline:10px}
+ .sr29 .searchbox input::placeholder{font-size:14px}
+ .sr29 .listing>.line:first-child{gap:6px}
+ .sr29 :is(.resultbtn,.relatedbtn,.shortcutbtn,.recentbtn,.loadview){gap:8px}
+ .sr29 .viewpair .glyph{display:none}
+ .sr29 .result small,.sr29 .viewpair small{font-size:12px}
+ .sr29 .mast .lang{padding-inline:8px}
+}
+@media(pointer:coarse){
+ .sr29 button,.sr29 .mast button.lang,.sr29 button.back,.sr29 .simple,.sr29 .full button.facet,.sr29 .choiceBar button,.sr29 .saveview,.sr29 .facet,.sr29 .soft,.sr29 .pagebtn,.sr29 button.link,.sr29 .sorter select{min-height:44px}
+ .sr29 button.pinbtn,.sr29 button.erase{width:44px;min-height:44px}
+}
+.sr29 .mast .shelf{min-height:36px;gap:6px;padding:8px 11px;background:#26262b;color:#f5f3f4;border-radius:10px;font-size:13px}
+.sr29 .mast .shelf[aria-pressed=true]{background:#431e2a;color:#ffb4c1}
+.sr29 .pinleft .shortlist .result,.sr29 .viewpair{max-height:none}
+@container app29 (max-width:735px){.sr29 .mast .who{display:none}}
+@container app29 (max-width:609px){.sr29 .mast .place{display:none}}
+@container app29 (max-width:415px){
+ .sr29 .mast .avatar{display:none}
+ .sr29 .mast .shelf{padding-inline:8px;gap:4px}
+ .sr29 .mast{gap:7px}
+ .sr29 .mast .logo b{font-size:16px;letter-spacing:2.6px}
+ .sr29 .mast .logo span{font-size:8px;letter-spacing:3.8px}
+}
+@container app29 (max-width:354px){
+ .sr29 .mast .shelf,.sr29 .mast .lang{font-size:12px;padding-inline:7px}
+ .sr29 .pagebtn{font-size:12px}
+}
+@media(pointer:coarse){.sr29 .mast .shelf{min-height:44px}}
+.sr29 .mobileplace{display:none}
+@container app29 (max-width:609px){.sr29 .mobileplace{display:inline}}
+.sr29 .listing .rows:has(.result:only-child) .result{flex:0 0 auto;max-height:none}
+.sr29 .listing:has(.result:only-child){flex:0 0 auto}
+.sr29 .listing .rows:has(.result:nth-child(2):last-child){flex:0 0 auto}
+.sr29 .listing:has(.result:nth-child(2):last-child){flex:0 0 auto}
+.sr29 .viewpair .fill,.sr29 .result .fill{overflow-wrap:anywhere}
+</style>
+<script>
+(()=>{
+const ART = window.signatureIcons
+const safe=(n,length)=>Number.isInteger(n)&&n>=0&&n<length
+const icon=(name,n=17)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ART[name]}</svg>`
+const b=(cmd,what,cls="",pressed=null,aria="",off=false)=>`<button class="cursor-interaction ${cls}" type="button" data-do="${cmd}"${aria?` aria-label="${aria}"`:""}${pressed!==null?` aria-${cls==="drawer"?"expanded":"pressed"}="${pressed}"`:""}${off?" disabled":""}>${what}</button>`
+const tag=(str,c="")=>`<span class="tag ${c}">${str}</span>`
+const cap=(str,c="")=>`<span class="cap ${c}">${str}</span>`
+const fine=str=>`<span class="fine">${str}</span>`
+const sm=str=>`<small>${str}</small>`
+const row=(a,z,cls="")=>`<div class="line ${cls}">${a}${z}</div>`
+const pair=(k,v)=>`<div class="pair">${fine(k)}<strong>${v}</strong></div>`
+const group=x=>`<div class="group">${x}</div>`
+const box=(x,c="")=>`<div class="box ${c}">${x}</div>`
+const heading=t=>`<h3>${t}</h3>`
+const titles=(t,desc)=>`<span class="fill"><span class="title">${t}</span>${sm(desc)}</span>`
+const arrow=`<span class="fwd">${icon("ChevronRight",16)}</span>`
+const actRow=(cmd,ic,t,d,c="",cls="rowbtn")=>b(cmd,glyph(ic,c)+titles(t,d)+arrow,cls)
+const link=(cmd,str,ic="ChevronRight")=>b(cmd,str+icon(ic,15),"link")
+const primary=(cmd,str,ic="ArrowRight",off=false)=>b(cmd,str+icon(ic),"primary",null,"",off)
+const second=(cmd,str,ic="")=>b(cmd,(ic?icon(ic):"")+str,"second")
+const back=(cmd,str)=>b(cmd,icon("ChevronLeft",15)+str,"back")
+const ribbons=`<svg aria-hidden="true" viewBox="0 0 500 156" preserveAspectRatio="none" fill="none">${Array.from({length:31},(_,j)=>`<path d="M${150+j*6} 185 C${345+j*5} ${100-j*3} ${250+j*6} ${22+j*4} ${480+j*3} -10" stroke="#ff8395" opacity="${.14+.017*j}" stroke-width="1"/>`).join("")}</svg>`
+const glyph=(name,c="")=>`<span class="glyph ${c}">${icon(name,19)}</span>`
+const stack=body=>`<div class="stack">${body}</div>`
+const action=body=>`<div class="action">${body}</div>`
+const brand=`<div class="logo"><b>NEXTERA</b><span>FITNESS</span></div>`
+const message=(body,c="")=>`<div class="message ${c}"${c==="warn"?' role="alert"':""}>${icon(c==="ok"?"CircleCheck":c==="warn"?"CircleAlert":"Info",18)}<span class="fill">${body}</span></div>`
+const col=(a,c="")=>`<div class="col ${c}">${a}</div>`
+const grid=(l,r,cls="")=>`<div class="grid ${cls}">${l}${r}</div>`
+const top=(k,d,act="")=>`<div class="head">${group(cap(k,"rose")+`<h1>${d}</h1>`)}${act}</div>`
+const T=(a,b)=>s.es?b:a
+const esc=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")
+const root=document.getElementById("ne-search-29"),hosts=Array.from(root.querySelectorAll(".sr29"))
+const el=n=>root.querySelector("#sr29-"+n),example=el("example"),reset=el("reset"),live=el("live")
+Object.assign(ART,{
+ Search:"<circle cx='10.5' cy='10.5' r='7.25'/><path d='m16 16 5 5'/>",
+ Close:"<path d='m6 6 12 12M6 18 18 6'/>",
+ Marker:"<path d='M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z'/><circle cx='12' cy='10' r='2.5'/>",
+ Sort:"<path d='M4 6h16M4 12h12M4 18h8'/>"
+})
+const scenes=["member","spanish","trainer","staff","admin","empty","reassigned","first"]
+const designs=["Jump","Refine","Pins"]
+const plans=["Strength foundations","Full body basics","Upper / lower"]
+const gyms=["Studio Norte","Bahía Club","Distrito Fitness"]
+const coaches=["Sofía Rivera","Mateo Cruz"]
+const PAGE=4
+let scene="member",s
+const role=()=>scene==="reassigned"?"trainer":["admin","staff","trainer"].includes(scene)?scene:"member"
+const is=r=>role()===r
+const pickRole=(member,trainer,staff,admin)=>({member,trainer,staff,admin})[role()]
+const title=t=>`<h2>${t}</h2>`
+const owner=()=>pickRole(T("Member","Miembro"),T("Trainer","Entrenadora"),T("Gym staff","Personal"),T("Platform admin","Administración"))
+const scope=()=>pickRole(T("My training","Mi entrenamiento"),T("My clients","Mis clientes"),T("Member roster","Miembros"),T("Member directory","Directorio de miembros"))
+const section=()=>pickRole("Performance","Portfolio","Roster","Atlas")
+const initials=name=>name.split(" ").map(v=>v[0]).join("").slice(0,2)
+const cats=()=>[is("admin")?T("All gyms","Todos los gimnasios"):T("All","Todo"),...pickRole([T("Workouts","Rutinas"),T("Machines","Máquinas"),T("Coaching","Entrenador"),T("History","Historial")],plans,plans,gyms)]
+const flagText=()=>pickRole(T("In today’s plan","En el plan de hoy"),T("Follow-up due","Seguimiento pendiente"),T("Needs a trainer","Sin entrenador"),T("Active only","Solo activos"))
+const rankNames=()=>[T("Best match","Relevancia"),T("Name A–Z","Nombre A–Z"),pickRole(T("Newest first","Más reciente"),T("Longest since visit","Visita más antigua"),T("Member number","N.º de miembro"),T("Member number","N.º de miembro"))]
+const exampleQuery=()=>pickRole(T("Try “remo”, NE-04 or Pull day","Prueba “row”, NE-04 o día de tirón"),T("Name, program or member ID","Nombre, programa o número"),T("Name, trainer or member ID","Nombre, entrenador o número"),T("Name, gym or member ID","Nombre, gimnasio o número"))
+const newFilter=(q="",cat=0,flag=false,sort=0)=>({q,cat,flag,sort})
+const filterOf=({q,cat,flag,sort})=>({q,cat,flag,sort})
+const filtered=(f=s)=>!!(f.q.trim()||f.cat||f.flag||f.sort)
+const norm=v=>v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ne[\s-]*(\d+)/g,"ne$1").replace(/[^a-z0-9]+/g," ").trim()
+const sig=f=>JSON.stringify([norm(f.q),f.cat,f.flag,f.sort])
+function fresh(es=false){
+ const q=scene==="spanish"?"remo":scene==="admin"?"Alex Rivera":scene==="empty"?"NE-99":""
+ const flag=["trainer","staff"].includes(scene)
+ const pins=scene==="first"?[]:pickRole(["pull","row"],["alex","noah"],["maya","luis"],["bahia"])
+ const recent=scene==="first"?[]:pickRole(["lat","note"],["maya","alex"],["alex","noah"],["norte","isa"])
+ const views=scene==="first"?[]:pickRole([newFilter("",2,true),newFilter("",4,false,2)],[newFilter("",0,true,2),newFilter("",2)],[newFilter("",0,true),newFilter("",1)],[newFilter("",2,true),newFilter("",1)])
+ return {...newFilter(q,0,flag),es,page:0,pins,recent,views,pinBrowse:!!(q||flag),expanded:false,allViews:false,id:"",trail:[],last:"",lost:false,notice:"",shelf:false,choice:-1,assigned:{},later:[],next:"",confirm:false}
+}
+const workName=()=>T("Pull day","Día de tirón")
+const stationIds=["lat","row","face","curl"]
+function training(){
+ const station=(id,en,es,code,zone,load,reps,days,tag)=>({id,cat:2,ic:"Dumbbell",name:T(en,es),other:T(es,en),code,place:T("Zone ","Zona ")+zone,flag:stationIds.includes(id),time:days,load,reps,alias:en+" "+es+" "+code+" "+tag})
+ const records=[
+  {id:"pull",cat:1,ic:"CalendarDays",name:workName(),other:T("Week 3 · Today","Semana 3 · Hoy"),flag:true,time:0,alias:"pull day dia de tiron entrenamiento workout program hoy today"},
+  station("lat","Lat pulldown","Jalón al pecho","NE-04","B",95,10,1,"back espalda cable"),
+  station("row","Seated row","Remo sentado","NE-12","B",80,10,2,"back espalda cable"),
+  {id:"note",cat:3,ic:"MessageCircle",name:T("Sofía’s feedback","Comentario de Sofía"),other:T("Pull day · Dec 15","Día de tirón · 15 dic"),flag:false,time:1,alias:"Sofia Rivera coach entrenadora feedback nota pull day tiron"},
+  {id:"recap",cat:4,ic:"History",name:T("Pull day recap","Resumen de tirón"),other:T("Dec 9 · 12 sets","9 dic · 12 series"),flag:false,time:7,alias:"pull day recap summary resumen tiron history historial"},
+  station("face","Face pull","Jalón a la cara","NE-16","B",35,12,3,"shoulders hombros cable"),
+  station("curl","Cable curl","Curl en polea","NE-20","C",25,12,4,"arms brazos"),
+  {id:"push",cat:1,ic:"CalendarDays",name:T("Push day","Día de empuje"),other:T("Week 3 · Saturday","Semana 3 · Sábado"),flag:false,time:5,alias:"push day dia de empuje workout entrenamiento program saturday sabado"},
+  station("press","Chest press","Prensa de pecho","NE-07","A",70,10,6,"push pecho chest"),
+  {id:"check",cat:3,ic:"NotebookPen",name:T("Weekly check-in","Revisión semanal"),other:T("Sofía Rivera · Friday","Sofía Rivera · Viernes"),flag:false,time:2,alias:"weekly check-in coach revision semanal friday"}
+ ]
+ return scene==="first"?records.filter(x=>x.cat===2).map(x=>({...x,flag:false})):records
+}
+function accounts(){
+ if(is("admin"))return [
+ ["norte","Alex Rivera","1042",1,true],["bahia","Alex Rivera","3098",2,true],["isa","Isabel Torres","3186",2,false],["mateo","Mateo Gil","6401",3,true],["mar","María Santos","1062",1,true],["sofia","Sofía López","3117",2,true],["noah","Noah Torres","1163",1,false],["emil","Emilio Vega","6403",3,true]
+ ].map(([id,name,code,cat,flag])=>({id,name,code,cat,flag,place:gyms[cat-1],ic:"IdCard",state:flag?T("Active","Activo"):T("Paused","En pausa"),alias:gyms[cat-1]+" "+code}))
+ const users=[
+ ["alex","Alex Rivera","1042",1,0,1,true,"Schedule request","Cambio de fecha"],
+ ["maya","Maya Lee","1186",2,-1,-1,true,"Welcome","Bienvenida"],
+ ["noah","Noah Torres","1163",1,0,12,true,"Check-in","Seguimiento"],
+ ["luis","Luis Vega","1108",3,1,3,false,"On track","Al día"],
+ ["isa","Isabel Cruz","1070",3,-1,5,false,"On track","Al día"],
+ ["nico","Nicolás Díaz","1169",2,0,4,false,"On track","Al día"],
+ ["mar","María Santos","1062",1,0,2,false,"On track","Al día"],
+ ["eli","Eliana Paz","1173",3,0,8,false,"On track","Al día"]
+ ]
+ return users.filter(([id,,,,coach])=>is("staff")||((coach===0||id==="maya")&&!(s.lost&&id==="alex"))).map(([id,name,code,cat,coach,time,due,en,es])=>{
+  const assigned=is("staff")?(s.assigned[id]??coach):0
+  const flag=is("staff")?assigned<0:due&&!s.later.includes(id)
+  const state=is("staff")?(flag?T("Unassigned","Sin entrenador"):coaches[assigned]):s.later.includes(id)?T("Tomorrow","Mañana"):T(en,es)
+  return {id,name,code,cat,time,assigned,flag,state,due,ic:"UserRound",place:gyms[0],alias:[code,plans[cat-1],coaches[assigned]||"unassigned sin entrenador",is("trainer")?en+" "+es:""].join(" ")}
+ })
+}
+const records=()=>is("member")?training():accounts()
+const get=id=>records().find(x=>x.id===id)
+const ident=r=>is("member")?r.name+(r.code?" · "+r.code:""):r.name+" · "+r.place+" · #"+r.code
+const sub=r=>is("member")?(r.code?r.code+" · "+r.other:r.other):is("admin")?r.place+" · #"+r.code:"#"+r.code+" · "+r.state+(is("trainer")&&s.sort===2?" · "+recency(r):"")
+const firstLine=r=>is("member")?cats()[r.cat]:is("admin")?r.state:plans[r.cat-1]
+function hits(f=s){
+ const tokens=norm(f.q).split(" ").filter(Boolean)
+ const search=r=>norm([r.name,r.alias,r.code||"",r.other||"",r.place||"",r.state||""].join(" "))
+ const score=r=>tokens.length?(norm(r.code||"")===norm(f.q)?-3:norm(r.name)===norm(f.q)?-2:norm(r.name).startsWith(norm(f.q))?-1:0):0
+ return records().filter(r=>(!f.cat||r.cat===f.cat)&&(!f.flag||r.flag)&&(!f.q.trim()||tokens.length>0&&tokens.every(t=>search(r).includes(t)))).sort((a,z)=>{
+  if(f.sort===1)return norm(a.name).localeCompare(norm(z.name))||String(a.code||"").localeCompare(String(z.code||""))
+  if(f.sort===2)return is("member")?a.time-z.time:is("trainer")?(z.time<0?0:z.time)-(a.time<0?0:a.time):Number(a.code)-Number(z.code)
+  return score(a)-score(z)
+ })
+}
+const exactView=()=>s.views.findIndex(f=>sig(f)===sig(s))
+const filterTitle=f=>[f.q.trim()?"“"+esc(f.q.trim())+"”":"",f.cat?cats()[f.cat]:"",f.flag?flagText():""].filter(Boolean).join(" · ")||cats()[0]
+const count=n=>String(n)+(n===1?T(" result"," resultado"):T(" results"," resultados"))
+const most=()=>Math.max(0,Math.ceil(hits().length/PAGE)-1)
+const slice=()=>hits().slice(s.page*PAGE,(s.page+1)*PAGE)
+const pinned=id=>s.pins.includes(id)
+const pinLabel=id=>pinned(id)?T("Unpin","Desfijar"):T("Pin","Fijar")
+const matchIssue=()=>is("admin")&&hits().length>1&&hits()[0].name===hits()[1].name
+const sortChoices=()=>`<label class="sorter">${icon("Sort",16)}<select class="cursor-interaction" data-sort aria-label="${T("Sort results","Orden de resultados")}">${rankNames().map((t,j)=>`<option value="${j}"${s.sort===j?" selected":""}>${t}</option>`).join("")}</select></label>`
+const mast=i=>`<div class="mast">${brand}<div class="place">${is("admin")?icon("Building2")+T("Platform","Plataforma"):`<span class="monogram">N</span>Studio Norte`}</div><div class="fill"></div><span class="who">${owner()}</span>${!s.id&&i!==2?`<span data-shelf>${shelfButton()}</span>`:""}${b("lang",T("Español","English"),"lang",null,T("Cambiar a español","Switch to English"))}<span class="avatar">${pickRole("AR","SR","MC","JL")}</span></div>`
+const shelfButton=()=>b("shelf",icon(s.shelf?"ChevronLeft":"Pin",15)+(s.shelf?T("Results","Resultados"):T("Saved","Guardado")),"shelf",s.shelf)
+const pinBtn=r=>b("pin:"+r.id,icon(pinned(r.id)?"PinOff":"Pin",17),"pinbtn",pinned(r.id),pinLabel(r.id)+" · "+ident(r))
+const clearText=()=>T("Clear all","Borrar todo")
+const simple=(cmd,txt,ic="")=>b(cmd,(ic?icon(ic,15):"")+txt,"simple")
+const iconCell=r=>is("member")?glyph(r.ic,r.cat===1?"rose":""):`<span class="portrait ${r.cat===2?"violet":r.cat===3?"sea":""}">${initials(r.name)}</span>`
+const resultRow=(r,mini=false,source="result")=>`<div class="result ${mini?"mini":""} ${s.last===r.id?"visited":""}">${b("open:"+r.id,iconCell(r)+titles(r.name,sub(r))+(mini?"":arrow),source+"btn")}${pinBtn(r)}</div>`
+const searchBar=()=>`<div class="searchbox">${icon("Search",21)}<input type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${T("Search","Buscar")} · ${scope()}" maxlength="48" placeholder="${exampleQuery()}" value="${esc(s.q)}" data-search><span data-clear>${queryClear()}</span></div>`
+const queryClear=()=>s.q?b("clearq",icon("Close",17),"erase",null,T("Clear text","Borrar texto")):""
+const context=()=>section()+" / "+scope()+'<span class="mobileplace"> · '+(is("admin")?owner():"Studio Norte")+"</span>"
+function searchHead(i){
+ const text=[T("Quick search","Búsqueda rápida"),T("Browse","Explorar"),T("Shortcuts","Atajos")][i]
+ return `<div class="searchhead">${group(cap(context(),"rose")+`<h1>${text}</h1>`)}${searchBar()}</div>`
+}
+function saveView(){
+ if(!filtered(s))return ""
+ const on=exactView()>=0
+ return b("save",icon(on?"Check":"Pin",15)+(on?T("Unsave search","Quitar búsqueda"):T("Save search","Guardar búsqueda")),"saveview",on)
+}
+function filterBar(full=false){
+ const controls=cats().map((label,j)=>{
+  const total=hits({...s,cat:j}).length
+  return b("cat:"+j,(full?`<span>${label}</span><span class="num">${total}</span>`:(s.cat===j?icon("Check",13):"")+label),"facet",s.cat===j)
+ }).join("")
+ return `<div class="facetbar ${full?"full":""}" role="group" aria-label="${T("Filter by","Filtrar por")}">${controls}</div>`
+}
+const checkFlag=()=>b("flag",`<span class="tick">${s.flag?icon("Check",14):""}</span><span class="fill">${flagText()}</span>`,"limit",s.flag)
+const applied=()=>`<div class="applied">${s.cat?b("cat:0",cats()[s.cat]+icon("Close",14),"soft",null,T("Remove filter","Quitar filtro")+" · "+cats()[s.cat]):""}${s.flag?b("flag",flagText()+icon("Close",14),"soft",null,T("Remove filter","Quitar filtro")+" · "+flagText()):""}${s.sort?b("sort:0",rankNames()[s.sort]+icon("Close",14),"soft",null,T("Restore best match","Restablecer relevancia")):""}</div>`
+function pager(){
+ const total=most()+1
+ if(total===1)return ""
+ return row(b("prev",icon("ChevronLeft",15)+T("Previous","Anterior"),"pagebtn",null,T("Previous page","Página anterior"),s.page===0),`<span>${s.page+1} / ${total}</span>`+b("next",T("Next","Siguiente")+icon("ChevronRight",15),"pagebtn",null,T("Next page","Página siguiente"),s.page===total-1),"pager")
+}
+function emptyBox(){
+ const extra=hits({...s,cat:0,flag:false}).length
+ const noMatch=extra?T("Try removing the filters.","Prueba sin los filtros."):is("member")?T("Try a code like NE-12 or a name like “remo”.","Prueba un código como NE-12 o un nombre como “row”."):T("Check the spelling or try a member number.","Revisa la ortografía o prueba con el número de miembro.")
+ return `<div class="none">${glyph("Search")}${group(title(T("No matches","Sin coincidencias"))+fine(noMatch))}${extra?second("loosen",T("Clear filters","Quitar filtros"),"SlidersHorizontal"):second("clear",clearText(),"RotateCcw")}</div>`
+}
+function listing(mode){
+ const arr=slice()
+ const head=mode==="jump"?row(cap((s.q||s.cat||s.flag)?count(hits().length):T("Top matches","Resultados destacados")),saveView()):row(cap(count(hits().length)),sortChoices())
+ return `<div class="listing">${head}${arr.length?`<div class="rows">${arr.map(r=>resultRow(r)).join("")}</div>`+pager():emptyBox()}</div>`
+}
+function leadInfo(r){
+ if(!is("member"))return [r.place+" · #"+r.code,r.name,is("admin")?r.state:r.state+" · "+plans[r.cat-1]]
+ if(r.code)return [r.place+" · "+r.code,r.name,r.other+(scene==="first"?"":` · ${r.load} lb × ${r.reps}`)]
+ if(r.id==="pull")return [T("Today · Week 03","Hoy · Semana 03"),r.name,T("4 exercises · 12 sets · 42 min","4 ejercicios · 12 series · 42 min")]
+ if(r.id==="push")return [T("Saturday · Week 03","Sábado · Semana 03"),r.name,T("3 exercises · 9 sets · 32 min","3 ejercicios · 9 series · 32 min")]
+ return [cats()[r.cat],r.name,r.other]
+}
+function feature(r,pin=false){
+ const [tagline,name,meta]=leadInfo(r)
+ const label=is("member")?r.cat===1?T("View workout","Ver rutina"):r.cat===2?T("View machine","Ver máquina"):r.cat===4?T("View recap","Ver resumen"):T("Read details","Ver detalles"):is("trainer")?T("Open journal","Abrir diario"):T("View member","Ver miembro")
+ const face=is("member")?"":`<div class="monoface">${ribbons}<strong>${initials(r.name)}</strong></div>`
+ return `<div class="photo hero grow ${!is("member")?"person":pin?"duo":""}">${tag(icon(pin?"Pin":r.ic,15)+(pin?T("Pinned","Fijado"):firstLine(r)))}${face}<div class="base">${group(cap(tagline)+title(name)+fine(meta))}${primary("open:"+r.id,label)}</div></div>`
+}
+function sameNames(){
+ return box(glyph("Users","rose")+group(title(T("Same name, two gyms","Mismo nombre, dos gimnasios"))+fine(T("Choose the gym and member number before opening a record.","Elige el gimnasio y el número de miembro antes de abrir la ficha.")))+action(hits().filter(r=>r.name===hits()[0].name).map(r=>actRow("open:"+r.id,"Building2",r.place,r.name+" · #"+r.code,"","comparebtn")).join("")),"match grow")
+}
+const suggestions=()=>pickRole([["row","NE-12"],["jalon","Jalón"],["curl","Curl"]],[["maya","Maya"],["noah","Noah"],["nico","Nicolás"]],[["maya","Maya"],["luis","Luis"],["isa","Isabel"]],[["norte","Norte"],["bahia","Bahía"],["1062","#1062"]])
+function suggested(){
+ return box(cap(T("Try searching for","Prueba con"))+title(T("Start with a name","Empieza con un nombre"))+`<div class="choices">${suggestions().map(([k,t])=>b("suggest:"+k,icon("Search",16)+`<span class="fill">${t}</span>`+arrow,"comparebtn")).join("")}</div>`,"grow centerbox")
+}
+function jump(){
+ const list=slice()
+ const warning=s.flag||s.sort?row(applied(),simple("clear",clearText())):""
+ const left=col(filterBar()+warning+listing("jump"))
+ return grid(left,list.length?matchIssue()&&s.page===0?sameNames():feature(list[0]):suggested(),"jumpgrid")
+}
+function refine(){
+ const filters=box(row(heading(T("Filters","Filtros")),filtered()?simple("clear",clearText()):icon("SlidersHorizontal",18))+`<div class="filterset">${cap(pickRole(T("Section","Sección"),T("Program","Programa"),T("Program","Programa"),T("Gym","Gimnasio")))}${filterBar(true)}</div>`+(scene!=="first"?checkFlag():"")+action(saveView()||sm(T("Choose a filter to save this list.","Elige un filtro para guardar la lista."))),"filters")
+ return grid(filters,col(applied()+listing("refine")),"refinegrid")
+}
+function views(){
+ const list=s.allViews?s.views:s.views.slice(0,3)
+ return `<div class="views">${row(heading(T("Saved searches","Búsquedas guardadas")),s.views.length>3?simple("views",s.allViews?T("Show less","Ver menos"):T("View all","Ver todo")):tag(String(s.views.length)))}${list.length?list.map((f,j)=>`<div class="viewpair">${b("load:"+j,glyph("SlidersHorizontal","rose")+titles(filterTitle(f),count(hits(f).length)+" · "+rankNames()[f.sort]),"loadview")}${b("remove:"+j,icon("PinOff",16),"pinbtn",null,T("Remove saved search","Quitar búsqueda")+" · "+filterTitle(f))}</div>`).join(""):sm(T("Save a search to reuse its filters and order.","Guarda una búsqueda para reutilizar sus filtros y orden."))}</div>`
+}
+function shortcuts(shelf=false){
+ const pins=s.pins.map(get).filter(Boolean)
+ const x=pins.length?feature(pins[0],true)+`<div class="shortlist">${row(cap(T("Pinned","Fijados")+" · "+pins.length),simple("pin:"+pins[0].id,T("Unpin top","Quitar primero"),"PinOff"))}${(s.expanded?pins.slice(1):pins.slice(1,3)).map(r=>resultRow(r,true,"shortcut")).join("")}${pins.length>3?simple("expand",s.expanded?T("Show less","Ver menos"):T("Show all pins","Ver todos")):""}</div>`:box(glyph("Pin","rose")+title(T("Pin a shortcut","Fija un atajo"))+fine(T("Use the pin beside a result to keep it here.","Usa la chincheta junto a un resultado para guardarlo aquí."))+second("browse",T("Browse results","Ver resultados"),"Search"),"centerbox grow")
+ const recent=s.recent.map(get).filter(Boolean)
+ const home=views()+`<div class="recents">${row(heading(T("Recently opened","Vistos recientemente")),recent.length?simple("forget",T("Clear","Borrar")):"")}${recent.length?recent.slice(0,2).map(r=>resultRow(r,true,"recent")).join(""):sm(T("Your recently opened items will appear here.","Aquí aparecerán los últimos elementos que abras."))}</div>`
+ const found=row(applied(),saveView())+listing("pins")
+ const tabs=`<div class="choiceBar">${b("saved",T("Saved","Guardado"),"",!s.pinBrowse)}${b("browse",T("Results","Resultados")+" · "+hits().length,"",s.pinBrowse)}</div>`
+ return grid(col(x,"pinleft"),col(shelf?home:tabs+(s.pinBrowse?found:home),"pinright"),"even pinsgrid")
+}
+const trainerName=r=>r.assigned===-1?T("Unassigned","Sin entrenador"):coaches[r.assigned]
+const recency=r=>r.time===-1?T("No visits yet","Sin visitas"):r.time===1?T("Yesterday","Ayer"):T(r.time+" days ago","Hace "+r.time+" días")
+const lineup=()=>[s.next,...stationIds.filter(id=>id!==s.next)].filter(Boolean).map(get)
+function workoutDetail(r){
+ if(r.id==="pull"){
+  const order=lineup()
+  return box(row(heading(T("Exercise order","Orden de ejercicios")),tag(T("Today","Hoy"),"rose"))+`<div class="rows">${order.map(x=>resultRow(x,true,"related")).join("")}</div>`+sm(T("Choose a machine to see its target. Opening it won’t log a set.","Elige una máquina para ver la meta. Abrirla no registra una serie.")),"grow")
+ }
+ if(r.code){
+  const on=r.id===s.next
+  return box(cap(T("Machine details","Detalles de máquina"),"rose")+title(r.other)+pair(T("Location","Ubicación"),r.place)+pair(T("Station","Máquina"),r.code)+(r.flag?pair(T("First set target","Meta de la primera serie"),`${r.load} lb × ${r.reps}`):"")+action((r.flag?on?message(T("First in today’s lineup.","Primero en la rutina de hoy."),"ok")+second("unfirst",T("Restore planned order","Restablecer el orden"),"Undo2"):primary("first",T("Move to first today","Poner primero hoy"),"ArrowUp"):sm(T("This station is outside today’s plan.","Esta máquina no figura en el plan de hoy.")))+(!s.trail.length&&r.flag?link("lineup",T("See today’s workout","Ver rutina de hoy")):"")),"grow")
+ }
+ const rows=r.id==="push"?[[T("Chest press","Prensa de pecho"),"3 × 10"],[T("Shoulder press","Press de hombros"),"3 × 10"],[T("Triceps extension","Extensión de tríceps"),"3 × 12"]]:r.id==="recap"?[[T("Sets","Series"),"12"],[T("Reps","Repeticiones"),"132"],[T("Volume","Volumen"),"7,310 lb"]]:[]
+ if(rows.length)return box(cap(r.other,"rose")+title(r.name)+rows.map(([k,v])=>pair(k,v)).join("")+action(link("lineup",T("Open today’s workout","Abrir rutina de hoy"))),"grow")
+ const note=r.id==="note"
+ return box(cap(T("Coach · Sofía Rivera","Entrenadora · Sofía Rivera"),"rose")+title(note?T("Next pull session","Próxima sesión de tirón"):T("Friday check-in","Revisión del viernes"))+fine(note?T("I updated the first target on NE-04 to 95 lb × 10. Your other two sets are unchanged.","Actualicé la primera meta en NE-04 a 95 lb × 10. Las otras dos series siguen igual."):T("Which session fit your schedule best this week? Let’s use it to plan the next one.","¿Qué sesión encajó mejor en tu horario esta semana? Podemos usarla para planificar la próxima."))+action(primary("lineup",T("Open today’s workout","Abrir rutina de hoy"))),"grow")
+}
+function peopleDetail(r){
+ const label=cap(scope()+" · #"+r.code,"rose")
+ if(is("admin"))return box(label+title(r.place)+pair(T("Member name","Nombre"),r.name)+pair(T("Member ID","N.º de miembro"),"#"+r.code)+pair(T("Status","Estado"),r.state)+action(sm(T("This record belongs to ","Esta ficha pertenece a ")+r.place+".")+primary("gym",T("Browse this gym","Ver este gimnasio"),"Building2")),"grow")
+ if(is("trainer"))return box(label+title(r.state)+pair(T("Program","Programa"),plans[r.cat-1])+pair(T("Last visit","Última visita"),recency(r))+pair(T("Trainer","Entrenadora"),trainerName(r))+action(r.due?sm(T("Only your follow-up list changes. No message will be sent.","Solo cambia tu lista de seguimiento. No se enviará ningún mensaje."))+primary("later",s.later.includes(r.id)?T("Return to today","Devolver a hoy"):T("Follow up tomorrow","Dar seguimiento mañana"),"CalendarDays"):sm(T("No follow-up is due.","No hay seguimiento pendiente."))),"grow")
+ if(s.confirm)return box(cap(T("Confirm assignment","Confirmar asignación"),"rose")+title(r.name)+fine(r.place+" · #"+r.code)+pair(T("Current","Actual"),trainerName(r))+pair(T("Proposed","Propuesta"),coaches[s.choice])+sm(T("The training program stays the same.","El programa de entrenamiento se conserva."))+action(primary("confirm",T("Assign trainer","Asignar entrenador"),"Check")+back("revise",T("Edit selection","Cambiar selección"))),"grow")
+ return box(label+title(T("Trainer assignment","Asignación de entrenador"))+pair(T("Program","Programa"),plans[r.cat-1])+pair(T("Current","Actual"),trainerName(r))+`<div class="choices">${coaches.map((name,j)=>b("choose:"+j,icon(s.choice===j?"CircleCheck":"UserRound")+name,"pick",s.choice===j,"",r.assigned===j)).join("")}</div>`+action(primary("review",T("Review change","Revisar cambio"),"ArrowRight",s.choice===-1||s.choice===r.assigned)),"grow")
+}
+function detail(i){
+ const r=get(s.id)
+ const text=s.trail.length?T("Back to previous item","Volver al elemento anterior"):(i===2?!s.pinBrowse:s.shelf)?T("Back to shortcuts","Volver a atajos"):T("Back to results","Volver a resultados")
+ const [k,t,d]=leadInfo(r)
+ const photo=`<div class="photo hero grow ${is("member")?"":"person"}">${tag(icon(r.ic)+firstLine(r))}${is("member")?"":`<div class="monoface">${ribbons}<strong>${initials(r.name)}</strong></div>`}<div class="base">${group(cap(k)+`<h1>${t}</h1>`+fine(d))}${b("pin:"+r.id,icon(pinned(r.id)?"PinOff":"Pin")+pinLabel(r.id),"second",pinned(r.id))}</div></div>`
+ return row(back("back",text),cap(context()))+grid(photo,is("member")?workoutDetail(r):peopleDetail(r),"even")
+}
+function notice(){
+ const info={
+  lost:T("This member is no longer assigned to you. Their record and shortcuts were removed.","Ya no tienes a este miembro asignado. Se quitaron su ficha y sus atajos."),
+  saved:T("Search saved in Shortcuts.","Búsqueda guardada en Atajos."),
+  removed:T("Saved search removed.","Búsqueda eliminada."),
+  later:T("Moved to tomorrow. Today’s list has been updated.","Se pasó a mañana. Se actualizó la lista de hoy."),
+  returned:T("Back on today’s list.","De nuevo en la lista de hoy."),
+  assigned:T("Trainer assigned. The program is unchanged.","Entrenador asignado. Se conserva el programa."),
+  full:T("Remove a saved search before saving another.","Quita una búsqueda guardada antes de añadir otra.")
+ }
+ if(!info[s.notice])return ""
+ return `<div class="notice ${["lost","full"].includes(s.notice)?"warn":""}">${icon(["lost","full"].includes(s.notice)?"CircleAlert":"CircleCheck")}<span class="fill">${info[s.notice]}</span>${b("dismiss",icon("Close",16),"erase",null,T("Dismiss","Cerrar"))}</div>`
+}
+function body(i){
+ const content=s.shelf&&i!==2?shortcuts(true):[jump,refine,shortcuts][i]()
+ return notice()+content
+}
+function screen(i){
+ return `<div class="shell v${i}" lang="${T("en","es-PR")}">${mast(i)}<div class="work">${s.id?notice()+detail(i):searchHead(i)+`<div class="output" data-output>${body(i)}</div>`}</div></div>`
+}
+function snapshot(){return {v:29,scene,s:JSON.parse(JSON.stringify(s))}}
+function remember(){
+ const modelContent={phase:29,workspace:role(),example:scene,language:T("English","Español"),section:cats()[s.cat],results:hits().length,pins:s.pins.length,savedSearches:s.views.length,page:s.id?"detail":"search"}
+ window.signaturePreview?.setWidgetState?.({modelContent,privateContent:snapshot()})?.catch(()=>{})
+}
+function cleanFilter(raw){
+ return newFilter(typeof raw?.q==="string"?raw.q.slice(0,48):"",safe(raw?.cat,cats().length)?raw.cat:0,raw?.flag===true&&scene!=="first",safe(raw?.sort,3)?raw.sort:0)
+}
+function restore(input){
+ const p=input?.privateContent
+ if(p&&s&&JSON.stringify(p)===JSON.stringify(snapshot()))return
+ const ok=p?.v===29&&scenes.includes(p.scene)&&p.s&&typeof p.s==="object"
+ scene=ok?p.scene:"member";s=fresh()
+ if(ok){
+  const r=p.s
+  Object.assign(s,cleanFilter(r))
+  for(const k of ["es","pinBrowse","expanded","allViews","shelf"])if(typeof r[k]==="boolean")s[k]=r[k]
+  s.lost=scene==="reassigned"&&r.lost===true
+  const valid=id=>typeof id==="string"&&!!get(id)
+  for(const k of ["recent","pins","trail","later"])if(Array.isArray(r[k]))s[k]=Array.from(new Set(r[k].filter(valid))).slice(0,k==="recent"?4:12)
+  for(const k of ["id","last"])s[k]=valid(r[k])?r[k]:""
+  if(!s.id)s.trail=[]
+  if(is("member")&&stationIds.includes(r.next)&&scene!=="first")s.next=r.next
+  if(is("staff")){
+   if(r.assigned&&typeof r.assigned==="object")for(const row of records())if(safe(r.assigned[row.id],2))s.assigned[row.id]=r.assigned[row.id]
+   if(s.id&&safe(r.choice,2)&&r.choice!==get(s.id).assigned){s.choice=r.choice;s.confirm=r.confirm===true}
+  }
+  if(Array.isArray(r.views))s.views=r.views.map(cleanFilter).filter((v,j,a)=>filtered(v)&&a.findIndex(x=>sig(x)===sig(v))===j).slice(0,8)
+  if(["lost","saved","removed","full","assigned","later","returned"].includes(r.notice))s.notice=r.notice
+  s.page=safe(r.page,most()+1)?r.page:0
+ }
+ example.value=scene
+ paint()
+}
+function restart(){
+ scene=scenes.includes(example.value)?example.value:"member"
+ s=fresh(s.es)
+ paint("restart");remember()
+}
+function search(f,show=true){
+ Object.assign(s,cleanFilter(f));s.page=0;s.last="";s.shelf=false;s.pinBrowse=show;s.notice=""
+}
+function forgetRecord(id){
+ s.pins=s.pins.filter(x=>x!==id);s.recent=s.recent.filter(x=>x!==id);s.trail=s.trail.filter(x=>x!==id)
+ s.views=s.views.filter(f=>!f.q||!hits(f).some(r=>r.id===id))
+ if(s.last===id)s.last=""
+}
+function openRecord(id){
+ if(!get(id)||s.id===id)return
+ if(scene==="reassigned"&&!s.lost&&id==="alex"){
+  forgetRecord(id);s.id="";s.lost=true;s.notice="lost";s.page=Math.min(s.page,most());return
+ }
+ if(s.id){
+  if(s.trail.includes(id))s.trail=s.trail.slice(0,s.trail.indexOf(id))
+  else s.trail.push(s.id)
+ }
+ s.id=id;s.choice=-1;s.confirm=false
+ s.recent=[id,...s.recent.filter(k=>k!==id)].slice(0,4)
+}
+function goBack(){
+ s.last=s.id;s.id=s.trail.pop()||"";s.confirm=false;s.choice=-1;s.page=Math.min(s.page,most())
+ if(!s.id&&!slice().some(r=>r.id===s.last))s.last=""
+}
+function act(cmd){
+ const [k,arg]=cmd.split(":"),j=Number(arg)
+ if(k==="lang"){s.es=!s.es;return}
+ if(k==="dismiss"){s.notice="";return}
+ const previous=s.notice
+ s.notice=""
+ if(k==="pin"&&get(arg)){
+  s.pins=pinned(arg)?s.pins.filter(x=>x!==arg):[arg,...s.pins]
+  s.page=Math.min(s.page,most())
+  return
+ }
+ if(s.id){
+  const r=get(s.id)
+  if(k==="back"){
+   goBack()
+   if(["later","returned","assigned"].includes(previous))s.notice=previous
+  }else if(k==="open"&&r.id==="pull"&&stationIds.includes(arg))openRecord(arg)
+  else if(k==="lineup"&&is("member"))openRecord("pull")
+  else if(k==="first"&&r.code&&r.flag&&is("member"))s.next=r.id
+  else if(k==="unfirst")s.next=""
+  else if(k==="gym"&&is("admin")){goBack();search(newFilter("",r.cat))}
+  else if(k==="later"&&is("trainer")&&r.due){
+   const on=s.later.includes(r.id)
+   s.later=on?s.later.filter(id=>id!==r.id):[...s.later,r.id]
+   s.notice=on?"returned":"later";s.page=Math.min(s.page,most())
+  }else if(is("staff")){
+   if(k==="choose"&&!s.confirm&&safe(j,coaches.length)&&r.assigned!==j)s.choice=j
+   else if(k==="review"&&safe(s.choice,2)&&r.assigned!==s.choice)s.confirm=true
+   else if(k==="revise")s.confirm=false
+   else if(k==="confirm"&&s.confirm&&safe(s.choice,2)&&r.assigned!==s.choice){
+    s.assigned[r.id]=s.choice;s.confirm=false;s.choice=-1;s.notice="assigned";s.page=Math.min(s.page,most())
+   }
+  }
+  return
+ }
+ switch(k){
+  case "open":openRecord(arg);break
+  case "cat":if(safe(j,cats().length))search({...s,cat:j});break
+  case "flag":search({...s,flag:!s.flag});break
+  case "sort":if(safe(j,3))search({...s,sort:j});break
+  case "clear":search(newFilter());break
+  case "loosen":search({...s,cat:0,flag:false});break
+  case "clearq":search({...s,q:""});break
+  case "suggest":{const v=suggestions().find(x=>x[0]===arg);if(v)search(newFilter(v[1]));break}
+  case "next":case "prev":
+   s.page=Math.max(0,Math.min(most(),s.page+(k==="next"?1:-1)));s.last="";break
+  case "save":{
+   if(!filtered(s))break
+   const pos=exactView()
+   if(pos!==-1){s.views.splice(pos,1);s.notice="removed"}
+   else if(s.views.length>=8){s.notice="full"}
+   else{s.views.unshift(filterOf(s));s.notice="saved"}
+   break
+  }
+  case "shelf":s.shelf=!s.shelf;break
+  case "saved":s.pinBrowse=false;break
+  case "browse":s.pinBrowse=true;s.shelf=false;break
+  case "views":s.allViews=!s.allViews;break
+  case "forget":s.recent=[];break
+  case "remove":if(safe(j,s.views.length)){s.views.splice(j,1);s.notice="removed"}break
+  case "load":if(safe(j,s.views.length))search(s.views[j]);break
+  case "expand":s.expanded=!s.expanded;break
+ }
+}
+function announce(){
+ if(s.notice==="lost")return T("Access changed. Record removed.","Acceso modificado. Se quitó la ficha.")
+ if(s.notice==="saved")return T("Search saved","Búsqueda guardada")
+ if(s.notice==="removed")return T("Search removed","Búsqueda eliminada")
+ if(s.notice==="assigned")return T("Trainer assigned","Entrenador asignado")
+ if(s.id)return ident(get(s.id))+" · "+(s.confirm?T("Review assignment","Revisar asignación"):sub(get(s.id)))
+ return count(hits().length)+" · "+filterTitle(s).replaceAll("&amp;","&")
+}
+function paint(cmd="",i=-1){
+ hosts.forEach((host,n)=>{host.innerHTML=screen(n)})
+ if(!cmd)return
+ live.textContent=announce()
+ if(i<0)return
+ const h=hosts[i],k=cmd.split(":")[0]
+ const btn=c=>/^[a-z0-9:]+$/.test(c)?h.querySelector(`button[data-do="${c}"]:not(:disabled)`):null
+ const q=h.querySelector("[data-search]")
+ let focus=k==="sort"?h.querySelector("[data-sort]"):k==="back"&&s.last?btn("open:"+s.last):null
+ if(!focus&&["clear","clearq","suggest","loosen"].includes(k))focus=q
+ if(!focus&&["next","prev","load"].includes(k))focus=h.querySelector(".resultbtn")
+ focus=focus||btn(cmd)||(s.id?btn("back"):null)||q||h.querySelector(".work button")
+ focus?.focus?.({preventScroll:true})
+ if(!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches&&["open","back","confirm","load","lineup","review"].includes(k))h.querySelector(".work")?.animate?.([{opacity:.8,transform:"translateY(3px)"},{opacity:1,transform:"none"}],{duration:170,easing:"ease-out"})
+}
+function type(e,i){
+ if(!e.target.matches("input[data-search]")||s.id)return
+ search({...s,q:e.target.value.slice(0,48)})
+ hosts.forEach((h,j)=>{
+  const out=h.querySelector("[data-output]")
+  if(!out||j!==i){h.innerHTML=screen(j);return}
+  out.innerHTML=body(j)
+  const shelf=h.querySelector("[data-shelf]")
+  if(shelf)shelf.innerHTML=shelfButton()
+  const erase=h.querySelector("[data-clear]")
+  if(erase)erase.innerHTML=queryClear()
+ })
+ live.textContent=count(hits().length);remember()
+}
+hosts.forEach((host,i)=>{
+ const send=cmd=>{
+  act(cmd);paint(cmd,i)
+  if(cmd.startsWith("pin:"))live.textContent=pinned(cmd.slice(4))?T("Shortcut pinned","Atajo fijado"):T("Shortcut unpinned","Atajo retirado")
+  remember()
+ }
+ host.addEventListener("click",e=>{
+  const btn=e.target.closest("button[data-do]")
+  if(btn&&!btn.disabled)send(btn.dataset.do)
+ })
+ host.addEventListener("input",e=>type(e,i))
+ host.addEventListener("change",e=>{if(e.target.matches("[data-sort]"))send("sort:"+e.target.value)})
+ host.addEventListener("keydown",e=>{
+  if(e.isComposing||e.altKey||e.ctrlKey||e.metaKey)return
+  const field=e.target.matches("[data-search]")
+  if(e.key==="Escape"){
+   if(s.id){e.preventDefault();send(s.confirm?"revise":"back")}
+   else if(s.shelf&&i!==2){e.preventDefault();send("shelf")}
+   else if(field&&s.q){e.preventDefault();send("clearq")}
+   return
+  }
+  if(s.id)return
+  if(field&&e.key==="Enter"&&(i===2?!s.pinBrowse:s.shelf)){e.preventDefault();send("browse");return}
+  if(field&&e.key==="Enter"&&hits().length===1){e.preventDefault();send("open:"+hits()[0].id);return}
+  if(!["ArrowUp","ArrowDown","Enter"].includes(e.key)||(!field&&e.key==="Enter"))return
+  const rows=Array.from(host.querySelectorAll(".resultbtn"))
+  if(!rows.length)return
+  const at=rows.indexOf(e.target)
+  if(at===-1&&!field)return
+  e.preventDefault()
+  if(!field&&at===0&&e.key==="ArrowUp"){host.querySelector("[data-search]")?.focus();return}
+  rows[field?e.key==="ArrowUp"?rows.length-1:0:Math.min(rows.length-1,at+(e.key==="ArrowUp"?-1:1))].focus()
+ })
+})
+example.addEventListener("change",restart)
+reset.addEventListener("click",restart)
+window.addEventListener("signature:restore",e=>{const g=e.detail?.globals;if(g&&"widgetState" in g)restore(g.widgetState)})
+restore(window.signaturePreview?.widgetState)
+if(globalThis.Tweak)hosts.forEach((h,i)=>{
+ const opts={radius:16,gap:16,shade:78}
+ const apply=()=>{
+  h.style.setProperty("--r",opts.radius+"px")
+  h.style.setProperty("--gap29",opts.gap+"px")
+  h.style.setProperty("--shade29",opts.shade/100)
+ }
+ apply()
+ const tweak=new Tweak({container:h,onChange:apply})
+ tweak.addSlider(opts,"radius",{label:"Panel corners",min:8,max:24,unit:"px"})
+ tweak.addSlider(opts,"gap",{label:"Panel spacing",min:10,max:24,unit:"px"})
+ if(i!==1)tweak.addSlider(opts,"shade",{label:"Photo shading",min:62,max:94,unit:"%"})
+})
+// SEARCH29
+})()
+</script>
+</main>
+</body>
+</html>

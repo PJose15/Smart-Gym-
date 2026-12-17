@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30 · Workout journey | Next Era Fitness</title>
+<link rel="stylesheet" href="../review.css">
+<script src="icons.js"></script>
+<script src="../review.js"></script>
+</head>
+<body data-default="Direct">
+<header class="reviewHeader">
+  <a href="../index.html#phase-signature-journey">← All phases</a>
+  <strong>30 / Workout journey</strong>
+  <span>Interactive study · Sample data</span>
+</header>
+<main class="reviewStage">
+<p class="decisionText">Direct for everyday training, Walkthrough for new equipment and Companion for active sessions.</p>
+<nav id="variantMenu" aria-label="Design variations"></nav>
+<details class="options" hidden><summary>Appearance</summary><div id="controls"></div></details>
+<div id="ne-journey-30">
+ <div class="viz-row" style="margin-bottom:12px">
+  <label class="form-label" style="flex:1 1 210px;max-width:274px">
+   <span class="sr-only">Workout starting point</span>
+   <select class="form-select" id="jr30-example">
+    <option value="planned">Today · Full workout</option>
+    <option value="first">First QR scan · One set</option>
+    <option value="rest">During rest · Check Progress</option>
+    <option value="busy">First machine busy</option>
+    <option value="interrupted">Interrupted · Four sets saved</option>
+    <option value="failed">Save failed · Retry a set</option>
+    <option value="last">Last set · Review and finish</option>
+    <option value="offline">Last set · Offline</option>
+   </select>
+  </label>
+  <button class="btn" type="button" id="jr30-net">Go offline</button>
+  <button class="btn btn-ghost" type="button" id="jr30-reset">Restart example</button>
+ </div>
+ <div class="viz-carousel" aria-label="Signature workout journeys">
+  <section data-variant="Direct" aria-label="Direct, from Today to a focused workout">
+   <div class="jr30" aria-label="Direct"></div>
+  </section>
+  <section data-variant="Walkthrough" aria-label="Walkthrough, one step at a time" hidden>
+   <div class="jr30" aria-label="Walkthrough"></div>
+  </section>
+  <section data-variant="Companion" aria-label="Companion, keep the workout with you" hidden>
+   <div class="jr30" aria-label="Companion"></div>
+  </section>
+ </div>
+ <div class="sr-only" id="jr30-live" aria-live="polite" aria-atomic="true"></div>
+</div>
+<style>
+#ne-journey-30{container:app30 / inline-size}
+.jr30{--black:#0c0c0f;--tile:#19191d;--raised:#25252b;--stroke:#333339;--white:#fbf9f6;--silver:#c1c0c9;--faint:#aaa9b0;--accent:#d71132;--rose:#ff7485;--wine:#43151f;--mint:#86e4bc;--gold:#f3c989;--r:16px;--pace:220ms;--serif:"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--cond:"Avenir Next Condensed","Arial Narrow",Impact,"Helvetica Neue",sans-serif;--mono:Menlo,Consolas,"Liberation Mono",monospace;--editorial:url("../reviews/assets/pull-day.webp");--action:url("../reviews/Signature/assets/kinetic.webp");font:14px/1.35 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;color-scheme:dark;color:var(--white);text-align:left;-webkit-font-smoothing:antialiased}
+.jr30 *{box-sizing:border-box;min-width:0}
+.jr30 :is(p,h1,h2,h3,button){font:inherit;color:inherit;padding:0;margin:0;border:none;background:none;text-align:left;letter-spacing:normal}
+.jr30 :is(p,h1,h2,h3,span,small,button,b,strong){overflow-wrap:anywhere}
+.jr30 h1,.jr30 h2{font:500 clamp(32px,4.4cqw,46px)/1.05 var(--serif);letter-spacing:-1.35px;text-wrap:balance}
+.jr30 h2{font-size:clamp(26px,3.2cqw,34px);letter-spacing:-.85px}
+.jr30 h3{font:620 17px/1.26 var(--sans);letter-spacing:-.2px}
+.jr30 b,.jr30 strong{font-weight:620}
+.jr30 em{font-weight:400}
+.jr30 svg{flex:none;vertical-align:middle}
+.jr30 .cap{font:550 11px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--silver)}
+.jr30 .rose{color:var(--rose)}
+.jr30 .mint{color:var(--mint)}
+.jr30 .fine,.jr30 small{font:400 14px/1.5 var(--sans);color:var(--silver)}
+.jr30 small{display:block;font-size:12.5px}
+.jr30 .fill{flex:1}
+.jr30 .fwd{display:flex;color:#bbb8c0}
+.jr30 .shell{background:var(--black);border-radius:21px;overflow:hidden;display:flex;flex-direction:column;min-height:628px}
+.jr30 .logo{display:inline-grid;gap:3px;text-align:center;align-self:flex-start;flex:none}
+.jr30 .logo b{font:500 21px/1.14 var(--serif);letter-spacing:3.9px}
+.jr30 .logo span{font:620 9px/1 var(--sans);letter-spacing:5.3px}
+.jr30 .line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.jr30 .group,.jr30 .stack,.jr30 .box,.jr30 .action,.jr30 .choices{display:flex;flex-direction:column;gap:9px}
+.jr30 .group{gap:7px}
+.jr30 .stack{gap:17px}
+.jr30 .action{gap:10px}
+.jr30 .box{background:var(--tile);border-radius:var(--r);padding:17px;gap:12px}
+.jr30 .pair{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.jr30 .pair+.pair{padding-top:10px;border-top:1px solid #ffffff15}
+.jr30 .tag{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border-radius:99px;font:540 12px/1.3 var(--sans);background:#29292f;color:#e3e1eb;max-width:100%}
+.jr30 .tag.rose{background:var(--wine);color:#ffb5be}
+.jr30 .tag.mint{background:#15372e;color:#b4f1d4}
+.jr30 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:570 14px/1.32 var(--sans);min-height:39px;transition:background-color var(--pace),filter var(--pace),transform var(--pace)}
+.jr30 button:disabled{opacity:.43}
+.jr30 :is(.primary,.second){padding:13px 16px;width:100%;min-height:51px;border-radius:calc(var(--r) - 3px);text-align:center;color:#fff;background:var(--accent);font-weight:630;font-size:15px;gap:10px}
+.jr30 .second{background:#2a2a30}
+.jr30 .link{color:#ffa4b2;font-size:13.5px}
+.jr30 .back{gap:3px;color:#d0ced6;font-size:13px;min-height:36px}
+.jr30 .glyph{width:41px;height:41px;display:inline-grid;place-items:center;flex:none;border-radius:calc(var(--r) * .75);background:#36363e;color:#e6e5eb}
+.jr30 .glyph.rose{color:#ff9caa;background:#4b1b27}
+.jr30 .glyph.mint{background:#173d32;color:#a6eaca}
+.jr30 .rowbtn,.jr30 .item,.jr30 .role{display:flex;align-items:center;gap:12px;justify-content:flex-start;width:100%;padding:14px 15px;border-radius:var(--r);text-align:left;background:var(--tile)}
+.jr30 .title{display:block;font:590 15px/1.3 var(--sans)}
+.jr30 .title+small{margin-top:3px}
+.jr30 .message{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.48;background:#28282e;padding:13px 14px;border-radius:13px;color:#e5e4eb}
+.jr30 .message svg{margin-top:1px}
+.jr30 .message.warn{color:#ffdcad;background:#3e2d1c}
+.jr30 .message.ok{color:#b4f0d0;background:#15372e}
+@media(prefers-reduced-motion:reduce){.jr30 *{transition:none!important;animation:none!important}}
+.jr30 .mast{display:flex;align-items:center;gap:17px;padding:12px 23px;background:#111114;border-bottom:1px solid #ffffff12}
+.jr30 .logo{align-self:center}
+.jr30 .logo b{font-size:18px;letter-spacing:3.4px}
+.jr30 .logo span{font-size:8px;letter-spacing:4.5px}
+.jr30 .place{display:flex;align-items:center;gap:9px;padding-left:17px;border-left:1px solid var(--stroke);color:var(--silver);font-weight:520;font-size:13px}
+.jr30 .avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(125deg,#623241,#321c28);color:#ffe9ed;font-size:12px;font-weight:650}
+.jr30 .work{display:flex;flex-direction:column;flex:1;gap:17px;padding:21px 23px 25px}
+.jr30 .head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.jr30 .head .group{gap:5px}
+.jr30 .head h1{font-size:clamp(34px,4.45cqw,46px)}
+.jr30 .head .link{border-radius:12px;background:#1b1b20;color:#ece9ed;padding:10px 14px;gap:7px;font-size:13px}
+.jr30 .grid{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(300px,1fr);gap:17px;flex:1}
+.jr30 .grid.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.jr30 .grid.reverse{grid-template-columns:minmax(300px,1fr) minmax(0,1.22fr)}
+.jr30 .col{display:flex;flex-direction:column;gap:14px}
+.jr30 .box{gap:15px;padding:18px}
+.jr30 .box .action:last-child,.jr30 .push{margin-top:auto}
+.jr30 .link{gap:4px;min-height:35px}
+.jr30 .primary,.jr30 .second{min-height:48px;padding:12px;font-size:14px}
+.jr30 .action .link{align-self:center}
+.jr30 .photo{min-height:338px;border-radius:var(--r);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px;position:relative;isolation:isolate;overflow:hidden;background:#23151b;padding:24px}
+.jr30 .photo:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#09080aff 0%,#09080acf 23%,transparent 72%),linear-gradient(110deg,#0b080ac7 0%,transparent 59%),var(--editorial) 63% 29% /cover}
+.jr30 .photo .tag{background:#17141bd9;color:#f9e7eb;padding:7px 11px;gap:7px}
+.jr30 .photo .tag svg{color:#ff97a9}
+.jr30 .photo .cap,.jr30 .photo .fine{color:#f7e6e8}
+.jr30 .photo .fine{font-size:15px}
+.jr30 .photo h2 em{color:#ffc4cd}
+.jr30 .photo .group{gap:8px}
+.jr30 .photo .base{width:100%;display:flex;flex-direction:column;gap:21px}
+.jr30 .segments{display:flex;gap:6px}
+.jr30 .segments i{flex:1;height:8px;background:#3a393f;border-radius:6px}
+.jr30 .segments i.done{background:var(--rose)}
+.jr30 .bar{height:7px;border-radius:8px;overflow:hidden;background:#35353c}
+.jr30 .bar i{display:block;height:100%;border-radius:8px;background:var(--rose)}
+.jr30 .gold,.jr30 .tag.gold{color:#ffdb96}
+.jr30 .tag.gold{background:#403021}
+.jr30 .choiceBar{display:flex;gap:4px;align-items:stretch;padding:4px;background:#101013;border-radius:12px}
+.jr30 .choiceBar button{flex:1;font-size:13px;color:var(--silver);text-align:center;min-height:36px;padding:7px 9px;border-radius:9px;gap:5px}
+.jr30 .choiceBar button[aria-pressed=true]{background:#37373e;color:#fff}
+.jr30{--gap30:16px;--shade30:.78}
+.jr30 .shell{min-height:658px}
+.jr30 .work,.jr30 .grid,.jr30 .col{gap:var(--gap30)}
+.jr30 .grow{flex:1}
+.jr30 .centerbox{justify-content:center;align-items:flex-start;padding:clamp(20px,3.6cqw,36px)}
+.jr30 .centerbox .action{margin-top:9px;width:100%}
+.jr30 .monogram{font:italic 800 18px/1 var(--sans);letter-spacing:-2px;color:#10211a;background:#abe0bd;display:inline-grid;place-items:center;width:24px;height:24px;transform:skewX(-9deg);border-radius:4px;padding-right:2px}
+.jr30 button.lang{background:#242429;min-height:35px;font-size:13px;padding:8px 13px;border-radius:22px}
+.jr30 .photo:before{background:linear-gradient(0deg,#0b0a0cff 0%,rgb(10 8 10 / var(--shade30)) 28%,transparent 85%),linear-gradient(115deg,#0b080aac 0%,transparent 50%),var(--editorial) 62% 25% /cover}
+.jr30 .shell{min-height:703px}
+.jr30 .grid{grid-template-columns:minmax(0,1.16fr) minmax(310px,1fr)}
+.jr30 .grid.reverse{grid-template-columns:minmax(280px,.85fr) minmax(0,1.15fr)}
+.jr30 .work{padding:23px 24px 26px}
+.jr30 .who{font-size:13px;color:var(--silver)}
+.jr30 .mast{gap:14px}
+.jr30 .mast .lang,.jr30 button.back,.jr30 .pen,.jr30 .cancel{min-height:36px;padding:7px 12px;border-radius:10px;font-size:13px}
+.jr30 .mast .lang{background:var(--raised)}
+.jr30 .back{background:#ffffff0d}
+.jr30 .shell{min-height:736px}
+.jr30 .work{padding:22px 24px}
+.jr30 .mast .place{padding-left:15px}
+.jr30 .mast .tag{font-size:12px}
+.jr30 .box{padding:clamp(18px,2.3cqw,25px);gap:18px}
+.jr30 .box.centerbox{gap:18px}
+.jr30 .centerbox .pair{width:100%}
+.jr30 .box>.group:has(.pair){gap:13px}
+.jr30 .primary,.jr30 .second{min-height:50px;font-size:15px}
+.jr30 .plain{min-height:40px;background:#ffffff12;border-radius:calc(var(--r) * .72);color:#f6eef0}
+.jr30 .dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:10px 7% 12px;background:#131316;border-top:1px solid #2a2a30}
+.jr30 .navitem{display:flex;flex-direction:column;min-height:49px;justify-content:center;gap:5px;font-size:12px;line-height:1.2;color:var(--silver);text-align:center;border-radius:12px}
+.jr30 .navitem span{display:grid;place-items:center;height:26px}
+.jr30 .navitem[aria-pressed=true]{color:#ff9dae;font-weight:650}
+.jr30 .navitem[aria-pressed=true] span{position:relative}
+.jr30 .navitem[aria-pressed=true] span:after{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:31px;height:3px;background:var(--rose);border-radius:0 0 5px 5px}
+.jr30 .scanentry span{height:33px;width:47px;background:var(--accent);color:white;border-radius:11px;margin-top:-7px}
+.jr30 .navitem.scanentry[aria-pressed=true] span:after{display:none}
+.jr30 .guest{display:flex;justify-content:center;align-items:center;gap:9px;text-align:center;font-size:13px;color:#d1cfd7;background:#18181d;padding:17px 19px}
+.jr30 .photo{min-height:354px;padding:clamp(19px,2.9cqw,32px);gap:24px}
+.jr30 .photo:before{background:linear-gradient(0deg,#0a080b 0%,rgb(10 8 10 / var(--shade30)) 35%,#0b090b03 82%),linear-gradient(120deg,#0a090b77,transparent 60%),var(--editorial) 58% 26% /cover}
+.jr30 .photo .base{gap:26px}
+.jr30 .photo h1,.jr30 .track h1{font:500 clamp(44px,6.5cqw,72px)/.99 var(--serif);letter-spacing:-2px}
+.jr30 .photo .cap{color:#ffc2c8}
+.jr30 .photo .group{gap:13px}
+.jr30 .photo .tag{font-size:13px}
+.jr30 .photo .primary{min-height:55px}
+.jr30 .photo.small h1{font-size:clamp(38px,5.1cqw,53px)}
+.jr30 .finishpic:before{background:linear-gradient(0deg,#10090eff 0%,rgb(10 8 10 / var(--shade30)) 34%,#1a070b30 80%),var(--action) 58% 27% /cover}
+.jr30 .finishpic h1{font-size:clamp(41px,5.7cqw,65px)}
+.jr30 .lineup{display:flex;flex:1;flex-direction:column}
+.jr30 .lineitem{display:flex;align-items:center;text-align:left;justify-content:flex-start;width:100%;gap:13px;padding:12px 0;font-size:14px;min-height:61px}
+.jr30 .lineup .lineitem{flex:1}
+.jr30 .lineitem+.lineitem{border-top:1px solid var(--stroke)}
+.jr30 .lineitem strong{font:510 13px/1.42 var(--sans);color:var(--silver);text-align:right;max-width:35%}
+.jr30 .index{flex:none;font:500 12px/1.25 var(--mono);color:#adaab6}
+.jr30 .lineitem.now :is(.index,strong){color:#ff9caf}
+.jr30 .index.finished{color:var(--mint)}
+.jr30 .lineitem.selectable .fwd{background:#2a292e;display:grid;place-items:center;height:32px;width:32px;border-radius:10px}
+.jr30 .lineitem .title{font:590 15px/1.32 var(--sans)}
+.jr30 .segments{gap:5px}
+.jr30 .segments i{height:6px}
+.jr30 .segments i.local{background:var(--gold)}
+.jr30 .week i.done{background:linear-gradient(90deg,#e94963,#ff8496)}
+.jr30 .quick{min-height:38px;font-size:13px;padding:8px 12px;border-radius:10px;background:#2a2a30;color:#ebe9ef;gap:6px}
+.jr30 .under .quick{background:var(--tile)}
+.jr30 .source{background:#ffffff08;padding:11px 13px;border-radius:12px;gap:6px}
+.jr30 .source .fine{font-size:13px}
+.jr30 .logger{justify-content:center;gap:16px}
+.jr30 .logger h2{font-size:clamp(32px,4cqw,44px);line-height:1.02}
+.jr30 .logger>.group{gap:10px}
+.jr30 .logger .action:last-child{margin-top:0}
+.jr30 .logger .action>.primary{font:650 17px/1.25 var(--sans);min-height:54px}
+.jr30 .logger .action{gap:5px}
+.jr30 .controls{display:grid;gap:15px;margin-block:3px}
+.jr30 .adjust{text-align:center;display:grid;gap:3px}
+.jr30 .steprow{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.jr30 .steprow strong{font:730 clamp(38px,5.2cqw,57px)/1.1 var(--sans);letter-spacing:-2px;text-align:center}
+.jr30 .steprow small{display:inline;color:#e0dce3;font-size:17px;letter-spacing:0}
+.jr30 .step{height:clamp(46px,5.9cqw,61px);width:clamp(46px,5.9cqw,61px);border-radius:calc(var(--r) * .85);background:#313136;flex:none}
+.jr30 .help{gap:8px}
+.jr30 .help .quick{flex:auto;min-height:40px}
+.jr30 .strip{display:flex;align-items:center;gap:12px;padding:15px;width:100%;background:#36171f;border-radius:var(--r);box-shadow:inset 0 0 0 1px #793343}
+.jr30 .strip .title{font-size:14px}
+.jr30 .strip small{color:#e9c8ce}
+.jr30 .resumeText{display:inline-flex;gap:5px;align-items:center;font-size:13px;color:#ffacb6}
+.jr30 .track{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:11px;padding:clamp(19px,2.8cqw,30px);background:#181417;border-radius:var(--r)}
+.jr30 .track:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgb(19 8 14 / var(--shade30)) 0%,#15090b42 26%,#181417ed 58%,#181417 72%),var(--action) 61% 20% /auto 77% no-repeat}
+.jr30 .track .cap{color:#ffcace}
+.jr30 .track h1{font-size:clamp(36px,4.7cqw,52px);letter-spacing:-1px}
+.jr30 .rail{display:grid;gap:6px;margin-top:auto;padding-top:35px}
+.jr30 .railitem{display:flex;align-items:center;gap:12px;padding:11px 13px;background:#171518cf;border-radius:calc(var(--r) * .73)}
+.jr30 .railitem>span:first-child{flex:none;display:grid;place-items:center;width:33px;height:33px;color:#e5e4ec;background:#302c33;border-radius:50%;font:500 12px/1 var(--mono)}
+.jr30 .railitem.here{background:#431c26;box-shadow:inset 3px 0 var(--rose)}
+.jr30 .here>span:first-child{background:var(--accent);color:white}
+.jr30 .railitem small{font-size:13px;color:#cbc9d2}
+.jr30 .walk{justify-content:center;gap:21px;padding:clamp(20px,3.2cqw,34px)}
+.jr30 .walk h2{font-size:clamp(36px,5cqw,51px);letter-spacing:-1.2px}
+.jr30 .v2 .compact{background:linear-gradient(150deg,#25171e 0%,#19191d 36%);border-top:3px solid #ee526f}
+.jr30 .v2 .compact .source{background:#2a2229}
+.jr30 .v2 .compact .steprow strong{font-size:clamp(33px,4.5cqw,50px)}
+.jr30 .v2 .compact .step{height:48px;width:50px}
+.jr30 .restcard .action{align-items:center}
+.jr30 .ring{width:min(217px,86%);aspect-ratio:1/1;display:grid;place-items:center;position:relative;isolation:isolate;margin:auto}
+.jr30 .ring svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;color:var(--rose)}
+.jr30 .ring>div{display:grid;gap:4px;text-align:center}
+.jr30 .ring [data-clock]{font:640 clamp(36px,4.7cqw,48px)/1.08 var(--sans);letter-spacing:-1.75px}
+.jr30 .timeOptions{justify-content:center}
+.jr30 .timeOptions .quick{min-width:83px}
+.jr30 .rowbtn,.jr30 .show{background:#2a2a30;min-height:52px}
+.jr30 .rowbtn{padding:11px 12px}
+.jr30 .query{display:grid;gap:8px}
+.jr30 .query input{background:#111114;border:1px solid #505059;border-radius:12px;padding:12px 14px;font:450 16px/1.3 var(--sans);color:#fff;width:100%}
+.jr30 .query input::placeholder{color:#bcbac3}
+.jr30 .loggroup{display:grid;gap:10px}
+.jr30 .loggroup+.loggroup{border-top:1px solid var(--stroke);padding-top:15px}
+.jr30 .logsets{display:flex;gap:6px;flex-wrap:wrap}
+.jr30 .setchip{font:540 12.5px/1.3 var(--sans);padding:10px 9px;gap:5px;background:#2a292d;flex:auto;border-radius:10px}
+.jr30 .setchip svg:first-child{color:var(--mint)}
+.jr30 .setchip svg:last-child{color:#d2cfd8}
+.jr30 .setchip.waiting{background:#38281d;color:#ffdda7}
+.jr30 .setchip.waiting svg:first-child{color:var(--gold)}
+.jr30 .show{width:100%;border-radius:var(--r)}
+.jr30 .show[aria-pressed=true]{color:#ffb6c4;background:#451a26}
+.jr30 button:enabled:active{transform:scale(.985)}
+@media(hover:hover){.jr30 button:enabled:hover{filter:brightness(1.2)}.jr30 .selectable:hover .title{color:#ffb1bd}}
+@container app30 (min-width:666px) and (max-width:800px){
+ .jr30 .shell{min-height:775px}
+ .jr30 .work{padding:18px}
+ .jr30 .grid{grid-template-columns:1.05fr 1fr}
+ .jr30 .grid.reverse{grid-template-columns:minmax(250px,.85fr) minmax(0,1.15fr)}
+ .jr30 .lineitem{gap:9px}
+ .jr30 .logger .quick{font-size:12.5px;padding:9px}
+ .jr30 .strip .glyph{display:none}
+ .jr30 .mast{gap:11px}
+ .jr30 .setchip{padding-inline:8px}
+ .jr30 .step{width:46px;height:48px}
+}
+@container app30 (max-width:665px){
+ .jr30 .shell{min-height:930px}
+ .jr30 .work{padding:15px}
+ .jr30 .grid,.jr30 .grid.even,.jr30 .grid.reverse{grid-template-columns:minmax(0,1fr);align-content:stretch;grid-template-rows:auto auto}
+ .jr30 .grid:has(>.compact)>.compact,.jr30 .setup .grid>.box,.jr30 .review .grid>.box:last-child,.jr30 .v1.focus .grid>.box,.jr30 .v0.focus .grid>.box.logger,.jr30 .v0.focus .grid>.box.restcard{grid-row:1}
+ .jr30 .grid:has(>.compact)>:first-child:not(.compact),.jr30 .v1.focus .track,.jr30 .review .grid>:first-child,.jr30 .setup .grid>:first-child{grid-row:2}
+ .jr30 .mast{padding:12px 15px;gap:11px}
+ .jr30 .mast .place{display:none}
+ .jr30 .box{padding:17px;gap:15px}
+ .jr30 .photo{min-height:294px;padding:20px}
+ .jr30 .photo .base{gap:18px}
+ .jr30 .photo .group{gap:10px}
+ .jr30 .photo h1{font-size:43px}
+ .jr30 .photo.small{min-height:234px}
+ .jr30 .dock{padding:10px 8px 12px}
+ .jr30 .track{min-height:246px;gap:8px;padding:19px}
+ .jr30 .track:before{background:linear-gradient(120deg,rgb(14 7 9 / var(--shade30)),#1b0d117a),var(--action) 55% 30% /cover}
+ .jr30 .rail{padding-top:17px;gap:5px;grid-template-columns:1fr 1fr}
+ .jr30 .railitem{padding:9px;gap:9px}
+ .jr30 .railitem .title{font-size:13px}
+ .jr30 .railitem small{font-size:12px}
+ .jr30 .railitem>span:first-child{width:27px;height:27px}
+ .jr30 .lineitem{padding:11px 0}
+ .jr30 .ring{width:min(185px,80%)}
+ .jr30 .strip{padding:13px;gap:9px}
+ .jr30 .walk{gap:17px}
+ .jr30 .loglist{gap:12px}
+ .jr30 .loggroup+.loggroup{padding-top:11px}
+ .jr30 .logger{gap:14px}
+ .jr30 .controls{gap:12px}
+ .jr30 .under{gap:7px}
+ .jr30 .under .quick{flex:auto}
+ .jr30 .lineitem strong{font-size:13px}
+}
+@container app30 (max-width:430px){
+ .jr30 .mast{padding:11px;gap:7px}
+ .jr30 .logo b{font-size:16px;letter-spacing:2.3px}
+ .jr30 .mast .lang{padding:8px 9px;font-size:12px}
+ .jr30 .mast .tag{font-size:11px;padding:6px 9px;text-align:center}
+ .jr30 .work{padding-inline:11px}
+ .jr30 .photo{padding:17px}
+ .jr30 .box{padding:15px}
+ .jr30 .navitem{font-size:11px}
+ .jr30 .strip .glyph{display:none}
+ .jr30 .lineitem{gap:10px}
+ .jr30 .lineitem .title{font-size:14px}
+ .jr30 .lineitem .index{font-size:11px}
+ .jr30 .lineitem strong{font-size:12px}
+ .jr30 .track{padding:15px}
+ .jr30 .railitem{padding:9px 7px;gap:7px}
+ .jr30 .railitem>span:first-child{width:22px;height:22px;font-size:11px}
+ .jr30 .quick{font-size:12.5px;padding-inline:10px}
+ .jr30 .logsets{gap:5px}
+ .jr30 .setchip{font-size:12px}
+ .jr30 .step{height:48px;width:48px}
+ .jr30 .scanentry span{width:42px}
+}
+@container app30 (max-width:356px){
+ .jr30 .mast .tag svg{display:none}
+ .jr30 .mast .tag{padding-inline:6px}
+ .jr30 .railitem>span:first-child{display:none}
+ .jr30 .lineitem .index{display:none}
+ .jr30 .box{padding:14px}
+ .jr30 .rowbtn .glyph{display:none}
+ .jr30 .navitem{font-size:11px}
+ .jr30 .help .quick{padding-inline:8px}
+}
+@media(pointer:coarse){
+ .jr30 button,.jr30 .choiceBar button,.jr30 button.link,.jr30 .quick,.jr30 .mast button.lang,.jr30 button.back{min-height:44px}
+}
+.jr30 .v2.home .photo:before{background:linear-gradient(0deg,#12080bfd 0%,rgb(14 7 10 / var(--shade30)) 30%,transparent 96%),var(--action) 60% 30% /cover}
+.jr30 .compactplan{gap:12px}
+.jr30 .compactplan .link{align-self:flex-start}
+.jr30 .v2.home .cover.small{min-height:285px}
+.jr30 .v0.home .cover h1{font-style:italic;letter-spacing:-1.4px}
+.jr30 .v1 .walk .fine{font-size:16px}
+.jr30 .v2.focus .lineitem.selectable .fwd{color:#ffa5b0;background:#421e28}
+@container app30 (max-width:665px){
+ .jr30 .v2:is(.train,.scan,.progress,.profile) .grid:has(>.compact)>.compact{grid-row:2}
+ .jr30 .v2:is(.train,.scan,.progress,.profile) .grid:has(>.compact)>:first-child:not(.compact){grid-row:1}
+ .jr30 .v2.home .cover.small{min-height:200px}
+ .jr30 .v2.home .grid:has(>.compact) .compactplan{display:none}
+ .jr30 .v2.home .grid:has(>.compact) .cover{min-height:205px}
+}
+</style>
+<script>
+(()=>{
+const ART = window.signatureIcons
+const safe=(n,length)=>Number.isInteger(n)&&n>=0&&n<length
+const icon=(name,n=17)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ART[name]}</svg>`
+const b=(cmd,what,cls="",pressed=null,aria="",off=false)=>`<button class="cursor-interaction ${cls}" type="button" data-do="${cmd}"${aria?` aria-label="${aria}"`:""}${pressed!==null?` aria-${cls==="drawer"?"expanded":"pressed"}="${pressed}"`:""}${off?" disabled":""}>${what}</button>`
+const tag=(str,c="")=>`<span class="tag ${c}">${str}</span>`
+const cap=(str,c="")=>`<span class="cap ${c}">${str}</span>`
+const fine=str=>`<span class="fine">${str}</span>`
+const sm=str=>`<small>${str}</small>`
+const row=(a,z,cls="")=>`<div class="line ${cls}">${a}${z}</div>`
+const pair=(k,v)=>`<div class="pair">${fine(k)}<strong>${v}</strong></div>`
+const group=x=>`<div class="group">${x}</div>`
+const box=(x,c="")=>`<div class="box ${c}">${x}</div>`
+const heading=t=>`<h3>${t}</h3>`
+const titles=(t,desc)=>`<span class="fill"><span class="title">${t}</span>${sm(desc)}</span>`
+const arrow=`<span class="fwd">${icon("ChevronRight",16)}</span>`
+const actRow=(cmd,ic,t,d,c="",cls="rowbtn")=>b(cmd,glyph(ic,c)+titles(t,d)+arrow,cls)
+const link=(cmd,str,ic="ChevronRight")=>b(cmd,str+icon(ic,15),"link")
+const primary=(cmd,str,ic="ArrowRight",off=false)=>b(cmd,str+icon(ic),"primary",null,"",off)
+const second=(cmd,str,ic="")=>b(cmd,(ic?icon(ic):"")+str,"second")
+const back=(cmd,str)=>b(cmd,icon("ChevronLeft",15)+str,"back")
+const ribbons=`<svg aria-hidden="true" viewBox="0 0 500 156" preserveAspectRatio="none" fill="none">${Array.from({length:31},(_,j)=>`<path d="M${150+j*6} 185 C${345+j*5} ${100-j*3} ${250+j*6} ${22+j*4} ${480+j*3} -10" stroke="#ff8395" opacity="${.14+.017*j}" stroke-width="1"/>`).join("")}</svg>`
+const glyph=(name,c="")=>`<span class="glyph ${c}">${icon(name,19)}</span>`
+const stack=body=>`<div class="stack">${body}</div>`
+const action=body=>`<div class="action">${body}</div>`
+const brand=`<div class="logo"><b>NEXTERA</b><span>FITNESS</span></div>`
+const message=(body,c="")=>`<div class="message ${c}"${c==="warn"?' role="alert"':""}>${icon(c==="ok"?"CircleCheck":c==="warn"?"CircleAlert":"Info",18)}<span class="fill">${body}</span></div>`
+const col=(a,c="")=>`<div class="col ${c}">${a}</div>`
+const grid=(l,r,cls="")=>`<div class="grid ${cls}">${l}${r}</div>`
+const top=(k,d,act="")=>`<div class="head">${group(cap(k,"rose")+`<h1>${d}</h1>`)}${act}</div>`
+const T=(a,b)=>s.es?b:a
+const esc=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")
+const root=document.getElementById("ne-journey-30"),hosts=Array.from(root.querySelectorAll(".jr30"))
+const el=n=>root.querySelector("#jr30-"+n),example=el("example"),reset=el("reset"),live=el("live")
+const net=el("net")
+const scenes=["planned","first","rest","busy","interrupted","failed","last","offline"]
+const tabs=["home","train","scan","progress","profile"]
+const pages=[...tabs,"focus","setup","switch","login","log","edit","review","recap","share"]
+const machines=[
+ ["NE-04","Lat pulldown","Jalón al pecho","B",90,10],
+ ["NE-12","Seated row","Remo sentado","B",80,10],
+ ["NE-16","Face pull","Jalón a la cara","B",35,12],
+ ["NE-20","Cable curl","Curl en polea","C",25,12]
+]
+let scene="planned",s
+const first=()=>scene==="first"
+const available=()=>first()?[0]:[0,1,2,3]
+const per=()=>first()?1:3
+const quota=()=>available().length*per()
+const plan=(j,k=0)=>({w:j===0&&k===0&&!first()?95:machines[j][4],r:machines[j][5]})
+const code=(j=s.cur)=>machines[j][0]
+const name=(j=s.cur)=>machines[j][s.es?2:1]
+const altName=(j=s.cur)=>machines[j][s.es?1:2]
+const zone=(j=s.cur)=>T("Zone ","Zona ")+machines[j][3]
+const session=()=>first()?T("First workout","Primera rutina"):T("Pull day","Día de tirón")
+const today=()=>T("Tue, Dec 15","Mar, 15 dic")
+const gym="Studio Norte"
+const title=t=>`<h2>${t}</h2>`
+const tabLabels=()=>T(["Home","Train","Scan","Progress","Profile"],["Inicio","Entrenar","Escanear","Progreso","Perfil"])
+const setWord=n=>n+(n===1?T(" set"," serie"):T(" sets"," series"))
+const nOf=j=>s.logs.filter(x=>x.j===j).length
+const complete=()=>s.logs.length===quota()
+const pending=()=>s.logs.filter(x=>!x.synced).length
+const verified=()=>s.finished&&pending()===0
+const reps=()=>s.logs.reduce((v,x)=>v+x.r,0)
+const volume=(items=s.logs)=>items.reduce((v,x)=>v+x.w*x.r,0)
+const confirmed=()=>volume(s.logs.filter(x=>x.synced))
+const kg=w=>(w*.45359237).toLocaleString(s.es?"es-PR":"en-US",{maximumFractionDigits:1,minimumFractionDigits:1})
+const total=(v=volume())=>s.kg?"≈ "+kg(v)+" kg":v.toLocaleString("en-US")+" lb"
+const nums=x=>`${x.w} lb × ${x.r}`
+const curr=()=>s.drafts[s.cur]
+const currentSet=()=>Math.min(per(),nOf(s.cur)+1)
+const setLabel=()=>T(`Set ${currentSet()} of ${per()}`,`Serie ${currentSet()} de ${per()}`)
+const weekCount=()=>(first()?0:3)+(verified()?1:0)
+const left=()=>Math.max(0,Math.ceil((s.ends-Date.now())/1000))
+const stamp=()=>[Math.floor(left()/60),left()%60].map(x=>String(x).padStart(2,"0")).join(":")
+const clock=()=>`<span data-clock>${stamp()}</span>`
+const active=()=>s.started&&!s.finished
+const rest=()=>active()&&left()>0&&!complete()
+const remaining=()=>s.order.filter(j=>nOf(j)<per())
+const canSwitch=()=>remaining().length>1&&!complete()&&!s.finished
+const goLabel=()=>s.finished?T("View recap","Ver resumen"):complete()?T("Review workout","Revisar rutina"):s.started?T("Resume workout","Retomar rutina"):T("Start workout","Empezar rutina")
+const sourceLabel=()=>first()?T("Sample values","Valores de ejemplo"):T("Coach target","Meta de tu entrenadora")
+const best=()=>verified()&&!first()&&s.logs.some(x=>x.j===0&&x.r===10&&x.w>90)
+const bestWeight=()=>Math.max(0,...s.logs.filter(x=>x.j===0&&x.r===10).map(x=>x.w))
+function fresh(es=false,units=false){
+ const seed={rest:1,interrupted:4,last:11,offline:11}[scene]||0
+ const logs=[],drafts=machines.map((_,j)=>plan(j))
+ for(let i=0;i<seed;i++){
+  const j=Math.floor(i/3)
+  logs.push({j,...plan(j,i%3),synced:true})
+  drafts[j]=plan(j,1)
+ }
+ if(scene==="interrupted")drafts[1].w=85
+ return {es,kg:units,view:({planned:"home",interrupted:"home",rest:"progress",busy:"switch"})[scene]||"focus",
+   guide:scene==="first",started:scene!=="planned",finished:false,offline:scene==="offline",failed:scene==="failed",signed:!first(),
+   logs,drafts,order:available(),cur:Math.floor(seed/3),ends:scene==="rest"?Date.now()+90000:0,seconds:90,
+   previous:"focus",logFrom:"focus",editIndex:-1,change:null,scan:0,query:"",include:false}
+}
+const failure=()=>s.failed&&s.cur===0&&!s.finished
+const notice=()=>{
+ if(failure())return message(T("Save failed. Your draft is intact. Retry once.","Error al guardar. Conservamos tu borrador. Vuelve a intentarlo."),"warn")
+ if(pending())return message(setWord(pending())+T(" on this device. Reconnect to update Progress."," en este dispositivo. Reconecta para actualizar Progreso."))
+ if(s.offline)return message(T("Offline. New sets will stay on this device.","Sin conexión. Las nuevas series se guardarán aquí."))
+ return ""
+}
+const status=()=>failure()?tag(icon("CircleAlert",14)+T("Not saved","Sin guardar"),"gold"):pending()?tag(icon("CloudOff",14)+T("On device","En el dispositivo"),"gold"):s.offline?tag(icon("CloudOff",14)+T("Offline","Sin conexión"),"gold"):s.logs.length?tag(icon("CheckCheck",15)+T("Synced","Sincronizado"),"mint"):tag(icon("CalendarDays",15)+today())
+const mast=()=>`<div class="mast">${brand}<div class="place"><span class="monogram">N</span>${gym}</div><div class="fill"></div>${status()}${b("lang",T("Español","English"),"lang",null,T("Cambiar a español","Switch to English"))}</div>`
+function navigation(){
+ if(!s.signed)return `<div class="guest">${icon("LockKeyhole",16)} ${T("Practice scan · Sign in before saving","Escaneo de prueba · Entra antes de guardar")}</div>`
+ const selected=tabs.includes(s.view)?s.view:["log","recap","share"].includes(s.view)&&s.finished?"progress":"train"
+ return `<nav aria-label="${T("Main","Principal")}" class="dock">${tabs.map((k,j)=>b("tab:"+k,`<span>${icon(["Home","Dumbbell","ScanLine","Activity","UserRound"][j],j===2?21:18)}</span>${tabLabels()[j]}`,"navitem "+(j===2?"scanentry":""),selected===k)).join("")}</nav>`
+}
+const bar=()=>`<div class="segments" aria-hidden="true">${Array.from({length:quota()},(_,j)=>`<i class="${j<s.logs.length?s.logs[j].synced?"done":"local":""}"></i>`).join("")}</div>`
+const countLabel=()=>`${s.logs.length} / ${setWord(quota())}`
+const summary=()=>group(row(cap(session(),"rose"),`<b>${countLabel()}</b>`)+bar())
+const labelState=()=>s.finished?T("Finished","Finalizada"):complete()?T("Ready to review","Lista para revisar"):rest()?T("Rest","Descanso")+" · "+clock():s.started?T("In progress","En curso"):T("Today","Hoy")
+const quick=(cmd,label,ic)=>b(cmd,(ic?icon(ic,16):"")+label,"quick")
+const detailsText=()=>first()?T("1 machine · 1 practice set","1 máquina · 1 serie de prueba"):T("4 exercises · 12 sets · 42 min","4 ejercicios · 12 series · 42 min")
+function cover(cmd,label,small=false){
+ const text=s.finished?countLabel()+" · "+total():s.view==="setup"?code(s.scan)+" · "+name(s.scan):s.started&&!complete()?name()+" · "+setLabel()+(scene==="interrupted"&&s.logs.length===4?" · "+nums(curr()):""):detailsText()
+ return `<div class="photo cover grow ${small?"small":""}">${tag(icon(s.finished?"Check":"Dumbbell",15)+labelState())}<div class="base">${group(cap(first()?gym:T("Strength · Week 03","Fuerza · Semana 03"))+`<h1>${session()}</h1>`+fine(text))}${cmd?action(primary(cmd,label)+(s.view==="home"&&!s.finished?b("tab:train",T("View plan","Ver plan")+icon("ChevronRight",15),"plain"):"")):""}</div></div>`
+}
+function lineup(select=false){
+ return `<div class="lineup">${s.order.map((j,k)=>{
+  const count=nOf(j),done=count===per(),cur=!s.finished&&!done&&s.cur===j
+  const lead=`<span class="index ${done?"finished":""}">${done?icon("Check",16):String(k+1).padStart(2,"0")}</span>`
+  const what=lead+titles(name(j),code(j)+" · "+(s.started?`${count}/${setWord(per())}`:`${per()} × ${machines[j][5]}`))+(select&&!done&&!cur?arrow:`<strong>${done?T("Done","Lista"):cur&&s.started?T("Next","Sigue"):nums(plan(j,count))}</strong>`)
+  return select&&!done&&!cur?b("switch:"+j,what,"lineitem selectable"):`<div class="lineitem ${cur?"now":""}">${what}</div>`
+ }).join("")}</div>`
+}
+const weekly=()=>group(row(cap(T("Weekly goal","Meta semanal")),`<b>${weekCount()} / 4</b>`)+`<div class="segments week" aria-hidden="true">${[0,1,2,3].map(j=>`<i class="${j<weekCount()?"done":""}"></i>`).join("")}</div>`)
+const lineupCard=(switches=false)=>box(row(heading(T("Exercise order","Orden de ejercicios")),tag(first()?"1":T("Week 3","Semana 3")))+lineup(switches)+(first()?fine(T("This example ends after one saved set.","Este ejemplo termina tras guardar una serie.")):weekly()),"grow")
+function strip(){
+ const t=complete()?T("Check your sets","Revisa las series"):name()+" · "+nums(curr())
+ return b("resume",glyph(rest()?"Timer":"Dumbbell","rose")+titles(t,labelState()+" · "+countLabel())+`<span class="resumeText">${complete()?T("Review","Revisar"):T("Resume","Retomar")}${icon("ArrowRight",16)}</span>`,"strip")
+}
+function adjust(x,key,low,high){
+ const weight=key==="w",label=weight?T("Weight","Peso"):T("Reps","Reps")
+ return `<div class="adjust">${cap(label)}<div class="steprow">${b(key+"-",icon("Minus",19),"step",null,T("Decrease ","Reducir ")+label,x[key]<=low)}<strong>${x[key]}${weight?"<small> lb</small>":""}</strong>${b(key+"+",icon("Plus",19),"step",null,T("Increase ","Aumentar ")+label,x[key]>=high)}</div>${weight&&s.kg?sm("≈ "+kg(x.w)+" kg"):""}</div>`
+}
+const controls=x=>`<div class="controls">${adjust(x,"w",5,250)}${adjust(x,"r",1,40)}</div>`
+const station=()=>group(row(cap(`${code()} · ${zone()}`,"rose"),tag(setLabel()))+title(name()))
+const saveAction=()=>!s.signed?T("Sign in to save","Entrar para guardar"):failure()?T("Retry save","Volver a guardar"):T("Log set","Guardar serie")
+function logger(compact=false){
+ const target=plan(s.cur,nOf(s.cur))
+ const help=row(quick("setup",T("Setup","Ajuste"),"Info"),canSwitch()?quick("busy",T("Machine busy","Máquina ocupada"),"ArrowLeftRight"):"","help")
+ const hint=!s.signed?sm(T("You’ll review this draft after signing in.","Revisarás este borrador después de entrar.")):s.started&&s.logs.length?link("log",T("Session log","Registro"),"ListChecks"):""
+ return box(station()+row(fine(sourceLabel()),`<strong>${nums(target)}</strong>`,"source")+controls(curr())+help+notice()+action(primary("save",saveAction(),failure()?"RotateCcw":s.signed?"Check":"LockKeyhole")+hint),compact?"logger compact grow":"logger grow")
+}
+function restCard(compact=false){
+ const last=s.logs.at(-1)
+ const add=row(quick("minusTime","−15 s"),quick("plusTime","+15 s"),"timeOptions")
+ const ring=`<div class="ring"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="82" stroke="#38373e" stroke-width="6" fill="none"/><circle cx="90" cy="90" r="82" pathLength="100" stroke-dasharray="${100*left()/s.seconds} 100" stroke="currentColor" data-ring transform="rotate(-90 90 90)" stroke-linecap="round" stroke-width="6" fill="none"/></svg><div>${cap(T("Rest","Descanso"))}${clock()}</div></div>`
+ const saved=row(group(cap(last.synced?T("Saved","Guardada"):T("Saved locally","Guardada aquí"),last.synced?"mint":"gold")+`<b>${name(last.j)} · ${nums(last)}</b>`),quick("undo",T("Undo","Deshacer"),"Undo2"))
+ return box(saved+ring+add+action(fine(T("Next · ","Sigue · ")+name()+" · "+nums(curr()))+primary("skip",T("Skip rest","Omitir descanso"),"ArrowRight")+link("log",T("Review sets","Revisar series"),"ListChecks")),"restcard grow"+(compact?" compact":""))
+}
+function track(){
+ const n=s.finished?4:complete()||s.view==="review"?3:s.guide&&!s.signed||s.view==="setup"||s.view==="scan"||s.view==="switch"?1:active()?2:0
+ const rows=[
+  [T("Plan","Plan"),session()],
+  [T("Find the station","Busca la máquina"),s.view==="setup"?code(s.scan)+" · "+zone(s.scan):code()+" · "+zone()],
+  [T("Log your sets","Registra tus series"),countLabel()],
+  [T("Review & finish","Revisa y termina"),verified()?T("Workout saved","Rutina guardada"):s.finished?T("Waiting to sync","Pendiente"):T("Private by default","Privada por defecto")]
+ ]
+ return `<div class="track">${cap(gym,"rose")}<h1>${first()?T("First visit","Primera visita"):session()}</h1><div class="rail">${rows.map(([t,d],j)=>`<div class="railitem ${j===n?"here":""}"><span>${j<n?icon("Check",16):"0"+(j+1)}</span>${titles(t,d)}</div>`).join("")}</div></div>`
+}
+function walkStart(){
+ return box(cap(T("Today’s workout","Rutina de hoy"),"rose")+title(T("Start at ","Empieza en ")+code())+fine(name()+" · "+zone())+pair(T("First target","Primera meta"),nums(plan(s.cur)))+pair(T("Planned time","Tiempo previsto"),"42 min")+action(primary("setup",T("Check first station","Revisar máquina"),"ScanLine")+second("resume",T("I know this machine","Conozco esta máquina"))+link("tab:train",T("View plan","Ver plan"))),"grow walk")
+}
+function startPanel(){
+ const t=s.finished?T("Workout saved","Rutina guardada"):T("First up","Para empezar")
+ return box(row(cap(t,"rose"),icon(s.finished?"CircleCheck":"Dumbbell",21))+title(s.finished?session():name())+
+ (s.finished?pair(T("Volume","Volumen"),total())+status():pair(T("Station","Máquina"),code()+" · "+zone())+pair(sourceLabel(),nums(curr())))+weekly()+action(primary("resume",goLabel())+link(s.finished?"tab:progress":"tab:train",s.finished?T("See progress","Ver progreso"):T("View plan","Ver plan"))),"grow")
+}
+function activePanel(compact=false){
+ if(!active())return startPanel()
+ if(complete())return box(glyph("CircleCheck","mint")+title(T("Ready to finish","Todo listo"))+summary()+pair(T("Volume","Volumen"),total())+notice()+action(primary("resume",goLabel())),"grow")
+ return rest()?restCard(compact):logger(compact)
+}
+function focusSide(){
+ const i=s.cur
+ return box(summary()+(!first()?pair(T("Last session","Sesión anterior"),nums({w:machines[i][4],r:machines[i][5]})):fine(T("This machine uses 5 lb increments.","Esta máquina usa incrementos de 5 lb.")))+lineup(true)+(!first()&&s.logs.length?action(second("review",T("Finish early","Terminar antes"),"Flag")):""),"grow")
+}
+function setupCard(firstGuide=false){
+ const j=s.scan
+ return box(row(cap(T("Station check","Verifica la máquina"),"rose"),tag(icon("QrCode",15)+code(j)))+title(name(j))+fine(altName(j))+pair(T("Gym","Gimnasio"),gym)+pair(T("Location","Ubicación"),zone(j))+pair(T("Weight step","Incremento"),"5 lb")+fine(T("Match the sticker and exercise name before opening the set.","Comprueba el código de la etiqueta y el ejercicio antes de abrir la serie."))+action(primary("ready",firstGuide?T("Continue to first set","Ir a mi primera serie"):active()&&s.cur===j?T("Back to workout","Volver a la rutina"):T("Use this station","Usar esta máquina"))+(firstGuide?"":back("return",T("Go back","Volver")))),"grow")
+}
+function progress(){
+ const now=verified()?T("Added to your week","Sumada a tu semana"):s.finished?T("Waiting to sync","Por sincronizar"):active()?T("Workout in progress","Rutina en curso"):T("Today’s goal","Meta de hoy")
+ return box(cap(T("Dec 9–15 · Confirmed workouts","9–15 dic · Rutinas confirmadas"),"rose")+`<h1>${T("Progress","Progreso")}</h1>`+weekly()+title(now)+pair(T("Logged sets","Series registradas"),String(s.logs.length))+pair(T("Session volume","Volumen de la rutina"),total())+(pending()?pair(T("Synced volume","Volumen sincronizado"),total(confirmed())):sm(T("Your weekly count updates after you finish and sync.","El conteo semanal cambia al terminar y sincronizar.")))+(s.logs.length?link("log",T("Review sets","Revisar series"),"ListChecks"):""),"grow")
+}
+function profile(){
+ return box(cap(T("Profile / Preferences","Perfil / Preferencias"),"rose")+title("Alex Rivera")+fine(gym)+heading(T("Weight display","Unidad de peso"))+`<div class="choiceBar">${b("lb","lb","",!s.kg)}${b("kg","kg","",s.kg)}</div>`+sm(T("Keep the machine label in pounds. Show an approximate conversion beside it.","La etiqueta sigue en libras. La equivalencia es aproximada."))+pair(T("Default rest","Descanso habitual"),"90 s")+pair(T("Workout visibility","Visibilidad"),T("Only me","Solo yo")),"grow")
+}
+const norm=x=>x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[\s-]+/g,"")
+const results=()=>available().filter(j=>machines[j].slice(0,3).some(k=>norm(k).includes(norm(s.query))))
+function scanRows(){
+ return results().map(j=>{
+  const done=nOf(j)===per()||s.finished
+  return b("station:"+j,glyph("ScanLine")+titles(name(j),code(j)+" · "+altName(j))+(done?tag(T("Closed","Cerrada")):arrow),"rowbtn",null,"",done)
+ }).join("")||message(first()?T("Try NE-04 or jalón.","Prueba NE-04 o jalón."):T("No match in this plan. Try NE-12 or remo.","Sin resultados en el plan. Prueba NE-12 o remo."))
+}
+const scan=()=>box(cap(gym+" / "+T("Scan","Escanear"),"rose")+title(T("Match a station","Busca una máquina"))+`<label class="query">${sm(T("Plan machines · Code or name","Máquinas del plan · Código o nombre"))}<input data-search type="search" maxlength="36" autocomplete="off" placeholder="NE-04, remo…" value="${esc(s.query)}"></label><div class="choices" data-results>${scanRows()}</div>`,"grow")
+function mainView(i){
+ const tab=s.view
+ if(tab==="focus"){
+  if(i===1&&s.guide&&!s.signed)return grid(track(),setupCard(true),"reverse")
+  if(i===1)return grid(track(),activePanel(),"reverse")
+  if(i===2)return grid(lineupCard(true),activePanel(true),"even")
+  return grid(activePanel(),focusSide(),"even")
+ }
+ if(tab==="home"){
+  if(i===0)return grid(cover("resume",goLabel()),lineupCard())
+  if(i===1)return grid(track(),s.started?(s.finished?startPanel():activePanel()):walkStart(),"reverse")
+  return grid(col(cover("","",true)+box(row(heading(T("Today’s lineup","Ejercicios de hoy")),tag(countLabel()))+bar()+link("tab:train",T("See exercises","Ver ejercicios")),"compactplan")),activePanel(true),"even")
+ }
+ const panel=tab==="train"?box(cap(T("Train / Plan preview","Entrenar / Vista del plan"),"rose")+title(session())+fine(detailsText())+lineup()+(!s.started?sm(T("Preview only. Your workout hasn’t started.","Vista previa. La rutina aún no ha comenzado.")):""),"grow"):tab==="scan"?scan():tab==="progress"?progress():profile()
+ if(i===2)return grid(panel,activePanel(true),"even")
+ const view=i===1?track():cover("","",true)
+ const path=s.started&&!s.finished?strip():primary("resume",goLabel())
+ return grid(col(panel+path),view,"even")
+}
+function stats(){
+ return group(pair(T("Logged","Registrado"),countLabel())+pair(T("Repetitions","Repeticiones"),String(reps()))+pair(T("Total volume","Volumen total"),total())+(pending()?pair(T("Confirmed volume","Volumen confirmado"),total(confirmed())):""))
+}
+function login(){
+ return grid(box(glyph("LockKeyhole","rose")+title(T("Keep your first set","Guarda tu primera serie"))+fine(T("Use a demo profile to review your draft. Saving is a separate step.","Usa el perfil de prueba para revisar tu borrador. Guardar es un paso aparte."))+pair(name(),nums(curr()))+pair(gym,code())+(s.offline?message(T("Reconnect to sign in. Your draft is still here.","Reconecta para entrar. Tu borrador sigue aquí."),"warn"):"")+action(primary("verify",T("Continue as Alex · Demo","Continuar como Alex · Demo"),"UserRound",s.offline)+back("cancelLogin",T("Back to draft","Volver al borrador"))),"centerbox grow"),cover("","",true),"even")
+}
+function chooser(){
+ return grid(box(cap(T("Machine busy","Máquina ocupada"),"rose")+title(name())+fine(T("Keep the draft for this machine and choose a different exercise. Only today’s order changes.","Conserva el borrador de esta máquina y elige otro ejercicio. Solo cambia el orden de hoy."))+pair(T("Draft","Borrador"),nums(curr()))+action(primary("defer",T("Move to end","Mover al final"),"ArrowDown")+back("return",T("Keep current station","Conservar máquina"))),"grow centerbox"),box(heading(T("Choose another station","Elige otra máquina"))+lineup(true),"grow"),"even")
+}
+function logPage(){
+ const totals=box(cap(session(),"rose")+title(T("Session log","Registro de la rutina"))+stats()+notice()+action((!s.finished&&s.logs.length?second("review",T("Review & finish","Revisar y terminar"),"Flag"):"")+back("logBack",T("Go back","Volver"))),"grow")
+ const grouped=s.order.filter(j=>nOf(j)>0).map(j=>`<div class="loggroup">${row(heading(name(j)),sm(code(j)))}<div class="logsets">${s.logs.map((x,k)=>x.j!==j?"":b("edit:"+k,icon(x.synced?"Check":"CloudOff",14)+nums(x)+icon("PenLine",13),"setchip "+(x.synced?"":"waiting"),null,T("Edit set ","Editar serie ")+(k+1)+" · "+name(j)+" · "+nums(x))).join("")}</div></div>`).join("")
+ return grid(totals,box(cap(T("Choose a set to edit","Elige una serie para editar"))+grouped,"grow loglist"),"even")
+}
+function editPage(){
+ const x=s.logs[s.editIndex],d=s.change
+ return grid(box(cap(code(x.j)+" / "+T("Correct set","Corregir serie"),"rose")+title(name(x.j))+controls(d)+action(primary("apply",T("Save correction","Guardar corrección"),"Check",x.w===d.w&&x.r===d.r)+back("cancelEdit",T("Cancel","Cancelar"))),"grow"),box(cap(T("Review change","Revisar cambio"))+pair(T("Original","Original"),nums(x))+pair(T("Proposed","Propuesta"),nums(d))+pair(T("New total","Nuevo total"),total(volume()-x.w*x.r+d.w*d.r))+fine(T("This replaces one set. The number of sets stays the same.","Se reemplaza una sola serie. El número de series se mantiene."))+(s.offline?notice():""),"grow centerbox"),"even")
+}
+function review(i){
+ const body=box(cap(T("Review / Private","Revisión / Privado"),"rose")+title(complete()?T("All sets logged","Series completas"):T("Finish early?","¿Terminar antes?"))+stats()+(!complete()?message(T("Only logged sets count. Unlogged drafts will be left out.","Solo se cuentan las series registradas. Los borradores quedarán fuera."),"warn"):"")+notice()+action(primary("finish",pending()?T("Finish on this device","Terminar en este dispositivo"):T("Finish workout","Terminar rutina"),"Check")+second("log",T("Review sets","Revisar series"),"ListChecks")+(complete()?link("undo",T("Undo last set","Deshacer última serie"),"Undo2"):back("resume",goLabel()))),"grow")
+ return grid(i===1?track():lineupCard(),body,"even")
+}
+function recap(){
+ const headingText=!verified()?T("Saved here.","Guardada aquí."):first()?T("First set in.","Primera serie."):best()?T("New 10-rep best.","Nuevo récord a 10 reps."):T("Workout complete.","Rutina terminada.")
+ const sub=!verified()?T("Reconnect to update your week.","Reconecta para actualizar tu semana."):best()?name(0)+" · "+bestWeight()+" lb × 10":session()+" · "+setWord(s.logs.length)
+ const photo=`<div class="photo finishpic grow">${tag(icon(verified()?"Award":"CloudOff",17)+T("Workout recap","Resumen"))}<div class="base">${group(cap(gym)+`<h1>${headingText}</h1>`+fine(sub))}${primary("tab:home",T("Done","Listo"),"Check")}</div></div>`
+ return grid(photo,box(cap(session(),"rose")+stats()+weekly()+notice()+action(second("log",T("Review sets","Revisar series"),"ListChecks")+(verified()?link("share",T("Preview highlight","Vista para compartir"),"Share2"):sm(T("Highlights unlock after sync.","Podrás crear un resumen al sincronizar.")))),"grow"),"even")
+}
+function highlight(){
+ return grid(`<div class="photo finishpic grow">${tag(icon("Eye")+T("Preview","Vista previa"))}<div class="base">${group(cap("Alex Rivera · "+gym)+`<h1>${session()}</h1>`+fine(setWord(s.logs.length)+(s.include?" · "+total():"")))}</div></div>`,box(glyph("ShieldCheck","mint")+title(T("Choose what’s visible","Elige qué mostrar"))+b("include",icon(s.include?"CircleCheck":"EyeOff",18)+T("Include volume","Incluir volumen"),"show",s.include)+fine(T("Preview only. Your workout stays private.","Solo es una vista previa. Tu rutina sigue privada."))+action(primary("closeShare",T("Back to recap","Volver al resumen"),"ArrowLeft")),"grow centerbox"),"even")
+}
+function body(i){
+ switch(s.view){
+  case "setup":return grid(i===1?track():cover("","",true),setupCard(),"even")
+  case "login":return login()
+  case "switch":return chooser()
+  case "log":return logPage()
+  case "edit":return editPage()
+  case "review":return review(i)
+  case "recap":return recap()
+  case "share":return highlight()
+  default:return mainView(i)
+ }
+}
+function screen(i){
+ const showNav=s.signed&&!["edit","login"].includes(s.view)
+ const fallback=i===2&&active()&&s.view!=="focus"&&tabs.includes(s.view)&&!complete()?row(quick("resume",T("Expand workout","Abrir rutina"),"ArrowUpRight"),s.logs.length?quick("review",T("Review & finish","Revisar y terminar"),"Flag"):"","under"):""
+ const extra=active()&&!complete()&&s.logs.length&&s.view==="focus"&&i!==0?row(quick("tab:train",T("View plan","Ver plan"),"ListChecks"),quick("review",T("Review & finish","Revisar y terminar"),"Flag"),"under"):""
+ return `<div lang="${T("en","es-PR")}" class="shell v${i} ${s.view}">${mast()}<div class="work">${body(i)}${fallback}${extra}</div>${showNav||!s.signed?navigation():""}</div>`
+}
+function resume(){
+ s.started=true
+ s.view=s.finished?"recap":complete()?"review":"focus"
+}
+function pick(j){
+ if(!available().includes(j)||s.finished||nOf(j)>=per())return
+ s.cur=j;s.started=true;s.view="focus"
+}
+function save(){
+ if(!active()||rest()||complete()||nOf(s.cur)>=per())return
+ if(!s.signed){s.view="login";return}
+ const j=s.cur
+ s.logs.push({j,...curr(),synced:!s.offline})
+ if(j===0)s.failed=false
+ s.drafts[j]=plan(j,nOf(j))
+ if(complete()){s.ends=0;s.view="review";return}
+ if(nOf(j)===per())s.cur=remaining()[0]
+ s.seconds=90;s.ends=Date.now()+90000
+}
+function undo(){
+ if(!active()||!s.logs.length)return
+ const {j,w,r}=s.logs.pop()
+ s.cur=j;s.drafts[j]={w,r};s.ends=0;s.view="focus"
+}
+function act(cmd){
+ const [k,a]=cmd.split(":"),j=Number(a)
+ if(!["lang","net"].includes(k))s.guide=false
+ if(k==="lang"){s.es=!s.es;return}
+ if(k==="tab"){
+  if(s.signed&&tabs.includes(a)&&s.view!=="edit")s.view=a
+  return
+ }
+ if(k==="net"){
+  s.offline=!s.offline
+  if(!s.offline)for(const log of s.logs)log.synced=true
+  return
+ }
+ if(["w+","w-","r+","r-"].includes(k)){
+  const val=s.view==="edit"?s.change:curr(),w=k[0]==="w",delta=k[1]==="+"?1:-1
+  if(val&&(s.view==="edit"||active()&&!complete()&&!rest())){
+   if(w)val.w=Math.max(5,Math.min(250,val.w+delta*5))
+   else val.r=Math.max(1,Math.min(40,val.r+delta))
+  }
+  return
+ }
+ switch(k){
+  case "resume":resume();break
+  case "setup":case "station":
+   if(k==="station"&&(!results().includes(j)||s.finished||nOf(j)>=per()))return
+   s.scan=k==="station"?j:s.cur
+   s.previous=s.view;s.view="setup";break
+  case "ready":pick(s.scan);break
+  case "return":s.view=s.previous;break
+  case "busy":if(canSwitch()){s.previous=s.view;s.view="switch"}break
+  case "switch":pick(j);break
+  case "defer":
+   if(canSwitch()){
+    s.order=s.order.filter(x=>x!==s.cur).concat(s.cur)
+    pick(remaining().find(x=>x!==s.cur))
+   }
+   break
+  case "save":save();break
+  case "cancelLogin":s.view="focus";break
+  case "verify":if(!s.offline&&s.view==="login"){s.signed=true;s.view="focus"}break
+  case "skip":s.ends=0;break
+  case "plusTime":case "minusTime":
+   if(rest()){
+    const sec=Math.min(300,Math.max(0,left()+(k==="plusTime"?15:-15)))
+    s.seconds=Math.max(s.seconds,sec)
+    s.ends=sec?Date.now()+sec*1000:0
+   }
+   break
+  case "undo":undo();break
+  case "log":if(s.logs.length){s.logFrom=s.view;s.view="log"}break
+  case "logBack":s.view=s.logFrom;break
+  case "edit":
+   if(safe(j,s.logs.length)){
+    const x=s.logs[j]
+    s.editIndex=j;s.change={w:x.w,r:x.r};s.view="edit"
+   }
+   break
+  case "apply":case "cancelEdit":
+   if(k==="apply"&&s.change&&safe(s.editIndex,s.logs.length)){
+    const x=s.logs[s.editIndex]
+    Object.assign(x,s.change,{synced:!s.offline})
+   }
+   s.change=null;s.editIndex=-1;s.view="log";break
+  case "review":if(s.logs.length&&!s.finished)s.view="review";break
+  case "finish":if(s.view==="review"&&active()&&s.logs.length){s.finished=true;s.failed=false;s.ends=0;s.view="recap"}break
+  case "share":if(verified()){s.include=false;s.view="share"}break
+  case "include":s.include=!s.include;break
+  case "closeShare":s.view="recap";s.include=false;break
+  case "lb":case "kg":s.kg=k==="kg";break
+ }
+}
+const snapshot=()=>({v:30,scene,s:JSON.parse(JSON.stringify(s))})
+function remember(){
+ const modelContent={phase:30,example:scene,screen:s.view,language:T("English","Español"),logged:s.logs.length,pending:pending(),finished:s.finished,volumeLb:volume()}
+ window.signaturePreview?.setWidgetState?.({modelContent,privateContent:snapshot()})?.catch(()=>{})
+}
+const valid=x=>x&&Number.isInteger(x.w)&&x.w>0&&x.w<=250&&x.w%5===0&&Number.isInteger(x.r)&&x.r>=1&&x.r<=40
+function recover(z){
+ if(!z||!pages.includes(z.view)||!Array.isArray(z.drafts)||z.drafts.length!==4||!z.drafts.every(valid)||!Array.isArray(z.logs)||z.logs.length>quota()||!z.logs.every(x=>valid(x)&&available().includes(x.j))||!available().includes(z.cur))return
+ if(!Array.isArray(z.order)||z.order.length!==available().length||!available().every(j=>z.order.includes(j)))return
+ if(available().some(j=>z.logs.filter(x=>x.j===j).length>per()))return
+ for(const k of ["offline","signed","started","finished","kg","es","include","failed","guide"])s[k]=z[k]===true
+ s.logs=z.logs.map(({j,w,r,synced})=>({j,w,r,synced:!s.offline||synced===true}))
+ s.drafts=z.drafts.map(({w,r})=>({w,r}));s.order=z.order.slice()
+ s.cur=z.cur;s.scan=available().includes(z.scan)?z.scan:s.cur
+ s.query=typeof z.query==="string"?z.query.slice(0,36):""
+ s.view=z.view;s.previous=[...tabs,"focus"].includes(z.previous)?z.previous:"focus"
+ s.logFrom=[...tabs,"focus","review","recap"].includes(z.logFrom)?z.logFrom:"focus"
+ if(s.logs.length)s.started=true
+ if(!first()||s.logs.length)s.signed=true
+ if(!s.logs.length)s.finished=false
+ if(!complete()&&nOf(s.cur)===per())s.cur=remaining()[0]
+ s.failed=s.failed&&scene==="failed"&&!nOf(0)&&!s.finished
+ s.seconds=Number.isInteger(z.seconds)&&z.seconds>=90&&z.seconds<=300?z.seconds:90
+ s.ends=active()&&!complete()&&s.logs.length&&Number.isFinite(z.ends)&&z.ends>Date.now()?Math.min(z.ends,Date.now()+s.seconds*1000):0
+ if(s.view==="edit"&&safe(z.editIndex,s.logs.length)&&valid(z.change)){s.change={w:z.change.w,r:z.change.r};s.editIndex=z.editIndex}
+ else if(s.view==="edit")s.view="log"
+ if(["log","review"].includes(s.view)&&!s.logs.length)s.view="home"
+ if(s.view==="share"&&!verified()||s.view==="recap"&&!s.finished||s.view==="focus"&&(!active()||complete())||s.view==="switch"&&!canSwitch())s.view="home"
+ if(!s.signed&&!(["login","setup","focus"].includes(s.view)))s.view="focus"
+ if(s.signed&&s.view==="login")s.view="home"
+}
+function announce(cmd){
+ if(cmd==="elapsed")return T("Rest complete. ","Terminó el descanso. ")+name()
+ if(cmd==="net")return s.offline?T("Offline","Sin conexión"):(failure()?T("Reconnected. Retry your unsaved set.","Conexión restablecida. Reintenta guardar la serie."):T("Reconnected. All saved sets synced.","Conexión restablecida. Series guardadas sincronizadas."))
+ if(cmd==="finish")return T("Workout complete. ","Rutina terminada. ")+total()
+ if(cmd==="save"&&s.signed)return (pending()?T("Saved on this device. ","Guardada en este dispositivo. "):T("Set saved. ","Serie guardada. "))+countLabel()
+ if(cmd==="verify")return T("Signed in. Review and save the set.","Sesión iniciada. Revisa y guarda la serie.")
+ if(s.view==="edit")return nums(s.change)
+ if(tabs.includes(s.view)&&cmd.startsWith("tab"))return tabLabels()[tabs.indexOf(s.view)]
+ if(cmd==="save"&&s.view==="login")return T("Sign in to save","Entra para guardar")
+ return countLabel()+" · "+(rest()?T("Rest ","Descanso ")+stamp():complete()?total():name()+" · "+nums(curr()))
+}
+function paint(cmd="",i=-1){
+ const target=document.activeElement
+ const typing=target?.matches?.("input[data-search]"),pos=target?.selectionStart
+ if(i<0&&cmd==="elapsed")i=hosts.findIndex(h=>h.contains(target))
+ const prev=target?.dataset?.do
+ hosts.forEach((h,j)=>{h.innerHTML=screen(j)})
+ net.textContent=s.offline?"Reconnect":"Go offline"
+ if(cmd)live.textContent=announce(cmd)
+ if(i<0)return
+ const h=hosts[i]
+ const btn=k=>k&&/^[a-z0-9:+-]+$/i.test(k)?h.querySelector(`button[data-do="${k}"]:not(:disabled)`):null
+ const preferred={resume:"save",save:"skip",skip:"save",undo:"save",verify:"save",busy:"defer",setup:"ready",return:"save",finish:"tab:home",apply:"logBack",log:"logBack",logBack:"save",elapsed:"save",review:"finish",ready:"save",share:"closeShare",defer:"save"}
+ const q=h.querySelector("[data-search]")
+ const next=(typing||cmd==="tab:scan")&&q?q:btn(cmd)||btn(prev)||btn(preferred[cmd])||h.querySelector(".work button:not(:disabled)")
+ next?.focus?.({preventScroll:true})
+ if(typing&&q&&Number.isInteger(pos))q.setSelectionRange?.(pos,pos)
+ if(!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches&&["resume","ready","skip","switch","defer","log","review","save","finish","verify"].includes(cmd.split(":")[0]))h.querySelector(".work")?.animate?.([{opacity:.83,transform:"translateY(3px)"},{opacity:1,transform:"none"}],{duration:cmd==="finish"?330:180,easing:"ease-out"})
+}
+function tick(){
+ if(!s.ends)return
+ if(!left()){s.ends=0;paint("elapsed");return}
+ for(const host of hosts){
+  for(const t of host.querySelectorAll?.("[data-clock]")||[])if(t.textContent!==stamp())t.textContent=stamp()
+  const ring=host.querySelector("[data-ring]")
+  if(ring)ring.setAttribute("stroke-dasharray",100*left()/s.seconds+" 100")
+ }
+}
+function restore(input){
+ const p=input?.privateContent
+ if(p&&s&&JSON.stringify(p)===JSON.stringify(snapshot()))return
+ const ok=p?.v===30&&scenes.includes(p.scene)
+ scene=ok?p.scene:"planned";s=fresh()
+ if(ok)recover(p.s)
+ example.value=scene;paint()
+}
+function restart(){
+ scene=scenes.includes(example.value)?example.value:"planned";s=fresh(s.es,s.kg)
+ paint("restart");remember()
+}
+hosts.forEach((h,i)=>{
+ h.addEventListener("click",e=>{
+  const btn=e.target.closest("button[data-do]")
+  if(!btn||btn.disabled)return
+  const k=btn.dataset.do
+  act(k);paint(k,i);remember()
+ })
+ h.addEventListener("input",e=>{
+  if(!e.target.matches("input[data-search]"))return
+  s.query=e.target.value.slice(0,36)
+  for(const host of hosts){
+   const q=host.querySelector("[data-search]"),r=host.querySelector("[data-results]")
+   if(q&&q!==e.target)q.value=s.query
+   if(r)r.innerHTML=scanRows()
+  }
+  live.textContent=results().length+T(" machines"," máquinas")
+  remember()
+ })
+})
+example.addEventListener("change",restart)
+net.addEventListener("click",()=>{act("net");paint("net");remember()})
+reset.addEventListener("click",restart)
+window.addEventListener("signature:restore",e=>{const g=e.detail?.globals;if(g&&"widgetState" in g)restore(g.widgetState)})
+restore(window.signaturePreview?.widgetState)
+window.setInterval?.(tick,300)
+if(globalThis.Tweak)hosts.forEach(h=>{
+ const opts={radius:16,gap:16,shade:78}
+ const apply=()=>{
+  h.style.setProperty("--r",opts.radius+"px")
+  h.style.setProperty("--gap30",opts.gap+"px")
+  h.style.setProperty("--shade30",opts.shade/100)
+ }
+ apply()
+ const tweak=new Tweak({container:h,onChange:apply})
+ tweak.addSlider(opts,"radius",{label:"Panel corners",min:8,max:24,unit:"px"})
+ tweak.addSlider(opts,"gap",{label:"Panel spacing",min:10,max:24,unit:"px"})
+ tweak.addSlider(opts,"shade",{label:"Photo shading",min:62,max:94,unit:"%"})
+})
+// JOURNEY30
+})()
+</script>
+</main>
+</body>
+</html>
