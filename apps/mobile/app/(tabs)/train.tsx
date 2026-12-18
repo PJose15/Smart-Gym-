@@ -1,3 +1,7 @@
+import NetInfo from '@react-native-community/netinfo';
+import { ink } from '../../../signature/community';
+import { pendingTrainingSets, flushQueue } from '../../src/lib/offlineQueue';
+import { replayQueuedSet } from '../../src/lib/sessionApi';
 import { apiFetch } from '../../src/lib/api';
 import React, { useEffect, useRef, useState } from 'react';
 import {
@@ -5,6 +9,7 @@ import {
   Text,
   Pressable,
   ScrollView,
+  Image,
   ImageBackground,
   TextInput,
   StyleSheet,
@@ -25,6 +30,50 @@ import { connect, type Source } from '../../../signature/data';
 import { sections, type Kit, type Destination } from '../../../signature/kit';
 
 const kit: Kit = {
+  Brand: ({ club: c, full }) => (
+    <View
+      style={{
+        borderLeftWidth: 5,
+        borderColor: c.color,
+        borderRadius: 10,
+        backgroundColor: c.background,
+        padding: full ? 20 : 10,
+        gap: 6,
+      }}
+    >
+      {full && c.logo?.startsWith('https://') && (
+        <Image source={{ uri: c.logo }} style={{ width: 60, height: 60, resizeMode: 'contain' }} />
+      )}
+      <Text
+        style={{ fontFamily: fonts.fontBold, fontSize: full ? 26 : 14, color: ink(c.background) }}
+      >
+        {c.name}
+        {c.clubOnly ? '' : ' × Nexera'}
+      </Text>
+      {full && (
+        <>
+          {!!c.headline && <Text style={{ color: ink(c.background) }}>{c.headline}</Text>}
+          {c.opens && c.closes && (
+            <Text style={{ color: ink(c.background) }}>
+              {c.opens.slice(0, 5)} — {c.closes.slice(0, 5)}
+            </Text>
+          )}
+        </>
+      )}
+    </View>
+  ),
+  Meter: ({ fraction }) => (
+    <View style={{ backgroundColor: colors.border, height: 8, borderRadius: 5 }}>
+      <View
+        style={{
+          backgroundColor: '#ff7189',
+          height: 8,
+          borderRadius: 5,
+          width: `${fraction * 100}%`,
+        }}
+      />
+    </View>
+  ),
   Box: ({ children, kind = 'stack' }) =>
     kind === 'hero' ? (
       <ImageBackground source={require('../../assets/signature-training.webp')} style={s.cover}>
@@ -35,16 +84,23 @@ const kit: Kit = {
     ) : (
       <View style={s[kind]}>{children}</View>
     ),
-  T: ({ children, kind = 'body' }) => (
+  T: ({ children, kind = 'body', large }) => (
     <Text
       accessibilityRole={kind === 'title' || kind === 'sub' ? 'header' : undefined}
       accessibilityLiveRegion={kind === 'notice' ? 'polite' : undefined}
-      style={[s.body, s[kind]]}
+      style={[
+        s.body,
+        s[kind],
+        large && {
+          fontSize: kind === 'title' ? 44 : kind === 'sub' ? 26 : kind === 'stat' ? 32 : 20,
+          lineHeight: kind === 'title' ? 52 : kind === 'stat' ? 40 : 32,
+        },
+      ]}
     >
       {children}
     </Text>
   ),
-  Button: ({ children, onPress, active, primary, disabled }) => (
+  Button: ({ children, onPress, active, primary, disabled, large }) => (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ disabled, selected: active }}
@@ -57,12 +113,12 @@ const kit: Kit = {
         (pressed || disabled) && { opacity: disabled ? 0.43 : 0.78 },
       ]}
     >
-      <Text style={s.action}>{children}</Text>
+      <Text style={[s.action, large && { fontSize: 19 }]}>{children}</Text>
     </Pressable>
   ),
-  Field: ({ label, value, onChange, numeric, placeholder, multi }) => (
+  Field: ({ label, value, onChange, numeric, placeholder, multi, large }) => (
     <View style={s.field}>
-      <Text style={s.caption}>{label}</Text>
+      <Text style={[s.caption, large && { fontSize: 19 }]}>{label}</Text>
       <TextInput
         accessibilityLabel={label}
         placeholder={placeholder}
@@ -74,6 +130,7 @@ const kit: Kit = {
         style={[
           s.input,
           numeric && s.number,
+          large && { fontSize: 24 },
           multi && { minHeight: 112, textAlignVertical: 'top' },
         ]}
       />
@@ -103,6 +160,7 @@ export default function Train() {
   const [source, setSource] = useState<Source>();
   const [unit, setUnit] = useState<'kg' | 'lbs'>('lbs');
   const [problem, error] = useState('');
+  const [offline, markOffline] = useState(false);
   const [attempt, retry] = useState(0);
   useEffect(() => {
     let active = true;
@@ -116,25 +174,43 @@ export default function Train() {
         error('Sign in to view your journal.');
       }
     });
-    Promise.all([fetchFeedContext(), getWeightUnit()])
-      .then(([ctx, u]) => {
+    void (async () => {
+      const session = (await supabase.auth.getSession()).data.session;
+      if (!session || !active) {
+        if (active) error('Sign in to view your journal.');
+        return;
+      }
+      const cache = 'signature:context:' + session.user.id;
+      const network = await NetInfo.fetch();
+      if (network.isConnected === false || network.isInternetReachable === false) {
+        const saved = await AsyncStorage.getItem(cache);
         if (!active) return;
-        if (!ctx || ctx === 'signed-out') {
-          error('Sign in with a gym membership to train.');
+        if (!saved) {
+          error('Connect once to open your gym.');
           return;
         }
+        const { who, u } = JSON.parse(saved);
         setUnit(u);
-        setSource(
-          connect(
-            supabase,
-            { member: ctx.memberId, gym: ctx.gymId, club: ctx.gymName || 'Nexera' },
-            AsyncStorage,
-          ),
-        );
-      })
-      .catch(() => {
-        if (active) error('Unable to open your gym. Check your connection.');
-      });
+        markOffline(true);
+        setSource(connect(supabase, who, AsyncStorage));
+        return;
+      }
+      const [ctx, u] = await Promise.all([fetchFeedContext(), getWeightUnit()]);
+      if (!active) return;
+      if (!ctx || ctx === 'signed-out') {
+        error('Sign in with a gym membership to train.');
+        return;
+      }
+      const who = { member: ctx.memberId, gym: ctx.gymId, club: ctx.gymName || 'Nexera' };
+      if ((await supabase.auth.getSession()).data.session?.user.id !== session.user.id || !active)
+        return;
+      setUnit(u);
+      markOffline(false);
+      setSource(connect(supabase, who, AsyncStorage));
+      await AsyncStorage.setItem(cache, JSON.stringify({ who, u })).catch(() => {});
+    })().catch(() => {
+      if (active) error('Unable to open your gym. Check your connection.');
+    });
     return () => {
       active = false;
       subscription.unsubscribe();
@@ -147,11 +223,16 @@ export default function Train() {
       style={{ backgroundColor: colors.background }}
       contentContainerStyle={s.screen}
     >
+      {offline && source && (
+        <kit.Button onPress={() => retry((n) => n + 1)}>Offline · Reconnect</kit.Button>
+      )}
       {source ? (
         <Training
           key={source.who.gym + source.who.member}
           source={source}
           conversation={(url, body) => apiFetch(url, body ? { method: 'POST', body } : {})}
+          queued={() => pendingTrainingSets(source.who.member, source.who.gym)}
+          replay={() => flushQueue(replayQueuedSet)}
           pending={(date) => hasPendingWorkout(source.who.member, source.who.gym, date)}
           unit={unit}
           kit={kit}

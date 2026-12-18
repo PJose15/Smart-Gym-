@@ -46,10 +46,15 @@ export async function getLeaderboard(
     profileMap.set(p.id, { full_name: p.full_name || 'Unknown', avatar_url: p.avatar_url });
   }
 
-  return rankings.map((r: { profile_id: string; total_points: number }, index: number) => {
+  const places = new Map<number,number>();
+    for(const item of rankings) {
+      const points=Number(item.total_points);
+      if(!places.has(points))places.set(points,places.size+1);
+    }
+    return rankings.map((r: { profile_id: string; total_points: number }) => {
     const profile = profileMap.get(r.profile_id);
     return {
-      rank: index + 1,
+      rank: places.get(Number(r.total_points))!,
       profile_id: r.profile_id,
       full_name: profile?.full_name || 'Unknown',
       avatar_url: profile?.avatar_url || null,

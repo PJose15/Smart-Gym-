@@ -20,14 +20,22 @@ export async function GET(req: NextRequest) {
     const { data: machines } = await admin
       .from('machines')
       .select('name, qr_slug, equipment_type')
-      .eq('gym_id', gym_id)
+      .eq('gym_id', gym_id).eq('is_active',true)
       .order('name');
 
     if (!machines || machines.length === 0) {
       return NextResponse.json({ error: 'No machines found' }, { status: 404 });
     }
 
-    const baseUrl = req.headers.get('origin') ?? process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.nexera.fit';
+    const baseUrl = new URL(process.env.NEXT_PUBLIC_APP_URL || req.nextUrl.origin).origin;
+    if(machines.some(m=>!m.qr_slug||!(/^[a-zA-Z0-9_-]{1,128}$/.test(m.qr_slug)))||new Set(machines.map(m=>m.qr_slug)).size!==machines.length)
+      return NextResponse.json({error:'Check equipment codes before printing.'},{status:409});
+    const check=req.nextUrl.searchParams.get('check');
+    if(check){
+      const station=machines.find(m=>m.qr_slug===check);
+      if(!station)return NextResponse.json({error:'Station unavailable in your gym.'},{status:404});
+      return NextResponse.json({name:station.name,gym:gym?.name,url:baseUrl+'/m/'+station.qr_slug});
+    }
 
     const pdfBytes = await generateQrPdf(
       machines,

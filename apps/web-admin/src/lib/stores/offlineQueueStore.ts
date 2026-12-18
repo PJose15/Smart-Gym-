@@ -9,6 +9,7 @@ const DB_VERSION = 1;
 const STORE_NAME = 'pending-sets';
 
 interface QueuedSet {
+  request_id?: string;
   id: string;
   gym_id: string;
   machine_id: string;
@@ -42,7 +43,7 @@ function openDB(): Promise<IDBDatabase> {
 
 export async function enqueueSet(data: Omit<QueuedSet, 'id' | 'queued_at' | 'synced'>): Promise<string> {
   const db = await openDB();
-  const id = `set_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  const id = data.request_id || `set_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   const entry: QueuedSet = {
     ...data,
     id,

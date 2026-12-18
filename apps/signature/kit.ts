@@ -9,6 +9,7 @@ export const sections = [
   'History',
   'Equipment',
   'Week',
+  'Trends',
   'Coach',
   'Community',
   'You',
@@ -38,12 +39,18 @@ export type Destination =
   | 'alerts'
   | 'gym';
 export type Kit = {
+  Scanner?: ComponentType<{ station: (slug: string) => void; allowed: string[]; es: boolean }>;
+  Brand?: ComponentType<{ club: import('./community').Club; full?: boolean }>;
+  Meter?: ComponentType<{ fraction: number }>;
   Box: ComponentType<{ children: ReactNode; kind?: 'row' | 'card' | 'hero' | 'accent' | 'stack' }>;
   T: ComponentType<{
+    large?: boolean;
+    literal?: boolean;
     children: ReactNode;
     kind?: 'title' | 'label' | 'body' | 'muted' | 'stat' | 'sub' | 'notice';
   }>;
   Button: ComponentType<{
+    large?: boolean;
     children: ReactNode;
     onPress: () => void;
     primary?: boolean;
@@ -51,6 +58,7 @@ export type Kit = {
     disabled?: boolean;
   }>;
   Field: ComponentType<{
+    large?: boolean;
     label: string;
     value: string;
     onChange: (v: string) => void;
@@ -64,6 +72,8 @@ export type Props = {
   conversation?: ConversationRequest;
   kit: Kit;
   source: Source;
+  queued?: () => Promise<import('./Logbook').Pending[]>;
+  replay?: () => Promise<unknown>;
   pending?: (date: string) => Promise<boolean>;
   initial: Page;
   unit: Unit;

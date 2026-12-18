@@ -47,7 +47,8 @@ export async function POST(request: NextRequest) {
       .maybeSingle();
     if (!machine) return NextResponse.json({ error: 'Machine not found' }, { status: 404 });
 
-    const { data: session, error: rpcError } = await admin.rpc('append_session_set', {
+    const { data: session, error: rpcError } = await admin.rpc(parsed.data.request_id?'record_set_once':'append_session_set', {
+      ...(parsed.data.request_id?{p_request_id:parsed.data.request_id}:{}),
       p_member_id: member_id,
       p_gym_id: gymId,
       p_machine_id: machine_id,
@@ -59,6 +60,7 @@ export async function POST(request: NextRequest) {
       p_notes: set.notes ?? null,
     });
 
+    if (rpcError?.code==='P0001')return NextResponse.json({error:'This set identifier is already in use.'},{status:409});
     if (rpcError || !session) {
       console.error('Session append error:', rpcError);
       return NextResponse.json({ error: 'Failed to log set' }, { status: 500 });
@@ -66,7 +68,9 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       session_id: session.id,
-      set_number: session.sets_count,
+      set_number: session.receipt_number ?? session.sets_count,
+      replayed: !!session.replayed,
+      updated_at: session.updated_at,
       sets: session.sets,
       sets_count: session.sets_count,
       total_volume_lbs: session.total_volume_lbs,

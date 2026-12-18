@@ -266,6 +266,7 @@ export default function ProgressPage() {
     <SkeletonGate loading={loading} skeleton={<ProgressSkeleton />}>
       <nav className="signature-shortcuts" aria-label="Personal training">
         <Link href="/readiness">Recovery</Link>
+        <Link href="/program/train?view=Trends">All training</Link>
         <Link href="/program/train?view=Week">Week</Link>
         <Link href="/program/train?view=History">History</Link>
         <Link href="/program/train?view=Coach">Coach</Link>

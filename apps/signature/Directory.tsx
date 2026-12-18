@@ -1,3 +1,7 @@
+import { bilingual } from './Locale';
+import { Privacy } from './Privacy';
+import { fold } from '../../packages/utils/src/trainingInsights';
+import { Queue } from './Logbook';
 import { Conversation } from './Conversation';
 import React, { useState } from 'react';
 import { type Workout, type Lift, convertLoad } from '../../packages/utils/src/trainingJournal';
@@ -11,7 +15,7 @@ type DirectoryProps = Props & {
   history: Workout[];
   lang: boolean;
   translate: (es: boolean) => void;
-  switchTo: (name: string) => void;
+  switchTo: (station: Pick<Lift, 'name' | 'machine' | 'region'>) => void;
 };
 export function Directory({
   kit,
@@ -26,10 +30,13 @@ export function Directory({
   open,
   source,
   conversation,
+  queued,
+  replay,
   unit,
 }: DirectoryProps) {
   const { T, Box, Button, Field } = kit;
   const { snapshot, change, machines, conflict, resolve } = state;
+  const [zone, setZone] = useState('');
   const [category, filter] = useState('');
   const [query, search] = useState('');
   const [focus, select] = useState('');
@@ -44,11 +51,13 @@ export function Directory({
   const matches = machines
     .filter(
       (m) =>
+        (!zone || zone === m.location_in_gym) &&
         (!category || category === m.category) &&
-        [m.name, m.qr_slug, m.location_in_gym, ...m.muscle_groups]
-          .join(' ')
-          .toLowerCase()
-          .includes(query.toLowerCase().trim()),
+        fold(
+          [bilingual(m.name), m.qr_slug, m.location_in_gym, ...m.muscle_groups.map(bilingual)].join(
+            ' ',
+          ),
+        ).includes(fold(query)),
     )
     .sort((a, b) => Number(pinned.includes(b.id)) - Number(pinned.includes(a.id)));
   const latest = new Map<string, Lift>();
@@ -65,6 +74,11 @@ export function Directory({
             ? 'Escanea el código QR con tu cámara o busca una máquina.'
             : 'Scan a QR code with your phone camera or enter the equipment code here.'}
         </T>
+        {kit.Scanner ? (
+          <kit.Scanner station={station} allowed={machines.map((m) => m.qr_slug)} es={lang} />
+        ) : (
+          <Button onPress={() => open('scan')}>{lang ? 'Escanear QR' : 'Scan QR code'}</Button>
+        )}
         <Button onPress={() => translate(!lang)}>{lang ? 'English' : 'Español'}</Button>
         <Field
           label={lang ? 'Nombre, código, zona o músculo' : 'Name, code, location or muscle'}
@@ -88,13 +102,44 @@ export function Directory({
             </Button>
           ))}
         </Box>
+        {machines.some((m) => m.location_in_gym) && (
+          <>
+            <T kind="label">{lang ? 'Zonas' : 'Floor guide'}</T>
+            <Box kind="row">
+              {[
+                '',
+                ...Array.from(
+                  new Set(machines.map((m) => m.location_in_gym || '').filter(Boolean)),
+                ),
+              ].map((z) => (
+                <Button
+                  key={z}
+                  active={zone === z}
+                  onPress={() => {
+                    setZone(z);
+                    select('');
+                  }}
+                >
+                  {z || (lang ? 'Todas las zonas' : 'All zones')}
+                </Button>
+              ))}
+            </Box>
+            <T kind="muted">
+              Recent activity means a set was logged in the last 10 minutes. Check availability on
+              the floor.
+            </T>
+            <Button onPress={state.refresh}>Refresh activity</Button>
+          </>
+        )}
         {stationInfo && (
           <Box kind="accent">
             <T kind="label">
               {stationInfo.location_in_gym ||
                 (lang ? 'Ubicación pendiente' : 'Location unavailable')}
             </T>
-            <T kind="sub">{stationInfo.name}</T>
+            <T literal kind="sub">
+              {lang ? bilingual(stationInfo.name) : stationInfo.name}
+            </T>
             <T>
               {stationInfo.instructions ||
                 (lang
@@ -109,7 +154,22 @@ export function Directory({
             <Button primary onPress={() => station(stationInfo.qr_slug)}>
               {lang ? 'Abrir máquina' : 'Open machine'}
             </Button>
-            <Button onPress={() => switchTo(stationInfo.name)}>
+            {j.draft && (
+              <T kind="muted">
+                {lang
+                  ? 'Se conservarán las series anteriores. Confirma el peso de la nueva máquina.'
+                  : 'Your saved sets stay on the original station. Check the new load before logging.'}
+              </T>
+            )}
+            <Button
+              onPress={() =>
+                switchTo({
+                  name: stationInfo.name,
+                  machine: stationInfo.id,
+                  region: stationInfo.muscle_groups[0],
+                })
+              }
+            >
               {j.draft
                 ? lang
                   ? 'Cambiar ejercicio'
@@ -128,7 +188,7 @@ export function Directory({
               .slice(0, 4)
               .map((m) => (
                 <Button key={m.id} onPress={() => select(m.id)}>
-                  {m.name}
+                  {m.name} · {m.location_in_gym || m.category}
                 </Button>
               ))}
           </Box>
@@ -140,7 +200,10 @@ export function Directory({
         )}
         {matches.map((m) => (
           <Box key={m.id} kind="card">
-            <T kind="sub">{m.name}</T>
+            <T literal kind="sub">
+              {lang ? bilingual(m.name) : m.name}
+            </T>
+            {state.club?.recent.includes(m.id) && <T kind="notice">Recent activity</T>}
             <T kind="muted">
               {[m.location_in_gym, ...m.muscle_groups].filter(Boolean).join(' · ') || m.category}
             </T>
@@ -197,6 +260,8 @@ export function Directory({
             request={conversation}
             member={source.who.member}
             targets={j.targets}
+            visits={j.visits}
+            save={(visits) => change({ visits })}
             last={Array.from(latest.values())}
             accept={(target) =>
               change({
@@ -278,15 +343,26 @@ export function Directory({
     return (
       <>
         <Box kind="hero">
-          <T kind="label">Your club</T>
-          <T kind="title">{source.who.club}</T>
+          {state.club && kit.Brand ? (
+            <kit.Brand club={state.club} full />
+          ) : (
+            <>
+              <T kind="label">Your club</T>
+              <T kind="title">{source.who.club}</T>
+            </>
+          )}
           <Button primary onPress={() => open('challenges')}>
             Group challenges
           </Button>
         </Box>
-        <Button onPress={() => open('community')}>Activity & reactions</Button>
+        {state.club?.feed !== false && (
+          <Button onPress={() => open('community')}>Activity & reactions</Button>
+        )}
         <Button onPress={() => open('gym')}>Club overview</Button>
-        <Button onPress={() => open('league')}>View leaderboard</Button>
+        {state.club?.league !== false && (
+          <Button onPress={() => open('league')}>View leaderboard</Button>
+        )}
+        <Button onPress={() => go('You')}>Sharing & league settings</Button>
       </>
     );
   if (page === 'You')
@@ -303,14 +379,42 @@ export function Directory({
             Show open visits in Train · {j.reminders ? 'On' : 'Off'}
           </Button>
           <Button onPress={() => go('Week')}>Training goals</Button>
+          <T kind="label">Load preference</T>
+          <Box kind="row">
+            {(['lbs', 'kg'] as const).map((u) => (
+              <Button active={u === unit} key={u} onPress={() => change({ displayUnit: u })}>
+                {u}
+              </Button>
+            ))}
+          </Box>
+          <T kind="label">Default rest</T>
+          <Box kind="row">
+            {[0, 30, 60, 90, 120, 180].map((n) => (
+              <Button
+                key={n}
+                active={n === (j.restSeconds ?? 90)}
+                onPress={() => change({ restSeconds: n })}
+              >
+                {n ? n + 's' : 'Off'}
+              </Button>
+            ))}
+          </Box>
         </Box>
+        {source.social && <Privacy kit={kit} social={source.social} />}
       </>
     );
   if (page === 'Sync')
     return (
       <>
         <Box kind="card">
+          {queued && replay && <Queue kit={kit} read={queued} retry={replay} />}
           <T kind="sub">Personal journal</T>
+          <Button
+            active={j.automatic !== false}
+            onPress={() => change({ automatic: j.automatic === false })}
+          >
+            Auto sync · {j.automatic !== false ? 'On' : 'Off'}
+          </Button>
           <T>
             {j.routines.length} routines · {j.history.length} entries · {j.visits.length} visits
           </T>
@@ -345,7 +449,7 @@ export function Directory({
               ))}
             </>
           ) : (
-            <Button primary onPress={() => void state.sync()}>
+            <Button primary disabled={state.inFlight} onPress={() => void state.sync()}>
               {snapshot.dirty ? 'Sync changes' : 'Refresh from cloud'}
             </Button>
           )}

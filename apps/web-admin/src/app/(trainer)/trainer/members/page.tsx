@@ -44,6 +44,12 @@ export default function TrainerMembersPage() {
   const [search, setSearch] = useState('');
   const [status, filter] = useState('');
   const [preview, select] = useState('');
+  const [order,sort]=useState('name');
+  const [ready,restore]=useState(false);
+  useEffect(()=>{
+    try{const q=new URLSearchParams(window.location.hash.slice(1));setSearch(q.get('q')||'');filter(q.get('status')||'');select(q.get('client')||'');sort(q.get('sort')||'name')}finally{restore(true)}
+  },[]);
+  useEffect(()=>{if(ready)window.history.replaceState(window.history.state,'','#'+new URLSearchParams({q:search,status,client:preview,sort:order}).toString())},[ready,search,status,preview,order]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -59,7 +65,7 @@ export default function TrainerMembersPage() {
 
   const filtered = members.filter((m) =>
     (!status || m.status===status) && m.member_name.toLowerCase().includes(search.toLowerCase())
-  );
+  ).sort((a,b)=>order==='name'?a.member_name.localeCompare(b.member_name):order==='sessions'?b.total_sessions-a.total_sessions:(a.last_session_date||'').localeCompare(b.last_session_date||''));
 
   const client = filtered.find(m=>m.member_id===preview) || filtered[0];
   if (loading) return <TrainerMemberSkeleton />;
@@ -78,6 +84,7 @@ export default function TrainerMembersPage() {
         style={searchStyle}
       />
 
+      <label>Sort by <select value={order} onChange={e=>sort(e.target.value)}><option value="name">Name</option><option value="oldest">Longest since visit</option><option value="sessions">Session count</option></select></label>
       <div className="signature-shortcuts">
         {['','active','at_risk','inactive'].map(value=><button key={value} aria-pressed={value===status} onClick={()=>filter(value)}>{value.replace('_',' ')||'All clients'}</button>)}
       </div>

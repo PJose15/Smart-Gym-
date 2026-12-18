@@ -35,7 +35,8 @@ import { isFeatureEnabled, refreshFeatureFlags } from '../../src/lib/featureFlag
 import { trackEvent } from '../../src/lib/events';
 import { logAiDecision } from '../../src/lib/aiAudit';
 import { getWeightUnit } from '../../src/lib/weightUnit';
-import { flushQueue } from '../../src/lib/offlineQueue';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { pendingTrainingSets,flushQueue } from '../../src/lib/offlineQueue';
 import {
   logSet,
   completeSession,
@@ -866,7 +867,21 @@ export default function TodayWorkoutScreen() {
   const [restTimerRunning, setRestTimerRunning] = useState(false);
   const [restSecondsLeft, setRestSecondsLeft] = useState(0);
   const [restDuration, setRestDuration] = useState(90); // default 90s
-  const restIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const until=useRef(0);
+  const restKey=identity?'rest:'+identity.memberId+':'+identity.gymId:'';
+  const rememberRest=useCallback((seconds:number)=>{
+    until.current=seconds>0?Date.now()+seconds*1000:0;
+    if(restKey)void AsyncStorage.setItem(restKey,String(until.current)).catch(()=>{});
+  },[restKey]);
+  useEffect(()=>{
+    if(!restKey)return;
+    let active=true;
+    void AsyncStorage.getItem(restKey).then(raw=>{
+     if(!active||until.current||Number(raw)<=Date.now())return;
+     until.current=Number(raw);setRestSecondsLeft(Math.ceil((until.current-Date.now())/1000));setRestTimerRunning(true);
+    }).catch(()=>{});
+    return()=>{active=false};
+  },[restKey]);
 
   // Live elapsed time (earliest set today, else screen mount)
   const startTimeRef = useRef<number>(Date.now());
@@ -881,8 +896,8 @@ export default function TodayWorkoutScreen() {
     setLoading(true);
     setError(null);
     try {
-      // Replay any offline-queued sets first (fire-and-forget on failure)
-      flushQueue(replayQueuedSet).catch(() => {});
+      // Resolve pending receipts before fetching the authoritative set list.
+      const replay=flushQueue(replayQueuedSet).catch(() => {});
 
       const [ident, unit] = await Promise.all([
         resolveWorkoutIdentity(),
@@ -906,6 +921,7 @@ export default function TodayWorkoutScreen() {
 
       // Today's session rows + the gym's machine catalog in parallel
       const today = localSessionDate();
+      await replay;
       const [sessionsRes, machinesRes] = await Promise.all([
         supabase
           .from('workout_sessions')
@@ -965,6 +981,12 @@ export default function TodayWorkoutScreen() {
         });
       }
 
+      const queued=await pendingTrainingSets(ident.memberId,ident.gymId);
+      for(const item of queued.filter(q=>q.date===today)){
+        let entry=entries.find(e=>e.machineId===item.machine);
+        if(!entry){entry={machineId:item.machine,machineName:nameById.get(item.machine)??'Machine',sessionId:null,sets:[],pendingSets:[],totalVolumeLbs:0,bestWeightLbs:0,completedAt:null};entries.push(entry)}
+        entry.pendingSets.push({set_number:entry.sets.length+entry.pendingSets.length+1,weight_lbs:item.load,reps:item.reps,rpe:null,notes:null,logged_at:today});
+      }
       // Sort: active first, completed last
       entries.sort((a, b) => Number(a.completedAt != null) - Number(b.completedAt != null));
       setExercises(entries);
@@ -1024,32 +1046,15 @@ export default function TodayWorkoutScreen() {
 
   // ─── Rest timer logic ─────────────────────────────────
   useEffect(() => {
-    if (restTimerRunning && restSecondsLeft > 0) {
-      restIntervalRef.current = setInterval(() => {
-        setRestSecondsLeft((prev) => {
-          if (prev <= 1) {
-            // Vibrate exactly once, on the 1 → 0 transition. The interval
-            // keeps ticking at 0 (deps exclude secondsLeft), so an
-            // unconditional vibrate here would buzz every second until
-            // the timer is dismissed.
-            if (prev === 1) Vibration.vibrate(500);
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
-    } else {
-      if (restIntervalRef.current) {
-        clearInterval(restIntervalRef.current);
-        restIntervalRef.current = null;
-      }
-    }
-    return () => {
-      if (restIntervalRef.current) {
-        clearInterval(restIntervalRef.current);
-      }
-    };
-  }, [restTimerRunning]);
+    if(!restTimerRunning)return;
+    let last=0;
+    const interval=setInterval(()=>{
+     const remaining=Math.max(0,Math.ceil((until.current-Date.now())/1000));
+     if(!remaining&&until.current&&last!==until.current){last=until.current;Vibration.vibrate(500)}
+     setRestSecondsLeft(remaining);
+    },500);
+    return()=>clearInterval(interval);
+  },[restTimerRunning]);
 
   // ─── Live elapsed time ──────────────────────────────
   useEffect(() => {
@@ -1063,27 +1068,28 @@ export default function TodayWorkoutScreen() {
   }, [loading]);
 
   const startRestTimer = useCallback(() => {
-    setRestSecondsLeft(restDuration);
+    rememberRest(restDuration);setRestSecondsLeft(restDuration);
     setRestTimerRunning(true);
-  }, [restDuration]);
+  }, [restDuration,rememberRest]);
 
   const dismissRestTimer = useCallback(() => {
-    setRestTimerRunning(false);
+    rememberRest(0);setRestTimerRunning(false);
     setRestSecondsLeft(0);
-  }, []);
+  }, [rememberRest]);
 
   const changeRestDuration = useCallback((seconds: number) => {
-    setRestDuration(seconds);
+    rememberRest(seconds);setRestDuration(seconds);
     setRestSecondsLeft(seconds);
     setRestTimerRunning(true);
-  }, []);
+  }, [rememberRest]);
 
   const adjustRestTimer = useCallback((deltaSeconds: number) => {
-    setRestSecondsLeft((prev) => Math.max(0, prev + deltaSeconds));
+    const left=Math.max(0,Math.ceil((until.current-Date.now())/1000)+deltaSeconds);
+    rememberRest(left);setRestSecondsLeft(left);
     if (deltaSeconds > 0) {
       setRestDuration((prev) => prev + deltaSeconds);
     }
-  }, []);
+  }, [rememberRest]);
 
   // ─── Compute AI suggestion ────────────────────────────
   const computeSuggestion = useCallback(
@@ -1245,7 +1251,7 @@ export default function TodayWorkoutScreen() {
                 ...e,
                 sessionId: result.session_id,
                 sets: result.sets,
-                pendingSets: [],
+                pendingSets: e.pendingSets,
                 totalVolumeLbs: result.total_volume_lbs,
                 bestWeightLbs: result.best_weight_lbs,
               }
@@ -1265,7 +1271,7 @@ export default function TodayWorkoutScreen() {
       startRestTimer();
 
       // PR check — non-blocking; celebrate + stash for the complete screen
-      prCheck({
+      if(!result.replayed)prCheck({
         session_id: result.session_id,
         member_id: identity.memberId,
         machine_id: machineId,
@@ -1351,6 +1357,9 @@ export default function TodayWorkoutScreen() {
 
   // ─── Finish workout ─────────────────────────────────
   const handleFinishWorkout = () => {
+    if(exercises.some(e=>e.pendingSets.length)){
+      Alert.alert('Waiting for confirmation','Reconnect and refresh your sets before finishing.',[{text:'Keep training',style:'cancel'},{text:'Sync and refresh',onPress:()=>void loadToday()}]);return;
+    }
     const openSessions = exercises.filter((e) => e.sessionId && e.completedAt == null);
     if (openSessions.length === 0) {
       Alert.alert('Nothing to finish', 'Log at least one set before finishing.');

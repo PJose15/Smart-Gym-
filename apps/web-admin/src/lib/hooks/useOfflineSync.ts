@@ -3,18 +3,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { getPendingSets, markSynced, clearSyncedSets } from '@/lib/stores/offlineQueueStore';
 
-export function useOfflineSync() {
+export function useOfflineSync(member?: string, gym?: string) {
   const [pendingCount, setPendingCount] = useState(0);
   const [syncing, setSyncing] = useState(false);
   const syncingRef = useRef(false);
 
   const syncPending = async () => {
-    if (syncingRef.current) return;
+    if (syncingRef.current || !member || !gym) return;
     syncingRef.current = true;
     setSyncing(true);
 
     try {
-      const pending = await getPendingSets();
+      const pending = (await getPendingSets()).filter(
+        (q) => q.member_id === member && q.gym_id === gym,
+      );
       setPendingCount(pending.length);
 
       for (const entry of pending) {
@@ -23,6 +25,7 @@ export function useOfflineSync() {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
+              request_id: entry.request_id || entry.id,
               gym_id: entry.gym_id,
               machine_id: entry.machine_id,
               member_id: entry.member_id,
@@ -33,6 +36,7 @@ export function useOfflineSync() {
           });
           if (res.ok) {
             await markSynced(entry.id);
+            window.dispatchEvent(new Event('signature:receipt'));
             setPendingCount((c) => Math.max(0, c - 1));
           }
         } catch {
@@ -49,13 +53,13 @@ export function useOfflineSync() {
 
   useEffect(() => {
     // Sync on mount
-    syncPending();
+    void syncPending().catch(() => {});
 
     // Sync on reconnect
-    const handler = () => syncPending();
+    const handler = () => void syncPending().catch(() => {});
     window.addEventListener('online', handler);
     return () => window.removeEventListener('online', handler);
-  }, []);
+  }, [member, gym]);
 
   return { pendingCount, syncing, syncPending };
 }

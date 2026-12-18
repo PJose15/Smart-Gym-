@@ -24,6 +24,7 @@ export interface SessionSetEntry {
 }
 
 export interface LogSetInput {
+  request_id?: string;
   gym_id: string;
   machine_id: string;
   member_id: string;
@@ -38,6 +39,7 @@ export interface LogSetInput {
 }
 
 export interface LogSetResult {
+  replayed?: boolean;
   session_id: string;
   set_number: number;
   sets: SessionSetEntry[];
@@ -83,9 +85,13 @@ export function localSessionDate(now: Date = new Date()): string {
  * Log one set. On network failure the payload is queued for offline replay
  * and 'queued' is returned; 'unavailable' means no API base or session.
  */
-export async function logSet(
-  input: LogSetInput,
-): Promise<LogSetResult | 'queued' | 'unavailable'> {
+export async function logSet(input: LogSetInput): Promise<LogSetResult | 'queued' | 'unavailable'> {
+  input = {
+    ...input,
+    request_id:
+      input.request_id ||
+      'set_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2),
+  };
   try {
     const res = await apiFetch('/api/sessions', {
       method: 'POST',
@@ -93,7 +99,8 @@ export async function logSet(
     });
     if (!res) return 'unavailable';
     // A permanent rejection must never be presented as a successfully queued set.
-    if (res.status >= 400 && res.status < 500 && res.status !== 408 && res.status !== 429) return 'unavailable';
+    if (res.status >= 400 && res.status < 500 && res.status !== 408 && res.status !== 429)
+      return 'unavailable';
     if (!res.ok) throw new Error(`log-set ${res.status}`);
     return (await res.json()) as LogSetResult;
   } catch {
@@ -115,11 +122,9 @@ export async function replayQueuedSet(
     });
     if (!res) return false; // no API base / no auth session — retry later
     if (res.ok) return true;
-    // 4xx (bad payload, auth, gone resource) will never succeed on retry —
-    // drop it so one poison item can't clog the queue forever. 408/429 are
-    // transient despite being 4xx. 5xx stays queued.
-    if (res.status >= 400 && res.status < 500 && res.status !== 408 && res.status !== 429) {
-      return 'drop';
+    // Keep identified sets until a positive receipt. Only legacy permanent failures expire.
+    if (res.status >= 400 && res.status < 500 && ![401, 403, 408, 429].includes(res.status)) {
+      return payload.request_id ? false : 'drop';
     }
     return false;
   } catch {

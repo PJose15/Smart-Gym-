@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { usePushNotifications } from '@/lib/hooks/usePushNotifications';
 import { useMember } from '@/lib/contexts/MemberContext';
 
-type Item = { id: string; title: string; body: string; read_at: string | null; created_at: string };
+type Item = { data?:{view?:string};id: string; title: string; body: string; read_at: string | null; created_at: string };
 export default function Alerts() {
   const { member } = useMember();
   const { isSupported, isSubscribed, subscribe, unsubscribe } = usePushNotifications();
@@ -122,6 +122,7 @@ export default function Alerts() {
           <time dateTime={n.created_at}>{new Date(n.created_at).toLocaleString()}</time>
           <h2>{n.title}</h2>
           <p>{n.body}</p>
+          {(n.data?.view==="Week"||n.data?.view==="Agenda")&&<Link href={"/program/train?view="+n.data.view}>{n.data.view}</Link>}
           {!n.read_at && (
             <button className="signature-control" onClick={() => void mark(n.id)}>
               Mark read

@@ -163,9 +163,14 @@ export default function LeaderboardPage() {
         }
       }
 
-      const result: LeaderboardRow[] = rankings.map(
-        (r: { profile_id: string; total_points: number }, index: number) => ({
-          rank: index + 1,
+      const places = new Map<number,number>();
+    for(const item of rankings) {
+      const points=Number(item.total_points);
+      if(!places.has(points))places.set(points,places.size+1);
+    }
+    const result: LeaderboardRow[] = rankings.map(
+        (r: { profile_id: string; total_points: number }) => ({
+          rank: places.get(Number(r.total_points))!,
           profile_id: r.profile_id,
           full_name: profileMap.get(r.profile_id)?.full_name || 'Unknown',
           total_points: Number(r.total_points),

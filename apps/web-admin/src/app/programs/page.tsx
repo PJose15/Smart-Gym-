@@ -61,7 +61,7 @@ export default function ProgramsPage() {
             <Link href="/programs/generate" style={{ ...createButtonStyle, backgroundColor: 'var(--color-blue-dark)' }} className="btn-primary">
               Coauthor with AI
             </Link>
-            <Link href="/programs/create" style={createButtonStyle} className="btn-primary">
+            <Link href="/programs/generate?mode=manual" style={createButtonStyle} className="btn-primary">
               + Create Program
             </Link>
           </div>
@@ -99,7 +99,7 @@ export default function ProgramsPage() {
             <p style={{ color: 'var(--color-text-muted)', fontSize: 'var(--text-base)' as unknown as number, marginBottom: 16 }} className="empty-breathe">
               No programs yet. Create your first workout program to get started.
             </p>
-            <Link href="/programs/create" style={createButtonStyle} className="btn-primary">
+            <Link href="/programs/generate?mode=manual" style={createButtonStyle} className="btn-primary">
               + Create Program
             </Link>
           </div>

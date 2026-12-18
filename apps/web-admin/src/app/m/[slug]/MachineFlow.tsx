@@ -25,7 +25,8 @@ interface MachineFlowProps {
  * is intentionally unused here.
  */
 function OfflineSyncMount() {
-  useOfflineSync();
+  const {member,machine}=useScanFlowStore();
+  useOfflineSync(member?.id,machine?.gym_id);
   return null;
 }
 

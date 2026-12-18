@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { dial } from '../../packages/utils/src/trainingInsights';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   convertLoad,
   validLift,
@@ -8,7 +9,11 @@ import {
 } from '../../packages/utils/src/trainingJournal';
 import { display, prescription, type Kit } from './kit';
 
+type Fields = { exercise: string; load: string; reps: string; measure: Unit; notes: string };
 export function SetEditor({
+  saved,
+  station,
+  remember,
   kit,
   sets,
   unit,
@@ -18,6 +23,9 @@ export function SetEditor({
   allowNotes = false,
 }: {
   kit: Kit;
+  saved?: Fields;
+  station?: Pick<Lift, 'name' | 'machine' | 'region'>;
+  remember?: (fields: Fields) => void;
   sets: Lift[];
   unit: Unit;
   update: (sets: Lift[], consume?: boolean) => void;
@@ -28,20 +36,44 @@ export function SetEditor({
   const { Box, Field, T, Button } = kit;
   const [edit, setEdit] = useState<number>();
   const [exercise, setExercise] = useState(
-    initialName || suggestions[0]?.name || sets.at(-1)?.name || '',
+    saved?.exercise ?? (initialName || suggestions[0]?.name || sets.at(-1)?.name || ''),
   );
   const [load, setLoad] = useState(
-    suggestions[0]?.load
-      ? String(display(convertLoad(suggestions[0].load, suggestions[0].unit, unit)))
-      : '',
+    saved?.load ??
+      (suggestions[0]?.load
+        ? String(display(convertLoad(suggestions[0].load, suggestions[0].unit, unit)))
+        : ''),
   );
-  const [reps, setReps] = useState(String(suggestions[0]?.reps || sets.at(-1)?.reps || 10));
-  const [measure, setMeasure] = useState(unit);
-  const [notes, setNotes] = useState('');
+  const [reps, setReps] = useState(
+    saved?.reps ?? String(suggestions[0]?.reps || sets.at(-1)?.reps || 10),
+  );
+  const [measure, setMeasure] = useState(saved?.measure ?? unit);
+  const [notes, setNotes] = useState(saved?.notes || '');
   const [showNotes, setShowNotes] = useState(false);
   const [problem, error] = useState('');
+  const initial = useRef(true);
+  useEffect(() => {
+    if (initial.current) {
+      initial.current = false;
+      return;
+    }
+    if (edit === undefined) remember?.({ exercise, load, reps, measure, notes });
+  }, [exercise, load, reps, measure, notes, edit]);
+  const [dialOpen, toggleDial] = useState(false);
+  const [increment, setStep] = useState('');
+  const other = measure === 'kg' ? 'lbs' : 'kg';
+  const step = increment === '' ? (other === 'kg' ? 2.5 : 5) : Number(increment.replace(',', '.'));
   const parsed = readNotes(notes);
   const lift = {
+    ...(edit !== undefined
+      ? sets[edit]?.name === exercise.trim()
+        ? sets[edit]
+        : {}
+      : station?.name === exercise.trim()
+        ? station
+        : suggestions[0]?.name === exercise.trim()
+          ? suggestions[0]
+          : {}),
     name: exercise.trim(),
     load: Number(load.replace(',', '.')),
     reps: Number(reps),
@@ -180,6 +212,42 @@ export function SetEditor({
               +1 rep
             </Button>
           </Box>
+          {lift.load > 0 && Number.isFinite(lift.load) && (
+            <>
+              <Button active={dialOpen} onPress={() => toggleDial(!dialOpen)}>
+                Machine settings · {display(convertLoad(lift.load, measure, other))} {other}
+              </Button>
+              {dialOpen && (
+                <Box>
+                  <Field
+                    label={'Stack increment · ' + other}
+                    numeric
+                    value={increment}
+                    onChange={setStep}
+                    placeholder={other === 'kg' ? '2.5' : '5'}
+                  />
+                  <T kind="muted">
+                    Choose a setting on the machine. Check its starting weight before logging.
+                  </T>
+                  <Box kind="row">
+                    {dial(lift.load, measure, other, step).map((n) => (
+                      <Button
+                        key={n}
+                        onPress={() => {
+                          setLoad(String(n));
+                          setMeasure(other);
+                          setStep('');
+                          toggleDial(false);
+                        }}
+                      >
+                        Use {n} {other}
+                      </Button>
+                    ))}
+                  </Box>
+                </Box>
+              )}
+            </>
+          )}
           {problem ? <T kind="notice">{problem}</T> : null}
           <Button primary onPress={submit}>
             {edit !== undefined ? 'Save correction' : 'Add set'}

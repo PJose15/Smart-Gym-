@@ -276,6 +276,19 @@ function SetupWizardContent() {
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [bannerVisible, setBannerVisible] = useState(checkoutSuccess);
+  const [checked,verify]=useState<{url:string;name:string;gym:string}>();
+  const [problem,notify]=useState('');
+  async function testCode(){
+    if(!machine)return;
+    verify(undefined);notify('Checking destination…');
+    try{
+      const res=await fetch('/api/machines/qr-pdf?check='+encodeURIComponent(machine.qr_slug),{cache:'no-store'});
+      if(!res.ok)throw Error();
+      const data=await res.json();
+      if(data.name!==machine.name||new URL(data.url).pathname!=='/m/'+machine.qr_slug)throw Error();
+      verify(data);notify('');
+    }catch{notify('Could not verify the station in this gym. Retry before printing.')}
+  }
   const [copied, setCopied] = useState(false);
 
   // Fetch onboard status on mount to verify auth + get gym name
@@ -336,14 +349,14 @@ function SetupWizardContent() {
 
   const handleCopy = useCallback(() => {
     if (!machine) return;
-    const scanUrl = `${window.location.origin}/m/${machine.qr_slug}`;
+    const scanUrl = checked?.url||`${window.location.origin}/m/${machine.qr_slug}`;
     navigator.clipboard.writeText(scanUrl).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }).catch(() => {
       // Fallback: select text
     });
-  }, [machine]);
+  }, [machine,checked]);
 
   const handleAddAnother = useCallback(() => {
     setMachine(null);
@@ -388,7 +401,7 @@ function SetupWizardContent() {
 
   // ── QR-ready success state ──
   if (step === 'qr-ready' && machine) {
-    const scanUrl = `${typeof window !== 'undefined' ? window.location.origin : ''}/m/${machine.qr_slug}`;
+    const scanUrl = checked?.url||`${typeof window !== 'undefined' ? window.location.origin : ''}/m/${machine.qr_slug}`;
 
     return (
       <>
@@ -432,8 +445,11 @@ function SetupWizardContent() {
               </button>
             </div>
 
+            <button type="button" style={secondaryButtonStyle} onClick={()=>void testCode()}>Check QR destination</button>
+            {problem&&<p role="status">{problem}</p>}
+            {checked&&<p>Verified · {checked.gym} / {checked.name} · <a href={checked.url} target="_blank" rel="noopener noreferrer">Preview station</a></p>}
             <a
-              href="/api/machines/qr-pdf"
+              href="/api/machines/qr-pdf" aria-disabled={!checked} onClick={e=>{if(!checked){e.preventDefault();void testCode()}}}
               download
               style={primaryButtonStyle}
               data-testid="qr-pdf-link"

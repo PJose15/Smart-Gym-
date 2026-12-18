@@ -11,7 +11,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   ActivityIndicator,
-  KeyboardAvoidingView,
+  Linking,KeyboardAvoidingView,
   Platform,
   ScrollView,
   Animated,
@@ -19,6 +19,7 @@ import {
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { supabase } from '../src/lib/supabase';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { colors } from '../src/theme/colors';
 import { spacing } from '../src/theme/spacing';
 import { typography } from '../src/theme/typography';
@@ -55,6 +56,8 @@ export default function AuthScreen() {
   const [selectedExperience, setSelectedExperience] = useState<ExperienceLevel | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const gateway=process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/,'');
+  useEffect(()=>{let active=true;void AsyncStorage.getItem('signature:welcome').then(v=>{if(active&&v==='seen')setIsReturningMember(true)}).catch(()=>{});return()=>{active=false}},[]);
   const [isReturningMember, setIsReturningMember] = useState(false);
   const [otpCooldown, setOtpCooldown] = useState(0);
 
@@ -152,6 +155,7 @@ export default function AuthScreen() {
       });
 
       if (verifyError) throw verifyError;
+      void AsyncStorage.setItem('signature:welcome','seen').catch(()=>{});
 
       // Update profile with first name
       if (!isReturningMember && firstName.trim()) {
@@ -346,6 +350,8 @@ export default function AuthScreen() {
                     <Text style={styles.secondaryBtnText}>New here? Create account</Text>
                   </TouchableOpacity>
                 )}
+                {gateway?.startsWith('https://')&&[['Trainer or gym owner','/staff/login'],['Platform admin','/admin/login']].map(([label,path])=>
+                    <TouchableOpacity key={path} style={styles.secondaryBtn} accessibilityRole="link" onPress={()=>void Linking.openURL(gateway+path).catch(()=>setError('Could not open staff sign-in.'))}><Text style={styles.secondaryBtnText}>{label} ↗</Text></TouchableOpacity>)}
                 {__DEV__ && (
                   <TouchableOpacity
                     style={styles.secondaryBtn}

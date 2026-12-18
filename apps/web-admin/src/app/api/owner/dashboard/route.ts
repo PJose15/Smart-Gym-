@@ -1,3 +1,5 @@
+import { gymClock } from '@/lib/gymHours';
+import { shiftDay } from '../../../../../../../packages/utils/src/trainingJournal';
 import { NextResponse } from 'next/server';
 import { verifyStaff } from '@/lib/auth/verifyStaff';
 import type { OwnerDashboardMetrics, MachinePerformance, PeakHourCell } from '@nexera/types';
@@ -10,13 +12,16 @@ export async function GET() {
     const { admin, gym_id } = result;
 
     const now = new Date();
-    const weekAgo = new Date(now.getTime() - 7 * 86400000);
-    const twoWeeksAgo = new Date(now.getTime() - 14 * 86400000);
-    const monthAgo = new Date(now.getTime() - 30 * 86400000);
-
-    const weekAgoDate = weekAgo.toISOString().slice(0, 10);
-    const twoWeeksAgoDate = twoWeeksAgo.toISOString().slice(0, 10);
-    const monthAgoDate = monthAgo.toISOString().slice(0, 10);
+    const { data: settings } = await admin
+      .from('gym_settings')
+      .select('timezone')
+      .eq('gym_id', gym_id)
+      .maybeSingle();
+    const { local } = gymClock(settings?.timezone);
+    const today = local(now).day;
+    const weekAgoDate = shiftDay(today, -6);
+    const twoWeeksAgoDate = shiftDay(today, -13);
+    const monthAgoDate = shiftDay(today, -29);
 
     // Parallel queries
     const [
@@ -30,11 +35,28 @@ export async function GET() {
       peakHoursRes,
     ] = await Promise.all([
       admin.from('members').select('id', { count: 'exact', head: true }).eq('gym_id', gym_id),
-      admin.from('workout_sessions').select('member_id').eq('gym_id', gym_id).gte('session_date', weekAgoDate),
-      admin.from('workout_sessions').select('id', { count: 'exact', head: true }).eq('gym_id', gym_id).gte('session_date', weekAgoDate),
-      admin.from('workout_sessions').select('id', { count: 'exact', head: true }).eq('gym_id', gym_id).gte('session_date', twoWeeksAgoDate).lt('session_date', weekAgoDate),
+      admin
+        .from('workout_sessions')
+        .select('member_id')
+        .eq('gym_id', gym_id)
+        .gte('session_date', weekAgoDate),
+      admin
+        .from('workout_sessions')
+        .select('id', { count: 'exact', head: true })
+        .eq('gym_id', gym_id)
+        .gte('session_date', weekAgoDate),
+      admin
+        .from('workout_sessions')
+        .select('id', { count: 'exact', head: true })
+        .eq('gym_id', gym_id)
+        .gte('session_date', twoWeeksAgoDate)
+        .lt('session_date', weekAgoDate),
       admin.from('machines').select('id', { count: 'exact', head: true }).eq('gym_id', gym_id),
-      admin.from('machines').select('id', { count: 'exact', head: true }).eq('gym_id', gym_id).eq('maintenance_status', 'in_maintenance'),
+      admin
+        .from('machines')
+        .select('id', { count: 'exact', head: true })
+        .eq('gym_id', gym_id)
+        .eq('maintenance_status', 'in_maintenance'),
       // Machine usage this week — workout_sessions has machine_id directly
       admin
         .from('workout_sessions')
@@ -58,9 +80,8 @@ export async function GET() {
     // Workouts change %
     const thisWeekCount = workoutsThisWeekRes.count ?? 0;
     const lastWeekCount = workoutsLastWeekRes.count ?? 0;
-    const changePct = lastWeekCount > 0
-      ? Math.round(((thisWeekCount - lastWeekCount) / lastWeekCount) * 100)
-      : 0;
+    const changePct =
+      lastWeekCount > 0 ? Math.round(((thisWeekCount - lastWeekCount) / lastWeekCount) * 100) : 0;
 
     const metrics: OwnerDashboardMetrics = {
       total_members: membersRes.count ?? 0,
@@ -73,7 +94,10 @@ export async function GET() {
     };
 
     // Machine performance aggregation
-    const machineMap = new Map<string, { name: string; type: string; sessions: number; users: Set<string> }>();
+    const machineMap = new Map<
+      string,
+      { name: string; type: string; sessions: number; users: Set<string> }
+    >();
     (machineUsageRes.data ?? []).forEach((s) => {
       const machine = s.machines as unknown as { name: string; equipment_type: string };
       const existing = machineMap.get(s.machine_id);
@@ -105,7 +129,8 @@ export async function GET() {
     const hourMap = new Map<string, number>();
     (peakHoursRes.data ?? []).forEach((s) => {
       const d = new Date(s.created_at);
-      const key = `${d.getDay()}-${d.getHours()}`;
+      const { day, hour } = local(d);
+      const key = new Date(day + 'T12:00:00Z').getUTCDay() + '-' + hour;
       hourMap.set(key, (hourMap.get(key) ?? 0) + 1);
     });
 

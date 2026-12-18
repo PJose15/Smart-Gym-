@@ -47,7 +47,7 @@ const filterSelectStyle: CSSProperties = {
 
 const cardGridStyle: CSSProperties = {
   display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fill, minmax(380px, 1fr))',
+  gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 380px), 1fr))',
   gap: 16,
 };
 
@@ -247,6 +247,11 @@ export default function CopilotInboxPage() {
   const [selectedDraft, setSelectedDraft] = useState<DraftRow | null>(null);
   const [editTitle, setEditTitle] = useState('');
   const [editBody, setEditBody] = useState('');
+  const [opening,style]=useState('');
+  const [closing,sign]=useState('');
+  const [voiceMessage,notice]=useState('');
+  const [preview,showPreview]=useState(false);
+  const voiceKey=(draft:DraftRow)=>'coach:voice:'+draft.gym_id+':'+draft.trainer_profile_id;
   const [sending, setSending] = useState(false);
   const [featureEnabled, setFeatureEnabled] = useState<boolean | null>(null);
 
@@ -298,6 +303,8 @@ export default function CopilotInboxPage() {
   }
 
   function openDraft(draft: DraftRow) {
+    notice('');showPreview(false);style('');sign('');
+    try{const saved=JSON.parse(localStorage.getItem(voiceKey(draft))||'{}');style(saved.opening||'');sign(saved.closing||'')}catch{notice('Voice presets unavailable on this device.')}
     setSelectedDraft(draft);
     setEditTitle(draft.draft_title);
     setEditBody(draft.draft_body);
@@ -310,7 +317,7 @@ export default function CopilotInboxPage() {
   }
 
   async function handleApproveAndSend() {
-    if (!selectedDraft) return;
+    if (selectedDraft?.status!=='approved'||sending) return;
 
     // Validation â€” never send an empty note
     const title = editTitle.trim();
@@ -328,67 +335,8 @@ export default function CopilotInboxPage() {
     setError(null);
 
     try {
-      const wasEdited =
-        title !== selectedDraft.draft_title || body !== selectedDraft.draft_body;
-
-      const { data: { session } } = await supabase.auth.getSession();
-
-      const source = selectedDraft.workout_id ? 'workout' : (selectedDraft.period_start ? 'weekly' : 'manual');
-
-      // Step 1 â€” create the coach_notes row
-      const { data: note, error: noteErr } = await supabase
-        .from('coach_notes')
-        .insert({
-          gym_id: selectedDraft.gym_id,
-          trainer_profile_id: selectedDraft.trainer_profile_id,
-          member_profile_id: selectedDraft.member_profile_id,
-          source,
-          status: 'sent',
-          title,
-          body,
-          meta: selectedDraft.signals,
-          sent_at: new Date().toISOString(),
-        })
-        .select('id')
-        .single();
-
-      if (noteErr) { setError(noteErr.message); return; }
-
-      // Step 2 â€” mark the draft sent. If this fails, roll back the note so we
-      // never leave a sent note behind a still-pending draft (double sends).
-      const { error: draftErr } = await supabase
-        .from('coach_note_drafts')
-        .update({
-          status: 'sent',
-          draft_title: title,
-          draft_body: body,
-        })
-        .eq('id', selectedDraft.id);
-
-      if (draftErr) {
-        await supabase.from('coach_notes').delete().eq('id', note.id);
-        setError(`Failed to update draft â€” note was not sent (${draftErr.message})`);
-        return;
-      }
-
-      // Step 3 â€” audit log (best-effort; failure is surfaced but non-fatal)
-      const userId = session?.user?.id;
-      if (userId && note) {
-        const baseAction = {
-          gym_id: selectedDraft.gym_id,
-          draft_id: selectedDraft.id,
-          note_id: note.id,
-          actor_profile_id: userId,
-        };
-        const actions = [
-          ...(wasEdited ? [{ ...baseAction, action: 'edited' }] : []),
-          { ...baseAction, action: 'approved' },
-          { ...baseAction, action: 'sent' },
-        ];
-        const { error: logErr } = await supabase.from('coach_note_actions').insert(actions);
-        if (logErr) console.error('[copilot] action log failed:', logErr.message);
-      }
-
+      const {error:sendErr}=await supabase.rpc('send_reviewed_note',{p_draft:selectedDraft.id,p_version:selectedDraft.updated_at,p_title:title,p_body:body});
+      if(sendErr){setError(sendErr.message);notice(sendErr.message+' Refresh or reopen before retrying.');return}
       closeDraft();
       fetchDrafts();
     } catch (err: unknown) {
@@ -398,35 +346,18 @@ export default function CopilotInboxPage() {
     }
   }
 
-  async function handleDiscard(draftId: string) {
-    if (!window.confirm('Discard this draft? It will not be sent to the member.')) return;
-    setError(null);
-
-    const { data: { session } } = await supabase.auth.getSession();
-
-    const { error: discardErr } = await supabase
-      .from('coach_note_drafts')
-      .update({ status: 'discarded' })
-      .eq('id', draftId);
-
-    if (discardErr) {
-      setError(`Failed to discard draft: ${discardErr.message}`);
-      return;
-    }
-
-    if (session?.user?.id) {
-      const draft = drafts.find((d) => d.id === draftId);
-      const { error: logErr } = await supabase.from('coach_note_actions').insert({
-        gym_id: draft?.gym_id,
-        draft_id: draftId,
-        actor_profile_id: session.user.id,
-        action: 'discarded',
-      });
-      if (logErr) console.error('[copilot] action log failed:', logErr.message);
-    }
-
-    closeDraft();
-    fetchDrafts();
+  async function review(draft:DraftRow,next:'approved'|'pending'|'discarded'){
+    if(sending)return;
+    const p_title=selectedDraft?.id===draft.id?editTitle.trim():draft.draft_title;
+    const p_body=selectedDraft?.id===draft.id?editBody.trim():draft.draft_body;
+    if(!p_title||!p_body){notice('Complete both fields before review.');return}
+    if(next==='discarded'&&!window.confirm('Skip this draft? No message will be sent.'))return;
+    setSending(true);
+    try{
+      const {error:problem}=await supabase.rpc('review_note',{p_draft:draft.id,p_version:draft.updated_at,p_next:next,p_title,p_body});
+      if(problem){notice(problem.message);setError(problem.message);return}
+      closeDraft();setFilterStatus(next);if(next===filterStatus)void fetchDrafts();
+    }finally{setSending(false)}
   }
 
   // Feature flag gate
@@ -495,7 +426,7 @@ export default function CopilotInboxPage() {
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
           >
-            <option value="pending">Pending</option>
+            <option value="pending">Pending</option><option value="approved">Outbox · approved</option>
             <option value="sent">Sent</option>
             <option value="discarded">Discarded</option>
             <option value="all">All</option>
@@ -545,12 +476,12 @@ export default function CopilotInboxPage() {
                         className="btn-primary"
                         onClick={(e) => { e.stopPropagation(); openDraft(draft); }}
                       >
-                        Review & Send
+                        Review draft
                       </button>
                       <button
                         style={discardBtnStyle}
                         className="btn-danger"
-                        onClick={(e) => { e.stopPropagation(); handleDiscard(draft.id); }}
+                        onClick={(e) => { e.stopPropagation(); void review(draft,'discarded'); }}
                       >
                         Discard
                       </button>
@@ -607,29 +538,38 @@ export default function CopilotInboxPage() {
 
               <label style={labelStyle} htmlFor="copilot-draft-title">Title</label>
               <input
-                id="copilot-draft-title"
+                readOnly={selectedDraft.status!=='pending'} id="copilot-draft-title"
                 style={inputStyle}
                 value={editTitle}
                 autoFocus
                 onChange={(e) => setEditTitle(e.target.value)}
               />
 
-              <details style={{marginBottom:16}}>
+              <p>To {selectedDraft.member_profile?.display_name||'Member'} · {selectedDraft.status}</p>
+              {selectedDraft.status==='pending'&&<details style={{marginBottom:16}}>
                 <summary style={{cursor:'pointer',padding:'12px 0'}}>Personalize the draft</summary>
-                <p>Choose an opening for {selectedDraft.member_profile?.display_name||'this member'}. Review the message before sending.</p>
+                <p>Choose an opening and sign-off. Use {'{name}'} for the member’s first name.</p>
                 <div className="signature-shortcuts">
-                  {['Checking in','Great work','How did training feel?'].map(opening=>(
-                    <button key={opening} type="button" onClick={()=>{
-                      const name=selectedDraft.member_profile?.display_name?.trim().split(/\s+/)[0];
-                      const prefix=(name?'Hi '+name+', ':'')+opening+'\n\n';
-                      setEditBody(body=>body.startsWith(prefix)?body:prefix+body);
-                    }}>{opening}</button>
-                  ))}
+                  {['Hi {name},','Great work, {name}.','How did training feel, {name}?','Hola {name},'].map(v=><button type="button" key={v} onClick={()=>style(v)}>{v}</button>)}
                 </div>
-              </details>
+                <label>Opening<input style={inputStyle} maxLength={140} value={opening} onChange={e=>style(e.target.value)}/></label>
+                <label>Sign-off<input style={inputStyle} maxLength={140} value={closing} onChange={e=>sign(e.target.value)}/></label>
+                <div className="signature-shortcuts">
+                 <button onClick={()=>{try{localStorage.setItem(voiceKey(selectedDraft),JSON.stringify({opening,closing}));notice('Voice saved on this device.')}catch{notice('Could not save your preset.')}}}>Save voice</button>
+                 <button onClick={()=>showPreview(true)}>Compare with draft</button>
+                 <button onClick={()=>{setEditBody(selectedDraft.draft_body);showPreview(false)}}>Restore original</button>
+                </div>
+                {preview&&(()=>{
+                  const name=selectedDraft.member_profile?.display_name?.trim().split(/\s+/)[0]||'there';
+                  const phrase=(s:string)=>s.replaceAll('{name}',name);
+                  const next=[phrase(opening),editBody,phrase(closing)].filter(Boolean).join('\n\n');
+                  return <><p style={{whiteSpace:'pre-wrap'}}>{next}</p><button type="button" className="signature-control" onClick={()=>{setEditBody(next);showPreview(false)}}>Use in editor</button></>;
+                })()}
+              </details>}
+              {voiceMessage&&<p role="status">{voiceMessage}</p>}
               <label style={labelStyle} htmlFor="copilot-draft-body">Body</label>
               <textarea
-                id="copilot-draft-body"
+                readOnly={selectedDraft.status!=='pending'} id="copilot-draft-body"
                 style={textareaStyle}
                 value={editBody}
                 onChange={(e) => setEditBody(e.target.value)}
@@ -639,11 +579,13 @@ export default function CopilotInboxPage() {
                 <button style={{ ...discardBtnStyle, color: 'var(--color-text-secondary)', borderColor: 'var(--color-border-default)' }} onClick={closeDraft}>
                   Cancel
                 </button>
+                {selectedDraft.status==='approved'&&<button className="btn-primary" disabled={sending} onClick={handleApproveAndSend}>Send approved note</button>}
+                {(selectedDraft.status==='discarded'||selectedDraft.status==='approved')&&<button className="signature-control" disabled={sending} onClick={()=>void review(selectedDraft,'pending')}>{selectedDraft.status==='approved'?'Withdraw approval and edit':'Reopen draft'}</button>}
                 {selectedDraft.status === 'pending' && (
                   <>
                     <button
                       style={{ ...discardBtnStyle }}
-                      onClick={() => handleDiscard(selectedDraft.id)}
+                      onClick={() => void review(selectedDraft,'discarded')}
                     >
                       Discard
                     </button>
@@ -651,9 +593,9 @@ export default function CopilotInboxPage() {
                       style={sendBtnStyle}
                       className="btn-primary"
                       disabled={sending}
-                      onClick={handleApproveAndSend}
+                      onClick={()=>void review(selectedDraft,'approved')}
                     >
-                      {sending ? 'Sending...' : 'Approve & Send'}
+                      {sending ? 'Saving...' : 'Approve for outbox'}
                     </button>
                   </>
                 )}

@@ -20,6 +20,7 @@ type ProgramDayWithExercises = ProgramDay & {
 };
 
 type ProgramFull = Program & {
+  updated_at:string;
   program_days: ProgramDayWithExercises[];
 };
 
@@ -135,85 +136,24 @@ export default function ProgramDetailPage() {
 
   /* ── Mutations ─────────────────────────────────────── */
 
-  async function saveName() {
-    if (!program || !nameValue.trim()) return;
-    const { error: err } = await supabase.from('programs').update({ name: nameValue.trim() }).eq('id', program.id);
-    if (err) { setError(err.message); return; }
-    setProgram({ ...program, name: nameValue.trim() });
-    setEditingName(false);
+  async function quickEdit(patch:Record<string,unknown>){
+    if(!program)return false;
+    const {data,error:err}=await supabase.rpc('edit_template',{p_id:program.id,p_version:program.updated_at,p_change:patch});
+    if(err){setError(err.message);return false}
+    await fetchProgram();
+    if(data)setExpandedDays(prev=>new Set(prev).add(data));
+    return true;
   }
-
-  async function saveDescription() {
-    if (!program) return;
-    const val = descValue.trim() || null;
-    const { error: err } = await supabase.from('programs').update({ description: val }).eq('id', program.id);
-    if (err) { setError(err.message); return; }
-    setProgram({ ...program, description: val });
-    setEditingDesc(false);
+  async function saveName(){if(nameValue.trim()&&await quickEdit({name:nameValue.trim()}))setEditingName(false)}
+  async function saveDescription(){if(await quickEdit({description:descValue.trim()}))setEditingDesc(false)}
+  async function addDay(e:FormEvent){
+    e.preventDefault();setAddingDay(true);
+    try{if(await quickEdit({day:newDayName.trim()}))setNewDayName('')}finally{setAddingDay(false)}
   }
-
-  async function addDay(e: FormEvent) {
-    e.preventDefault();
-    if (!program || !newDayName.trim()) return;
-    setAddingDay(true);
-    const dayNumber = program.program_days.length + 1;
-    const { data, error: err } = await supabase
-      .from('program_days')
-      .insert({ program_id: program.id, day_number: dayNumber, name: newDayName.trim() })
-      .select()
-      .single();
-    if (!err && data) {
-      const newDay: ProgramDayWithExercises = {
-        ...(data as ProgramDay),
-        program_exercises: [],
-      };
-      setProgram({
-        ...program,
-        program_days: [...program.program_days, newDay],
-      });
-      setExpandedDays((prev) => new Set(prev).add(newDay.id));
-      setNewDayName('');
-    }
-    setAddingDay(false);
-  }
-
-  async function addExercise(dayId: string) {
-    if (!program) return;
-    const form = exerciseForms[dayId];
-    if (!form || !form.name.trim()) return;
-
-    const day = program.program_days.find((d) => d.id === dayId);
-    const orderIndex = day ? day.program_exercises.length : 0;
-
-    const { data, error: err } = await supabase
-      .from('program_exercises')
-      .insert({
-        program_day_id: dayId,
-        exercise_name: form.name.trim(),
-        machine_id: form.machineId || null,
-        default_sets: form.sets,
-        default_reps: form.reps,
-        order_index: orderIndex,
-      })
-      .select()
-      .single();
-
-    if (err) { setError(err.message); return; }
-    if (data) {
-      const exercise = data as ProgramExercise;
-      setProgram({
-        ...program,
-        program_days: program.program_days.map((d) =>
-          d.id === dayId
-            ? { ...d, program_exercises: [...d.program_exercises, exercise] }
-            : d
-        ),
-      });
-      setExerciseForms((prev) => ({
-        ...prev,
-        [dayId]: { name: '', machineId: '', sets: 3, reps: 10 },
-      }));
-    }
+  async function addExercise(dayId:string){
+    const form=exerciseForms[dayId];if(!form?.name.trim())return;
+    if(await quickEdit({slot:dayId,exercise:form.name,machine:form.machineId||null,sets:form.sets,reps:form.reps}))
+      setExerciseForms(prev=>({...prev,[dayId]:{name:'',machineId:'',sets:3,reps:10}}));
   }
 
   async function assignMember() {
@@ -313,6 +253,7 @@ export default function ProgramDetailPage() {
       {/* ── Program Header ─────────────────────────────── */}
       <div style={sectionCardStyle}>
         {/* Name */}
+        <Link className="signature-control" href={'/programs/generate?edit='+program.id}>Edit full program</Link>
         {editingName ? (
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 8 }}>
             <input

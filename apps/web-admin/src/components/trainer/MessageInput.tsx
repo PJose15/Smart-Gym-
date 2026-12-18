@@ -1,6 +1,10 @@
 'use client';
 
-import { formatProposal, type Unit } from '../../../../../packages/utils/src/trainingJournal';
+import {
+  moveProposal,
+  formatProposal,
+  type Unit,
+} from '../../../../../packages/utils/src/trainingJournal';
 import { useState, FormEvent, CSSProperties } from 'react';
 
 const formStyle: CSSProperties = {
@@ -40,6 +44,10 @@ export function MessageInput({ onSend }: Props) {
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
 
+  const [move, offer] = useState(false),
+    [from, when] = useState(''),
+    [to, suggest] = useState('');
+  const proposal = moveProposal(from, to);
   const [proposing, setProposing] = useState(false);
   const [name, exercise] = useState('');
   const [weight, load] = useState('');
@@ -76,6 +84,37 @@ export function MessageInput({ onSend }: Props) {
       >
         Propose target
       </button>
+      <button
+        type="button"
+        className="signature-control"
+        aria-expanded={move}
+        onClick={() => offer(!move)}
+      >
+        Propose time
+      </button>
+      {move && (
+        <div className="signature-filter">
+          <label>
+            Member’s current slot
+            <input type="datetime-local" value={from} onChange={(e) => when(e.target.value)} />
+          </label>
+          <label>
+            Proposed slot
+            <input type="datetime-local" value={to} onChange={(e) => suggest(e.target.value)} />
+          </label>
+          <button
+            type="button"
+            disabled={!proposal || !!text.trim() || sending}
+            onClick={() => {
+              setText(proposal);
+              offer(false);
+            }}
+          >
+            Preview time change
+          </button>
+          <p>Use the member’s local time. Their calendar stays unchanged until they accept.</p>
+        </div>
+      )}
       {proposing && (
         <div className="signature-filter">
           <input

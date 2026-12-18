@@ -2,7 +2,7 @@ import { useState, useCallback, useMemo, useEffect, useRef } from 'react';
 import { getNextSetSuggestion, toKg, fromKg } from '@nexera/ai-assist';
 import type { NextSetSuggestion, WorkoutSet } from '@nexera/types';
 import { useScanFlowStore } from '@/lib/stores/scanFlowStore';
-import { enqueueSet } from '@/lib/stores/offlineQueueStore';
+import { enqueueSet, getPendingSets } from '@/lib/stores/offlineQueueStore';
 
 interface SetEntry {
   set_number: number;
@@ -38,6 +38,62 @@ export function useSessionManager() {
     error: null,
   });
 
+  // Resume an open machine session after a detour or an acknowledged queue replay.
+  useEffect(() => {
+    if (!member || !machine) return;
+    let active = true;
+    async function loadOpen() {
+      if (!member || !machine) return;
+      const date = new Date().toLocaleDateString('en-CA');
+      const res = await fetch(
+        '/api/member/' +
+          member.id +
+          '/sessions?machine_id=' +
+          machine.id +
+          '&date_from=' +
+          date +
+          '&date_to=' +
+          date +
+          '&limit=1',
+        { cache: 'no-store' },
+      );
+      if (!res.ok) return;
+      const server = (await res.json()).sessions?.[0];
+      if (
+        !server ||
+        server.completed_at ||
+        server.machine_id !== machine.id ||
+        server.member_id !== member.id ||
+        server.session_date !== date
+      )
+        return;
+      const offline = (await getPendingSets()).filter(
+        (q) => q.session_date === date && q.member_id === member.id && q.machine_id === machine.id,
+      );
+      if (!active || offline.length) return;
+      setSessionId(server.id);
+      setState((old) =>
+        old.loading || old.setsCount > server.sets_count
+          ? old
+          : {
+              ...old,
+              error: null,
+              sessionId: server.id,
+              sets: server.sets,
+              setsCount: server.sets_count,
+              totalVolumeLbs: server.total_volume_lbs,
+              bestWeightLbs: server.best_weight_lbs,
+              bestReps: server.best_reps,
+            },
+      );
+    }
+    const reload = () => void loadOpen().catch(() => {});
+    window.addEventListener('signature:receipt', reload);
+    return () => {
+      active = false;
+      window.removeEventListener('signature:receipt', reload);
+    };
+  }, [member?.id, machine?.id, setSessionId]);
   // Fetch previous session's sets for this member + machine
   const [previousSets, setPreviousSets] = useState<WorkoutSet[]>([]);
   const fetchedRef = useRef<string | null>(null);
@@ -49,7 +105,7 @@ export function useSessionManager() {
     fetchedRef.current = key;
 
     fetch(`/api/member/${member.id}/sessions?machine_id=${machine.id}&limit=1`)
-      .then((r) => r.ok ? r.json() : null)
+      .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         const session = data?.sessions?.[0];
         // The sessions API returns a `sets` JSONB array (entries:
@@ -57,20 +113,36 @@ export function useSessionManager() {
         // (H-4: the hook previously read a non-existent `workout_sets` relation,
         // so previousSets was always empty and the suggestion lost its history.)
         if (session?.sets?.length) {
+          if (
+            !session.completed_at &&
+            session.session_date === new Date().toLocaleDateString('en-CA') &&
+            fetchedRef.current === key
+          )
+            window.dispatchEvent(new Event('signature:receipt'));
           setPreviousSets(
-            session.sets.map((s: { set_number: number; reps: number; weight_lbs?: number; rpe?: number | null; logged_at?: string }) => ({
-              id: `${session.id}-${s.set_number}`,
-              workout_exercise_id: '',
-              set_number: s.set_number,
-              reps: s.reps,
-              weight_kg: toKg(s.weight_lbs ?? 0, 'lbs'),
-              rpe: s.rpe ?? null,
-              logged_at: s.logged_at ?? '',
-            }))
+            session.sets.map(
+              (s: {
+                set_number: number;
+                reps: number;
+                weight_lbs?: number;
+                rpe?: number | null;
+                logged_at?: string;
+              }) => ({
+                id: `${session.id}-${s.set_number}`,
+                workout_exercise_id: '',
+                set_number: s.set_number,
+                reps: s.reps,
+                weight_kg: toKg(s.weight_lbs ?? 0, 'lbs'),
+                rpe: s.rpe ?? null,
+                logged_at: s.logged_at ?? '',
+              }),
+            ),
           );
         }
       })
-      .catch(() => { /* non-critical — suggestion still works without history */ });
+      .catch(() => {
+        /* non-critical — suggestion still works without history */
+      });
   }, [machine, member]);
 
   // Device-local session date (YYYY-MM-DD)
@@ -82,9 +154,7 @@ export function useSessionManager() {
   const weightIncrement = useMemo(() => {
     if (!machine) return 5;
     const lowerBody = ['quads', 'hamstrings', 'glutes', 'calves'];
-    const isLowerBody = machine.muscle_groups.some((m) =>
-      lowerBody.includes(m.toLowerCase())
-    );
+    const isLowerBody = machine.muscle_groups.some((m) => lowerBody.includes(m.toLowerCase()));
     return isLowerBody ? 10 : 5;
   }, [machine]);
 
@@ -107,9 +177,12 @@ export function useSessionManager() {
       const result = getNextSetSuggestion({
         currentSets,
         previousSets,
-        goal: (member.primary_goal as 'hypertrophy' | 'strength' | 'endurance' | 'general') || 'general',
+        goal:
+          (member.primary_goal as 'hypertrophy' | 'strength' | 'endurance' | 'general') ||
+          'general',
         unit: 'lbs',
-        experience: (member.experience_level as 'beginner' | 'intermediate' | 'advanced') || 'beginner',
+        experience:
+          (member.experience_level as 'beginner' | 'intermediate' | 'advanced') || 'beginner',
       });
 
       // Convert suggestion back to lbs
@@ -131,11 +204,14 @@ export function useSessionManager() {
 
       setState((s) => ({ ...s, loading: true, error: null }));
 
+      const request_id =
+        'set_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2);
       try {
         const res = await fetch('/api/sessions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
+            request_id,
             gym_id: machine.gym_id,
             machine_id: machine.id,
             member_id: member.id,
@@ -150,6 +226,8 @@ export function useSessionManager() {
           }),
         });
 
+        if (res.status >= 500 || res.status === 408 || res.status === 429)
+          throw Error('Awaiting receipt');
         const data = await res.json();
 
         if (!res.ok) {
@@ -175,6 +253,7 @@ export function useSessionManager() {
         // Network failure — save to offline queue so the set isn't lost
         try {
           await enqueueSet({
+            request_id,
             gym_id: machine.gym_id,
             machine_id: machine.id,
             member_id: member.id,
@@ -184,6 +263,7 @@ export function useSessionManager() {
               weight_lbs: set.weight_lbs,
               reps: set.reps,
               rpe: set.rpe ?? null,
+              notes: set.notes || undefined,
             },
           });
           // Update UI optimistically so user sees the set was captured.
@@ -221,7 +301,7 @@ export function useSessionManager() {
         return null;
       }
     },
-    [machine, member, sessionDate, setSessionId]
+    [machine, member, sessionDate, setSessionId],
   );
 
   return {

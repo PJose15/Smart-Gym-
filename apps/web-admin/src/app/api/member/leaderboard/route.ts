@@ -85,12 +85,17 @@ export async function GET(request: NextRequest) {
     }
 
     let myRank: number | null = null;
+    const places = new Map<number,number>();
+    for(const item of rankings) {
+      const points=Number(item.total_points);
+      if(!places.has(points))places.set(points,places.size+1);
+    }
     const entries: LeaderboardEntry[] = rankings.map(
-      (r: { profile_id: string; total_points: number }, index: number) => {
+      (r: { profile_id: string; total_points: number }) => {
         const isCurrent = r.profile_id === currentUserId;
-        if (isCurrent) myRank = index + 1;
+        if (isCurrent) myRank = places.get(Number(r.total_points))!;
         return {
-          rank: index + 1,
+          rank: places.get(Number(r.total_points))!,
           profile_id: r.profile_id,
           full_name: memberMap.get(r.profile_id)?.display_name || 'Unknown',
           avatar_url: memberMap.get(r.profile_id)?.avatar_url || null,

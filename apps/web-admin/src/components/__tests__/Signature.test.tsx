@@ -1,3 +1,6 @@
+import { StationScanner } from '../StationScanner';
+import { Kickoff } from '../../../../signature/Kickoff';
+import { Logbook } from '../../../../signature/Logbook';
 import React from 'react';
 import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import { Training } from '../../../../signature/Training';
@@ -169,4 +172,152 @@ it('compares trainer proposals and requires acceptance without sending a message
   expect(saved().document.targets).toEqual([{ name: 'Row', load: 90, unit: 'lbs', reps: 10 }]);
   expect(conversation).toHaveBeenCalledTimes(1);
   expect(conversation).toHaveBeenCalledWith('/api/member/u/conversation');
+});
+
+it('keeps an unsaved exercise when changing language and text size', async () => {
+  const { saved } = setup();
+  await click('Start free workout');
+  enter('Exercise', 'Prensa');
+  enter('Load · lbs', '95');
+  await click('Español');
+  await click('Aa +');
+  expect(screen.getByLabelText('Ejercicio')).toHaveValue('Prensa');
+  expect(screen.getByLabelText('Peso · lbs')).toHaveValue('95');
+  await click('Añadir serie');
+  expect(saved().document.draft?.sets[0].load).toBe(95);
+  expect(saved().document.largeText).toBe(true);
+});
+it('requires explicit approval before corrections and shares only the selected fields', async () => {
+  const { props, saved } = setup();
+  await click('Start free workout');
+  enter('Exercise', 'Private lift');
+  enter('Load · lbs', '50');
+  await click('Add set');
+  await click('Review workout');
+  await click('Confirm and save');
+  await click('Edit 1 · Private lift · 50 lbs × 10');
+  enter('Load · lbs', '75');
+  await click('Review correction');
+  expect(saved().document.history[0].sets[0].load).toBe(50);
+  await click('Confirm correction');
+  expect(saved().document.history[0].sets[0].load).toBe(75);
+  await click('Share summary…');
+  expect(props.share).not.toHaveBeenCalled();
+  await click('Share or copy');
+  expect(props.share).toHaveBeenCalledTimes(1);
+  expect(props.share.mock.calls[0][0]).not.toMatch(/750|Private lift|Free workout/);
+});
+it('shows confirmed and unconfirmed volume in different places', async () => {
+  const { props, view } = setup();
+  view.rerender(
+    <Training
+      {...props}
+      queued={async () => [{ date: '2026-12-02', load: 95, reps: 10, machine: 'one' }]}
+      replay={async () => true}
+    />,
+  );
+  await click('Sync');
+  expect(await screen.findByText(/950 lbs awaiting confirmation/)).toBeInTheDocument();
+  await click('‹ Train');
+  await click('Trends & milestones');
+  expect(await screen.findByText('0 lbs')).toBeInTheDocument();
+});
+
+it('never accesses the camera on page load and offers manual entry if detection is missing', async () => {
+  const station = jest.fn();
+  render(<StationScanner allowed={['NE-04']} station={station} es={false} />);
+  expect(document.querySelector('video')).toBeNull();
+  await click('Scan QR code');
+  expect(await screen.findByText(/Use your phone camera/)).toBeInTheDocument();
+  expect(station).not.toHaveBeenCalled();
+  expect(document.querySelector('video')).toBeNull();
+});
+it('stops the camera when a printed QR resolves to a gym machine', async () => {
+  const station = jest.fn(),
+    stop = jest.fn();
+  const play = jest.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
+  const before = Object.getOwnPropertyDescriptor(navigator, 'mediaDevices');
+  Object.defineProperty(navigator, 'mediaDevices', {
+    configurable: true,
+    value: { getUserMedia: jest.fn(async () => ({ getTracks: () => [{ stop }] })) },
+  });
+  Object.defineProperty(window, 'BarcodeDetector', {
+    configurable: true,
+    value: class {
+      async detect() {
+        return [{ rawValue: 'https://club.test/m/NE-04' }];
+      }
+    },
+  });
+  try {
+    render(<StationScanner allowed={['NE-04']} station={station} es={false} />);
+    await click('Scan QR code');
+    await waitFor(() => expect(station).toHaveBeenCalledWith('NE-04'));
+    expect(stop).toHaveBeenCalled();
+  } finally {
+    play.mockRestore();
+    Reflect.deleteProperty(window, 'BarcodeDetector');
+    if (before) Object.defineProperty(navigator, 'mediaDevices', before);
+    else Reflect.deleteProperty(navigator, 'mediaDevices');
+  }
+});
+it('only schedules a first week after review, preserving the source template', async () => {
+  const save = jest.fn(),
+    routine = {
+      id: 'row',
+      name: 'Pull',
+      sets: [{ name: 'Row', reps: 10, load: 40, unit: 'kg' as const }],
+    };
+  render(
+    <Kickoff
+      days={[routine]}
+      routines={[]}
+      kit={kit}
+      visits={[]}
+      history={[]}
+      agenda={jest.fn()}
+      save={save}
+    />,
+  );
+  await click('Plan a first week');
+  await click('Pull · 1 sets');
+  await click('Review week');
+  expect(save).not.toHaveBeenCalled();
+  await click('Confirm week');
+  expect(save).toHaveBeenCalledTimes(1);
+  expect(save.mock.calls[0][0][0].id).not.toBe('row');
+  expect(routine.sets[0].load).toBe(40);
+});
+it('a stale machine set requires reload and never becomes a personal entry', async () => {
+  const save = jest.fn(),
+    reload = jest.fn(),
+    send = jest.fn(async () => ({ status: 409, ok: false }) as Response);
+  render(
+    <Logbook
+      kit={kit}
+      entry={{
+        id: 's',
+        date: '2026-12-01',
+        time: '09:00',
+        name: 'Row',
+        sets: [{ name: 'Row', reps: 10, load: 80, unit: 'lbs' }],
+        verified: true,
+        revision: '2026-12-01T09:00:00Z',
+      }}
+      member="me"
+      unit="lbs"
+      save={save}
+      reload={reload}
+      send={send}
+    />,
+  );
+  await click('Edit 1 · Row · 80 lbs × 10');
+  enter('Reps', '12');
+  await click('Review correction');
+  expect(send).not.toHaveBeenCalled();
+  await click('Confirm correction');
+  expect(await screen.findByText(/Another device changed/)).toBeInTheDocument();
+  expect(save).not.toHaveBeenCalled();
+  await click('Reload session');
+  expect(reload).toHaveBeenCalledTimes(1);
 });

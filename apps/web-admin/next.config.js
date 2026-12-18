@@ -42,6 +42,10 @@ const nextConfig = {
           { key: 'Content-Security-Policy', value: csp },
         ],
       },
+      {
+        source: '/program/:section(equipment|train)',
+        headers: [{ key: 'Permissions-Policy', value: 'camera=(self), microphone=(), geolocation=(self), payment=()' }],
+      },
     ];
   },
 };

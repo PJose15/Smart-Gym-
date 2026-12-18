@@ -24,20 +24,10 @@ export function formatStatValue(value: number, showPlus = false): string {
  * @returns Machine slug or null if invalid
  */
 export function parseQrCode(data: string): string | null {
-  // Expected format: "nexera://machine/{slug}" or just the slug
-  try {
-    if (data.startsWith('nexera://machine/')) {
-      return data.replace('nexera://machine/', '');
-    }
-    // Assume it's just a slug if it doesn't match the URL format
-    // Validate it's alphanumeric with hyphens/underscores
-    if (/^[a-zA-Z0-9_-]+$/.test(data)) {
-      return data;
-    }
-    return null;
-  } catch {
-    return null;
-  }
+  // Printed codes contain the web station route. Only return the slug, never navigate to a scanned URL.
+  const value=data.trim();
+  const match=/^(?:nexera:\/\/machine\/|https?:\/\/[A-Za-z0-9.-]+(?::[0-9]+)?\/m\/)([A-Za-z0-9_-]{1,128})\/?(?:[?#].*)?$/.exec(value);
+  return match?.[1]||(/^[A-Za-z0-9_-]{1,128}$/.test(value)?value:null);
 }
 
 /**

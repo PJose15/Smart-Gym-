@@ -3,7 +3,7 @@
  * Queues failed event/feedback inserts for later replay when online.
  *
  * Poison-pill protection:
- * - Items older than QUEUE_TTL_MS (48h) are dropped before replay.
+ * - Identified sets survive expiry. Legacy events expire after 48 hours.
  * - Replay handlers may return 'drop' (permanent failure, e.g. HTTP 4xx /
  *   Postgres constraint errors) to discard an item instead of retrying it
  *   forever. `false` means "transient failure — keep queued".
@@ -31,12 +31,12 @@ export interface QueuedItem {
 export type ReplayResult = boolean | 'drop';
 
 async function readQueue(): Promise<QueuedItem[]> {
-  try {
-    const raw = await AsyncStorage.getItem(QUEUE_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch {
-    return [];
-  }
+  // Never treat an unreadable store as an empty queue. That would overwrite pending work.
+  const raw = await AsyncStorage.getItem(QUEUE_KEY);
+  if (raw === null) return [];
+  const items = JSON.parse(raw);
+  if (!Array.isArray(items)) throw Error('Invalid queue');
+  return items;
 }
 
 async function writeQueue(items: QueuedItem[]): Promise<void> {
@@ -50,54 +50,78 @@ function isExpired(item: QueuedItem, now: number): boolean {
   return now - queuedAt > QUEUE_TTL_MS;
 }
 
+// Serialize storage mutations so a slow replay cannot overwrite a newly logged set.
+let writes = Promise.resolve();
+function runExclusive<T>(action: () => Promise<T>): Promise<T> {
+  const result = writes.then(action);
+  writes = result.then(
+    () => {},
+    () => {},
+  );
+  return result;
+}
 /** Add a failed insert to the offline queue. */
-export async function enqueueEvent(
-  table: string,
-  payload: Record<string, unknown>,
-): Promise<void> {
-  const queue = await readQueue();
-  queue.push({ table, payload, queuedAt: new Date().toISOString() });
-  await writeQueue(queue);
+export async function enqueueEvent(table: string, payload: Record<string, unknown>): Promise<void> {
+  return runExclusive(async () => {
+    const queue = await readQueue();
+    if (
+      payload.request_id &&
+      queue.some(
+        (q) =>
+          q.table === table &&
+          q.payload.request_id === payload.request_id &&
+          q.payload.member_id === payload.member_id,
+      )
+    )
+      return;
+    queue.push({ table, payload, queuedAt: new Date().toISOString() });
+    await writeQueue(queue);
+  });
 }
 
 /**
  * Flush the offline queue by replaying inserts.
  * Requires a function that performs the actual replay (see ReplayResult).
  * Successfully replayed and permanently-failed items are removed; transient
- * failures stay queued. Items older than QUEUE_TTL_MS are dropped unreplayed.
+ * failures stay queued. Only unreceipted legacy events expire.
  */
 export async function flushQueue(
   insertFn: (table: string, payload: Record<string, unknown>) => Promise<ReplayResult>,
 ): Promise<{ flushed: number; remaining: number; dropped: number }> {
-  const queue = await readQueue();
-  if (queue.length === 0) return { flushed: 0, remaining: 0, dropped: 0 };
+  return runExclusive(async () => {
+    const queue = await readQueue();
+    if (queue.length === 0) return { flushed: 0, remaining: 0, dropped: 0 };
 
-  const now = Date.now();
-  const failed: QueuedItem[] = [];
-  let flushed = 0;
-  let dropped = 0;
+    const now = Date.now();
+    const failed: QueuedItem[] = [];
+    let flushed = 0;
+    let dropped = 0;
 
-  for (const item of queue) {
-    if (isExpired(item, now)) {
-      dropped++;
-      continue;
-    }
-    try {
-      const result = await insertFn(item.table, item.payload);
-      if (result === true) {
-        flushed++;
-      } else if (result === 'drop') {
+    for (const item of queue) {
+      if (isExpired(item, now) && !(item.table === 'api:log-set' && item.payload.request_id)) {
         dropped++;
-      } else {
+        continue;
+      }
+      try {
+        const result = await insertFn(item.table, item.payload);
+        if (result === true) {
+          flushed++;
+        } else if (
+          result === 'drop' &&
+          !(item.table === 'api:log-set' && item.payload.request_id)
+        ) {
+          dropped++;
+        } else {
+          failed.push(item);
+        }
+      } catch {
         failed.push(item);
       }
-    } catch {
-      failed.push(item);
     }
-  }
 
-  await writeQueue(failed);
-  return { flushed, remaining: failed.length, dropped };
+    await writeQueue(failed);
+    return { flushed, remaining: failed.length, dropped };
+  });
 }
 
 /** Get the number of queued items. */
@@ -108,11 +132,36 @@ export async function getQueueSize(): Promise<number> {
 
 /** Clear the entire queue. */
 export async function clearQueue(): Promise<void> {
-  await AsyncStorage.removeItem(QUEUE_KEY);
+  await runExclusive(() => AsyncStorage.removeItem(QUEUE_KEY));
 }
 
 /** Check pending machine sets before a matching personal visit is backfilled. */
-export async function hasPendingWorkout(member:string,gym:string,date:string):Promise<boolean>{
-  const queue=await readQueue();
-  return queue.some(item=>item.table==='api:log-set'&&!isExpired(item,Date.now())&&item.payload.member_id===member&&item.payload.gym_id===gym&&item.payload.session_date===date);
+export async function hasPendingWorkout(
+  member: string,
+  gym: string,
+  date: string,
+): Promise<boolean> {
+  const queue = await readQueue();
+  return queue.some(
+    (item) =>
+      item.table === 'api:log-set' &&
+      (!isExpired(item, Date.now()) || !!item.payload.request_id) &&
+      item.payload.member_id === member &&
+      item.payload.gym_id === gym &&
+      item.payload.session_date === date,
+  );
+}
+export async function pendingTrainingSets(member: string, gym: string) {
+  const queue = await readQueue();
+  return queue
+    .filter(
+      (q) =>
+        q.table === 'api:log-set' && q.payload.member_id === member && q.payload.gym_id === gym,
+    )
+    .map(({ payload: p }) => ({
+      date: String(p.session_date),
+      machine: String(p.machine_id),
+      load: Number((p.set as { weight_lbs: number }).weight_lbs),
+      reps: Number((p.set as { reps: number }).reps),
+    }));
 }

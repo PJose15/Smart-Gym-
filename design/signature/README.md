@@ -2,7 +2,7 @@
 
 The approved product direction for phases 1–39 combines Editorial brand presentation, Kinetic workout controls and Precision analytics. Performance is the member navigation model.
 
-[Web and mobile implementation by phase](IMPLEMENTATION.md) · [Database migration](../../supabase/migrations/044_signature_journal.sql)
+[Web and mobile implementation by phase](IMPLEMENTATION.md) · [Database setup](IMPLEMENTATION.md#database-setup)
 
 ## Explore the designs
 

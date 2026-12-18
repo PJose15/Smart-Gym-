@@ -1,3 +1,4 @@
+import { community, type Community } from './community';
 import { extractAiProgramDays } from '@nexera/utils';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
@@ -23,7 +24,7 @@ export type Store = {
   getItem: (key: string) => Promise<string | null>;
   setItem: (key: string, data: string) => Promise<void>;
 };
-export type Source = ReturnType<typeof connect>;
+export type Source = Omit<ReturnType<typeof connect>, 'social'> & { social?: Community };
 export function parseJournal(raw: Snapshot): Snapshot {
   const j = raw.document;
   if (
@@ -97,37 +98,110 @@ export function connect(db: SupabaseClient, who: Identity, store: Store) {
     return data as Equipment[];
   }
   async function sessions() {
-    const { data, error } = await db
-      .from('workout_sessions')
-      .select('id,session_date,created_at,sets,machines(name)')
-      .eq('gym_id', gym)
-      .eq('member_id', member)
-      .not('completed_at', 'is', null)
-      .order('session_date', { ascending: false })
-      .limit(250);
-    if (error) throw Error('Machine history is unavailable.');
-    return data.map((row) => {
-      const m = Array.isArray(row.machines) ? row.machines[0] : row.machines;
-      const name = m?.name || 'Machine session';
-      const sets: Lift[] = (row.sets || [])
-        .map((s: { weight_lbs: number; reps: number }) => ({
-          name,
-          load: Number(s.weight_lbs),
-          unit: 'lbs',
-          reps: s.reps,
-        }))
-        .filter(validLift);
-      return {
-        id: row.id,
-        date: row.session_date,
-        time: new Date(row.created_at).toTimeString().slice(0, 5),
-        sets,
-        name,
-        verified: true,
-      } satisfies Workout;
-    });
+    const items: Workout[] = [];
+    for (let start = 0; ; start += 200) {
+      const { data, error } = await db
+        .from('workout_sessions')
+        .select(
+          'id,session_date,created_at,updated_at,machine_id,sets,machines(name,muscle_groups)',
+        )
+        .eq('gym_id', gym)
+        .eq('member_id', member)
+        .not('completed_at', 'is', null)
+        .order('session_date', { ascending: false })
+        .order('id')
+        .range(start, start + 199);
+      if (error) throw Error('Machine history is unavailable.');
+      items.push(
+        ...data.map((row) => {
+          const m = Array.isArray(row.machines) ? row.machines[0] : row.machines;
+          const name = m?.name || 'Machine session';
+          const sets: Lift[] = (row.sets || [])
+            .map((s: { weight_lbs: number; reps: number }) => ({
+              name,
+              machine: row.machine_id,
+              region: m?.muscle_groups?.[0],
+              load: Number(s.weight_lbs),
+              unit: 'lbs',
+              reps: s.reps,
+            }))
+            .filter(validLift);
+          return {
+            id: row.id,
+            date: row.session_date,
+            time: new Date(row.created_at).toTimeString().slice(0, 5),
+            sets,
+            name,
+            verified: true,
+            revision: row.updated_at,
+          } satisfies Workout;
+        }),
+      );
+      if (data.length < 200) return items;
+    }
   }
   async function program() {
+    const { data: assignment, error: assignError } = await db
+      .from('member_program_assignments')
+      .select('assigned_at,program_id,ai_program_id')
+      .eq('member_id', member)
+      .eq('status', 'active')
+      .order('assigned_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (assignError) throw Error('Your assignment could not load.');
+    if (assignment?.program_id && !assignment.ai_program_id) {
+      const { data: template, error: problem } = await db
+        .from('programs')
+        .select(
+          'id,name,duration_weeks,sessions_per_week,program_days(id,name,day_number,program_exercises(machine_id,exercise_name,order_index,default_sets,default_reps))',
+        )
+        .eq('gym_id', gym)
+        .eq('id', assignment.program_id)
+        .maybeSingle();
+      if (problem || !template) throw Error('Your trainer plan is unavailable.');
+      const elapsed = Math.max(
+        0,
+        Math.floor((Date.now() - Date.parse(assignment.assigned_at)) / 86400000),
+      );
+      const days = template.program_days
+        .sort((a, b) => a.day_number - b.day_number)
+        .map((d) => ({
+          id: d.id,
+          name: d.name,
+          sets: d.program_exercises
+            .sort((a, b) => a.order_index - b.order_index)
+            .flatMap((ex) =>
+              Array.from({ length: Math.min(30, ex.default_sets) }, () => ({
+                name: ex.exercise_name,
+                machine: ex.machine_id || undefined,
+                load: 0,
+                reps: ex.default_reps,
+                unit: 'lbs' as const,
+              })),
+            )
+            .filter(validLift),
+        }));
+      const { count, error: countError } = await db
+        .from('workout_sessions')
+        .select('id', { head: true, count: 'exact' })
+        .eq('gym_id', gym)
+        .eq('member_id', member)
+        .gte('session_date', assignment.assigned_at.slice(0, 10))
+        .not('completed_at', 'is', null);
+      if (countError) throw Error('Training totals unavailable.');
+      return {
+        title: template.name,
+        total: template.duration_weeks,
+        week: Math.min(template.duration_weeks, Math.floor(elapsed / 7) + 1),
+        current: elapsed % Math.max(1, days.length),
+        complete: (count || 0) >= template.duration_weeks * template.sessions_per_week,
+        approved: true,
+        days,
+        finished: count || 0,
+        planned: template.duration_weeks * template.sessions_per_week,
+      };
+    }
     const { data, error } = await db
       .from('ai_programs')
       .select(
@@ -142,10 +216,17 @@ export function connect(db: SupabaseClient, who: Identity, store: Store) {
     if (!data) return null;
     const days = extractAiProgramDays<{
       name: string;
-      exercises: { exercise_name: string; default_sets: number; default_reps: number }[];
+      exercises: {
+        exercise_name: string;
+        default_sets: number;
+        default_reps: number;
+        machine_id?: string;
+      }[];
     }>(data.program_data);
     return {
       title: String(data.title),
+      finished: data.sessions_completed,
+      planned: data.sessions_total,
       week: data.week_number,
       total: data.duration_weeks,
       complete: data.sessions_total > 0 && data.sessions_completed >= data.sessions_total,
@@ -158,6 +239,7 @@ export function connect(db: SupabaseClient, who: Identity, store: Store) {
           .flatMap((ex) =>
             Array.from({ length: Math.min(30, ex.default_sets) }, () => ({
               name: ex.exercise_name,
+              machine: ex.machine_id,
               load: 0,
               reps: ex.default_reps,
               unit: 'lbs' as const,
@@ -167,5 +249,15 @@ export function connect(db: SupabaseClient, who: Identity, store: Store) {
       })),
     };
   }
-  return { who, local, save, cloud, sync, machines, sessions, program };
+  return {
+    social: community(db, who) as Community,
+    who,
+    local,
+    save,
+    cloud,
+    sync,
+    machines,
+    sessions,
+    program,
+  };
 }

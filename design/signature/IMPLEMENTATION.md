@@ -6,55 +6,69 @@ The [approved designs](README.md) cover all 39 phases. This branch includes the 
 
 Open **Train** in the mobile tab bar or visit `/program/train` as a signed-in web member. [Shared screens](../../apps/signature) use a [web component](../../apps/web-admin/src/components/TrainingWorkspace.tsx) and a [native component](../../apps/mobile/app/%28tabs%29/train.tsx). [Training calculations](../../packages/utils/src/trainingJournal.ts) run on both platforms.
 
-* **Personal journal** saves drafts, routines, visits, goals, targets and personal workouts on the device by gym and member. Use **Sync** to publish changes to the member’s private journal. A stale revision requires a choice between the two copies. Sync currently replaces a whole journal and has a 2 MiB document limit. No automatic merging or background journal upload is included.
-* **Verified training** uses the existing machine logging API. The journal reads up to 250 completed sessions and combines them with personal entries for weekly highlights. Entries and distinct training days are separate counts. Manual entries do not create gym rewards, trainer records, attendance, billing events or leaderboard scores.
-* **Database** requires [migration 044](../../supabase/migrations/044_signature_journal.sql) after 043 for cross-device journal sync. No backfill is needed. On a database without the migration, local changes remain available with a sync warning. The branch does not apply migrations to hosted databases.
-* **Release checks** should include a real test membership on two devices, a test gym with active machines, an offline and reconnect cycle, role-specific navigation, QR camera access and browser push permission. The automated checks use test data, no live gym accounts.
+* **Personal journal** saves drafts, routines, visits, goals and targets by gym and member on the device. Autosync runs after edits while Train is mounted and retries when unavailable. Sync offers manual refresh and control over automatic uploads. A competing revision pauses uploads for review. Each journal has a 2 MiB limit.
+* **Machine training** uses the authenticated session API. An ID follows each new set through retries. Personal entries never generate rewards, attendance, billing or leaderboard scores.
+* **Staff access** uses responsive web workspaces on desktop and phones. The native app links to the configured staff and admin sign-in pages without passing member credentials.
+
+## Database setup
+
+Apply these migrations in order after 043 before releasing the clients. This branch does not run them against a hosted database.
+
+| Migration | Purpose |
+| --- | --- |
+| [044](../../supabase/migrations/044_signature_journal.sql) | Private journals with revision checks |
+| [045](../../supabase/migrations/045_workout_receipts.sql) | Retry receipts and machine set corrections |
+| [046](../../supabase/migrations/046_signature_community.sql) | Ranking preferences, posting, withdrawal and club information |
+| [047](../../supabase/migrations/047_training_digest.sql) | Opt-in digest, local time and duplicate prevention. Reuses the cron, network extension and protected webhook settings from 040 |
+| [048](../../supabase/migrations/048_signature_staff.sql) | Template saves, staff reminders and reviewed coach notes |
 
 ## Phase coverage
 
 | Phase | In the app | Remaining design work or boundary |
 | --- | --- | --- |
 | 01 | Shared Inter, Playfair Display and JetBrains Mono files, photographic Train and access headers, higher contrast surfaces and text. | Older custom views still have local styles. |
-| 02 | Home, Train, Scan, Progress and You. Community and coaching have Home and Train shortcuts. | Web uses the phone camera’s QR link or the directory. Expo has the in-app camera. |
-| 03 | Express logging, guided steps, repeat last set, personal corrections and equipment switching. | Editing a committed machine record needs a separate correction workflow. |
-| 04 | Progress shows trends and records. Week combines personal highlights with machine history. Recovery has dedicated web and native routes. | Existing progress charts use verified sessions. |
-| 05 | Coach connects the latest debrief, current program, check-ins and two-way conversations. | Members reply in existing threads with active staff. Refresh shows up to 100 recent messages. |
-| 06 | Community links group challenges, activity, reactions and optional leaderboard viewing. | No change to gym competition enrollment rules. |
-| 07 | Express and Guided controls, last-set context and existing QR station routes. | A gym must supply equipment instructions. |
-| 08 | You links the member profile, Training DNA, preferences, reminders and goals. | Profile and privacy controls still vary by platform. |
-| 09 | Staff rail, searchable roster, equipment codes, muscle filters and existing maintenance operations. | No new staff permission model. |
-| 10 | Searchable program library, manual day editor with member preview, assignment confirmation and AI creation. | The AI creation form and manual editor remain separate screens. |
-| 11 | Owner overview, activity chart and retention list have direct jump links. | Outreach still uses existing actions. |
-| 12 | The account, verification, subscription and setup sequence shows its current step. Existing setup checklist and imports remain available. | No changes to billing or import jobs. |
+| 02 | Home, Train, Scan, Progress and You connect member features. Web equipment can scan QR codes on supported devices. Both clients recognize printed station URLs. | Web uses the browser’s QR detector or code search. Camera access starts after a tap. |
+| 03 | Express and guided logging, repeats, a persistent rest deadline and machine switching. History → Breakdown → Edit reviews a replacement set. | Confirmed machine edits require a current revision. Existing awards and shared copies stay unchanged. |
+| 04 | Progress → All training combines journal and machine sessions for 4, 8 or 12 weeks. Inspect a baseline or record and open the matching workout. Recovery stays separate. | Personal and machine records are separate. Compare like exercises at equal reps. |
+| 05 | Briefing, connected programs, check-ins, replies, weight targets and time proposals. | Members reply within established staff threads. The thread list covers the latest 100 messages. |
+| 06 | Group challenges, activity and reactions, optional rankings with tied scores and privacy controls. | New preferences start with automatic posts and leaderboard visibility off. Earlier settings are retained. |
+| 07 | QR lookup, express entry, walkthroughs, prior set context, manual equipment code entry and swaps. | Instructions come from each gym. |
+| 08 | You connects profile, Training DNA, goals, sharing, leaderboard, units, digest, text size and rest duration. | Account and operating-system controls are platform-specific. |
+| 09 | Staff rail, roster, machine search, gym-scoped codes, active equipment labels, maintenance and internal follow-ups. | Existing staff roles determine access. |
+| 10 | Library opens one editor for manual and suggested programs. Rename days, reorder, link machines, restore suggestions, preview, edit and assign. | Owners and template authors can replace a template. Saved assignments with snapshots keep those snapshots. |
+| 11 | Overview, daily and seven-day hourly charts with local comparisons, owner follow-up assignment, due dates, completion and reopening. | Charts count session starts. Reminders are internal and do not contact members. |
+| 12 | Account, verification, subscription, checklist, CSV review and first-machine destination check before PDF download. | Uses existing subscription terms and imports. Printed labels need a physical scan test. |
 | 13 | Platform navigation groups health, directory, revenue, AI costs and operations. | Uses existing metrics and detail pages. |
-| 14 | Draft inbox, member signals, editable personalized openings and send review. | Opening choices do not train a custom AI voice. |
-| 15 | Returning-member welcome on web with a device flag, phone sign-in and separate staff and admin links. | Existing native sign-in remains in use. |
+| 14 | Draft review, member context, voice preview, editing, approval, Outbox, withdrawal, reopening, guarded sends and audit records. | Opening and sign-off presets stay on the current device per gym and staff account. The app does not train a model. |
+| 15 | First visit, returning-member shortcut, phone verification and separate role gateways. Expo opens staff and platform sign-in at the configured HTTPS site. | Member features run in Expo. Staff, owner and platform workspaces use responsive web on phones. |
 | 16 | Home shortcuts connect today’s plan to Agenda, Week, Coach and Community. | Agenda is a personal plan, separate from trainer assignments. |
-| 17 | Personal recap, set breakdown, undo, routine saving and explicit sharing. | Sharing uses the OS sheet or clipboard, without an automatic social post. |
-| 18 | Web alerts, read history, browser push controls and open-visit reminders complement the native inbox. | No new scheduled email or push digest service. |
-| 19 | Personal draft restore, explicit sync and revision conflicts. Queued machine sets are distinguished from failures and checked before backfill. | Machine and journal queues remain separate. Cold startup needs the membership to resolve. |
-| 20 | Train shows the active program, current lineup, preparation, scheduling and personal targets. | Personal edits do not mutate coach assignments. |
-| 21 | Search equipment by name, QR code, location and muscle. Show setup cues, pins and alternatives. | Uses recorded locations. No indoor routing or live occupancy. |
-| 22 | Trainer desk, status filters, split client preview and links to coaching records and messages. | Uses the existing trainer record and messaging APIs. |
-| 23 | Reduced-motion styles, native tab motion preferences, visible focus, status feedback and existing celebrations. | Physical-device accessibility review remains. |
-| 24 | The member’s gym name appears with the shared training identity, and Community links the existing club experience. | A configurable branded homepage builder is outside this implementation. |
-| 25 | Responsive staff rails and mobile docks, with a split view in the trainer portfolio. | Other data tables keep their existing detail routes. |
-| 26 | Preferred units, conversion controls, Spanish equipment labels, local dates and bilingual structured notes. | The complete app and gym-authored content are not fully translated. |
+| 17 | Recap, reviewed edits, undo, routine saving and opt-in sharing with caption, name and volume controls. Remove shared posts from You. | Gym publishing uses a daily receipt. Copies sent through device sharing cannot be recalled. |
+| 18 | Alerts, read history, push controls, opt-in daily agenda or Monday recap and local quiet hours. | Server delivery needs migration 047, scheduler configuration and push permissions. The digest reads synced visits. |
+| 19 | Local restore, pending sets, retries, durable identifiers, autosync, manual refresh and conflict review. Mobile can reopen a cached gym while offline with a valid local session. | First sign-in needs connectivity. Cross-device conflicts require a choice. |
+| 20 | Train reads trainer templates and active generated programs. Members can prepare, schedule and accept personal targets. | Personal edits leave trainer assignments intact. |
+| 21 | Search names, QR codes, areas and muscles. Filter by zone and review setup, recent activity, pins and similar equipment. | The activity window covers unfinished sessions updated in ten minutes. It cannot guarantee availability or indoor directions. |
+| 22 | Trainer desk with reminders, retained portfolio filters and sorting, split preview, keyboard navigation, journal, messaging and schedule proposals. | Reminder changes and proposal acceptance are separate operations. |
+| 23 | Reduced motion, native motion preferences, large text, visible focus, keyboard controls, status feedback and celebrations. | Physical device and screen reader testing remains. |
+| 24 | Owner color and headline preview, dual branding on Train, a quiet workout surface and a club home with approved logo, hours and feed options. | Uses the gym’s existing settings. Logo display depends on an allowed HTTPS image source. |
+| 25 | Responsive rails and docks, wrapping tabs and split trainer portfolio with retained selection. | Full records open on their existing routes. |
+| 26 | English and Puerto Rican Spanish training controls, bilingual exercise search, original coaching text, display units and adjacent stack increments. | Some dynamic and older screens remain English. A member verifies the actual setting on each machine. |
 | 27 | Independent program, equipment and history reads with retry, local journal fallback and first-use actions. | First sign-in still requires connectivity. |
 | 28 | Inline set edits, guided entry, save review, schedule confirmation and two-step destructive actions. | Existing staff forms keep their own validation. |
 | 29 | Search sections, workouts, routines and equipment. Pin shortcuts and filter staff directories. | Search respects each workspace’s data scope. |
-| 30 | Direct entry, equipment guidance and a resumable personal workout. | Verified machine sessions retain their own logging path. |
-| 31 | Trainers preview and send targets in Messages. Members compare with the last set and opt in before the next personal lineup. | Accepting a proposal only changes the member’s journal. An explicit reply is required to notify a coach. |
+| 30 | Direct entry, setup guidance, machine history, persistent rest deadlines and resume support. | Personal logs and verified machine sessions have separate storage. |
+| 31 | Debrief, personal and coach targets, compare with the last set, approval and carryover. Members can review and move a matching visit. | Neither accepting a target nor moving a visit sends an automatic reply. |
 | 32 | Time estimates, manual set removal and scheduling the remaining lineup. | The estimate uses three minutes per set. |
-| 33 | Week shows Monday-based highlights, dated history and a personal training-day goal. | History is bounded by the session query above. |
-| 34 | Program completion summary, progress, coaching and personal next-week scheduling. | No automatic reassignment to a new trainer program. |
+| 33 | Weekly highlights, unbounded session pagination, dated drill-down, training-day and set goals. | Weeks start Monday. The Trends screen uses rolling seven-day windows. |
+| 34 | Program progress, completion, program or personal routine selection, first-week preview, optional prior loads, scheduling and undo. | Scheduling a personal week does not start a new trainer assignment. |
 | 35 | Freestyle, one-time lineups and replay from history. | Personal workouts do not change the assigned plan. |
 | 36 | Snapshot a completed workout, search routines, remix a copy or remove a template. | Existing scheduled snapshots keep their original sets. |
-| 37 | One-time and weekly scheduling with date validation and collision checks. | Current choices are one visit or 4, 8 or 12 weekly visits. Conflicts check equal start times. |
+| 37 | One-time visits, duration, recurrence over 1–52 weeks and interval conflict checks including midnight. | A collision requires choosing another slot. |
 | 38 | Move a missed visit, shift following open visits or link a same-day workout. Partial matches and unlinking preserve training totals. | Matching uses exercise names and set counts. |
 | 39 | Recall with optional duration, individual sets, structured English and Spanish notes, review, overlap checks, optional matching and undo. | Ambiguous lines require correction. Offline confirmation cannot check an unavailable server. |
 
 ## Verification
 
-Run the workspace type checks, lint, web build, both Jest suites, utility tests and AI tests. [Journal tests](../../packages/utils/src/__tests__/trainingJournal.test.ts) cover the 6,090 lb example, mixed units, ambiguous lines, calendar boundaries, conflicts and partial completion. [Interaction tests](../../apps/web-admin/src/components/__tests__/Signature.test.tsx) cover save and undo, restore and repeat, offline capture and conflicting revisions. Test migration 044 with separate authenticated members and an anonymous role before any production rollout.
+* Run workspace type checks and lint, the web production build, Expo exports for iOS and Android, web and mobile Jest, and both Vitest suites.
+* [Training tests](../../apps/web-admin/src/components/__tests__/Signature.test.tsx) exercise save, restore, sync, conflicts, proposals, reviewed corrections, sharing, QR camera cleanup and kickoff. [Mobile queue tests](../../apps/mobile/src/lib/__tests__/signatureSync.test.ts) cover receipt replay, storage errors and concurrent writes. [Calculation tests](../../packages/utils/src/__tests__/trainingInsights.test.ts) cover mixed units, date boundaries, comparisons, recurrence, QR inputs and proposals.
+* [Database checks](../../supabase/tests/signature.mjs) run against an isolated PostgreSQL fixture. From the repository root run `node supabase/tests/signature.mjs` with `@electric-sql/pglite` 0.3.14 available or set `PGLITE_MODULE` to its local ESM entry. The fixture supplies minimal membership and authentication tables and exercises the new functions. It skips the hosted cron scheduler.
+* Before releasing, verify live test memberships on two devices, offline reconnection, real QR labels, push permissions and quiet hours, staff role transitions, screen readers and sandbox billing. The automated checks do not send messages or trigger real billing.

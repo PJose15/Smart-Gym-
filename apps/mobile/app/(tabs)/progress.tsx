@@ -783,6 +783,9 @@ export default function ProgressScreen() {
           <Text style={styles.leaderboardLinkText}>LEADERBOARD →</Text>
         </TouchableOpacity>
       </View>
+      <View style={{flexDirection:'row',justifyContent:'space-around',paddingVertical:10}}>
+        {['Trends','Week','History'].map(view=><TouchableOpacity key={view} accessibilityRole="button" style={{minHeight:44,justifyContent:'center'}} onPress={()=>router.push({pathname:'/(tabs)/train',params:{view}})}><Text style={styles.leaderboardLinkText}>{view==='Trends'?'All training':view}</Text></TouchableOpacity>)}
+        <TouchableOpacity accessibilityRole="button" style={{minHeight:44,justifyContent:'center'}} onPress={()=>router.push('/recovery')}><Text style={styles.leaderboardLinkText}>Recovery</Text></TouchableOpacity></View>
       <View style={styles.periodRow}>
         {PERIOD_OPTIONS.map((opt) => (
           <TouchableOpacity

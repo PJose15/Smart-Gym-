@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, FormEvent, CSSProperties } from 'react';
+import {ink} from '../../../../../signature/community';
 import type { GymSettings } from '@nexera/types';
 
 const cardStyle: CSSProperties = {
@@ -147,6 +148,11 @@ export default function OwnerSettingsPage() {
           <div style={fieldStyle}>
             <label style={labelStyle}>Secondary Color</label>
             <input type="color" value={settings.secondary_color} onChange={(e) => update('secondary_color', e.target.value)} style={{ height: 36, cursor: 'pointer' }} />
+          </div>
+          <div aria-label="Member homepage preview" style={{marginBottom:16,padding:18,borderRadius:12,borderLeft:'5px solid '+settings.primary_color,background:settings.secondary_color,color:ink(settings.secondary_color)}}>
+              <strong>Your club{settings.hide_smartgym_branding?'':' × Nexera'}</strong>
+              {settings.show_public_profile&&<p>{settings.public_profile_headline}</p>}
+              <small>{settings.gym_open_time?.slice(0,5)} — {settings.gym_close_time?.slice(0,5)}</small>
           </div>
           <Toggle label="Hide Nexera branding" checked={settings.hide_smartgym_branding} onChange={(v) => update('hide_smartgym_branding', v)} />
         </div>

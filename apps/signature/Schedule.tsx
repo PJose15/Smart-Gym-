@@ -31,6 +31,9 @@ export function Schedule({
   const { Box, T, Button, Field } = kit;
   const [date, setDate] = useState(localDate());
   const [time, setTime] = useState(selected?.time || '18:00');
+  const [duration, setDuration] = useState(
+    String(selected?.minutes || Math.max(15, routine.sets.length * 3)),
+  );
   const [repeat, weeks] = useState(1);
   const [following, reflow] = useState(false);
   const [confirm, review] = useState(false);
@@ -40,8 +43,8 @@ export function Schedule({
       if (!validSlot(date, time) || new Date(date + 'T' + time).getTime() < Date.now())
         throw Error('Set a future start time.');
       const result = selected
-        ? reschedule(visits, selected, date, time, following)
-        : planVisits(visits, routine, date, time, repeat, uid());
+        ? reschedule(visits, selected, date, time, following, Number(duration))
+        : planVisits(visits, routine, date, time, repeat, uid(), Number(duration));
       if (confirm) save(result);
       else {
         report('');
@@ -58,6 +61,19 @@ export function Schedule({
       <T kind="muted">
         {routine.sets.length} sets · {liftList(routine.sets)}
       </T>
+      {confirm ? (
+        <T>{duration} min</T>
+      ) : (
+        <Field label="Duration · minutes" numeric value={duration} onChange={setDuration} />
+      )}
+      {!selected && !confirm && (
+        <Field
+          label="Weeks · 1 to 52"
+          numeric
+          value={repeat ? String(repeat) : ''}
+          onChange={(n) => weeks(Number(n) || 0)}
+        />
+      )}
       {confirm ? (
         <>
           <T>

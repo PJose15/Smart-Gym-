@@ -1,16 +1,40 @@
 /** Private training journal. Machine sessions are read-only references, never re-awarded. */
 export type Unit = 'lbs' | 'kg';
-export type Lift = { name: string; load: number; unit: Unit; reps: number };
+export type Lift = {
+  machine?: string;
+  region?: string;
+  name: string;
+  load: number;
+  unit: Unit;
+  reps: number;
+};
 export type Routine = { id: string; name: string; sets: Lift[] };
-export type Visit = Routine & { date: string; time: string; series?: string; match?: string };
+export type Visit = Routine & {
+  minutes?: number;
+  date: string;
+  time: string;
+  series?: string;
+  match?: string;
+};
 export type Workout = Routine & {
   date: string;
   time: string;
+  revision?: string;
   minutes?: number;
   effort?: string;
   verified?: boolean;
 };
-export type Draft = Workout & { remaining: Lift[]; visit?: string; kind: 'live' | 'past' };
+export type Draft = Workout & {
+  station?: Pick<Lift, 'machine' | 'name' | 'region'>;
+  restUntil?: number;
+  fields?: Record<
+    string,
+    { exercise: string; load: string; reps: string; measure: Unit; notes: string }
+  >;
+  remaining: Lift[];
+  visit?: string;
+  kind: 'live' | 'past';
+};
 export type Journal = {
   routines: Routine[];
   visits: Visit[];
@@ -20,6 +44,13 @@ export type Journal = {
   weeklyGoal: number;
   targets: Lift[];
   reminders: boolean;
+  locale?: 'en' | 'es';
+  largeText?: boolean;
+  displayUnit?: Unit;
+  automatic?: boolean;
+  restSeconds?: number;
+  hiddenVisits?: string[];
+  goalSets?: number;
 };
 export const emptyJournal = (): Journal => ({
   routines: [],
@@ -125,11 +156,15 @@ export function planVisits(
   time: string,
   weeks: number,
   id: string,
+  minutes = Math.max(15, routine.sets.length * 3),
 ) {
   if (!validSlot(date, time) || !Number.isInteger(weeks) || weeks < 1 || weeks > 52)
     throw Error('Check the date, time and number of weeks.');
+  if (!Number.isInteger(minutes) || minutes < 1 || minutes > 1440)
+    throw Error('Enter a duration from 1 to 1440 minutes.');
   const next: Visit[] = Array.from({ length: weeks }, (_, i) => ({
     ...routine,
+    minutes,
     id: id + '-' + i,
     date: shiftDay(date, 7 * i),
     time,
@@ -138,11 +173,25 @@ export function planVisits(
   return mergeVisits(current, next);
 }
 function mergeVisits(current: Visit[], next: Visit[]) {
-  const occupied = new Set(current.map((v) => v.date + ' ' + v.time));
+  const occupied = current.slice();
   for (const v of next) {
-    const slot = v.date + ' ' + v.time;
-    if (occupied.has(slot)) throw Error('Already booked on ' + slot + '. Choose another time.');
-    occupied.add(slot);
+    const clash = occupied.find((o) =>
+      overlaps(
+        { ...v, minutes: v.minutes || Math.max(15, v.sets.length * 3) },
+        { ...o, minutes: o.minutes || Math.max(15, o.sets.length * 3) },
+      ),
+    );
+    if (clash)
+      throw Error(
+        'Already booked · ' +
+          clash.name +
+          ' on ' +
+          clash.date +
+          ' at ' +
+          clash.time +
+          '. Choose another time.',
+      );
+    occupied.push(v);
   }
   return [...current, ...next].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
 }
@@ -152,9 +201,12 @@ export function reschedule(
   date: string,
   time: string,
   following: boolean,
+  minutes?: number,
 ) {
   if (!validSlot(date, time) || selected.match)
     throw Error('Choose an open visit and a valid date and time.');
+  if (minutes !== undefined && (!Number.isInteger(minutes) || minutes < 1 || minutes > 1440))
+    throw Error('Check visit duration.');
   const delta = (Date.parse(date) - Date.parse(selected.date)) / 86400000;
   const moves = (v: Visit) =>
     v.id === selected.id ||
@@ -167,7 +219,9 @@ export function reschedule(
     );
   return mergeVisits(
     current.filter((v) => !moves(v)),
-    current.filter(moves).map((v) => ({ ...v, date: shiftDay(v.date, delta), time })),
+    current
+      .filter(moves)
+      .map((v) => ({ ...v, minutes: minutes ?? v.minutes, date: shiftDay(v.date, delta), time })),
   );
 }
 export function completion(visit: Visit, workout: Workout) {
@@ -234,4 +288,21 @@ export function parseProposal(sender: string, text: string): Lift | undefined {
     reps: Number(parts[4]),
   };
   if (formatProposal(lift) === text) return lift;
+}
+
+// Coach messages carry a proposal. Only the owner of the matching visit can apply it.
+export function moveProposal(from: string, to: string) {
+  const valid = (value: string) =>
+    value.length === 16 && value[10] === 'T' && validSlot(value.slice(0, 10), value.slice(11));
+  if (!valid(from) || !valid(to) || from === to) return '';
+  return 'Move visit · ' + from.replace('T', ' ') + ' → ' + to.replace('T', ' ');
+}
+export function parseMove(sender: string, text: string) {
+  if (sender !== 'trainer') return;
+  const match = /^Move visit · (.{16}) → (.{16})$/.exec(text);
+  if (!match) return;
+  const from = match[1].replace(' ', 'T'),
+    to = match[2].replace(' ', 'T');
+  if (moveProposal(from, to) !== text) return;
+  return { from, to };
 }

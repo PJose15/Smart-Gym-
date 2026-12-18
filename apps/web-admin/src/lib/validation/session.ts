@@ -9,6 +9,7 @@ export const setSchema = z.object({
 });
 
 export const sessionUpsertSchema = z.object({
+  request_id: z.string().min(8).max(120).regex(/^[a-zA-Z0-9_-]+$/).optional(),
   gym_id: uuidString,
   machine_id: uuidString,
   member_id: uuidString,

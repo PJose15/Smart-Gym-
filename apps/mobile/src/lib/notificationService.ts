@@ -176,7 +176,7 @@ const NOTIFICATION_ROUTES: Record<
   payment_failed: () => '/(tabs)/profile',
   subscription_cancelled: () => '/(tabs)/profile',
   member_at_risk: () => '/(tabs)/profile',
-  weekly_summary: () => '/(tabs)/profile',
+  weekly_summary: data => data.view==='Week'||data.view==='Agenda'? '/(tabs)/train?view='+data.view:'/(tabs)/profile',
   checkin_overdue: () => '/(tabs)/profile',
   machine_underutilized: () => '/(tabs)/profile',
 

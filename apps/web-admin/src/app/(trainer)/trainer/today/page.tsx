@@ -1,4 +1,5 @@
 'use client';
+import {FollowUps} from '@/components/FollowUps';
 
 import { useEffect, useState, CSSProperties } from 'react';
 import type { TrainerTodayData, AttentionItem, TrainingNowMember, TodaySessionSummary, RecentPR } from '@nexera/types';
@@ -50,7 +51,8 @@ export default function TrainerTodayPage() {
         <p>{data.members_training_now.length} training now · {data.todays_sessions.length} sessions today</p>
       </header>
       <nav className="signature-shortcuts" aria-label="Trainer tools">
-        <a href="/trainer/members">Client portfolio</a><a href="/trainer/messages">Messages</a>
+        <a href="/trainer/members">Client portfolio</a>
+<FollowUps/><a href="/trainer/messages">Messages</a>
       </nav>
 
       {data.attention_items.length > 0 && (

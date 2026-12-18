@@ -1,4 +1,5 @@
 'use client';
+import {FollowUps} from '@/components/FollowUps';
 
 import { useEffect, useState, useRef, CSSProperties } from 'react';
 import { MetricCard } from '@/components/owner/MetricCard';
@@ -169,6 +170,7 @@ export default function OwnerDashboardPage() {
       <div style={cardStyle}>
         <h2 id="outreach" style={sectionTitle}>At-Risk Members</h2>
         <AtRiskList />
+<FollowUps/>
       </div>
 
       {/* Machine Performance */}

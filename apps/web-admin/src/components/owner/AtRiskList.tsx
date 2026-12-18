@@ -1,4 +1,5 @@
 'use client';
+import {FollowUps} from '@/components/FollowUps';
 
 import { memo, useEffect, useRef, useState, CSSProperties } from 'react';
 import { useAtRiskMembers } from '@/hooks/useAtRiskMembers';
@@ -134,6 +135,7 @@ export function AtRiskList() {
           role="listitem"
         >
           <AtRiskMemberRow member={member} />
+<FollowUps member={member.profileId} name={member.memberName}/>
         </div>
       ))}
     </div>

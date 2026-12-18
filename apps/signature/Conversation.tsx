@@ -1,5 +1,11 @@
 import React, { useState, useRef } from 'react';
-import { parseProposal, type Lift } from '../../packages/utils/src/trainingJournal';
+import {
+  parseMove,
+  reschedule,
+  type Visit,
+  parseProposal,
+  type Lift,
+} from '../../packages/utils/src/trainingJournal';
 import { prescription, type Kit, type ConversationRequest } from './kit';
 
 type Thread = {
@@ -12,6 +18,8 @@ export function Conversation({
   request,
   member,
   targets,
+  visits,
+  save,
   last,
   accept,
 }: {
@@ -19,6 +27,8 @@ export function Conversation({
   request: ConversationRequest;
   member: string;
   targets: Lift[];
+  visits: Visit[];
+  save: (visits: Visit[]) => void;
   last: Lift[];
   accept: (l: Lift) => void;
 }) {
@@ -115,6 +125,9 @@ export function Conversation({
           <T kind="muted">Newest first · up to 100 recent messages</T>
           {selected.messages.map((m) => {
             const target = parseProposal(m.from, m.text);
+            const move = parseMove(m.from, m.text);
+            const current =
+              move && visits.find((v) => !v.match && v.date + 'T' + v.time === move.from);
             const same = (l: Lift) =>
               l.name.trim().toLowerCase() === target?.name.trim().toLowerCase();
             const prior = last.find(same);
@@ -130,7 +143,52 @@ export function Conversation({
                 <T kind="label">
                   {m.from === 'trainer' ? selected.name : 'You'} · {new Date(m.at).toLocaleString()}
                 </T>
-                <T>{m.text}</T>
+                <T literal>{m.text}</T>
+                {move &&
+                  (current && Date.parse(move.to) > Date.now() ? (
+                    <>
+                      <T>
+                        {current.name} · {current.date} {current.time}
+                      </T>
+                      {review === m.id ? (
+                        <>
+                          <T>
+                            Only this visit moves. Your other dates and completed sets stay
+                            unchanged.
+                          </T>
+                          <Button
+                            primary
+                            onPress={() => {
+                              try {
+                                if (Date.parse(move.to) <= Date.now())
+                                  throw Error('The proposed time has passed.');
+                                save(
+                                  reschedule(
+                                    visits,
+                                    current,
+                                    move.to.slice(0, 10),
+                                    move.to.slice(11),
+                                    false,
+                                  ),
+                                );
+                                check('');
+                                report('Visit moved. Reply separately to notify your coach.');
+                              } catch (err) {
+                                report((err as Error).message);
+                              }
+                            }}
+                          >
+                            Accept time change
+                          </Button>
+                          <Button onPress={() => check('')}>Keep current</Button>
+                        </>
+                      ) : (
+                        <Button onPress={() => check(m.id)}>Review proposed time</Button>
+                      )}
+                    </>
+                  ) : (
+                    <T kind="muted">No open visit to move, or the proposed time has passed.</T>
+                  ))}
                 {target &&
                   (adopted ? (
                     <T>Current personal target</T>
