@@ -1,0 +1,9 @@
+diff --git a/build/helpers.js b/build/helpers.js
+--- a/build/helpers.js
++++ b/build/helpers.js
+@@ -17,4 +17,4 @@
+ function _glob() {
+-  const data = _interopRequireDefault(require('glob'));
++  const data = { default: require('glob') };
+   _glob = function () {
+     return data;

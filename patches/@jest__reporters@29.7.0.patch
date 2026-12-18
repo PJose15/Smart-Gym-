@@ -1,0 +1,9 @@
+diff --git a/build/CoverageReporter.js b/build/CoverageReporter.js
+--- a/build/CoverageReporter.js
++++ b/build/CoverageReporter.js
+@@ -28,4 +28,4 @@
+ function _glob() {
+-  const data = _interopRequireDefault(require('glob'));
++  const data = { default: require('glob') };
+   _glob = function () {
+     return data;

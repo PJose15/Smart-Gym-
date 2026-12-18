@@ -8,6 +8,10 @@ Use Node 22.13 or later, pnpm 10.29.1 and Chrome. Start at the repository root i
 
 The [CI workflow](../.github/workflows/ci.yml) builds the Next application and three Expo bundles. It runs both native Jest presets, Chrome with axe, app and package tests, and two PostgreSQL suites with simulated hosted services. Separate native jobs compile an Android ARM64 APK using test signing and an unsigned iOS simulator release. The jobs discard native outputs. Never distribute CI builds to members.
 
+### Dependency checks
+
+Run `pnpm audit --prod` and `pnpm audit` against the frozen lockfile. Record the date and any unresolved findings. The workspace pins transitive dependency versions in [package.json](../package.json). Four small [pnpm patches](../patches) adapt older callers to newer dependency interfaces. Expo Router's query parser reads the URI decoder's default export. The legacy cleanup utility handles the promise from glob. Jest 29's runtime and coverage reporter use glob's named exports. When upgrading Expo or Jest, remove patches that are no longer needed and repeat the native, browser and test builds.
+
 ## 2. Prepare staging
 
 1. Use a dedicated Supabase project and a stable HTTPS web origin. Confirm backups and a restore path. Enable Auth, Storage, Realtime, Vault, pg_cron and pg_net. Use synthetic users in two gyms, with member, trainer, staff, owner and platform admin coverage.

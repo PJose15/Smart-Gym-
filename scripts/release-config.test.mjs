@@ -1,10 +1,19 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createECDH } from 'node:crypto';
+import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { checkRelease, prices, probe } from './release-config.mjs';
 import expo from '../apps/mobile/app.config.js';
 import next from '../apps/web-admin/next.config.js';
+
+test('Expo Router can decode bilingual deep link parameters with the pinned decoder', () => {
+  const mobile = createRequire(new URL('../apps/mobile/package.json', import.meta.url));
+  const router = createRequire(mobile.resolve('expo-router/package.json'));
+  const query = router('query-string').parse('station=Polea%20alta&locale=Espa%C3%B1ol');
+  assert.equal(query.station, 'Polea alta');
+  assert.equal(query.locale, 'Español');
+});
 
 function fixture() {
   const key = createECDH('prime256v1');
