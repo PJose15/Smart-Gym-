@@ -296,7 +296,7 @@ export default function ScanScreen() {
       trackEvent('qr_scanned', { slug });
       router.push(`/machine/${slug}`);
     } else {
-      setError('Invalid QR code. Please scan a Nexera machine QR code.');
+      setError(heading('Invalid QR code. Please scan a Nexera machine QR code.'));
     }
   };
 

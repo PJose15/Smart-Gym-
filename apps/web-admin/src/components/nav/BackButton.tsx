@@ -1,5 +1,6 @@
 'use client';
 
+import { useHeading } from '../../../../signature/Language';
 import { CSSProperties } from 'react';
 import { useRouter } from 'next/navigation';
 
@@ -33,6 +34,7 @@ const baseStyle: CSSProperties = {
  */
 export function BackButton({ fallbackHref = '/home', style }: BackButtonProps) {
   const router = useRouter();
+  const t = useHeading();
 
   const handleClick = () => {
     if (typeof window !== 'undefined' && window.history.length > 1) {
@@ -46,7 +48,7 @@ export function BackButton({ fallbackHref = '/home', style }: BackButtonProps) {
     <button
       type="button"
       onClick={handleClick}
-      aria-label="Go back"
+      aria-label={t('Go back')}
       style={{ ...baseStyle, ...style }}
     >
       <svg
@@ -62,7 +64,7 @@ export function BackButton({ fallbackHref = '/home', style }: BackButtonProps) {
       >
         <polyline points="15 18 9 12 15 6" />
       </svg>
-      Back
+      {t('Back')}
     </button>
   );
 }

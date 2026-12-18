@@ -1,4 +1,6 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback } from 'react';
+import { QuietHoursPicker } from '../src/components/QuietHoursPicker';
+import { useHeading } from '../../signature/Language';
 import {
   View,
   StyleSheet,
@@ -42,14 +44,6 @@ const EXPERIENCE_OPTIONS: { value: ExperienceLevel; label: string }[] = [
   { value: 'advanced', label: 'Advanced' },
 ];
 
-/**
- * Quiet hours hour steps for the Alert picker.
- * HH values in 2-hour increments covering a full day (UTC, per Pitfall 7).
- */
-const HOUR_OPTIONS: string[] = [
-  '00', '02', '04', '06', '08', '10', '12', '14', '16', '18', '20', '22',
-];
-
 const LIMITATION_OPTIONS: { value: string; label: string }[] = [
   { value: 'knee_sensitive', label: 'Knee Sensitive' },
   { value: 'lower_back_sensitive', label: 'Lower Back Sensitive' },
@@ -80,6 +74,7 @@ const DEFAULT_TRAINING_PROFILE: TrainingProfileState = {
 
 export default function SettingsScreen() {
   const router = useRouter();
+  const t = useHeading();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [savingProfile, setSavingProfile] = useState(false);
@@ -100,12 +95,10 @@ export default function SettingsScreen() {
   const [pushTrainerNote, setPushTrainerNote] = useState(true);
   const [pushNewProgram, setPushNewProgram] = useState(true);
   const [pushGymFeed, setPushGymFeed] = useState(true);
-  // Quiet hours (persisted as 'HH:MM:SS' in UTC)
+  // Quiet hours (persisted as 'HH:MM:SS' in the member's timezone)
   const [quietHoursEnabled, setQuietHoursEnabled] = useState(false);
   const [quietHoursStart, setQuietHoursStart] = useState('22:00:00');
   const [quietHoursEnd, setQuietHoursEnd] = useState('07:00:00');
-  // For quiet hours time picker modal
-  const [showTimePicker, setShowTimePicker] = useState<'start' | 'end' | null>(null);
   const [showTrainingProfile, setShowTrainingProfile] = useState(false);
   const [trainingProfile, setTrainingProfile] = useState<TrainingProfileState>(DEFAULT_TRAINING_PROFILE);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
@@ -192,13 +185,15 @@ export default function SettingsScreen() {
           try {
             const memberId = await getMemberId(user.id);
             if (memberId) {
-              const { data: prefData } = await supabase
+              const { data: prefData, error: preferenceError } = await supabase
                 .from('notification_preferences')
                 .select(
                   'enabled, push_prs, push_achievements, push_level_up, push_challenge_rank, push_trainer_note, push_new_program, push_gym_feed, quiet_hours_enabled, quiet_hours_start, quiet_hours_end',
                 )
                 .eq('member_id', memberId)
                 .maybeSingle();
+              if (preferenceError) throw preferenceError;
+              setNotificationsLoaded(true);
               setNotificationsEnabled(prefData?.enabled ?? true);
               setPushPrs(prefData?.push_prs ?? true);
               setPushAchievements(prefData?.push_achievements ?? true);
@@ -212,13 +207,13 @@ export default function SettingsScreen() {
               setQuietHoursEnd(prefData?.quiet_hours_end ?? '07:00:00');
             }
           } catch {
-            // Non-critical
+            setNotificationsLoaded(false);
+            setError('Could not load notifications');
           }
-          setNotificationsLoaded(true);
         }
       }
-    } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Failed to load settings');
+    } catch {
+      setError('Failed to load settings');
     } finally {
       setLoading(false);
     }
@@ -241,8 +236,8 @@ export default function SettingsScreen() {
       if (updateErr) throw updateErr;
       setFullName(nameInput.trim());
       setEditingName(false);
-    } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Failed to update name');
+    } catch {
+      setError('Failed to update name');
     } finally {
       setSaving(false);
     }
@@ -250,6 +245,7 @@ export default function SettingsScreen() {
 
   const handleToggleWeightUnit = async (newUnit: WeightUnit) => {
     setWeightUnit(newUnit);
+    setTrainingProfile((profile) => ({ ...profile, units: newUnit }));
     await saveWeightUnit(newUnit);
     // Sync to cloud if gym membership exists
     if (userId && gymId) {
@@ -279,64 +275,46 @@ export default function SettingsScreen() {
       setNotificationsEnabled(enabled);
       if (!enabled) await unregisterPushToken();
       else if (!(await registerForPushNotifications(true))) {
-        Alert.alert('Push unavailable', 'Your preference was saved. Check notification permissions or use the in-app inbox on this device.');
+        Alert.alert(t('Push unavailable'), t('Your preference was saved. Check notification permissions or use the in-app inbox on this device.'));
       }
     } catch {
-      Alert.alert('Could not save notifications', 'Check your connection and try again.');
+      Alert.alert(t('Could not save notifications'), t('Check your connection and try again.'));
     } finally {
       setSavingPush(false);
     }
   };
 
-  /**
-   * Optimistic upsert for a single push-category boolean.
-   * Rolls back to `!newValue` on error (mirrors handleToggleNotifications).
-   */
+  // Show the new value only after Supabase accepts the write.
+  const savePreference = async (patch: Record<string, string | boolean>) => {
+    if (!userId || savingPush || !notificationsEnabled) return false;
+    setSavingPush(true);
+    try {
+      const memberId = await getMemberId(userId);
+      if (!memberId) throw new Error('No member');
+      const { error } = await supabase.from('notification_preferences').upsert(
+        { member_id: memberId, ...patch, updated_at: new Date().toISOString() },
+        { onConflict: 'member_id' },
+      );
+      if (error) throw error;
+      return true;
+    } catch {
+      Alert.alert(t('Could not save notifications'), t('Check your connection and try again.'));
+      return false;
+    } finally {
+      setSavingPush(false);
+    }
+  };
+
   const handleTogglePushCategory = async (
     column: string,
     newValue: boolean,
     setter: (v: boolean) => void,
   ) => {
-    setter(newValue);
-    if (!userId) return;
-    try {
-      const memberId = await getMemberId(userId);
-      if (!memberId) return;
-      const { error: upsertErr } = await supabase.from('notification_preferences').upsert(
-        { member_id: memberId, [column]: newValue, updated_at: new Date().toISOString() },
-        { onConflict: 'member_id' },
-      );
-      if (upsertErr) throw upsertErr;
-    } catch (err) {
-      console.warn(`[settings] ${column} toggle failed:`, err);
-      setter(!newValue);
-    }
+    if (await savePreference({ [column]: newValue })) setter(newValue);
   };
 
-  /** Persist quiet hours fields (enabled + start + end) together. */
-  const handleUpsertQuietHours = async (
-    patch: {
-      quiet_hours_enabled?: boolean;
-      quiet_hours_start?: string;
-      quiet_hours_end?: string;
-    },
-  ) => {
-    if (!userId) return;
-    try {
-      const memberId = await getMemberId(userId);
-      if (!memberId) return;
-      // Persist the device timezone alongside quiet hours (column added by
-      // migration 032) so the server can evaluate windows in local time.
-      const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      const { error: upsertErr } = await supabase.from('notification_preferences').upsert(
-        { member_id: memberId, ...patch, timezone, updated_at: new Date().toISOString() },
-        { onConflict: 'member_id' },
-      );
-      if (upsertErr) throw upsertErr;
-    } catch (err) {
-      console.warn('[settings] quiet hours upsert failed:', err);
-    }
-  };
+  const saveQuietHours = (patch: Record<string, string | boolean>) =>
+    savePreference({ ...patch, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC' });
 
   const handleSaveTrainingProfile = async () => {
     if (!userId || !gymId) return;
@@ -347,15 +325,15 @@ export default function SettingsScreen() {
     const hasMax = maxStr.length > 0;
 
     if (hasMin !== hasMax) {
-      Alert.alert('Invalid Range', 'Both min and max reps must be set, or both left empty.');
+      Alert.alert(t('Invalid Range'), t('Both min and max reps must be set, or both left empty.'));
       return;
     }
 
     if (hasMin && hasMax) {
       const min = parseInt(minStr, 10);
       const max = parseInt(maxStr, 10);
-      if (isNaN(min) || isNaN(max) || min < 1 || max > 30 || max < min) {
-        Alert.alert('Invalid Range', 'Rep range must be between 1-30, and min must be <= max.');
+      if (!/^\d+$/.test(minStr) || !/^\d+$/.test(maxStr) || min < 1 || max > 30 || max < min) {
+        Alert.alert(t('Invalid Range'), t('Rep range must be between 1-30, and min must be <= max.'));
         return;
       }
     }
@@ -387,9 +365,9 @@ export default function SettingsScreen() {
       await saveWeightUnit(trainingProfile.units);
       setWeightUnit(trainingProfile.units);
 
-      Alert.alert('Saved', 'Training profile updated successfully.');
-    } catch (err: unknown) {
-      Alert.alert('Error', err instanceof Error ? err.message : 'Failed to save training profile.');
+      Alert.alert(t('Saved'), t('Training profile updated successfully.'));
+    } catch {
+      Alert.alert(t('Error'), t('Failed to save training profile.'));
     } finally {
       setSavingProfile(false);
     }
@@ -412,7 +390,7 @@ export default function SettingsScreen() {
 
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (status !== 'granted') {
-      Alert.alert('Permission Required', 'Please allow access to your photo library.');
+      Alert.alert(t('Permission Required'), t('Please allow access to your photo library.'));
       return;
     }
 
@@ -454,25 +432,29 @@ export default function SettingsScreen() {
       if (updateErr) throw updateErr;
 
       setAvatarUrl(newUrl);
-    } catch (err: unknown) {
-      Alert.alert('Upload Failed', err instanceof Error ? err.message : 'Could not upload avatar.');
+    } catch {
+      Alert.alert(t('Upload Failed'), t('Could not upload avatar.'));
     } finally {
       setUploadingAvatar(false);
     }
   };
 
   const handleSignOut = async () => {
-    Alert.alert('Sign Out', 'Are you sure you want to sign out?', [
-      { text: 'Cancel', style: 'cancel' },
+    Alert.alert(t('Sign Out'), t('Are you sure you want to sign out?'), [
+      { text: t('Cancel'), style: 'cancel' },
       {
-        text: 'Sign Out',
+        text: t('Sign Out'),
         style: 'destructive',
         onPress: async () => {
           // Clears caches, unscoped events, weight-unit cache, feed baseline,
           // unseen PRs, training profile + in-memory flag cache.
           await clearUserScopedStorage();
           await unregisterPushToken();
-          await supabase.auth.signOut();
+          const { error } = await supabase.auth.signOut();
+          if (error) {
+            Alert.alert(t('Could not sign out. Try again.'));
+            return;
+          }
           router.replace('/auth');
         },
       },
@@ -482,7 +464,7 @@ export default function SettingsScreen() {
   if (loading) {
     return (
       <View style={styles.centered}>
-        <Text variant="body" color="textSecondary">Loading settings...</Text>
+        <Text variant="body" color="textSecondary">{t('Loading settings...')}</Text>
       </View>
     );
   }
@@ -503,16 +485,16 @@ export default function SettingsScreen() {
           style={styles.backButton}
           onPress={() => router.back()}
           accessibilityRole="button"
-          accessibilityLabel="Go back"
+          accessibilityLabel={t('Go back')}
         >
           <Text variant="body" color="primary" style={styles.backText}>{'< Back'}</Text>
         </TouchableOpacity>
 
-        <Text variant="heading" style={styles.pageTitle}>Settings</Text>
+        <Text variant="heading" style={styles.pageTitle}>{t('Settings')}</Text>
 
         {error && (
           <View style={styles.errorBanner}>
-            <Text variant="caption" style={styles.errorText}>{error}</Text>
+            <Text variant="caption" style={styles.errorText}>{t(error)}</Text>
           </View>
         )}
 
@@ -523,7 +505,7 @@ export default function SettingsScreen() {
             disabled={uploadingAvatar}
             style={styles.avatarTouchable}
             accessibilityRole="button"
-            accessibilityLabel="Change profile photo"
+            accessibilityLabel={t('Change profile photo')}
             accessibilityState={{ disabled: uploadingAvatar }}
           >
             {avatarUrl ? (
@@ -539,7 +521,7 @@ export default function SettingsScreen() {
               <ActivityIndicator size="small" color={colors.primary} style={styles.avatarOverlay} />
             ) : (
               <View style={styles.avatarBadge}>
-                <Text style={styles.avatarBadgeText}>Edit</Text>
+                <Text style={styles.avatarBadgeText}>{t('Edit')}</Text>
               </View>
             )}
           </TouchableOpacity>
@@ -547,24 +529,24 @@ export default function SettingsScreen() {
 
         {/* Edit Name */}
         <View style={styles.section}>
-          <Text variant="caption" color="textSecondary" style={styles.sectionTitle}>Edit Profile</Text>
+          <Text variant="caption" color="textSecondary" style={styles.sectionTitle}>{t('Edit Profile')}</Text>
           <Card style={styles.card}>
-            <Text variant="caption" color="textSecondary" style={styles.fieldLabel}>Full Name</Text>
+            <Text variant="caption" color="textSecondary" style={styles.fieldLabel}>{t('Full Name')}</Text>
             {editingName ? (
               <View style={styles.editRow}>
                 <TextInput
                   style={styles.editInput}
                   value={nameInput}
                   onChangeText={setNameInput}
-                  placeholder="Enter your full name"
+                  placeholder={t('Enter your full name')}
                   placeholderTextColor={colors.textSecondary}
                   autoFocus
                   editable={!saving}
                 />
                 <View style={styles.editActions}>
-                  <Button title="Save" onPress={handleSaveName} loading={saving} style={{ flex: 1 }} />
+                  <Button title={t('Save')} onPress={handleSaveName} loading={saving} style={{ flex: 1 }} />
                   <Button
-                    title="Cancel"
+                    title={t('Cancel')}
                     onPress={() => { setEditingName(false); setNameInput(''); }}
                     variant="outline"
                     disabled={saving}
@@ -577,12 +559,12 @@ export default function SettingsScreen() {
                 style={styles.fieldRow}
                 onPress={() => { setNameInput(fullName); setEditingName(true); }}
                 accessibilityRole="button"
-                accessibilityLabel={fullName ? `Edit name, currently ${fullName}` : 'Set your name'}
+                accessibilityLabel={fullName ? t('Edit name') + ', ' + fullName : t('Set your name')}
               >
                 <Text variant="body" style={styles.fieldValue}>
                   {fullName || 'Tap to set name'}
                 </Text>
-                <Text variant="body" color="primary" style={styles.editIndicator}>Edit</Text>
+                <Text variant="body" color="primary" style={styles.editIndicator}>{t('Edit')}</Text>
               </TouchableOpacity>
             )}
           </Card>
@@ -590,28 +572,28 @@ export default function SettingsScreen() {
 
         {/* Preferences */}
         <View style={styles.section}>
-          <Text variant="caption" color="textSecondary" style={styles.sectionTitle}>Preferences</Text>
+          <Text variant="caption" color="textSecondary" style={styles.sectionTitle}>{t('Preferences')}</Text>
           <Card style={styles.card}>
             <View style={styles.preferenceRow}>
-              <Text variant="body" style={styles.preferenceLabel}>Weight Unit</Text>
+              <Text variant="body" style={styles.preferenceLabel}>{t('Weight Unit')}</Text>
               <View style={styles.toggleContainer}>
                 <TouchableOpacity
                   style={[styles.toggleOption, weightUnit === 'kg' && styles.toggleOptionActive]}
                   onPress={() => handleToggleWeightUnit('kg')}
                   accessibilityRole="radio"
                   accessibilityState={{ checked: weightUnit === 'kg' }}
-                  accessibilityLabel="Weight unit kilograms"
+                  accessibilityLabel={t('Weight unit kilograms')}
                 >
-                  <Text style={[styles.toggleOptionText, weightUnit === 'kg' && styles.toggleOptionTextActive]}>kg</Text>
+                  <Text style={[styles.toggleOptionText, weightUnit === 'kg' && styles.toggleOptionTextActive]}>{t('kg')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={[styles.toggleOption, weightUnit === 'lbs' && styles.toggleOptionActive]}
                   onPress={() => handleToggleWeightUnit('lbs')}
                   accessibilityRole="radio"
                   accessibilityState={{ checked: weightUnit === 'lbs' }}
-                  accessibilityLabel="Weight unit pounds"
+                  accessibilityLabel={t('Weight unit pounds')}
                 >
-                  <Text style={[styles.toggleOptionText, weightUnit === 'lbs' && styles.toggleOptionTextActive]}>lbs</Text>
+                  <Text style={[styles.toggleOptionText, weightUnit === 'lbs' && styles.toggleOptionTextActive]}>{t('lbs')}</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -619,7 +601,7 @@ export default function SettingsScreen() {
               <>
                 {/* Global On/Off */}
                 <View style={[styles.preferenceRow, { marginTop: spacing.md }]}>
-                  <Text variant="body" style={styles.preferenceLabel}>Notifications</Text>
+                  <Text variant="body" style={styles.preferenceLabel}>{t('Notifications')}</Text>
                   <View style={styles.toggleContainer}>
                     <TouchableOpacity
                       style={[styles.toggleOption, notificationsEnabled && styles.toggleOptionActive]}
@@ -627,9 +609,9 @@ export default function SettingsScreen() {
                       onPress={() => handleToggleNotifications(true)}
                       accessibilityRole="radio"
                       accessibilityState={{ checked: notificationsEnabled }}
-                      accessibilityLabel="Notifications on"
+                      accessibilityLabel={t('Notifications on')}
                     >
-                      <Text style={[styles.toggleOptionText, notificationsEnabled && styles.toggleOptionTextActive]}>On</Text>
+                      <Text style={[styles.toggleOptionText, notificationsEnabled && styles.toggleOptionTextActive]}>{t('On')}</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                       style={[styles.toggleOption, !notificationsEnabled && styles.toggleOptionActive]}
@@ -637,9 +619,9 @@ export default function SettingsScreen() {
                       onPress={() => handleToggleNotifications(false)}
                       accessibilityRole="radio"
                       accessibilityState={{ checked: !notificationsEnabled }}
-                      accessibilityLabel="Notifications off"
+                      accessibilityLabel={t('Notifications off')}
                     >
-                      <Text style={[styles.toggleOptionText, !notificationsEnabled && styles.toggleOptionTextActive]}>Off</Text>
+                      <Text style={[styles.toggleOptionText, !notificationsEnabled && styles.toggleOptionTextActive]}>{t('Off')}</Text>
                     </TouchableOpacity>
                   </View>
                 </View>
@@ -647,7 +629,7 @@ export default function SettingsScreen() {
                 {/* Per-category toggles — dimmed when global is off */}
                 <View style={[styles.categorySection, !notificationsEnabled && styles.categorySectionDisabled]}>
                   {/* Activity group */}
-                  <Text variant="caption" color="textSecondary" style={styles.categoryGroupLabel}>Activity</Text>
+                  <Text variant="caption" color="textSecondary" style={styles.categoryGroupLabel}>{t('Activity')}</Text>
                   {([
                     { label: 'PRs & records', col: 'push_prs', val: pushPrs, setter: setPushPrs },
                     { label: 'Achievements & streaks', col: 'push_achievements', val: pushAchievements, setter: setPushAchievements },
@@ -661,24 +643,24 @@ export default function SettingsScreen() {
                         if (!notificationsEnabled) return;
                         handleTogglePushCategory(item.col, !item.val, item.setter);
                       }}
-                      disabled={!notificationsEnabled}
+                      disabled={!notificationsEnabled || savingPush}
                       accessibilityRole="switch"
-                      accessibilityState={{ checked: item.val, disabled: !notificationsEnabled }}
-                      accessibilityLabel={item.label}
+                      accessibilityState={{ checked: item.val, disabled: !notificationsEnabled || savingPush }}
+                      accessibilityLabel={t(item.label)}
                     >
                       <Text variant="caption" style={[styles.categoryLabel, !notificationsEnabled && { color: colors.textDisabled }]}>
-                        {item.label}
+                        {t(item.label)}
                       </Text>
                       <View style={[styles.categoryToggle, item.val && styles.categoryToggleActive]}>
                         <Text style={[styles.toggleOptionText, item.val && styles.toggleOptionTextActive, { fontSize: 11 }]}>
-                          {item.val ? 'On' : 'Off'}
+                          {t(item.val ? 'On' : 'Off')}
                         </Text>
                       </View>
                     </TouchableOpacity>
                   ))}
 
                   {/* Coaching group */}
-                  <Text variant="caption" color="textSecondary" style={[styles.categoryGroupLabel, { marginTop: spacing.md }]}>Coaching</Text>
+                  <Text variant="caption" color="textSecondary" style={[styles.categoryGroupLabel, { marginTop: spacing.md }]}>{t('Coaching')}</Text>
                   {([
                     { label: 'Trainer notes & check-ins', col: 'push_trainer_note', val: pushTrainerNote, setter: setPushTrainerNote },
                     { label: 'New programs', col: 'push_new_program', val: pushNewProgram, setter: setPushNewProgram },
@@ -690,128 +672,80 @@ export default function SettingsScreen() {
                         if (!notificationsEnabled) return;
                         handleTogglePushCategory(item.col, !item.val, item.setter);
                       }}
-                      disabled={!notificationsEnabled}
+                      disabled={!notificationsEnabled || savingPush}
                       accessibilityRole="switch"
-                      accessibilityState={{ checked: item.val, disabled: !notificationsEnabled }}
-                      accessibilityLabel={item.label}
+                      accessibilityState={{ checked: item.val, disabled: !notificationsEnabled || savingPush }}
+                      accessibilityLabel={t(item.label)}
                     >
                       <Text variant="caption" style={[styles.categoryLabel, !notificationsEnabled && { color: colors.textDisabled }]}>
-                        {item.label}
+                        {t(item.label)}
                       </Text>
                       <View style={[styles.categoryToggle, item.val && styles.categoryToggleActive]}>
                         <Text style={[styles.toggleOptionText, item.val && styles.toggleOptionTextActive, { fontSize: 11 }]}>
-                          {item.val ? 'On' : 'Off'}
+                          {t(item.val ? 'On' : 'Off')}
                         </Text>
                       </View>
                     </TouchableOpacity>
                   ))}
 
                   {/* Social group */}
-                  <Text variant="caption" color="textSecondary" style={[styles.categoryGroupLabel, { marginTop: spacing.md }]}>Social</Text>
+                  <Text variant="caption" color="textSecondary" style={[styles.categoryGroupLabel, { marginTop: spacing.md }]}>{t('Social')}</Text>
                   <TouchableOpacity
                     style={styles.categoryRow}
                     onPress={() => {
                       if (!notificationsEnabled) return;
                       handleTogglePushCategory('push_gym_feed', !pushGymFeed, setPushGymFeed);
                     }}
-                    disabled={!notificationsEnabled}
+                    disabled={!notificationsEnabled || savingPush}
                     accessibilityRole="switch"
-                    accessibilityState={{ checked: pushGymFeed, disabled: !notificationsEnabled }}
-                    accessibilityLabel="Gym feed activity"
+                    accessibilityState={{ checked: pushGymFeed, disabled: !notificationsEnabled || savingPush }}
+                    accessibilityLabel={t('Gym feed activity')}
                   >
                     <Text variant="caption" style={[styles.categoryLabel, !notificationsEnabled && { color: colors.textDisabled }]}>
-                      Gym feed activity
+                      {t('Gym feed activity')}
                     </Text>
                     <View style={[styles.categoryToggle, pushGymFeed && styles.categoryToggleActive]}>
                       <Text style={[styles.toggleOptionText, pushGymFeed && styles.toggleOptionTextActive, { fontSize: 11 }]}>
-                        {pushGymFeed ? 'On' : 'Off'}
+                        {t(pushGymFeed ? 'On' : 'Off')}
                       </Text>
                     </View>
                   </TouchableOpacity>
 
                   {/* Quiet Hours */}
-                  <Text variant="caption" color="textSecondary" style={[styles.categoryGroupLabel, { marginTop: spacing.md }]}>Quiet Hours</Text>
-                  <Text variant="caption" style={styles.quietHoursNote}>
-                    Quiet hours use UTC for now
-                  </Text>
+                  <Text variant="caption" color="textSecondary" style={[styles.categoryGroupLabel, { marginTop: spacing.md }]}>{t('Quiet Hours')}</Text>
                   <TouchableOpacity
                     style={styles.categoryRow}
-                    onPress={() => {
-                      if (!notificationsEnabled) return;
-                      const newVal = !quietHoursEnabled;
-                      setQuietHoursEnabled(newVal);
-                      handleUpsertQuietHours({ quiet_hours_enabled: newVal });
+                    onPress={async () => {
+                      const enabled = !quietHoursEnabled;
+                      if (await saveQuietHours({ quiet_hours_enabled: enabled })) setQuietHoursEnabled(enabled);
                     }}
-                    disabled={!notificationsEnabled}
+                    disabled={!notificationsEnabled || savingPush}
                     accessibilityRole="switch"
-                    accessibilityState={{ checked: quietHoursEnabled, disabled: !notificationsEnabled }}
-                    accessibilityLabel="Enable quiet hours"
+                    accessibilityState={{ checked: quietHoursEnabled, disabled: !notificationsEnabled || savingPush }}
+                    accessibilityLabel={t('Enable quiet hours')}
                   >
                     <Text variant="caption" style={[styles.categoryLabel, !notificationsEnabled && { color: colors.textDisabled }]}>
-                      Enable quiet hours
+                      {t('Enable quiet hours')}
                     </Text>
                     <View style={[styles.categoryToggle, quietHoursEnabled && styles.categoryToggleActive]}>
                       <Text style={[styles.toggleOptionText, quietHoursEnabled && styles.toggleOptionTextActive, { fontSize: 11 }]}>
-                        {quietHoursEnabled ? 'On' : 'Off'}
+                        {t(quietHoursEnabled ? 'On' : 'Off')}
                       </Text>
                     </View>
                   </TouchableOpacity>
 
                   {quietHoursEnabled && notificationsEnabled && (
-                    <View style={styles.quietHoursTimeRow}>
-                      <View style={styles.quietHoursTimeBlock}>
-                        <Text variant="caption" color="textSecondary" style={styles.quietHoursTimeLabel}>From</Text>
-                        <TouchableOpacity
-                          style={styles.timeChip}
-                          onPress={() =>
-                            Alert.alert(
-                              'Start Hour (UTC)',
-                              'Select the hour when quiet hours begin',
-                              HOUR_OPTIONS.map((h) => ({
-                                text: h,
-                                onPress: () => {
-                                  const val = `${h}:00:00`;
-                                  setQuietHoursStart(val);
-                                  handleUpsertQuietHours({ quiet_hours_start: val });
-                                },
-                              })).concat([{ text: 'Cancel', onPress: () => {} }]),
-                            )
-                          }
-                          accessibilityRole="button"
-                          accessibilityLabel={`Quiet hours start: ${quietHoursStart}`}
-                        >
-                          <Text variant="caption" style={styles.timeChipText}>
-                            {quietHoursStart.slice(0, 5)}
-                          </Text>
-                        </TouchableOpacity>
-                      </View>
-                      <View style={styles.quietHoursTimeBlock}>
-                        <Text variant="caption" color="textSecondary" style={styles.quietHoursTimeLabel}>Until</Text>
-                        <TouchableOpacity
-                          style={styles.timeChip}
-                          onPress={() =>
-                            Alert.alert(
-                              'End Hour (UTC)',
-                              'Select the hour when quiet hours end',
-                              HOUR_OPTIONS.map((h) => ({
-                                text: h,
-                                onPress: () => {
-                                  const val = `${h}:00:00`;
-                                  setQuietHoursEnd(val);
-                                  handleUpsertQuietHours({ quiet_hours_end: val });
-                                },
-                              })).concat([{ text: 'Cancel', onPress: () => {} }]),
-                            )
-                          }
-                          accessibilityRole="button"
-                          accessibilityLabel={`Quiet hours end: ${quietHoursEnd}`}
-                        >
-                          <Text variant="caption" style={styles.timeChipText}>
-                            {quietHoursEnd.slice(0, 5)}
-                          </Text>
-                        </TouchableOpacity>
-                      </View>
-                    </View>
+                    <QuietHoursPicker
+                      start={quietHoursStart}
+                      end={quietHoursEnd}
+                      disabled={savingPush}
+                      onSave={async (field, time) => {
+                        if (!(await saveQuietHours({ ['quiet_hours_' + field]: time }))) return false;
+                        if (field === 'start') setQuietHoursStart(time);
+                        else setQuietHoursEnd(time);
+                        return true;
+                      }}
+                    />
                   )}
                 </View>
               </>
@@ -822,10 +756,10 @@ export default function SettingsScreen() {
         {/* Training Profile */}
         {showTrainingProfile && gymId && (
           <View style={styles.section}>
-            <Text variant="caption" color="textSecondary" style={styles.sectionTitle}>Training Profile</Text>
+            <Text variant="caption" color="textSecondary" style={styles.sectionTitle}>{t('Training Profile')}</Text>
             <Card style={styles.card}>
               {/* Goal */}
-              <Text variant="caption" color="textSecondary" style={styles.fieldLabel}>Goal</Text>
+              <Text variant="caption" color="textSecondary" style={styles.fieldLabel}>{t('Goal')}</Text>
               <View style={styles.chipRow}>
                 {GOAL_OPTIONS.map((opt) => (
                   <TouchableOpacity
@@ -834,17 +768,17 @@ export default function SettingsScreen() {
                     onPress={() => setTrainingProfile((p) => ({ ...p, goal: opt.value }))}
                     accessibilityRole="radio"
                     accessibilityState={{ checked: trainingProfile.goal === opt.value }}
-                    accessibilityLabel={`Goal: ${opt.label}`}
+                    accessibilityLabel={t('Goal') + ' · ' + t(opt.label)}
                   >
                     <Text style={[styles.chipText, trainingProfile.goal === opt.value && styles.chipTextActive]}>
-                      {opt.label}
+                      {t(opt.label)}
                     </Text>
                   </TouchableOpacity>
                 ))}
               </View>
 
               {/* Experience */}
-              <Text variant="caption" color="textSecondary" style={[styles.fieldLabel, { marginTop: spacing.md }]}>Experience</Text>
+              <Text variant="caption" color="textSecondary" style={[styles.fieldLabel, { marginTop: spacing.md }]}>{t('Experience')}</Text>
               <View style={styles.chipRow}>
                 {EXPERIENCE_OPTIONS.map((opt) => (
                   <TouchableOpacity
@@ -853,17 +787,17 @@ export default function SettingsScreen() {
                     onPress={() => setTrainingProfile((p) => ({ ...p, experience: opt.value }))}
                     accessibilityRole="radio"
                     accessibilityState={{ checked: trainingProfile.experience === opt.value }}
-                    accessibilityLabel={`Experience: ${opt.label}`}
+                    accessibilityLabel={t('Experience') + ' · ' + t(opt.label)}
                   >
                     <Text style={[styles.chipText, trainingProfile.experience === opt.value && styles.chipTextActive]}>
-                      {opt.label}
+                      {t(opt.label)}
                     </Text>
                   </TouchableOpacity>
                 ))}
               </View>
 
               {/* Units */}
-              <Text variant="caption" color="textSecondary" style={[styles.fieldLabel, { marginTop: spacing.md }]}>Units</Text>
+              <Text variant="caption" color="textSecondary" style={[styles.fieldLabel, { marginTop: spacing.md }]}>{t('Units')}</Text>
               <View style={styles.chipRow}>
                 {(['kg', 'lbs'] as WeightUnit[]).map((u) => (
                   <TouchableOpacity
@@ -872,7 +806,7 @@ export default function SettingsScreen() {
                     onPress={() => setTrainingProfile((p) => ({ ...p, units: u }))}
                     accessibilityRole="radio"
                     accessibilityState={{ checked: trainingProfile.units === u }}
-                    accessibilityLabel={`Training units ${u === 'kg' ? 'kilograms' : 'pounds'}`}
+                    accessibilityLabel={t(u === 'kg' ? 'Weight unit kilograms' : 'Weight unit pounds')}
                   >
                     <Text style={[styles.chipText, trainingProfile.units === u && styles.chipTextActive]}>{u}</Text>
                   </TouchableOpacity>
@@ -881,14 +815,14 @@ export default function SettingsScreen() {
 
               {/* Rep Range */}
               <Text variant="caption" color="textSecondary" style={[styles.fieldLabel, { marginTop: spacing.md }]}>
-                Preferred Rep Range (optional)
+                {t('Preferred Rep Range (optional)')}
               </Text>
               <View style={styles.repRangeRow}>
                 <TextInput
                   style={styles.repInput}
                   value={trainingProfile.preferred_rep_min}
                   onChangeText={(v) => setTrainingProfile((p) => ({ ...p, preferred_rep_min: v }))}
-                  placeholder="Min"
+                  placeholder={t('Min')}
                   placeholderTextColor={colors.textSecondary}
                   keyboardType="number-pad"
                   maxLength={2}
@@ -898,7 +832,7 @@ export default function SettingsScreen() {
                   style={styles.repInput}
                   value={trainingProfile.preferred_rep_max}
                   onChangeText={(v) => setTrainingProfile((p) => ({ ...p, preferred_rep_max: v }))}
-                  placeholder="Max"
+                  placeholder={t('Max')}
                   placeholderTextColor={colors.textSecondary}
                   keyboardType="number-pad"
                   maxLength={2}
@@ -907,7 +841,7 @@ export default function SettingsScreen() {
 
               {/* Limitations */}
               <Text variant="caption" color="textSecondary" style={[styles.fieldLabel, { marginTop: spacing.md }]}>
-                Limitations
+                {t('Limitations')}
               </Text>
               <View style={styles.chipRow}>
                 {LIMITATION_OPTIONS.map((opt) => {
@@ -919,10 +853,10 @@ export default function SettingsScreen() {
                       onPress={() => toggleLimitation(opt.value)}
                       accessibilityRole="checkbox"
                       accessibilityState={{ checked: selected }}
-                      accessibilityLabel={opt.label}
+                      accessibilityLabel={t(opt.label)}
                     >
                       <Text style={[styles.chipText, selected && styles.chipTextActive]}>
-                        {opt.label}
+                        {t(opt.label)}
                       </Text>
                     </TouchableOpacity>
                   );
@@ -930,7 +864,7 @@ export default function SettingsScreen() {
               </View>
 
               <Button
-                title="Save Training Profile"
+                title={t('Save Training Profile')}
                 onPress={handleSaveTrainingProfile}
                 loading={savingProfile}
                 style={{ marginTop: spacing.lg }}
@@ -941,9 +875,9 @@ export default function SettingsScreen() {
 
         {/* Sign Out */}
         <View style={styles.section}>
-          <Text variant="caption" color="textSecondary" style={styles.sectionTitle}>Account</Text>
+          <Text variant="caption" color="textSecondary" style={styles.sectionTitle}>{t('Account')}</Text>
           <Button
-            title="Sign Out"
+            title={t('Sign Out')}
             onPress={handleSignOut}
             style={{ backgroundColor: colors.error }}
           />
@@ -1195,36 +1129,5 @@ const styles = StyleSheet.create({
   categoryToggleActive: {
     backgroundColor: colors.primary,
     borderColor: colors.primary,
-  },
-  // Quiet hours
-  quietHoursNote: {
-    color: colors.textMuted,
-    fontSize: 11,
-    marginBottom: spacing.xs,
-    fontStyle: 'italic',
-  },
-  quietHoursTimeRow: {
-    flexDirection: 'row',
-    marginTop: spacing.sm,
-    gap: spacing.lg,
-  },
-  quietHoursTimeBlock: {
-    alignItems: 'flex-start',
-  },
-  quietHoursTimeLabel: {
-    marginBottom: spacing.xs,
-  },
-  timeChip: {
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: colors.primary,
-    backgroundColor: colors.primarySubtle,
-  },
-  timeChipText: {
-    color: colors.primary,
-    fontWeight: '600',
-    fontSize: 14,
   },
 });

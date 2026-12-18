@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 export async function verifyScheduler(db) {
   const rows = async (sql) => (await db.query(sql)).rows;
@@ -24,6 +24,14 @@ export async function verifyScheduler(db) {
     set local app.settings.base_url='https://other.example';
   `);
   for (const { command } of jobs) await db.exec(command);
+  await db.exec('alter table cron.job add column active boolean default true');
+  const readiness = readFileSync('supabase/tests/hosted-readiness.sql', 'utf8');
+  // Only hosted extensions and our deliberately short synthetic key should fail.
+  const failures = (await rows(readiness)).filter((row) => !row.passed).map((row) => row.label);
+  assert.deepEqual(failures.sort(), [
+    'Vault internal key configured',
+    'pg_net and pg_cron installed',
+  ]);
   const requests = await rows('select * from net.requests');
   assert.equal(new Set(requests.map(({ url }) => url)).size, 7);
   assert.equal(requests.length, 7);

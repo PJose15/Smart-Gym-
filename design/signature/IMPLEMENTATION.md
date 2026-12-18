@@ -21,6 +21,7 @@ Apply these migrations in order after 043 before releasing the clients. This bra
 | [046](../../supabase/migrations/046_signature_community.sql) | Ranking preferences, posting, withdrawal and club information |
 | [047](../../supabase/migrations/047_training_digest.sql) | Opt-in digest, local time and duplicate prevention. Reuses the cron, network extension and protected webhook settings from 040 |
 | [048](../../supabase/migrations/048_signature_staff.sql) | Template saves, staff reminders and reviewed coach notes |
+| [049](../../supabase/migrations/049_release_scheduler.sql) | Internal scheduler credentials, active gyms and job routing |
 
 ## Phase coverage
 
@@ -82,12 +83,14 @@ pnpm preflight
 ```
 
 * `pnpm test` runs both packages, web Jest, mobile services, [iOS and Android component tests](../../apps/mobile/native-tests/auth.nativecheck.tsx), and both database suites. `pnpm test:db` runs [transaction checks](../../supabase/tests/signature.mjs) and [all migrations](../../supabase/tests/release.mjs) in separate in-memory PostgreSQL instances. Authentication, file storage and scheduler interfaces are simulated.
-* `pnpm build:web` builds Next. `pnpm build:mobile` exports iOS, Android and Expo web bundles. `pnpm test:browser` runs [Chrome and axe](../../scripts/release-browser.mjs) against both local web builds. The tests exercise public access, permission denials, membership retry, workout completion, saving and reloading routines, language persistence, trainer and owner layouts, and hourly comparisons. Member and staff responses use synthetic records. Never release builds made with the placeholder environment.
+* `pnpm build:web` builds Next. `pnpm build:mobile` exports iOS, Android and Expo web bundles. `pnpm test:browser` runs [Chrome and axe](../../scripts/release-browser.mjs) against both local web builds. The tests exercise public access, permission denials, membership retry, workout completion, saving and reloading routines, language persistence, Spanish settings, failed sign-out, trainer and owner layouts, and hourly comparisons. Member and staff responses use synthetic records. Never release builds made with the placeholder environment.
 * [Training tests](../../apps/web-admin/src/components/__tests__/Signature.test.tsx) exercise save, restore, sync, conflicts, proposals, reviewed corrections, sharing, QR camera cleanup and kickoff. [Mobile queue tests](../../apps/mobile/src/lib/__tests__/signatureSync.test.ts) cover receipt replay, storage errors and concurrent writes. [Calculation tests](../../packages/utils/src/__tests__/trainingInsights.test.ts) cover mixed units, date boundaries, comparisons, recurrence, QR inputs and proposals.
+
+* [Release checks](../../docs/RELEASE.md) include native compilation on hosted runners, configuration validation and a read-only database inspection. The hosted schema inspection requires an operator session.
 
 ### Checks requiring release infrastructure
 
-* Use a staging database with migrations through 048 and a test gym. Verify two independent memberships, sign-out and sign-in, overlapping edits, offline reconnection, correction receipts, cross-gym isolation and all staff roles against the hosted policies.
+* Use a staging database with migrations through 049 and a test gym. Verify two independent memberships, sign-out and sign-in, overlapping edits, offline reconnection, correction receipts, cross-gym isolation and all staff roles against the hosted policies.
 * Build signed clients with the real API URL, Supabase public keys and public `EAS_PROJECT_ID`. Verify camera denial and recovery, physical QR labels, image selection, app backgrounding, push-token registration and deactivation, and notification routing on iOS and Android. Test text scaling, VoiceOver and TalkBack on actual devices.
 * Verify SMS login, hosted digest scheduling, quiet hours, test-mode subscription checkout and webhooks, and the configured AI provider in staging. No live SMS, billing, push delivery or model calls occur in the automated checks.
 * Keep Phase 40 and production rollout separate until these checks pass.

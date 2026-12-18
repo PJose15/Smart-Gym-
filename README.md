@@ -6,24 +6,24 @@ SmartGym turns traditional gyms into data-driven, AI-ready environments. Members
 
 ## Tech Stack
 
-- **Mobile App** -- Expo (React Native) with Expo Router, expo-camera for QR scanning
-- **Web Admin** -- Next.js 14 (App Router)
+- **Mobile App** -- Expo SDK 55 (React Native 0.83) with Expo Router, expo-camera for QR scanning
+- **Web Admin** -- Next.js 16 (App Router)
 - **Backend** -- Supabase (PostgreSQL, Auth, Row-Level Security)
-- **Shared Packages** -- `@smartgym/types` (TypeScript interfaces), `@smartgym/utils` (slug generation, QR parsing, formatters)
+- **Shared Packages** -- `@nexera/types` (TypeScript interfaces), `@nexera/utils` (slug generation, QR parsing, formatters)
 - **Monorepo** -- pnpm workspaces
 
 ## Quick Start
 
 ### Prerequisites
 
-- Node.js >= 18
-- pnpm >= 9
+- Node.js 22.13 or newer
+- pnpm 10.29.1
 - A Supabase project (free tier works for development)
 
 ### Install Dependencies
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 ```
 
 ### Configure Environment Variables
@@ -34,14 +34,11 @@ cp apps/mobile/.env.example apps/mobile/.env
 cp apps/web-admin/.env.example apps/web-admin/.env
 ```
 
-Edit each `.env` file with your Supabase project URL and anon key. See the [Release Guide](docs/RELEASE.md#7-environment-variables-reference) for the full variable list.
+Use the same Supabase project for both clients. Keep server credentials in the web server environment only. See the [release guide](docs/RELEASE.md) for configuration, device builds, checks and rollback.
 
 ### Set Up the Database
 
-1. Create a Supabase project at https://supabase.com/dashboard.
-2. Open the SQL Editor and run the contents of `supabase/migrations/001_initial_schema.sql`.
-3. Apply the RLS policies from the [Release Guide](docs/RELEASE.md#34-apply-rls-policies).
-4. Optionally run the seed data from the [Release Guide](docs/RELEASE.md#35-run-seed-data).
+Use a dedicated development project. Apply [the numbered migrations](supabase/migrations) in order from 001 through 049, including the access policies. For an existing project, compare remote migration history before applying pending files. Run `pnpm test:db` to check the migrations locally without contacting Supabase.
 
 ### Run the Mobile App
 
@@ -49,7 +46,7 @@ Edit each `.env` file with your Supabase project URL and anon key. See the [Rele
 pnpm dev:mobile
 ```
 
-Opens Expo Dev Tools. Press `a` for Android emulator, `i` for iOS simulator, or scan the QR code with Expo Go on a physical device.
+This starts the Expo web preview. Use the [device profile](apps/mobile/eas.json) for physical iOS and Android checks.
 
 ### Run the Web Admin
 
@@ -90,13 +87,13 @@ Smart-Gym-/
         lib/supabase.ts     # Supabase client (browser)
       next.config.js        # Next.js configuration
   packages/
-    types/                  # @smartgym/types -- shared TypeScript interfaces
+    types/                  # @nexera/types -- shared TypeScript interfaces
       src/index.ts          # Gym, Profile, Machine, Workout, etc.
-    utils/                  # @smartgym/utils -- shared utility functions
+    utils/                  # @nexera/utils -- shared utility functions
       src/index.ts          # generateSlug, generateQrSlug, parseQrCode, etc.
   supabase/
     migrations/
-      001_initial_schema.sql  # Database schema (tables, indexes, enums, functions)
+      001_nexera_schema.sql  # Base schema, followed by numbered migrations
   docs/                     # Project documentation
     PRD.md                  # Product Requirements Document
     DATA_MODEL.md           # Database schema and RLS checklist
@@ -132,7 +129,7 @@ Smart-Gym-/
 | `pnpm lint` | Run ESLint across all packages |
 | `pnpm typecheck` | Run TypeScript type checking across all packages |
 | `pnpm mobile:build:android` | Build Android APK via EAS (preview profile) |
-| `pnpm mobile:build:ios` | Build iOS app via EAS (preview profile) |
+| `pnpm mobile:build:ios` | Build for the iOS simulator via EAS (preview profile) |
 
 ## License
 

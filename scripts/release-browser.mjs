@@ -95,6 +95,18 @@ const stats = {
 };
 const period = { hours: { 6: 1 }, total: 1, before: 0, peak: 6 };
 const responses = {
+  settings: {
+    weight_unit: 'lbs',
+    date_format: 'MM/DD/YYYY',
+    profile_visible: false,
+    show_on_leaderboard: false,
+    share_achievements: false,
+    share_prs_to_feed: false,
+    show_streak_publicly: false,
+    share_weight_with_trainer: false,
+    share_workout_with_trainer: false,
+    show_body_weight: false,
+  },
   me: { user_id: user.id, gym_id: gym.id, role: 'owner', full_name: 'Kai Trainer', gym },
   'onboarding-status': {
     checklist: { has_machine: true, has_members: true, has_shared_qr: true },
@@ -212,6 +224,7 @@ try {
     [web, '/program/train', 375, true],
     [web, '/home', 390, true],
     [web, '/profile', 390, true],
+    [web, '/profile/settings', 320, true],
     [web, '/progress', 390, true],
     [web, '/trainer/today', 390],
     [web, '/trainer/today', 1280],
@@ -221,6 +234,7 @@ try {
     [mobile, '/train', 375, true],
   ]) {
     const isExpo = base === mobile;
+    let savedPreferences;
     const title = (isExpo ? 'Expo' : 'Web') + path + ' ' + width;
     let interruptMembership = path === '/home';
     const page = await browser.newPage({
@@ -248,6 +262,9 @@ try {
           json: { message: 'Unavailable' },
         });
       }
+      if (name === 'settings' && route.request().method() === 'PUT')
+        savedPreferences = route.request().postDataJSON();
+      if (name === 'signout') return route.fulfill({ status: 503, json: { error: 'Unavailable' } });
       const one = route.request().headers().accept?.includes('object');
       const row = {
         members: member,
@@ -294,6 +311,10 @@ try {
         },
         { session, cookie: Buffer.from(JSON.stringify(session)).toString('base64url'), isExpo },
       );
+    if (path === '/profile/settings') {
+      await page.addInitScript(() => localStorage.setItem('signature:language', 'es'));
+      page.on('dialog', (dialog) => dialog.accept());
+    }
     try {
       await page.goto(base + path, { waitUntil: 'networkidle' });
       if (path === '/home') {
@@ -337,6 +358,18 @@ try {
         ]),
       );
       if (issues.length) failures.push([title, issues]);
+      if (path === '/profile/settings') {
+        await page.getByLabel('Unidad de peso').selectOption('kg');
+        await page.getByLabel('Compartir mi peso con mi entrenador').check();
+        await page.getByRole('button', { name: 'Guardar ajustes' }).click();
+        await page.getByText('Ajustes guardados').waitFor();
+        assert.equal(savedPreferences.weight_unit, 'kg');
+        assert.equal(savedPreferences.share_weight_with_trainer, true);
+        assert.equal(savedPreferences.show_on_leaderboard, false);
+        await page.getByRole('button', { name: 'Cerrar sesión' }).click();
+        await page.getByText('No se pudo cerrar la sesión. Inténtalo de nuevo.').waitFor();
+        assert.equal(new URL(page.url()).pathname, '/profile/settings');
+      }
       if (path === '/trainer/today') assert(body.includes('Training Now'), 'Trainer desk missing');
       if (path === '/owner/dashboard') {
         assert(body.includes('Gym overview'), 'Owner metrics missing');

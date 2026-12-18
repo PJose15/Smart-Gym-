@@ -36,28 +36,32 @@ async function getAuthMember() {
 export async function GET() {
   try {
     const result = await getAuthMember();
-    if ('error' in result) return result.error;
+    if (result.error) return result.error;
 
     const { admin, member_id } = result;
 
     const settingsCols = 'id, member_id, weight_unit, date_format, profile_visible, show_on_leaderboard, share_achievements, share_prs_to_feed, show_streak_publicly, share_weight_with_trainer, share_workout_with_trainer, show_body_weight, updated_at';
 
     // Get or create settings
-    let { data: settings } = await admin
+    const { data: existing, error: readError } = await admin
       .from('member_settings')
       .select(settingsCols)
       .eq('member_id', member_id)
       .maybeSingle();
 
-    if (!settings) {
-      // Create default settings
-      const { data: created } = await admin
-        .from('member_settings')
-        .insert({ member_id })
-        .select(settingsCols)
-        .single();
-      settings = created;
-    }
+    if (readError) throw readError;
+    if (existing) return NextResponse.json(existing);
+    // Concurrent first visits must never reset an existing member's privacy choices.
+    const { error: creationError } = await admin
+      .from('member_settings')
+      .upsert({ member_id }, { onConflict: 'member_id', ignoreDuplicates: true });
+    if (creationError) throw creationError;
+    const { data: settings, error } = await admin
+      .from('member_settings')
+      .select(settingsCols)
+      .eq('member_id', member_id)
+      .single();
+    if (error || !settings) throw error ?? new Error('Missing preferences');
 
     return NextResponse.json(settings);
   } catch (err) {
@@ -69,7 +73,7 @@ export async function GET() {
 export async function PUT(req: NextRequest) {
   try {
     const result = await getAuthMember();
-    if ('error' in result) return result.error;
+    if (result.error) return result.error;
 
     const { admin, member_id } = result;
     const body = await req.json();

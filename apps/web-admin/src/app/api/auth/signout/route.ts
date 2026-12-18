@@ -9,6 +9,7 @@ export async function POST(request: NextRequest) {
   if (limited) return limited;
 
   const supabase = await createServerSupabaseClient();
-  await supabase.auth.signOut();
+  const { error } = await supabase.auth.signOut();
+  if (error) return NextResponse.json({ error: 'Sign out failed' }, { status: 503 });
   return NextResponse.json({ ok: true });
 }
