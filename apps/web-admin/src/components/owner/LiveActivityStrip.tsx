@@ -80,7 +80,7 @@ export function LiveActivityStrip() {
   const { events, liveCount } = useLiveGymActivity();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [animKey, setAnimKey] = useState(0);
-  const intervalRef = useRef<ReturnType<typeof setInterval>>();
+  const intervalRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
   const prevFirstIdRef = useRef<string | null>(null);
 
   // Auto-cycle through events every 4 seconds

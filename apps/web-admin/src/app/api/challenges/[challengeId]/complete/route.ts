@@ -7,8 +7,9 @@ import { sendNotification } from '@/lib/notifications/dispatcher';
 
 export async function POST(
   _req: NextRequest,
-  { params }: { params: { challengeId: string } }
+  { params: routeParams }: { params: Promise<{ challengeId: string }> }
 ) {
+  const params = await routeParams;
   try {
     const uuidError = validateUUIDs({ challengeId: params.challengeId });
     if (uuidError) return uuidError;

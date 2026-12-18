@@ -4,8 +4,9 @@ import { validateUUIDs } from '@/lib/validation/uuid';
 
 export async function GET(
   _req: NextRequest,
-  { params }: { params: { memberId: string } }
+  { params: routeParams }: { params: Promise<{ memberId: string }> }
 ) {
+  const params = await routeParams;
   try {
     const result = await verifyStaff();
     if (result instanceof NextResponse) return result;

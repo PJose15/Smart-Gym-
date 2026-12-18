@@ -175,6 +175,7 @@ try {
     await new Promise((r) => setTimeout(r, 250));
   assert(started, 'Start Next with a production build');
   for (const path of [
+    '/api/health?ready=1',
     '/api/staff/followups',
     '/api/owner/hourly-sessions?compare=1',
     '/api/sessions/correction',

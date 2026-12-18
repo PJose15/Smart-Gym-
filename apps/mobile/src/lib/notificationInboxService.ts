@@ -11,6 +11,7 @@
  * from ./notificationService (map is already built there, see plan 06-01).
  */
 import { supabase } from './supabase';
+import { apiOrigin } from './origin';
 import { getMemberId } from './memberData';
 import type { NotificationType } from '@nexera/types';
 
@@ -53,7 +54,7 @@ export async function fetchInbox(cursor?: string): Promise<InboxResult | null> {
     const memberId = await getMemberId(session.user.id);
     if (!memberId) return null;
 
-    const apiBase = process.env.EXPO_PUBLIC_API_URL;
+    const apiBase = apiOrigin();
     if (!apiBase) {
       if (__DEV__) {
         console.warn(
@@ -105,7 +106,7 @@ export async function markRead(notificationId: string): Promise<boolean> {
     const memberId = await getMemberId(session.user.id);
     if (!memberId) return false;
 
-    const apiBase = process.env.EXPO_PUBLIC_API_URL;
+    const apiBase = apiOrigin();
     if (!apiBase) {
       if (__DEV__) {
         console.warn(

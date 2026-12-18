@@ -5,8 +5,9 @@ import { checkRateLimit } from '@/lib/rateLimit';
 
 export async function DELETE(
   _req: NextRequest,
-  { params }: { params: { userId: string } }
+  { params: routeParams }: { params: Promise<{ userId: string }> }
 ) {
+  const params = await routeParams;
   try {
     const uuidError = validateUUIDs({ userId: params.userId });
     if (uuidError) return uuidError;

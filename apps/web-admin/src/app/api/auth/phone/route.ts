@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
     const limited = checkRateLimit(`auth-phone:${ip}:${phone}`, 5, 900_000);
     if (limited) return limited;
 
-    const isDev = process.env.NEXT_PUBLIC_DEV_OTP === 'true';
+    const isDev = process.env.NODE_ENV !== 'production' && process.env.NEXT_PUBLIC_DEV_OTP === 'true';
 
     if (isDev) {
       // Dev bypass — no real OTP sent, code "123456" will be accepted
@@ -81,9 +81,9 @@ export async function POST(request: NextRequest) {
     });
 
     if (error) {
-      console.error('OTP send error:', error);
+      console.error('OTP provider rejected the request', error.status);
 
-      if (error.message?.includes('rate')) {
+      if (error.status === 429 || error.message?.includes('rate')) {
         return NextResponse.json(
           { error: 'Too many attempts. Please wait a moment.' },
           { status: 429 }

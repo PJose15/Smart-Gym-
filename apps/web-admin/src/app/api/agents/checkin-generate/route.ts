@@ -1,3 +1,4 @@
+import { safeKeyEquals } from '@/lib/internalAuth';
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { getMostRecentMonday, toDateString, getWeekEnd } from '@/lib/checkIn/weekDateUtils';
@@ -30,7 +31,7 @@ export async function POST(request: Request) {
     }
 
     const providedKey = request.headers.get('x-smartgym-internal-key');
-    if (providedKey !== internalKey) {
+    if (!safeKeyEquals(providedKey, internalKey)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 

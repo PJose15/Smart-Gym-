@@ -7,15 +7,13 @@ import { NextResponse } from 'next/server';
  * LIMITATION: State resets on server restart and is not shared across
  * serverless instances. Production should use Redis or DB-backed rate limiting.
  */
-const windows = new Map<string, number[]>();
+const windows = new Map<string, { timestamps: number[]; expiresAt: number }>();
 
 // Clean up stale entries every 60 seconds
 const cleanup = setInterval(() => {
-  const cutoff = Date.now() - 120_000;
-  for (const [key, timestamps] of windows) {
-    const fresh = timestamps.filter(t => t > cutoff);
-    if (fresh.length === 0) windows.delete(key);
-    else windows.set(key, fresh);
+  const now = Date.now();
+  for (const [key, entry] of windows) {
+    if (entry.expiresAt <= now) windows.delete(key);
   }
 }, 60_000);
 // Idle server workers and test processes can exit between requests.
@@ -35,16 +33,16 @@ export function checkRateLimit(
 ): NextResponse | null {
   const now = Date.now();
   const cutoff = now - windowMs;
-  const timestamps = (windows.get(key) ?? []).filter(t => t > cutoff);
+  const timestamps = (windows.get(key)?.timestamps ?? []).filter(t => t > cutoff);
 
   if (timestamps.length >= maxRequests) {
     return NextResponse.json(
       { error: 'Too many requests' },
-      { status: 429 }
+      { status: 429, headers: { 'Retry-After': String(Math.ceil((timestamps[0] - cutoff) / 1000)) } }
     );
   }
 
   timestamps.push(now);
-  windows.set(key, timestamps);
+  windows.set(key, { timestamps, expiresAt: now + windowMs });
   return null;
 }

@@ -5,8 +5,9 @@ import { validateUUIDs } from '@/lib/validation/uuid';
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { gymId: string } }
+  { params: routeParams }: { params: Promise<{ gymId: string }> }
 ) {
+  const params = await routeParams;
   try {
     const uuidError = validateUUIDs({ gymId: params.gymId });
     if (uuidError) return uuidError;

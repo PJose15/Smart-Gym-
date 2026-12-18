@@ -16,6 +16,7 @@
  *    feed event creation, and milestone logging in the web-admin join route.
  */
 import { supabase } from './supabase';
+import { apiOrigin } from './origin';
 import type { ChallengeListItem, ChallengeDetail, ChallengeParticipant } from '@nexera/types';
 import { resolveMemberInfo } from './feedService';
 import { progressPct } from './challengeLogic';
@@ -233,7 +234,7 @@ export async function joinChallenge(
 
   if (!session?.access_token) return 'error';
 
-  const apiBase = process.env.EXPO_PUBLIC_API_URL;
+  const apiBase = apiOrigin();
   if (!apiBase) {
     if (__DEV__) {
       console.warn(

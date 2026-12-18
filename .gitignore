@@ -11,6 +11,16 @@ build/
 # Environment
 .env
 .env.local
+.env.*
+!.env.example
+google-services.json
+GoogleService-Info.plist
+credentials.json
+apps/mobile/android/
+apps/mobile/ios/
+*.apk
+*.aab
+*.ipa
 .env.*.local
 
 # Env backups (e.g. .env.bak-<reason>) — these hold live secrets and are NOT

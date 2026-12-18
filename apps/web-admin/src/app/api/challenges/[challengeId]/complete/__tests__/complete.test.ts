@@ -112,7 +112,7 @@ describe('POST /api/challenges/[challengeId]/complete — agent triggers', () =>
     } as unknown as Awaited<ReturnType<typeof verifyStaff>>);
   });
 
-  const makeParams = (challengeId = CHALLENGE_ID) => ({ params: { challengeId } });
+  const makeParams = (challengeId = CHALLENGE_ID) => ({ params: Promise.resolve({ challengeId }) });
 
   // ──────────────────────────────────────────────────────────────────────────
   // Happy path: active challenge + winner

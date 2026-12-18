@@ -34,7 +34,7 @@ function resolveCorsOrigin(origin: string | null): string {
   return allowed[0] ?? ''
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   // /m/* (mobile scan flow) skips all middleware

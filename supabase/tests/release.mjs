@@ -14,8 +14,8 @@ grant usage on schema auth to anon, authenticated,service_role;
 create table storage.buckets(id text primary key,name text,public boolean,file_size_limit int,allowed_mime_types text[]);
 create table storage.objects(id uuid primary key,bucket_id text,name text);
 create function storage.foldername(text) returns text[] language sql as $$select string_to_array($1,'/')$$;
-create table cron.job(jobid serial primary key,jobname text,schedule text, command text);
-create function cron.schedule(text,text,text) returns integer language sql as $$insert into cron.job(jobname,schedule,command) values($1,$2,$3) returning jobid$$;
+create table cron.job(jobid serial primary key,jobname text unique,schedule text, command text);
+create function cron.schedule(text,text,text) returns integer language sql as $$insert into cron.job(jobname,schedule,command) values($1,$2,$3) on conflict(jobname) do update set schedule=excluded.schedule,command=excluded.command returning jobid$$;
 create function cron.unschedule(text) returns void language sql as $$delete from cron.job where jobname=$1$$;
 create function cron.unschedule(int) returns void language sql as $$delete from cron.job where jobid=$1$$;`);
 for (const file of readdirSync('supabase/migrations').sort()) {
@@ -37,6 +37,7 @@ console.log(
   'All migrations accepted. Scheduled jobs registered in the in-memory cron stub:',
   (await db.query('select count(*) from cron.job')).rows,
 );
+await import('./scheduler.mjs').then(({ verifyScheduler }) => verifyScheduler(db));
 const id = (i) => '00000000-0000-4000-8000-' + String(i).padStart(12, '0');
 const subject = async (i) =>
   db.exec("reset role;set request.subject='" + id(i) + "';set role authenticated;");

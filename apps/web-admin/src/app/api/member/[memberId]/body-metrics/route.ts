@@ -22,8 +22,9 @@ const bodyMetricsSchema = z
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { memberId: string } }
+  { params: routeParams }: { params: Promise<{ memberId: string }> }
 ) {
+  const params = await routeParams;
   try {
     const uuidError = validateUUIDs({ memberId: params.memberId });
     if (uuidError) return uuidError;
@@ -51,8 +52,9 @@ export async function GET(
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { memberId: string } }
+  { params: routeParams }: { params: Promise<{ memberId: string }> }
 ) {
+  const params = await routeParams;
   try {
     const uuidError = validateUUIDs({ memberId: params.memberId });
     if (uuidError) return uuidError;

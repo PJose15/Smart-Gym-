@@ -6,7 +6,70 @@ on:
   pull_request:
     branches: [main, develop]
 
+permissions:
+  contents: read
+
 jobs:
+  native:
+    name: Native ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            os: ubuntu-latest
+          - platform: ios
+            os: macos-26
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      EXPO_NO_TELEMETRY: 1
+      EXPO_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+      EXPO_PUBLIC_SUPABASE_ANON_KEY: placeholder
+      EXPO_PUBLIC_API_URL: https://placeholder.vercel.app
+      COCOAPODS_DISABLE_STATS: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-java@v4
+        if: matrix.platform == 'android'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: pnpm install --frozen-lockfile
+      - name: Generate native project
+        working-directory: apps/mobile
+        run: pnpm exec expo prebuild --no-install --platform ${{ matrix.platform }}
+      - name: Compile Android arm64 with local test signing
+        if: matrix.platform == 'android'
+        working-directory: apps/mobile/android
+        run: |
+          ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon --max-workers=2
+          apk=$(find app/build/outputs/apk/release -name '*.apk' -print -quit)
+          test -s "$apk"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk" > "$RUNNER_TEMP/nexera-apk.txt"
+          grep "targetSdkVersion:'36'" "$RUNNER_TEMP/nexera-apk.txt"
+          grep "uses-permission: name='android.permission.CAMERA'" "$RUNNER_TEMP/nexera-apk.txt"
+          if grep -qE 'android.permission.(RECORD_AUDIO|SYSTEM_ALERT_WINDOW)' "$RUNNER_TEMP/nexera-apk.txt"; then exit 1; fi
+      - name: Compile iOS simulator without signing
+        if: matrix.platform == 'ios'
+        working-directory: apps/mobile/ios
+        run: |
+          xcodebuild -version
+          pod install
+          xcodebuild -quiet -workspace Nexera.xcworkspace -scheme Nexera -configuration Release \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/native" \
+            ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build
+          plist="$RUNNER_TEMP/native/Build/Products/Release-iphonesimulator/Nexera.app/Info.plist"
+          test "$(plutil -extract CFBundleIdentifier raw "$plist")" = com.nexera.app
+          plutil -extract NSCameraUsageDescription raw "$plist"
+          if plutil -extract NSMicrophoneUsageDescription raw "$plist"; then exit 1; fi
+
   quality:
     runs-on: ubuntu-latest
 

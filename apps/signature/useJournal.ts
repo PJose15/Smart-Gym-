@@ -14,10 +14,10 @@ export function useJournal(source: Source) {
   const [conflict, setConflict] = useState<Snapshot>();
   const [busy, setBusy] = useState(false);
   const [attempt, retry] = useState(0);
-  const latest = useRef<Snapshot>();
+  const latest = useRef<Snapshot | undefined>(undefined);
   const lock = useRef(false);
   const active = useRef(false);
-  const writingSet = useRef<Promise<boolean>>();
+  const writingSet = useRef<Promise<boolean> | undefined>(undefined);
   useEffect(() => {
     active.current = true;
     return () => {

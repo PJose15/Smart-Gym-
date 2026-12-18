@@ -30,16 +30,15 @@ const DATA_RULE =
 
 /** Direct Gemini call (same REST pattern as generateCheckIn; GEMINI_MODEL env override). */
 async function callGemini(prompt: string): Promise<string> {
-  const apiKey =
-    process.env.GEMINI_API_KEY ?? process.env.EXPO_PUBLIC_GEMINI_API_KEY ?? '';
+  const apiKey = process.env.GEMINI_API_KEY ?? '';
   if (!apiKey) throw new Error('GEMINI_API_KEY not set');
 
   const model = process.env.GEMINI_MODEL ?? 'gemini-2.5-flash';
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 
   const response = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
     body: JSON.stringify({
       contents: [{ parts: [{ text: prompt }] }],
       generationConfig: { maxOutputTokens: 400, temperature: 0.6 },

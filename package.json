@@ -11,7 +11,8 @@
     "mobile:dev": "pnpm --filter mobile start",
     "mobile:build:android": "pnpm --filter mobile build:android",
     "mobile:build:ios": "pnpm --filter mobile build:ios",
-    "test": "pnpm --filter @nexera/utils test && pnpm --filter @nexera/ai-assist test && pnpm --filter web-admin exec jest --runInBand && pnpm --filter mobile exec jest --runInBand && pnpm --filter mobile run test:native && pnpm test:db",
+    "check:release": "node scripts/release-config.mjs",
+    "test": "node --test scripts/release-config.test.mjs && pnpm --filter @nexera/utils test && pnpm --filter @nexera/ai-assist test && pnpm --filter web-admin exec jest --runInBand && pnpm --filter mobile exec jest --runInBand && pnpm --filter mobile run test:native && pnpm test:db",
     "test:db": "node supabase/tests/signature.mjs && node supabase/tests/release.mjs",
     "test:browser": "node scripts/release-browser.mjs",
     "build:mobile": "pnpm --filter mobile exec expo export --platform ios --platform android --platform web --max-workers 2",
@@ -31,7 +32,7 @@
     "typescript": "^5.6.3"
   },
   "engines": {
-    "node": ">=18",
+    "node": ">=22.13.0",
     "pnpm": ">=9"
   },
   "packageManager": "pnpm@10.29.1",

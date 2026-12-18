@@ -40,7 +40,7 @@ export const otpSchema = z.object({
 
 // Login-mode phone (returning member requesting a sign-in code, no gym context).
 export const phoneLoginSchema = z.object({
-  phone: z.string().min(10).max(20).transform(normalizePhone),
+  phone: phoneSchema.shape.phone,
 });
 
 // Login-mode OTP (returning member signing in with no gym/scan context).

@@ -21,6 +21,7 @@ import { useLanguage } from '../../signature/Language';
 import { useReducedMotion } from '../src/hooks/useReducedMotion';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
+import { apiOrigin } from '../src/lib/origin';
 import { supabase } from '../src/lib/supabase';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { colors } from '../src/theme/colors';
@@ -99,7 +100,7 @@ export default function AuthScreen() {
   const [selectedExperience, setSelectedExperience] = useState<ExperienceLevel | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const gateway = process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/, '');
+  const gateway = apiOrigin();
   useEffect(() => {
     let active = true;
     void AsyncStorage.getItem('signature:welcome')

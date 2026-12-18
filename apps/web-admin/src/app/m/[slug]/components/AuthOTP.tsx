@@ -11,7 +11,7 @@ export function AuthOTP() {
   const [loading, setLoading] = useState(false);
   const [resendCooldown, setResendCooldown] = useState(0);
 
-  const isDev = process.env.NEXT_PUBLIC_DEV_OTP === 'true';
+  const isDev = process.env.NODE_ENV !== 'production' && process.env.NEXT_PUBLIC_DEV_OTP === 'true';
 
   // Dev mode: auto-fill code
   useEffect(() => {

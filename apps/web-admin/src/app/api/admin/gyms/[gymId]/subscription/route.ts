@@ -17,8 +17,9 @@ const subscriptionSchema = z
 
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: { gymId: string } }
+  { params: routeParams }: { params: Promise<{ gymId: string }> }
 ) {
+  const params = await routeParams;
   try {
     const uuidError = validateUUIDs({ gymId: params.gymId });
     if (uuidError) return uuidError;

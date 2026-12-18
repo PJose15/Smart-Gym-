@@ -5,9 +5,10 @@
  * so points/PRs/achievements are awarded server-side.
  */
 import { supabase } from './supabase';
+import { apiOrigin } from './origin';
 
 export function getApiBase(): string | null {
-  const apiBase = process.env.EXPO_PUBLIC_API_URL;
+  const apiBase = apiOrigin();
   if (!apiBase) {
     if (__DEV__) {
       console.warn(
@@ -31,7 +32,7 @@ export async function apiFetch(
   init: Omit<RequestInit, 'headers'> & { headers?: Record<string, string> } = {},
 ): Promise<Response | null> {
   const apiBase = getApiBase();
-  if (!apiBase) return null;
+  if (!apiBase || !path.startsWith('/api/')) return null;
 
   const {
     data: { session },

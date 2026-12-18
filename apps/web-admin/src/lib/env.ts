@@ -7,8 +7,8 @@ const envSchema = z.object({
   NEXT_PUBLIC_APP_URL: z.string().url().optional(),
   STRIPE_SECRET_KEY: z.string().min(1).optional(),
   STRIPE_WEBHOOK_SECRET: z.string().min(1).optional(),
-  GOOGLE_GENERATIVE_AI_API_KEY: z.string().min(1).optional(),
-  SMARTGYM_INTERNAL_KEY: z.string().min(1).optional(),
+  GEMINI_API_KEY: z.string().min(1).optional(),
+  INTERNAL_WEBHOOK_KEY: z.string().min(1).optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

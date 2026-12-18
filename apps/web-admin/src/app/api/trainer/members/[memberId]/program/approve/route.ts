@@ -10,8 +10,9 @@ import { validateUUIDs } from '@/lib/validation/uuid';
  */
 export async function POST(
   request: NextRequest,
-  { params }: { params: { memberId: string } }
+  { params: routeParams }: { params: Promise<{ memberId: string }> }
 ) {
+  const params = await routeParams;
   try {
     const uuidError = validateUUIDs({ memberId: params.memberId });
     if (uuidError) return uuidError;

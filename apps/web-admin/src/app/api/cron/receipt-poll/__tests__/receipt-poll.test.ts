@@ -142,6 +142,18 @@ describe('POST /api/cron/receipt-poll — auth', () => {
     expect(mockFetch).not.toHaveBeenCalled();
   });
 
+  test('accepts the shared webhook key and retires the legacy key when configured', async () => {
+    const old = process.env.INTERNAL_WEBHOOK_KEY;
+    try {
+      process.env.INTERNAL_WEBHOOK_KEY = 'current-internal-key';
+      expect((await POST(makeRequest('current-internal-key'))).status).toBe(200);
+      expect((await POST(makeRequest('test-internal-key'))).status).toBe(401);
+    } finally {
+      if (old === undefined) delete process.env.INTERNAL_WEBHOOK_KEY;
+      else process.env.INTERNAL_WEBHOOK_KEY = old;
+    }
+  });
+
   test('wrong key → 401', async () => {
     const req = makeRequest('wrong-key');
     const res = await POST(req);

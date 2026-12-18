@@ -16,21 +16,18 @@ export class GeminiProvider implements LLMProvider {
     private readonly apiBase = 'https://generativelanguage.googleapis.com/v1beta/models';
 
     constructor(options?: { model?: string }) {
-        const key =
-            process.env.GEMINI_API_KEY ??
-            process.env.EXPO_PUBLIC_GEMINI_API_KEY ??
-            '';
+        const key = process.env.GEMINI_API_KEY ?? '';
         this.apiKey = key;
         this.enabled = key.length > 0;
         this.model = options?.model ?? process.env.GEMINI_MODEL ?? 'gemini-2.5-flash';
     }
 
     private async complete(prompt: string, maxTokens = 512): Promise<string> {
-        const url = `${this.apiBase}/${this.model}:generateContent?key=${this.apiKey}`;
+        const url = `${this.apiBase}/${this.model}:generateContent`;
 
         const response = await fetch(url, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': this.apiKey },
             body: JSON.stringify({
                 contents: [{ parts: [{ text: prompt }] }],
                 generationConfig: {

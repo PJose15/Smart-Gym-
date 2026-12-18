@@ -157,7 +157,7 @@ async function sendWebPush(
     return 0;
   }
 
-  const subject = process.env.VAPID_SUBJECT ?? 'mailto:notifications@nexera.app';
+  const subject = process.env.VAPID_SUBJECT || 'mailto:notifications@nexera.app';
   try {
     webpush.setVapidDetails(subject, publicKey, privateKey);
   } catch {

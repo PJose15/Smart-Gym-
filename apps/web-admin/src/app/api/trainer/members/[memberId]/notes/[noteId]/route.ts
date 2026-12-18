@@ -10,8 +10,9 @@ const noteUpdateSchema = z.object({
 
 export async function PUT(
   req: NextRequest,
-  { params }: { params: { memberId: string; noteId: string } }
+  { params: routeParams }: { params: Promise<{ memberId: string; noteId: string }> }
 ) {
+  const params = await routeParams;
   try {
     const uuidError = validateUUIDs({ memberId: params.memberId, noteId: params.noteId });
     if (uuidError) return uuidError;
@@ -51,8 +52,9 @@ export async function PUT(
 
 export async function DELETE(
   _req: NextRequest,
-  { params }: { params: { memberId: string; noteId: string } }
+  { params: routeParams }: { params: Promise<{ memberId: string; noteId: string }> }
 ) {
+  const params = await routeParams;
   try {
     const uuidError = validateUUIDs({ memberId: params.memberId, noteId: params.noteId });
     if (uuidError) return uuidError;

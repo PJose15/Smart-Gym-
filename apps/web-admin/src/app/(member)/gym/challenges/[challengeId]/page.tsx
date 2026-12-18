@@ -1,6 +1,6 @@
 'use client';
 
-import { CSSProperties, useEffect, useState } from 'react';
+import { use, CSSProperties, useEffect, useState } from 'react';
 import { useMember } from '@/lib/contexts/MemberContext';
 import { BackButton } from '@/components/nav/BackButton';
 import type { ChallengeDetail } from '@nexera/types';
@@ -35,11 +35,11 @@ const joinBtnStyle: CSSProperties = {
 };
 
 interface PageProps {
-  params: { challengeId: string };
+  params: Promise<{ challengeId: string }>;
 }
 
 export default function ChallengeDetailPage({ params }: PageProps) {
-  const { challengeId } = params;
+  const { challengeId } = use(params);
   const { member, gym } = useMember();
   const [data, setData] = useState<ChallengeDetail | null>(null);
   const [loading, setLoading] = useState(true);

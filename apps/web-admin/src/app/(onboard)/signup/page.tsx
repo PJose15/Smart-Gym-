@@ -158,7 +158,7 @@ export default function SignupPage() {
     handleSubmit,
     setError,
     formState: { errors, isSubmitting },
-  } = useForm<OnboardRegisterInput>({
+  } = useForm({
     resolver: zodResolver(onboardRegisterSchema),
     defaultValues: {
       gym_type: 'independent',

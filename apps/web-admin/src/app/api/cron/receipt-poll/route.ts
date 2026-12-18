@@ -32,7 +32,7 @@ type ExpoReceiptsResponse = { data: Record<string, ExpoReceipt> };
  * Scheduled by migration 031: pg_cron 'nexera-receipt-poll' every 15 minutes.
  *
  * Auth: dual-header pattern — accepts both:
- *   x-smartgym-internal-key: <SMARTGYM_INTERNAL_KEY>
+ *   x-smartgym-internal-key: <INTERNAL_WEBHOOK_KEY>
  *   Authorization: Bearer <SUPABASE_SERVICE_ROLE_KEY>
  *
  * Query window: created_at > 24h ago AND created_at < 30 min ago.
@@ -47,7 +47,7 @@ type ExpoReceiptsResponse = { data: Record<string, ExpoReceipt> };
 export async function POST(request: Request) {
   try {
     // ── Auth ─────────────────────────────────────────────────────────────────
-    const internalKey = process.env.SMARTGYM_INTERNAL_KEY;
+    const internalKey = process.env.INTERNAL_WEBHOOK_KEY || process.env.SMARTGYM_INTERNAL_KEY;
     const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
     const providedKey =

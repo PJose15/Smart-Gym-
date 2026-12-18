@@ -78,7 +78,7 @@ export function AtRiskList() {
   const [displayed, setDisplayed] = useState<AtRiskMember[]>([]);
   const [exitingIds, setExitingIds] = useState<Set<string>>(new Set());
   const prevMembersRef = useRef<AtRiskMember[]>([]);
-  const exitTimerRef = useRef<ReturnType<typeof setTimeout>>();
+  const exitTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   // Animate exits when members leave the list
   useEffect(() => {
