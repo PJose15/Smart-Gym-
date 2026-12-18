@@ -28,7 +28,7 @@ export function SetEditor({
   remember?: (fields: Fields) => void;
   sets: Lift[];
   unit: Unit;
-  update: (sets: Lift[], consume?: boolean) => void;
+  update: (sets: Lift[], consume?: boolean) => void | Promise<boolean>;
   suggestions?: Lift[];
   initialName?: string;
   allowNotes?: boolean;
@@ -87,14 +87,15 @@ export function SetEditor({
     setMeasure(row.unit);
     error('');
   }
-  function submit() {
+  async function submit() {
     if (!load.trim() || !validLift(lift)) {
       error('Enter an exercise, a weight from 0 to 2,000 and whole reps from 1 to 999.');
       return;
     }
-    if (edit !== undefined) update(sets.map((l, i) => (i === edit ? lift : l)));
-    else {
-      update([...sets, lift], suggestions[0]?.name === lift.name);
+    if (edit !== undefined) {
+      if ((await update(sets.map((l, i) => (i === edit ? lift : l)))) === false) return;
+    } else {
+      if ((await update([...sets, lift], suggestions[0]?.name === lift.name)) === false) return;
       if (suggestions[0]?.name === lift.name) {
         if (suggestions[1]) fill(suggestions[1]);
       }
@@ -140,8 +141,8 @@ export function SetEditor({
               <T>{parsed.sets.length} sets ready for review</T>
               <Button
                 primary
-                onPress={() => {
-                  update([...sets, ...parsed.sets]);
+                onPress={async () => {
+                  if ((await update([...sets, ...parsed.sets])) === false) return;
                   setShowNotes(false);
                   setNotes('');
                   setEdit(undefined);
@@ -284,8 +285,8 @@ export function SetEditor({
               Edit {i + 1}
             </Button>
             <Button
-              onPress={() => {
-                update(sets.filter((_, idx) => idx !== i));
+              onPress={async () => {
+                if ((await update(sets.filter((_, idx) => idx !== i))) === false) return;
                 setEdit(undefined);
               }}
             >
@@ -293,10 +294,10 @@ export function SetEditor({
             </Button>
             {i > 0 && (
               <Button
-                onPress={() => {
+                onPress={async () => {
                   const copy = sets.slice();
                   copy.splice(i - 1, 0, ...copy.splice(i, 1));
-                  update(copy);
+                  if ((await update(copy)) === false) return;
                   setEdit(undefined);
                 }}
               >

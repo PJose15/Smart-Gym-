@@ -2,6 +2,19 @@ import React, { createContext, useContext, type ReactNode } from 'react';
 import type { Kit } from './kit';
 export const Locale = createContext({ es: false, large: false });
 const phrases: Record<string, string> = {
+  'Syncing your journal…': 'Sincronizando tu diario…',
+  '1 set': '1 serie',
+  'Retry device save': 'Reintentar guardado local',
+  'Set not saved. Check device storage and try again.':
+    'No se guardó la serie. Verifica el espacio del dispositivo y vuelve a intentarlo.',
+  'Device storage is full or unavailable. Sync before closing.':
+    'Almacenamiento lleno o no disponible. Sincroniza antes de cerrar.',
+  'The draft changed. Check your sets before retrying.':
+    'El borrador cambió. Verifica tus series antes de reintentar.',
+  'Cloud copy is older. Keeping your device copy.':
+    'La versión en la nube es anterior. Conservamos la del dispositivo.',
+  'Another device saved a newer version. Review both copies before replacing either.':
+    'Otro dispositivo guardó una versión más reciente. Revisa las dos antes de reemplazar una.',
   Train: 'Entrenar',
   '‹ Train': '‹ Entrenar',
   Search: 'Buscar',

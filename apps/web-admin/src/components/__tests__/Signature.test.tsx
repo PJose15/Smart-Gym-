@@ -5,7 +5,7 @@ import React from 'react';
 import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import { Training } from '../../../../signature/Training';
 import type { Kit } from '../../../../signature/kit';
-import type { Source, Snapshot } from '../../../../signature/data';
+import { connect, type Source, type Snapshot } from '../../../../signature/data';
 import { emptyJournal } from '../../../../../packages/utils/src/trainingJournal';
 import { useSessionManager } from '@/lib/hooks/useSessionManager';
 import { enqueueSet } from '@/lib/stores/offlineQueueStore';
@@ -344,4 +344,91 @@ it('requires confirmation to remove a local retry without modifying confirmed hi
   await click('Confirm removal');
   expect(remove).toHaveBeenCalledWith('set-1');
   expect(await screen.findByText('No pending machine sets')).toBeInTheDocument();
+});
+
+it('does not count a set or start rest until the device accepts it', async () => {
+  const { props, saved } = setup();
+  await click('Start free workout');
+  enter('Exercise', 'Cable row');
+  enter('Load · lbs', '55');
+  const save = props.source.save;
+  props.source.save = jest.fn().mockRejectedValueOnce(Error('disk full')).mockImplementation(save);
+  await click('Add set');
+  expect(await screen.findByText(/Set not saved/)).toBeInTheDocument();
+  expect(screen.getByLabelText('Exercise')).toHaveValue('Cable row');
+  expect(screen.getByLabelText('Load · lbs')).toHaveValue('55');
+  expect(screen.queryByText('Review workout')).not.toBeInTheDocument();
+  expect(saved().document.draft?.sets).toHaveLength(0);
+  expect(saved().document.draft?.restUntil).toBeUndefined();
+  await click('Add set');
+  expect(await screen.findByText('1 set')).toBeInTheDocument();
+  expect(saved().document.draft?.sets).toHaveLength(1);
+  expect(saved().document.draft?.restUntil).toBeGreaterThan(Date.now());
+});
+
+it('does not turn a concurrent cloud read into permission to replace another device', async () => {
+  const { props, saved } = setup();
+  let release!: (value: Snapshot) => void;
+  props.source.sync = jest.fn(
+    () =>
+      new Promise<Snapshot>((resolve) => {
+        release = resolve;
+      }),
+  );
+  await click('Sync');
+  await click('Refresh from cloud');
+  await click('‹ Train');
+  await click('Start free workout');
+  await act(async () =>
+    release({ document: { ...emptyJournal(), weeklyGoal: 5 }, dirty: false, revision: 4 }),
+  );
+  expect(await screen.findByText(/Another device saved/)).toBeInTheDocument();
+  expect(saved().revision).toBe(0);
+  expect(saved().document.draft).toBeDefined();
+  await click('Sync pending');
+  expect(await screen.findByRole('button', { name: 'Keep cloud copy' })).toBeInTheDocument();
+});
+
+it('does not overwrite local work when an old request returns after navigation', async () => {
+  const { props, saved, view } = setup();
+  let release!: (value: Snapshot) => void;
+  props.source.sync = jest.fn(
+    () =>
+      new Promise<Snapshot>((resolve) => {
+        release = resolve;
+      }),
+  );
+  await click('Sync');
+  await click('Refresh from cloud');
+  view.unmount();
+  render(<Training {...props} />);
+  await click('Start free workout');
+  await act(async () => release({ document: emptyJournal(), dirty: false, revision: 2 }));
+  expect(saved().document.draft?.name).toBe('Free workout');
+  expect(saved().dirty).toBe(true);
+});
+
+it('waits for a previous screen to finish writing before reading the same journal', async () => {
+  let release!: () => void;
+  let json: string | null = null;
+  const pending = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const store = {
+    getItem: jest.fn(async () => json),
+    setItem: async (_key: string, value: string) => {
+      await pending;
+      json = value;
+    },
+  };
+  const who = { member: 'test-member', gym: 'test-gym', club: 'Club' };
+  const client = {} as Parameters<typeof connect>[0];
+  const latest = { revision: 1, document: { ...emptyJournal(), weeklyGoal: 4 }, dirty: true };
+  const write = connect(client, who, store).save(latest);
+  const read = connect(client, who, store).local();
+  await Promise.resolve();
+  expect(store.getItem).not.toHaveBeenCalled();
+  release();
+  await write;
+  expect(await read).toEqual(latest);
 });

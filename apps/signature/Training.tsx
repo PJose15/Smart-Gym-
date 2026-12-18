@@ -89,12 +89,6 @@ export function Training(props: Props) {
         <T>Checking for overlapping workouts…</T>
       </Box>
     );
-  if (state.busy)
-    return (
-      <Box kind="card">
-        <T>Syncing your journal…</T>
-      </Box>
-    );
   const j = snapshot.document;
   const unit = j.displayUnit || props.unit;
   const draft = j.draft;
@@ -348,7 +342,15 @@ export function Training(props: Props) {
             </Button>
           )}
         </Box>
-        {state.storageError ? <T kind="notice">{state.storageError}</T> : null}
+        {state.busy && <T kind="notice">Syncing your journal…</T>}
+        {state.storageError && (
+          <Box>
+            <T kind="notice">{state.storageError}</T>
+            {state.storageError.startsWith('Device storage') && (
+              <Button onPress={state.retryStorage}>Retry device save</Button>
+            )}
+          </Box>
+        )}
         {message ? <T kind="notice">{message}</T> : null}
         {state.failures.length > 0 && (
           <Box>
@@ -543,7 +545,7 @@ export function Training(props: Props) {
                   )}
                 </>
               )}
-              <T kind="stat">{draft.sets.length} sets</T>
+              <T kind="stat">{draft.sets.length === 1 ? '1 set' : draft.sets.length + ' sets'}</T>
               <T>{total(draft.sets)} · Personal log</T>
               {(draft.sets.length > 0 || draft.kind === 'past') && (
                 <Button primary onPress={review}>
@@ -561,7 +563,7 @@ export function Training(props: Props) {
                   <Button
                     key={i}
                     onPress={() =>
-                      patch({
+                      void state.saveSets(draft.id, {
                         sets: [...draft.sets, l],
                         remaining: draft.remaining.filter((_, index) => index !== i),
                       })
@@ -572,7 +574,10 @@ export function Training(props: Props) {
                 ))}
                 <Button
                   onPress={() =>
-                    patch({ sets: [...draft.sets, ...draft.remaining], remaining: [] })
+                    void state.saveSets(draft.id, {
+                      sets: [...draft.sets, ...draft.remaining],
+                      remaining: [],
+                    })
                   }
                 >
                   Include all {draft.remaining.length}
@@ -666,7 +671,7 @@ export function Training(props: Props) {
                 sets={draft.sets}
                 unit={unit}
                 update={(sets, consume) =>
-                  patch({
+                  state.saveSets(draft.id, {
                     sets,
                     restUntil:
                       sets.length > draft.sets.length

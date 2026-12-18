@@ -42,11 +42,14 @@ export function parseJournal(raw: Snapshot): Snapshot {
   }
   return raw;
 }
+// Navigating away can create a new adapter before AsyncStorage finishes writing.
+// Reopening the same member's journal waits for that write, including across mounts.
+const writes = new Map<string, Promise<void>>();
 export function connect(db: SupabaseClient, who: Identity, store: Store) {
   const { member, gym } = who;
   const key = 'signature:v1:' + gym + ':' + member;
-  let writing = Promise.resolve();
   async function local() {
+    await writes.get(key);
     const json = await store.getItem(key);
     return json
       ? parseJournal(JSON.parse(json))
@@ -54,7 +57,14 @@ export function connect(db: SupabaseClient, who: Identity, store: Store) {
   }
   function save(next: Snapshot) {
     const json = JSON.stringify(next);
-    writing = writing.catch(() => {}).then(() => store.setItem(key, json));
+    const writing = (writes.get(key) ?? Promise.resolve())
+      .catch(() => {})
+      .then(() => store.setItem(key, json));
+    writes.set(key, writing);
+    const finish = () => {
+      if (writes.get(key) === writing) writes.delete(key);
+    };
+    void writing.then(finish, finish);
     return writing;
   }
   async function cloud() {

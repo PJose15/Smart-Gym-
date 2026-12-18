@@ -16,6 +16,14 @@ export function useJournal(source: Source) {
   const [attempt, retry] = useState(0);
   const latest = useRef<Snapshot>();
   const lock = useRef(false);
+  const active = useRef(false);
+  const writingSet = useRef<Promise<boolean>>();
+  useEffect(() => {
+    active.current = true;
+    return () => {
+      active.current = false;
+    };
+  }, []);
   const [inFlight, setFlight] = useState(false);
   const [retryAfter, queueRetry] = useState(0);
   const apply = useCallback(
@@ -68,8 +76,15 @@ export function useJournal(source: Source) {
       setSnapshot(local);
       if (!local.dirty) {
         const cloud = await source.cloud();
-        if (!cancelled && cloud && latest.current === local && cloud.revision >= local.revision)
-          apply(cloud);
+        if (writingSet.current) await writingSet.current;
+        if (cancelled || !cloud || cloud.revision <= local.revision) return;
+        if (latest.current === local) apply(cloud);
+        else if (latest.current.revision < cloud.revision && latest.current.dirty) {
+          setConflict(cloud);
+          report(
+            'Another device saved a newer version. Review both copies before replacing either.',
+          );
+        }
       }
     })().catch(failed);
     return () => {
@@ -79,6 +94,40 @@ export function useJournal(source: Source) {
   function editDraft(id: string, changes: Partial<NonNullable<Journal['draft']>>) {
     const draft = latest.current?.document.draft;
     if (draft?.id === id) change({ draft: { ...draft, ...changes } });
+  }
+  // Count a set and start rest only after storage has accepted it. An editor stays
+  // mounted on failure, with its current values intact for another attempt.
+  function saveSets(id: string, changes: Partial<NonNullable<Journal['draft']>>): Promise<boolean> {
+    const prev = latest.current;
+    const draft = prev?.document.draft;
+    if (!draft || draft.id !== id || !prev || writingSet.current) return Promise.resolve(false);
+    const next = {
+      ...prev,
+      document: { ...prev.document, draft: { ...draft, ...changes } },
+      dirty: true,
+    };
+    const pending = source
+      .save(next)
+      .then(() => {
+        if (!active.current) return false;
+        if (latest.current !== prev) {
+          report('The draft changed. Check your sets before retrying.');
+          return false;
+        }
+        latest.current = next;
+        setSnapshot(next);
+        setStorageError('');
+        return true;
+      })
+      .catch(() => {
+        if (active.current) setStorageError('Set not saved. Check device storage and try again.');
+        return false;
+      })
+      .finally(() => {
+        writingSet.current = undefined;
+      });
+    writingSet.current = pending;
+    return pending;
   }
   function change(patch: Partial<Journal>) {
     if (!latest.current) return;
@@ -91,7 +140,8 @@ export function useJournal(source: Source) {
     return () => clearTimeout(id);
   }, [snapshot, conflict, inFlight, retryAfter]);
   async function sync(background = false) {
-    if (lock.current || !latest.current) return;
+    if (writingSet.current) await writingSet.current;
+    if (!active.current || lock.current || !latest.current) return;
     lock.current = true;
     setFlight(true);
     const sent = latest.current;
@@ -101,11 +151,18 @@ export function useJournal(source: Source) {
     }
     try {
       const fresh = await source.sync(sent);
-      if (!fresh) {
-        const other = await source.cloud();
+      if (writingSet.current) await writingSet.current;
+      if (!active.current) return;
+      // Only a confirmed write may advance the local revision underneath new edits.
+      // A read of another device's work must trigger review, never authorize replacement.
+      if (!fresh || (!sent.dirty && latest.current !== sent && fresh.revision > sent.revision)) {
+        const other = fresh || (await source.cloud());
+        if (!active.current) return;
         if (!other) throw Error('Refresh and try again.');
         setConflict(other);
         report('Another device saved a newer version. Review both copies before replacing either.');
+      } else if (fresh.revision < sent.revision) {
+        report('Cloud copy is older. Keeping your device copy.');
       } else {
         // A user can keep editing as a background request completes. Only advance the revision.
         apply(
@@ -115,7 +172,7 @@ export function useJournal(source: Source) {
         );
         queueRetry(0);
         setConflict(undefined);
-        if (!background) report('Journal up to date.');
+        if (!background && !latest.current.dirty) report('Journal up to date.');
       }
     } catch (err) {
       queueRetry((n) => n + 1);
@@ -147,6 +204,10 @@ export function useJournal(source: Source) {
     snapshot,
     change,
     editDraft,
+    saveSets,
+    retryStorage: () => {
+      if (latest.current) apply(latest.current);
+    },
     machines,
     club,
     sessions,
