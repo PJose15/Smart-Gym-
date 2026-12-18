@@ -1,3 +1,4 @@
+import { useHeading } from '../../../signature/Language';
 import { router } from 'expo-router';
 import { useState, useCallback, useRef, useMemo } from 'react';
 import {
@@ -104,6 +105,7 @@ function getTodayTrainingTip(): string {
 }
 
 export default function HomeScreen() {
+  const heading = useHeading();
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [todayWorkout, setTodayWorkout] = useState<TodayWorkout | null>(null);
@@ -873,7 +875,7 @@ export default function HomeScreen() {
         <View style={{ flexDirection:'row', flexWrap:'wrap', gap:8, marginVertical:12 }}>
           {['Agenda','Week','Community','Coach'].map(view=>(
             <TouchableOpacity key={view} accessibilityRole="button" onPress={()=>router.push({pathname:'/(tabs)/train',params:{view}})} style={{ minHeight:44,justifyContent:'center',backgroundColor:colors.surfaceElevated,borderRadius:14,paddingHorizontal:12 }}>
-              <Text variant="caption" style={{color:colors.text}}>{view}</Text>
+              <Text variant="caption" style={{color:colors.text}}>{heading(view)}</Text>
             </TouchableOpacity>
           ))}
         </View>

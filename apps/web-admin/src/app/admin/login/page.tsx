@@ -1,5 +1,7 @@
 'use client';
 
+import { useLanguage } from '../../../../../signature/Language';
+
 import { useState, FormEvent, CSSProperties } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
@@ -16,7 +18,8 @@ const pageStyle: CSSProperties = {
 const cardStyle: CSSProperties = {
   width: '100%',
   maxWidth: 400,
-  padding: 32,
+  boxSizing: 'border-box',
+  padding: 'clamp(18px, 6vw, 32px)',
   backgroundColor: 'var(--color-bg-raised)',
   borderRadius: 12,
   boxShadow: '0 8px 32px rgba(0,0,0,0.3)',
@@ -37,7 +40,7 @@ const inputStyle: CSSProperties = {
 const buttonStyle: CSSProperties = {
   width: '100%',
   padding: '12px 0',
-  backgroundColor: 'var(--color-red)',
+  backgroundColor: 'var(--accent)',
   color: '#fff',
   border: 'none',
   borderRadius: 8,
@@ -47,6 +50,7 @@ const buttonStyle: CSSProperties = {
 };
 
 export default function AdminLoginPage() {
+  const { es, setLanguage } = useLanguage();
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -89,17 +93,48 @@ export default function AdminLoginPage() {
   return (
     <div style={pageStyle}>
       <div style={cardStyle}>
-        <h1 style={{ margin: '0 0 8px', fontSize: 24, fontWeight: 700 }}>Nexera Admin</h1>
-        <p style={{ margin: '0 0 24px', color: 'var(--color-text-secondary)', fontSize: 14 }}>
-          Sign in with your admin credentials.
-        </p>
+        <button
+          type="button"
+          onClick={() => setLanguage(es ? 'en' : 'es')}
+          style={{
+            display: 'block',
+            marginLeft: 'auto',
+            background: 'none',
+            color: 'var(--color-blue-light)',
+            border: 0,
+            minHeight: 44,
+            cursor: 'pointer',
+          }}
+        >
+          {es ? 'English' : 'Español'}
+        </button>
+        <header className="signature-brand">
+          <h1 style={{ margin: '0 0 8px', fontSize: 24, fontWeight: 700 }}>
+            {es ? 'Administración' : 'Nexera Admin'}
+          </h1>
+          <p style={{ margin: '0 0 24px', color: 'var(--color-text-secondary)', fontSize: 14 }}>
+            {es
+              ? 'Ingresa con tu correo y contraseña de administrador.'
+              : 'Sign in with your admin credentials.'}
+          </p>
+        </header>
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div>
-            <label style={{ display: 'block', marginBottom: 6, fontSize: 13, color: 'var(--color-text-secondary)' }}>
-              Email
+            <label
+              htmlFor="email"
+              style={{
+                display: 'block',
+                marginBottom: 6,
+                fontSize: 13,
+                color: 'var(--color-text-secondary)',
+              }}
+            >
+              {es ? 'Correo electrónico' : 'Email'}
             </label>
             <input
+              id="email"
+              autoComplete="username"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -110,21 +145,33 @@ export default function AdminLoginPage() {
           </div>
 
           <div>
-            <label style={{ display: 'block', marginBottom: 6, fontSize: 13, color: 'var(--color-text-secondary)' }}>
-              Password
+            <label
+              htmlFor="password"
+              style={{
+                display: 'block',
+                marginBottom: 6,
+                fontSize: 13,
+                color: 'var(--color-text-secondary)',
+              }}
+            >
+              {es ? 'Contraseña' : 'Password'}
             </label>
             <input
+              id="password"
+              autoComplete="current-password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter your password"
+              placeholder={es ? 'Ingresa tu contraseña' : 'Enter your password'}
               required
               style={inputStyle}
             />
           </div>
 
           {error && (
-            <p style={{ margin: 0, color: 'var(--color-red)', fontSize: 13 }}>{error}</p>
+            <p role="alert" style={{ margin: 0, color: 'var(--color-red)', fontSize: 13 }}>
+              {error}
+            </p>
           )}
 
           <button
@@ -132,7 +179,7 @@ export default function AdminLoginPage() {
             disabled={loading}
             style={{ ...buttonStyle, opacity: loading ? 0.6 : 1 }}
           >
-            {loading ? 'Signing in...' : 'Sign In'}
+            {es ? (loading ? 'Ingresando…' : 'Ingresar') : loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
       </div>

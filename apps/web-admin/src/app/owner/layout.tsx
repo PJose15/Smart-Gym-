@@ -56,7 +56,7 @@ const activeLinkStyle: CSSProperties = {
 const signOutStyle: CSSProperties = {
   marginTop: 'auto',
   padding: '12px 20px',
-  color: 'var(--color-text-disabled)',
+  color: 'var(--color-text-muted)',
   fontSize: 'var(--text-sm)',
   cursor: 'pointer',
   border: 'none',
@@ -118,7 +118,7 @@ export default function OwnerLayout({ children }: { children: React.ReactNode })
           <h1 style={{ margin: 0, fontSize: 'var(--text-md)', fontWeight: 600, fontFamily: 'var(--font-serif)', letterSpacing: 3 }}>
             NEXERA
           </h1>
-          <span style={{ fontSize: 10, fontWeight: 600, color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+          <span style={{ fontSize: 10, fontWeight: 600, color: 'var(--accent-hover)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
             Owner
           </span>
         </div>

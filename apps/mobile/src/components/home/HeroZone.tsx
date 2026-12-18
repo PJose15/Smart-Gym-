@@ -4,6 +4,7 @@
  * Restyled to the NEXTERA Red-Luxury system (design/stitch): 22px featured
  * card, hairline border, serif brand headline, mono metric, crimson glow.
  */
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { useEffect, useRef } from 'react';
 import { View, StyleSheet, Animated, Image, Platform } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -59,12 +60,17 @@ function MemberAvatar({ avatarUrl, name, level }: { avatarUrl?: string | null; n
 }
 
 export function HeroZone({ hero, firstName, avatarUrl, level, streak }: HeroZoneProps) {
+  const reduced = useReducedMotion();
   const fadeIn = useRef(new Animated.Value(0)).current;
   const slideUp = useRef(new Animated.Value(20)).current;
   const metricScale = useRef(new Animated.Value(0.8)).current;
 
   useEffect(() => {
-    Animated.stagger(150, [
+    if (reduced) {
+      fadeIn.setValue(1); slideUp.setValue(0); metricScale.setValue(1);
+      return;
+    }
+    const transition = Animated.stagger(150, [
       Animated.parallel([
         Animated.timing(fadeIn, {
           toValue: 1,
@@ -84,8 +90,10 @@ export function HeroZone({ hero, firstName, avatarUrl, level, streak }: HeroZone
         friction: 6,
         useNativeDriver: ND,
       }),
-    ]).start();
-  }, [hero.variant]);
+    ]);
+    transition.start();
+    return () => transition.stop();
+  }, [reduced, fadeIn, slideUp, metricScale, hero.variant]);
 
   return (
     <View style={styles.wrapper}>

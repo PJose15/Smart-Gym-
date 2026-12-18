@@ -1,3 +1,4 @@
+import { useLanguage } from './Language';
 import { Locale, localized, label } from './Locale';
 import { Kickoff } from './Kickoff';
 import { Spotlight } from './Privacy';
@@ -55,7 +56,12 @@ export function Training(props: Props) {
   const [limit, setLimit] = useState(0);
   const [manual, details] = useState(false);
   const [weekOffset, offset] = useState(0);
-  const lang = !!snapshot && snapshot.document.locale === 'es';
+  const { es: preferred, setLanguage } = useLanguage();
+  const saved = snapshot?.document.locale;
+  const lang = saved ? saved === 'es' : preferred;
+  useEffect(() => {
+    if (saved === 'es' || saved === 'en') setLanguage(saved);
+  }, [saved, setLanguage]);
   function translate(es: boolean) {
     change({ locale: es ? 'es' : 'en' });
   }
@@ -332,9 +338,7 @@ export function Training(props: Props) {
           <Button active={page === 'Sync'} onPress={() => go('Sync')}>
             {snapshot.dirty ? 'Sync pending' : 'Sync'}
           </Button>
-          {page !== 'Equipment' && (
-            <Button onPress={() => translate(!lang)}>{lang ? 'English' : 'Español'}</Button>
-          )}
+          <Button onPress={() => translate(!lang)}>{lang ? 'English' : 'Español'}</Button>
           <Button active={!!j.largeText} onPress={() => change({ largeText: !j.largeText })}>
             Aa {j.largeText ? '−' : '+'}
           </Button>

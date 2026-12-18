@@ -20,8 +20,8 @@ const wrapperStyle: CSSProperties = {
 };
 
 const hourLabelStyle: CSSProperties = {
-  fontSize: 8,
-  color: 'var(--color-text-disabled)',
+  fontSize: 10,
+  color: 'var(--color-text-muted)',
   marginTop: 4,
 };
 

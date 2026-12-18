@@ -10,7 +10,7 @@ import { NextResponse } from 'next/server';
 const windows = new Map<string, number[]>();
 
 // Clean up stale entries every 60 seconds
-setInterval(() => {
+const cleanup = setInterval(() => {
   const cutoff = Date.now() - 120_000;
   for (const [key, timestamps] of windows) {
     const fresh = timestamps.filter(t => t > cutoff);
@@ -18,6 +18,8 @@ setInterval(() => {
     else windows.set(key, fresh);
   }
 }, 60_000);
+// Idle server workers and test processes can exit between requests.
+cleanup.unref?.();
 
 /**
  * Check rate limit for a given key.

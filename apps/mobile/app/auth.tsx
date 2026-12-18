@@ -11,12 +11,15 @@ import {
   TouchableOpacity,
   StyleSheet,
   ActivityIndicator,
-  Linking,KeyboardAvoidingView,
+  Linking,
+  KeyboardAvoidingView,
   Platform,
   ScrollView,
   Animated,
 } from 'react-native';
-import { useRouter, useLocalSearchParams } from 'expo-router';
+import { useLanguage } from '../../signature/Language';
+import { useReducedMotion } from '../src/hooks/useReducedMotion';
+import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { supabase } from '../src/lib/supabase';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -32,9 +35,24 @@ type UserGoal = 'strength' | 'hypertrophy' | 'endurance' | 'general';
 type ExperienceLevel = 'beginner' | 'intermediate' | 'advanced';
 
 const GOALS: Array<{ key: UserGoal; icon: string; label: string; sub: string }> = [
-  { key: 'hypertrophy', icon: '\uD83D\uDCAA', label: 'Build Muscle', sub: 'Grow size and definition' },
-  { key: 'strength', icon: '\uD83C\uDFCB\uFE0F', label: 'Get Stronger', sub: 'Lift heavier, build power' },
-  { key: 'endurance', icon: '\uD83C\uDFC3', label: 'Stay Fit', sub: 'Maintain health and endurance' },
+  {
+    key: 'hypertrophy',
+    icon: '\uD83D\uDCAA',
+    label: 'Build Muscle',
+    sub: 'Grow size and definition',
+  },
+  {
+    key: 'strength',
+    icon: '\uD83C\uDFCB\uFE0F',
+    label: 'Get Stronger',
+    sub: 'Lift heavier, build power',
+  },
+  {
+    key: 'endurance',
+    icon: '\uD83C\uDFC3',
+    label: 'Stay Fit',
+    sub: 'Maintain health and endurance',
+  },
   { key: 'general', icon: '\uD83C\uDFAF', label: 'General Fitness', sub: 'All-around improvement' },
 ];
 
@@ -44,9 +62,34 @@ const EXPERIENCE_LEVELS: Array<{ key: ExperienceLevel; label: string; sub: strin
   { key: 'advanced', label: 'Advanced', sub: '2+ years of consistent training' },
 ];
 
+const optionsEs = {
+  hypertrophy: ['Ganar músculo', 'Aumentar tamaño y definición'],
+  strength: ['Ganar fuerza', 'Levantar más peso y desarrollar potencia'],
+  endurance: ['Mantener la forma', 'Mantener la salud y la resistencia'],
+  general: ['Condición física general', 'Mejorar en todos los aspectos'],
+  beginner: ['Principiante', 'Menos de seis meses de experiencia'],
+  intermediate: ['Intermedio', 'De seis meses a dos años'],
+  advanced: ['Avanzado', 'Más de dos años de entrenamiento constante'],
+};
 export default function AuthScreen() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ returnTo?: string }>();
+  const { es, setLanguage } = useLanguage();
+  const reduced = useReducedMotion();
+  const verifying = useRef(false);
+  const signedInHere = useRef(false);
+
+  useEffect(() => {
+    let active = true;
+    void supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (active && data.session && !signedInHere.current) router.replace('/(tabs)');
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [router]);
 
   const [step, setStep] = useState<OnboardingStep>('phone');
   const [firstName, setFirstName] = useState('');
@@ -56,8 +99,18 @@ export default function AuthScreen() {
   const [selectedExperience, setSelectedExperience] = useState<ExperienceLevel | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const gateway=process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/,'');
-  useEffect(()=>{let active=true;void AsyncStorage.getItem('signature:welcome').then(v=>{if(active&&v==='seen')setIsReturningMember(true)}).catch(()=>{});return()=>{active=false}},[]);
+  const gateway = process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/, '');
+  useEffect(() => {
+    let active = true;
+    void AsyncStorage.getItem('signature:welcome')
+      .then((v) => {
+        if (active && v === 'seen') setIsReturningMember(true);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
   const [isReturningMember, setIsReturningMember] = useState(false);
   const [otpCooldown, setOtpCooldown] = useState(0);
 
@@ -66,13 +119,18 @@ export default function AuthScreen() {
   const slideUp = useRef(new Animated.Value(30)).current;
 
   const animateStepIn = useCallback(() => {
+    if (reduced) {
+      fadeIn.setValue(1);
+      slideUp.setValue(0);
+      return;
+    }
     fadeIn.setValue(0);
     slideUp.setValue(30);
     Animated.parallel([
       Animated.timing(fadeIn, { toValue: 1, duration: 400, useNativeDriver: true }),
       Animated.spring(slideUp, { toValue: 0, tension: 50, friction: 8, useNativeDriver: true }),
     ]).start();
-  }, [fadeIn, slideUp]);
+  }, [fadeIn, slideUp, reduced]);
 
   useEffect(() => {
     animateStepIn();
@@ -87,15 +145,15 @@ export default function AuthScreen() {
 
   // ─── Step 1: Send OTP ──────────────────────────────
   const handleSendOTP = async () => {
-    if (otpCooldown > 0) return;
+    if (loading || otpCooldown > 0) return;
 
     const trimmedPhone = phone.trim();
     if (!trimmedPhone) {
-      setError('Please enter your phone number.');
+      setError(es ? 'Ingresa tu teléfono.' : 'Please enter your phone number.');
       return;
     }
     if (!isReturningMember && !firstName.trim()) {
-      setError('Please enter your first name.');
+      setError(es ? 'Ingresa tu nombre.' : 'Please enter your first name.');
       return;
     }
 
@@ -108,6 +166,7 @@ export default function AuthScreen() {
       });
 
       if (otpError) throw otpError;
+      setOtpCode('');
       setOtpCooldown(30);
       setStep('otp');
     } catch (err: unknown) {
@@ -138,9 +197,10 @@ export default function AuthScreen() {
   };
 
   // ─── Step 2: Verify OTP ────────────────────────────
-  const handleVerifyOTP = async () => {
-    if (otpCode.length < 6) {
-      setError('Please enter the 6-digit code.');
+  const handleVerifyOTP = async (token: string) => {
+    if (loading || verifying.current) return;
+    if (token.length !== 6) {
+      setError(es ? 'Ingresa los seis dígitos del código.' : 'Please enter the 6-digit code.');
       return;
     }
 
@@ -148,37 +208,30 @@ export default function AuthScreen() {
       setLoading(true);
       setError(null);
 
+      verifying.current = true;
+      signedInHere.current = true;
       const { error: verifyError } = await supabase.auth.verifyOtp({
         phone: phone.trim(),
-        token: otpCode,
+        token,
         type: 'sms',
       });
 
       if (verifyError) throw verifyError;
-      void AsyncStorage.setItem('signature:welcome','seen').catch(()=>{});
-
-      // Update profile with first name
-      if (!isReturningMember && firstName.trim()) {
-        const { data: { user } } = await supabase.auth.getUser();
-        if (user) {
-          // Self-write via SECURITY DEFINER RPC (migration 035 revoked
-          // direct write on the profiles view to close the RLS-bypass hole).
-          await supabase.rpc('upsert_own_profile', {
-            p_full_name: firstName.trim(),
-          });
-        }
-      }
+      void AsyncStorage.setItem('signature:welcome', 'seen').catch(() => {});
 
       // Returning members skip intake
       if (isReturningMember) {
-        router.replace(params.returnTo ? (params.returnTo as any) : '/(tabs)');
+        router.replace('/(tabs)');
         return;
       }
 
       setStep('goal');
     } catch (err: unknown) {
+      signedInHere.current = false;
+      setOtpCode('');
       setError(err instanceof Error ? err.message : 'Invalid code. Try again.');
     } finally {
+      verifying.current = false;
       setLoading(false);
     }
   };
@@ -197,45 +250,59 @@ export default function AuthScreen() {
       setLoading(true);
       setError(null);
 
-      const { data: { user } } = await supabase.auth.getUser();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
       if (!user) throw new Error('Not authenticated');
 
       // Get gym from membership
-      const { data: memberData } = await supabase
+      const profile = await supabase.rpc('upsert_own_profile', { p_full_name: firstName.trim() });
+      if (profile.error) throw profile.error;
+      const { data: memberData, error: membershipError } = await supabase
         .from('gym_members')
         .select('gym_id')
         .eq('profile_id', user.id)
         .limit(1)
         .maybeSingle();
 
+      if (membershipError) throw membershipError;
       if (memberData?.gym_id) {
-        await supabase.from('user_training_profiles').upsert({
-          profile_id: user.id,
-          gym_id: memberData.gym_id,
-          goal: selectedGoal || 'general',
-          experience: exp,
-        });
+        const training = await supabase.from('user_training_profiles').upsert(
+          {
+            profile_id: user.id,
+            gym_id: memberData.gym_id,
+            goal: selectedGoal || 'general',
+            experience: exp,
+          },
+          { onConflict: 'gym_id,profile_id' },
+        );
+        if (training.error) throw training.error;
 
         // Mark onboarding complete via SECURITY DEFINER RPC (migration 035
         // revoked direct write on the gym_members view).
-        await supabase.rpc('set_own_onboarding_status', {
+        const status = await supabase.rpc('set_own_onboarding_status', {
           p_gym_id: memberData.gym_id,
           p_status: 'active',
         });
+        if (status.error) throw status.error;
       }
 
-      router.replace(params.returnTo ? (params.returnTo as any) : '/(tabs)');
-    } catch (err: unknown) {
-      // Non-blocking — still navigate even if profile save fails
-      console.warn('[onboarding] profile save failed:', err);
       router.replace('/(tabs)');
+    } catch (err: unknown) {
+      setError(
+        es
+          ? 'No se pudo guardar. Vuelve a elegir tu nivel para reintentar.'
+          : 'Could not save. Choose your level again to retry.',
+      );
     } finally {
       setLoading(false);
     }
   };
 
   // ─── Progress dots ─────────────────────────────────
-  const steps: OnboardingStep[] = isReturningMember ? ['phone', 'otp'] : ['phone', 'otp', 'goal', 'experience'];
+  const steps: OnboardingStep[] = isReturningMember
+    ? ['phone', 'otp']
+    : ['phone', 'otp', 'goal', 'experience'];
   const stepIndex = steps.indexOf(step);
 
   return (
@@ -260,39 +327,53 @@ export default function AuthScreen() {
             <Text style={styles.brandTagline}>PERFORM · EVOLVE · ASCEND</Text>
           </View>
 
+          <TouchableOpacity
+            accessibilityRole="button"
+            style={styles.secondaryBtn}
+            onPress={() => setLanguage(es ? 'en' : 'es')}
+          >
+            <Text style={styles.secondaryBtnText}>{es ? 'English' : 'Español'}</Text>
+          </TouchableOpacity>
           {/* Progress indicator */}
           <View style={styles.progressRow}>
             {steps.map((s, i) => (
               <View
                 key={s}
-                style={[
-                  styles.progressDot,
-                  i <= stepIndex && styles.progressDotActive,
-                ]}
+                style={[styles.progressDot, i <= stepIndex && styles.progressDotActive]}
               />
             ))}
           </View>
 
           <Animated.View style={{ opacity: fadeIn, transform: [{ translateY: slideUp }] }}>
-
             {/* ─── STEP 1: Phone ────────────────── */}
             {step === 'phone' && (
               <View style={styles.stepContent}>
-                <Text style={styles.stepHeading}>
-                  {isReturningMember ? 'Welcome back.' : 'Let\'s get you set up.'}
+                <Text accessibilityRole="header" style={styles.stepHeading}>
+                  {es
+                    ? isReturningMember
+                      ? 'Qué bueno verte.'
+                      : 'Vamos a empezar.'
+                    : isReturningMember
+                      ? 'Welcome back.'
+                      : "Let's get you set up."}
                 </Text>
                 <Text style={styles.stepSubheading}>
-                  {isReturningMember
-                    ? 'Enter your phone to sign back in.'
-                    : 'Under a minute — then you\'re training.'}
+                  {es
+                    ? isReturningMember
+                      ? 'Ingresa tu teléfono para iniciar sesión.'
+                      : 'En menos de un minuto podrás entrenar.'
+                    : isReturningMember
+                      ? 'Enter your phone to sign back in.'
+                      : "Under a minute — then you're training."}
                 </Text>
 
                 {!isReturningMember && (
                   <View style={styles.inputGroup}>
-                    <Text style={styles.label}>First name</Text>
+                    <Text style={styles.label}>{es ? 'Nombre' : 'First name'}</Text>
                     <TextInput
                       style={styles.input}
-                      placeholder="Your first name"
+                      accessibilityLabel={es ? 'Nombre' : 'First name'}
+                      placeholder={es ? 'Tu nombre' : 'Your first name'}
                       placeholderTextColor={colors.textMuted}
                       value={firstName}
                       onChangeText={setFirstName}
@@ -305,9 +386,10 @@ export default function AuthScreen() {
                 )}
 
                 <View style={styles.inputGroup}>
-                  <Text style={styles.label}>Phone number</Text>
+                  <Text style={styles.label}>{es ? 'Número de teléfono' : 'Phone number'}</Text>
                   <TextInput
                     style={styles.input}
+                    accessibilityLabel={es ? 'Número de teléfono' : 'Phone number'}
                     placeholder="+1 (555) 000-0000"
                     placeholderTextColor={colors.textMuted}
                     value={phone}
@@ -319,9 +401,14 @@ export default function AuthScreen() {
                   />
                 </View>
 
-                {error && <Text style={styles.errorText}>{error}</Text>}
+                {error && (
+                  <Text accessibilityRole="alert" style={styles.errorText}>
+                    {error}
+                  </Text>
+                )}
 
                 <TouchableOpacity
+                  accessibilityRole="button"
                   style={[styles.primaryBtn, loading && styles.disabledBtn]}
                   onPress={handleSendOTP}
                   disabled={loading}
@@ -330,28 +417,54 @@ export default function AuthScreen() {
                   {loading ? (
                     <ActivityIndicator color={colors.white} size="small" />
                   ) : (
-                    <Text style={styles.primaryBtnText}>Continue →</Text>
+                    <Text style={styles.primaryBtnText}>{es ? 'Continuar →' : 'Continue →'}</Text>
                   )}
                 </TouchableOpacity>
 
                 {!isReturningMember && (
                   <TouchableOpacity
+                    accessibilityRole="button"
                     style={styles.secondaryBtn}
                     onPress={() => setIsReturningMember(true)}
                   >
-                    <Text style={styles.secondaryBtnText}>Already a member? Sign in</Text>
+                    <Text style={styles.secondaryBtnText}>
+                      {es ? '¿Ya eres miembro? Inicia sesión' : 'Already a member? Sign in'}
+                    </Text>
                   </TouchableOpacity>
                 )}
                 {isReturningMember && (
                   <TouchableOpacity
+                    accessibilityRole="button"
                     style={styles.secondaryBtn}
                     onPress={() => setIsReturningMember(false)}
                   >
-                    <Text style={styles.secondaryBtnText}>New here? Create account</Text>
+                    <Text style={styles.secondaryBtnText}>
+                      {es ? '¿Eres nuevo? Crea una cuenta' : 'New here? Create account'}
+                    </Text>
                   </TouchableOpacity>
                 )}
-                {gateway?.startsWith('https://')&&[['Trainer or gym owner','/staff/login'],['Platform admin','/admin/login']].map(([label,path])=>
-                    <TouchableOpacity key={path} style={styles.secondaryBtn} accessibilityRole="link" onPress={()=>void Linking.openURL(gateway+path).catch(()=>setError('Could not open staff sign-in.'))}><Text style={styles.secondaryBtnText}>{label} ↗</Text></TouchableOpacity>)}
+                {gateway?.startsWith('https://') &&
+                  [
+                    [es ? 'Entrenador o propietario' : 'Trainer or gym owner', '/staff/login'],
+                    [es ? 'Administrador de la plataforma' : 'Platform admin', '/admin/login'],
+                  ].map(([label, path]) => (
+                    <TouchableOpacity
+                      key={path}
+                      style={styles.secondaryBtn}
+                      accessibilityRole="link"
+                      onPress={() =>
+                        void Linking.openURL(gateway + path).catch(() =>
+                          setError(
+                            es
+                              ? 'No se pudo abrir el acceso del personal.'
+                              : 'Could not open staff sign-in.',
+                          ),
+                        )
+                      }
+                    >
+                      <Text style={styles.secondaryBtnText}>{label} ↗</Text>
+                    </TouchableOpacity>
+                  ))}
                 {__DEV__ && (
                   <TouchableOpacity
                     style={styles.secondaryBtn}
@@ -369,13 +482,19 @@ export default function AuthScreen() {
             {/* ─── STEP 2: OTP Verify ──────────── */}
             {step === 'otp' && (
               <View style={styles.stepContent}>
-                <Text style={styles.stepHeading}>Enter your code.</Text>
+                <Text accessibilityRole="header" style={styles.stepHeading}>
+                  {es ? 'Ingresa tu código.' : 'Enter your code.'}
+                </Text>
                 <Text style={styles.stepSubheading}>
-                  We sent a 6-digit code to {phone}.
+                  {es ? 'Enviamos un código de 6 dígitos a ' : 'We sent a 6-digit code to '}
+                  {phone}.
                 </Text>
 
                 <View style={styles.otpContainer}>
                   <TextInput
+                    accessibilityLabel={es ? 'Código de verificación' : 'Verification code'}
+                    textContentType="oneTimeCode"
+                    autoComplete="one-time-code"
                     style={styles.otpInput}
                     placeholder="000000"
                     placeholderTextColor={colors.textMuted}
@@ -385,7 +504,7 @@ export default function AuthScreen() {
                       setOtpCode(cleaned);
                       // Auto-submit on 6 digits
                       if (cleaned.length === 6) {
-                        setTimeout(() => handleVerifyOTP(), 100);
+                        void handleVerifyOTP(cleaned);
                       }
                     }}
                     keyboardType="number-pad"
@@ -395,36 +514,57 @@ export default function AuthScreen() {
                   />
                 </View>
 
-                {error && <Text style={styles.errorText}>{error}</Text>}
+                {error && (
+                  <Text accessibilityRole="alert" style={styles.errorText}>
+                    {error}
+                  </Text>
+                )}
 
                 <TouchableOpacity
+                  accessibilityRole="button"
                   style={[styles.primaryBtn, loading && styles.disabledBtn]}
-                  onPress={handleVerifyOTP}
+                  onPress={() => void handleVerifyOTP(otpCode)}
                   disabled={loading}
                   activeOpacity={0.8}
                 >
                   {loading ? (
                     <ActivityIndicator color={colors.white} size="small" />
                   ) : (
-                    <Text style={styles.primaryBtnText}>Verify →</Text>
+                    <Text style={styles.primaryBtnText}>{es ? 'Verificar →' : 'Verify →'}</Text>
                   )}
                 </TouchableOpacity>
 
                 <TouchableOpacity
+                  accessibilityRole="button"
                   style={[styles.secondaryBtn, otpCooldown > 0 && styles.disabledBtn]}
                   onPress={handleSendOTP}
                   disabled={otpCooldown > 0 || loading}
                 >
                   <Text style={styles.secondaryBtnText}>
-                    {otpCooldown > 0 ? `Resend code in ${otpCooldown}s` : 'Resend code'}
+                    {es
+                      ? otpCooldown > 0
+                        ? `Reenviar en ${otpCooldown}s`
+                        : 'Reenviar código'
+                      : otpCooldown > 0
+                        ? `Resend code in ${otpCooldown}s`
+                        : 'Resend code'}
                   </Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity
+                  accessibilityRole="button"
                   style={styles.secondaryBtn}
-                  onPress={() => { setStep('phone'); setOtpCode(''); setError(null); }}
+                  disabled={loading}
+                  onPress={() => {
+                    setOtpCooldown(0);
+                    setStep('phone');
+                    setOtpCode('');
+                    setError(null);
+                  }}
                 >
-                  <Text style={styles.secondaryBtnText}>Change phone number</Text>
+                  <Text style={styles.secondaryBtnText}>
+                    {es ? 'Cambiar número de teléfono' : 'Change phone number'}
+                  </Text>
                 </TouchableOpacity>
               </View>
             )}
@@ -432,14 +572,19 @@ export default function AuthScreen() {
             {/* ─── STEP 3: Goal ────────────────── */}
             {step === 'goal' && (
               <View style={styles.stepContent}>
-                <Text style={styles.stepHeading}>What's your goal?</Text>
+                <Text accessibilityRole="header" style={styles.stepHeading}>
+                  {es ? '¿Cuál es tu meta?' : "What's your goal?"}
+                </Text>
                 <Text style={styles.stepSubheading}>
-                  This helps us personalize your experience.
+                  {es
+                    ? 'Esto nos ayuda a personalizar tu experiencia.'
+                    : 'This helps us personalize your experience.'}
                 </Text>
 
                 <View style={styles.optionList}>
                   {GOALS.map((g) => (
                     <TouchableOpacity
+                      accessibilityRole="button"
                       key={g.key}
                       style={[
                         styles.optionCard,
@@ -450,8 +595,8 @@ export default function AuthScreen() {
                     >
                       <Text style={styles.optionIcon}>{g.icon}</Text>
                       <View style={styles.optionText}>
-                        <Text style={styles.optionLabel}>{g.label}</Text>
-                        <Text style={styles.optionSub}>{g.sub}</Text>
+                        <Text style={styles.optionLabel}>{es ? optionsEs[g.key][0] : g.label}</Text>
+                        <Text style={styles.optionSub}>{es ? optionsEs[g.key][1] : g.sub}</Text>
                       </View>
                     </TouchableOpacity>
                   ))}
@@ -462,14 +607,35 @@ export default function AuthScreen() {
             {/* ─── STEP 4: Experience ──────────── */}
             {step === 'experience' && (
               <View style={styles.stepContent}>
-                <Text style={styles.stepHeading}>Experience level?</Text>
+                <Text accessibilityRole="header" style={styles.stepHeading}>
+                  {es ? '¿Cuál es tu nivel?' : 'Experience level?'}
+                </Text>
                 <Text style={styles.stepSubheading}>
-                  We'll adjust suggestions to match your level.
+                  {es
+                    ? 'Adaptaremos las sugerencias a tu nivel.'
+                    : "We'll adjust suggestions to match your level."}
                 </Text>
 
+                {error && (
+                  <>
+                    <Text accessibilityRole="alert" style={styles.errorText}>
+                      {error}
+                    </Text>
+                    <TouchableOpacity
+                      accessibilityRole="button"
+                      onPress={() => router.replace('/(tabs)')}
+                      style={styles.secondaryBtn}
+                    >
+                      <Text style={styles.secondaryBtnText}>
+                        {es ? 'Continuar sin guardar' : 'Continue without saving'}
+                      </Text>
+                    </TouchableOpacity>
+                  </>
+                )}
                 <View style={styles.optionList}>
                   {EXPERIENCE_LEVELS.map((e) => (
                     <TouchableOpacity
+                      accessibilityRole="button"
                       key={e.key}
                       style={[
                         styles.optionCard,
@@ -480,8 +646,8 @@ export default function AuthScreen() {
                       activeOpacity={0.7}
                     >
                       <View style={styles.optionText}>
-                        <Text style={styles.optionLabel}>{e.label}</Text>
-                        <Text style={styles.optionSub}>{e.sub}</Text>
+                        <Text style={styles.optionLabel}>{es ? optionsEs[e.key][0] : e.label}</Text>
+                        <Text style={styles.optionSub}>{es ? optionsEs[e.key][1] : e.sub}</Text>
                       </View>
                       {loading && selectedExperience === e.key && (
                         <ActivityIndicator color={colors.primary} size="small" />
@@ -491,7 +657,6 @@ export default function AuthScreen() {
                 </View>
               </View>
             )}
-
           </Animated.View>
         </ScrollView>
       </KeyboardAvoidingView>

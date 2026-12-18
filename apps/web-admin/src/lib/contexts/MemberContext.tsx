@@ -1,6 +1,14 @@
 'use client';
 
-import { createContext, useContext, useState, useEffect, useCallback, useMemo, ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+  useMemo,
+  ReactNode,
+} from 'react';
 import { createClient } from '@/lib/supabase/client';
 import type { WeightUnit } from '@/lib/weight';
 
@@ -30,6 +38,8 @@ interface MemberContextValue {
   gym: GymInfo | null;
   weightUnit: WeightUnit;
   loading: boolean;
+  unavailable: boolean;
+  retry: () => void;
   /**
    * Push a freshly-saved weight unit into the context so every consumer
    * re-renders immediately (no reload needed after changing it in settings).
@@ -42,6 +52,8 @@ const MemberCtx = createContext<MemberContextValue>({
   gym: null,
   weightUnit: 'lbs',
   loading: true,
+  unavailable: false,
+  retry: () => {},
   updateWeightUnit: () => {},
 });
 
@@ -67,26 +79,52 @@ export function MemberProvider({ children }: MemberProviderProps) {
   const [gym, setGym] = useState<GymInfo | null>(null);
   const [weightUnit, setWeightUnit] = useState<WeightUnit>('lbs');
   const [loading, setLoading] = useState(true);
+  const [unavailable, fail] = useState(false);
+  const [version, refresh] = useState(0);
+  const retry = useCallback(() => refresh((n) => n + 1), []);
 
   useEffect(() => {
     let stale = false;
     const supabase = createClient();
+    let identity: string | null | undefined;
+    setLoading(true);
+    fail(false);
+    setMember(null);
+    setGym(null);
+    setWeightUnit('lbs');
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (stale || identity === undefined || identity === (session?.user.id ?? null)) return;
+      stale = true;
+      setMember(null);
+      setGym(null);
+      setLoading(true);
+      retry();
+    });
 
     (async () => {
-      const { data: { session } } = await supabase.auth.getSession();
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
       if (stale) return;
+      identity = session?.user.id ?? null;
       if (!session?.user) {
         setLoading(false);
         return;
       }
 
-      const { data: memberRow } = await supabase
+      const { data: memberRow, error } = await supabase
         .from('members')
-        .select('id, user_id, display_name, first_name, avatar_url, phone, smartgym_score, current_streak, primary_goal, experience_level, gym_id')
+        .select(
+          'id, user_id, display_name, first_name, avatar_url, phone, smartgym_score, current_streak, primary_goal, experience_level, gym_id',
+        )
         .eq('user_id', session.user.id)
-        .single();
+        .maybeSingle();
 
       if (stale) return;
+      if (error) throw error;
       if (!memberRow) {
         setLoading(false);
         return;
@@ -94,10 +132,8 @@ export function MemberProvider({ children }: MemberProviderProps) {
 
       setMember(memberRow);
 
-      // Fetch gym + member settings in parallel. Both are independent of
-      // each other, and neither blocks rendering (we already setMember
-      // which flips MemberAuthGate open).
-      const [gymResult, settingsResult] = await Promise.all([
+      // A missing logo or unavailable unit setting must not lock members out.
+      const [gymResult, settingsResult] = await Promise.allSettled([
         supabase
           .from('gyms')
           .select('id, name, slug, logo_url')
@@ -111,27 +147,31 @@ export function MemberProvider({ children }: MemberProviderProps) {
       ]);
 
       if (stale) return;
-      if (gymResult.data) setGym(gymResult.data);
-      const unit = settingsResult.data?.weight_unit;
+      if (gymResult.status === 'fulfilled' && gymResult.value.data) setGym(gymResult.value.data);
+      const unit =
+        settingsResult.status === 'fulfilled' ? settingsResult.value.data?.weight_unit : null;
       if (unit === 'kg' || unit === 'lbs') setWeightUnit(unit);
       setLoading(false);
-    })();
-
-    return () => { stale = true; };
-  }, []);
+    })().catch(() => {
+      if (!stale) {
+        fail(true);
+        setLoading(false);
+      }
+    });
+    return () => {
+      stale = true;
+      subscription.unsubscribe();
+    };
+  }, [version, retry]);
 
   const updateWeightUnit = useCallback((unit: WeightUnit) => {
     if (unit === 'kg' || unit === 'lbs') setWeightUnit(unit);
   }, []);
 
   const value = useMemo(
-    () => ({ member, gym, weightUnit, loading, updateWeightUnit }),
-    [member, gym, weightUnit, loading, updateWeightUnit]
+    () => ({ member, gym, weightUnit, loading, unavailable, retry, updateWeightUnit }),
+    [member, gym, weightUnit, loading, unavailable, retry, updateWeightUnit],
   );
 
-  return (
-    <MemberCtx.Provider value={value}>
-      {children}
-    </MemberCtx.Provider>
-  );
+  return <MemberCtx.Provider value={value}>{children}</MemberCtx.Provider>;
 }

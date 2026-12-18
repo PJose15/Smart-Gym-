@@ -1,5 +1,6 @@
 'use client';
 
+import { useHeading } from '../../../../../signature/Language';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useMember } from '@/lib/contexts/MemberContext';
@@ -130,6 +131,7 @@ const monoValue: React.CSSProperties = {
 };
 
 export default function ProfilePage() {
+  const heading = useHeading();
   const { member, weightUnit, loading: memberLoading } = useMember();
   const [dna, setDna] = useState<DNAResult | null>(null);
   const [profile, setProfile] = useState<ProfileData | null>(null);
@@ -150,17 +152,20 @@ export default function ProfilePage() {
 
     (async () => {
       try {
-        const [profileRes, dnaRes] = await Promise.all([
+        const [profileResult, dnaResult] = await Promise.allSettled([
           fetch(`/api/member/${member.id}/profile`),
           fetch(`/api/member/${member.id}/dna`),
         ]);
 
-        if (!profileRes.ok) throw new Error('Failed to load profile');
+        const profileRes = profileResult.status === 'fulfilled' ? profileResult.value : null;
+        const dnaRes = dnaResult.status === 'fulfilled' ? dnaResult.value : null;
+        if (!profileRes?.ok) throw new Error('Failed to load profile');
         const profileJson = await profileRes.json();
+        if (!profileJson?.level?.current || !profileJson.member || !profileJson.streak || !profileJson.stats || !Array.isArray(profileJson.achievements) || !Array.isArray(profileJson.favorite_machines)) throw new Error('Incomplete profile response');
         if (!cancelled) setProfile(profileJson);
 
-        if (dnaRes.ok) {
-          const dnaJson = await dnaRes.json();
+        if (dnaRes?.ok) {
+          const dnaJson = await dnaRes.json().catch(() => null);
           if (dnaJson?.dna && !cancelled) setDna(dnaJson.dna);
         }
       } catch {
@@ -201,7 +206,7 @@ export default function ProfilePage() {
   if (!member) {
     return (
       <div style={{ padding: 16, paddingTop: 24 }}>
-        <p style={{ color: 'var(--color-text-secondary)', fontSize: 14 }}>Not signed in.</p>
+        <p style={{ color: 'var(--color-text-secondary)', fontSize: 14 }}>{heading("Not signed in.")}</p>
       </div>
     );
   }
@@ -223,7 +228,7 @@ export default function ProfilePage() {
             cursor: 'pointer',
           }}
         >
-          Retry
+          {heading("Retry")}
         </button>
       </div>
     );
@@ -232,9 +237,9 @@ export default function ProfilePage() {
   return (
     <SkeletonGate loading={loading} skeleton={<ProfileSkeleton />}>
       <nav className="signature-shortcuts" aria-label="Personal training">
-        <Link href="/program/train?view=You">You</Link>
-        <Link href="/program/train?view=Community">Community</Link>
-        <Link href="/program/train?view=Sync">Sync</Link>
+        <Link href="/program/train?view=You">{heading("You")}</Link>
+        <Link href="/program/train?view=Community">{heading("Community")}</Link>
+        <Link href="/program/train?view=Sync">{heading("Sync")}</Link>
       </nav>
       {profile && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16, padding: 16, paddingTop: 16 }}>
@@ -426,7 +431,7 @@ export default function ProfilePage() {
                   {profile.stats.total_workouts}
                 </div>
                 <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: '0.06em', color: 'var(--color-text-secondary)', marginTop: 4 }}>
-                  SESSIONS
+                  {heading("SESSIONS")}
                 </div>
               </div>
               <div style={{ textAlign: 'center' }}>
@@ -474,7 +479,7 @@ export default function ProfilePage() {
                     fontFamily: 'var(--font-sans)',
                   }}
                 >
-                  {tab.label}
+                  {heading(tab.label)}
                 </button>
               );
             })}
@@ -491,7 +496,7 @@ export default function ProfilePage() {
                   { label: 'Sets', value: String(profile.stats.total_sets) },
                   { label: 'Time in Gym', value: formatDuration(profile.stats.total_duration_min) },
                 ].map((stat) => (
-                  <div key={stat.label} style={cardStyle}>
+                  <div key={heading(stat.label)} style={cardStyle}>
                     <p style={{
                       fontSize: 10,
                       fontWeight: 600,
@@ -500,7 +505,7 @@ export default function ProfilePage() {
                       color: 'var(--color-text-secondary)',
                       margin: '0 0 8px',
                     }}>
-                      {stat.label}
+                      {heading(stat.label)}
                     </p>
                     <p style={{ ...monoValue, fontSize: 24, fontWeight: 700, margin: 0, color: 'var(--color-text-primary)' }}>
                       {stat.value}
@@ -511,7 +516,7 @@ export default function ProfilePage() {
 
               {/* Training consistency */}
               <div style={cardStyle}>
-                <p style={sectionTitle}>Training Consistency</p>
+                <p style={sectionTitle}>{heading("Training Consistency")}</p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                   <p style={{ fontSize: 14, color: 'var(--color-text-secondary)', margin: 0, flex: 1 }}>
                     <span style={{ ...monoValue, fontSize: 18, fontWeight: 700, color: 'var(--accent-hover, #FF2740)' }}>
@@ -549,7 +554,7 @@ export default function ProfilePage() {
               {/* Most used machines — hairline-separated rows */}
               {profile.favorite_machines.length > 0 && (
                 <div style={cardStyle}>
-                  <p style={sectionTitle}>Most Used Machines</p>
+                  <p style={sectionTitle}>{heading("Most Used Machines")}</p>
                   {profile.favorite_machines.map((m, i) => (
                     <div
                       key={m.id}
@@ -579,7 +584,7 @@ export default function ProfilePage() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                   <span style={{ fontSize: 28 }} aria-hidden="true">🎯</span>
                   <div style={{ flex: 1 }}>
-                    <p style={{ ...sectionTitle, color: 'var(--accent-hover, #FF2740)', margin: '0 0 4px' }}>Current Focus</p>
+                    <p style={{ ...sectionTitle, color: 'var(--accent-hover, #FF2740)', margin: '0 0 4px' }}>{heading("Current Focus")}</p>
                     <p style={{ fontSize: 14, fontWeight: 500, color: 'var(--color-text-primary)', margin: 0 }}>
                       {formatGoal(profile.member.primary_goal)}
                     </p>
@@ -589,7 +594,7 @@ export default function ProfilePage() {
 
               {/* Coaching links — web-only extras, kept at the end of Overview */}
               <div>
-                <p style={sectionTitle}>Coaching</p>
+                <p style={sectionTitle}>{heading("Coaching")}</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {[
                     { href: '/check-ins', label: 'Weekly Check-Ins', sub: 'Reviews from your coach', dot: 'var(--gold, #E8B339)' },
@@ -602,7 +607,7 @@ export default function ProfilePage() {
                     >
                       <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: l.dot, flexShrink: 0 }} />
                       <span style={{ flex: 1 }}>
-                        <span style={{ display: 'block', fontSize: 14, fontWeight: 600, color: 'var(--color-text-primary)' }}>{l.label}</span>
+                        <span style={{ display: 'block', fontSize: 14, fontWeight: 600, color: 'var(--color-text-primary)' }}>{heading(l.label)}</span>
                         <span style={{ display: 'block', fontSize: 12, color: 'var(--color-text-secondary)', marginTop: 2 }}>{l.sub}</span>
                       </span>
                       <span aria-hidden="true" style={{ color: 'var(--color-text-muted)', fontSize: 16 }}>&rsaquo;</span>
@@ -618,7 +623,7 @@ export default function ProfilePage() {
             <>
               {/* Streak card */}
               <div style={cardStyle}>
-                <p style={sectionTitle}>Streak</p>
+                <p style={sectionTitle}>{heading("Streak")}</p>
                 <div style={{ display: 'flex', gap: 24 }}>
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -627,13 +632,13 @@ export default function ProfilePage() {
                         {profile.streak.current}d
                       </p>
                     </div>
-                    <p style={{ fontSize: 12, color: 'var(--color-text-secondary)', margin: '2px 0 0' }}>Current</p>
+                    <p style={{ fontSize: 12, color: 'var(--color-text-secondary)', margin: '2px 0 0' }}>{heading("Current")}</p>
                   </div>
                   <div>
                     <p style={{ ...monoValue, fontSize: 28, fontWeight: 700, margin: 0, color: 'var(--color-text-primary)' }}>
                       {profile.streak.best}d
                     </p>
-                    <p style={{ fontSize: 12, color: 'var(--color-text-secondary)', margin: '2px 0 0' }}>Best</p>
+                    <p style={{ fontSize: 12, color: 'var(--color-text-secondary)', margin: '2px 0 0' }}>{heading("Best")}</p>
                   </div>
                 </div>
               </div>
@@ -669,7 +674,7 @@ export default function ProfilePage() {
                 <div style={{ ...cardStyle, textAlign: 'center', padding: '32px 16px' }}>
                   <p style={{ fontSize: 32, margin: 0 }} aria-hidden="true">🏅</p>
                   <p style={{ fontSize: 14, color: 'var(--color-text-secondary)', margin: '8px 0 0' }}>
-                    Keep training to unlock badges.
+                    {heading("Keep training to unlock badges.")}
                   </p>
                 </div>
               )}
@@ -701,7 +706,7 @@ export default function ProfilePage() {
                       pointerEvents: 'none',
                     }}
                   />
-                  <p style={{ ...sectionTitle, color: 'var(--accent-hover, #FF2740)', margin: '0 0 6px' }}>Archetype</p>
+                  <p style={{ ...sectionTitle, color: 'var(--accent-hover, #FF2740)', margin: '0 0 6px' }}>{heading("Archetype")}</p>
                   <p style={{ fontSize: 20, fontWeight: 700, margin: 0, color: dna.archetype.color }}>
                     {dna.archetype.icon} {dna.archetype.name}
                   </p>
@@ -720,7 +725,7 @@ export default function ProfilePage() {
 
                 {/* Dimensional breakdown — mono scores + thin bars */}
                 <div style={cardStyle}>
-                  <p style={sectionTitle}>Dimensional Breakdown</p>
+                  <p style={sectionTitle}>{heading("Dimensional Breakdown")}</p>
                   {(() => {
                     const topKey = DNA_AXES.reduce(
                       (best, axis) => ((dna.scores[axis.key] ?? 0) > (dna.scores[best] ?? 0) ? axis.key : best),
@@ -769,7 +774,7 @@ export default function ProfilePage() {
               <div style={{ ...cardStyle, textAlign: 'center', padding: '32px 16px' }}>
                 <p style={{ fontSize: 40, margin: 0 }} aria-hidden="true">🧬</p>
                 <p style={{ fontFamily: 'var(--font-serif)', fontSize: 22, color: 'var(--color-text-primary)', margin: '12px 0 0' }}>
-                  Building Your DNA
+                  {heading("Building Your DNA")}
                 </p>
                 <p style={{ fontSize: 14, color: 'var(--color-text-secondary)', margin: '8px 0 0', lineHeight: 1.5 }}>
                   {dna.sessions_logged}/10 sessions completed. Keep training to unlock your full profile.
@@ -793,7 +798,7 @@ export default function ProfilePage() {
               <div style={{ ...cardStyle, textAlign: 'center', padding: '32px 16px' }}>
                 <p style={{ fontSize: 40, margin: 0 }} aria-hidden="true">🧬</p>
                 <p style={{ fontFamily: 'var(--font-serif)', fontSize: 22, color: 'var(--color-text-primary)', margin: '12px 0 0' }}>
-                  Performance DNA
+                  {heading("Performance DNA")}
                 </p>
                 <p style={{ fontSize: 14, color: 'var(--color-text-secondary)', margin: '8px 0 0', lineHeight: 1.5 }}>
                   Complete at least 10 sessions to unlock your Performance DNA profile.
@@ -818,10 +823,10 @@ export default function ProfilePage() {
               <div style={{ ...cardStyle, textAlign: 'center', padding: '32px 16px' }}>
                 <p style={{ fontSize: 40, margin: 0 }} aria-hidden="true">🏋️</p>
                 <p style={{ fontFamily: 'var(--font-serif)', fontSize: 22, color: 'var(--color-text-primary)', margin: '12px 0 0' }}>
-                  Recovery Telemetry
+                  {heading("Recovery Telemetry")}
                 </p>
                 <p style={{ fontSize: 14, color: 'var(--color-text-secondary)', margin: '8px 0 0', lineHeight: 1.5 }}>
-                  Complete some workouts to see your muscle recovery status.
+                  {heading("Complete some workouts to see your muscle recovery status.")}
                 </p>
               </div>
             )

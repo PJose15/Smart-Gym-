@@ -1,3 +1,5 @@
+import { useReducedMotion } from '../../src/hooks/useReducedMotion';
+import { useHeading } from '../../../signature/Language';
 import { useState, useCallback, useRef, useEffect } from 'react';
 import {
   View,
@@ -67,10 +69,17 @@ const ND = Platform.OS !== 'web';
 function BreathingCard({ children }: { children: React.ReactNode }) {
   const scale = useRef(new RNAnimated.Value(0.9)).current;
   const opacity = useRef(new RNAnimated.Value(0)).current;
+  const reduced = useReducedMotion();
   const breathe = useRef(new RNAnimated.Value(1)).current;
 
   useEffect(() => {
-    RNAnimated.parallel([
+    if (reduced) {
+      scale.setValue(1);
+      opacity.setValue(1);
+      breathe.setValue(1);
+      return;
+    }
+    const intro = RNAnimated.parallel([
       RNAnimated.spring(scale, {
         toValue: 1,
         tension: 40,
@@ -82,9 +91,9 @@ function BreathingCard({ children }: { children: React.ReactNode }) {
         duration: 600,
         useNativeDriver: ND,
       }),
-    ]).start();
-
-    RNAnimated.loop(
+    ]);
+    intro.start();
+    const loop = RNAnimated.loop(
       RNAnimated.sequence([
         RNAnimated.timing(breathe, {
           toValue: 1.02,
@@ -97,8 +106,10 @@ function BreathingCard({ children }: { children: React.ReactNode }) {
           useNativeDriver: ND,
         }),
       ]),
-    ).start();
-  }, []);
+    );
+    loop.start();
+    return () => { intro.stop(); loop.stop(); };
+  }, [scale, opacity, breathe, reduced]);
 
   const combinedScale = RNAnimated.multiply(scale, breathe);
 
@@ -116,6 +127,7 @@ function BreathingCard({ children }: { children: React.ReactNode }) {
 // ─── Screen ─────────────────────────────────────────────
 
 export default function ProfileScreen() {
+  const heading = useHeading();
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -393,12 +405,12 @@ export default function ProfileScreen() {
       <View style={styles.centered}>
         <BreathingCard>
           <Card style={styles.signInCard}>
-            <Text style={styles.signInTitle}>Sign In to Nexera</Text>
+            <Text style={styles.signInTitle}>{heading("Sign In to Nexera")}</Text>
             <Text variant="body" color="textSecondary" style={styles.signInSubtitle}>
               Sign in to track your workouts, view your progress, and manage your profile.
             </Text>
             <Button
-              title="Sign In / Sign Up"
+              title={heading("Sign In / Sign Up")}
               onPress={() => router.push('/auth')}
               style={styles.fullWidth}
             />

@@ -60,7 +60,7 @@ export default function OwnerDashboardPage() {
       try {
         const [res, activityRes] = await Promise.all([
           fetch('/api/owner/dashboard', { signal: controller.signal }),
-          fetch('/api/owner/activity', { signal: controller.signal }),
+          fetch('/api/owner/activity', { signal: controller.signal }).catch(() => null),
         ]);
         if (!mountedRef.current) return;
         if (!res.ok) {
@@ -69,14 +69,17 @@ export default function OwnerDashboardPage() {
           return;
         }
         const dashboard = await res.json();
+        if (!dashboard?.metrics || !Array.isArray(dashboard.machine_performance) || !Array.isArray(dashboard.peak_hours)) {
+          throw Error('Incomplete dashboard response');
+        }
         // Activity feed is best-effort — keep the previous list if it fails.
-        const activity: ActivityFeedItem[] | null = activityRes.ok
-          ? await activityRes.json()
+        const activity: ActivityFeedItem[] | null = activityRes?.ok
+          ? await activityRes.json().catch(() => null)
           : null;
         if (mountedRef.current) {
           setData((prev) => ({
             ...dashboard,
-            activity: activity ?? prev?.activity ?? [],
+            activity: Array.isArray(activity) ? activity : prev?.activity ?? [],
           }));
           setRefreshError(null);
           setLoading(false);

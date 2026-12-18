@@ -32,6 +32,7 @@ export function Directory({
   conversation,
   queued,
   replay,
+  discardPending,
   unit,
 }: DirectoryProps) {
   const { T, Box, Button, Field } = kit;
@@ -407,7 +408,16 @@ export function Directory({
     return (
       <>
         <Box kind="card">
-          {queued && replay && <Queue kit={kit} read={queued} retry={replay} />}
+          {queued && replay && (
+            <Queue
+              kit={kit}
+              read={queued}
+              retry={replay}
+              discard={discardPending}
+              unit={j.displayUnit || unit}
+              machines={machines}
+            />
+          )}
           <T kind="sub">Personal journal</T>
           <Button
             active={j.automatic !== false}

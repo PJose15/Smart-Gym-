@@ -4,6 +4,9 @@ import { logSet, replayQueuedSet, type LogSetInput } from '../sessionApi';
 import {
   enqueueEvent,
   clearQueue,
+  clearUnscopedEvents,
+  flushMemberQueue,
+  removePendingSet,
   pendingTrainingSets,
   flushQueue,
   getQueueSize,
@@ -60,4 +63,26 @@ it('does not overwrite a queue that could not be decoded', async () => {
   await AsyncStorage.setItem('@nexera/offline_queue', 'invalid');
   await expect(enqueueEvent('api:log-set', { ...set })).rejects.toThrow();
   expect(await AsyncStorage.getItem('@nexera/offline_queue')).toBe('invalid');
+});
+
+it('retains only identified retries on sign-out and scopes manual replay to one membership', async () => {
+  await enqueueEvent('other', { note: 'unscoped' });
+  for (const [member_id, gym_id] of [
+    ['m', 'g'],
+    ['m', 'elsewhere'],
+    ['other', 'g'],
+  ]) {
+    await enqueueEvent('api:log-set', { ...set, request_id: 'same', member_id, gym_id });
+  }
+  await clearUnscopedEvents();
+  expect(await getQueueSize()).toBe(3);
+  const post = jest.fn().mockResolvedValue(true);
+  expect(await flushMemberQueue('m', 'g', post)).toEqual({ flushed: 1, remaining: 2, dropped: 0 });
+  expect(post).toHaveBeenCalledTimes(1);
+  expect(post).toHaveBeenCalledWith('api:log-set', { ...set, request_id: 'same' });
+  await expect(removePendingSet('m', 'g', 'same')).rejects.toThrow();
+  expect(await getQueueSize()).toBe(2);
+  await removePendingSet('m', 'elsewhere', 'same');
+  expect(await pendingTrainingSets('other', 'g')).toHaveLength(1);
+  expect(await getQueueSize()).toBe(1);
 });

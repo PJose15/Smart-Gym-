@@ -1,3 +1,4 @@
+import { useLanguage } from '../../../signature/Language';
 import { useReducedMotion } from '../../src/hooks/useReducedMotion';
 import { useEffect, useRef } from 'react';
 import { Animated, Platform, TouchableOpacity, View, StyleSheet, Text } from 'react-native';
@@ -182,13 +183,14 @@ const headerStyles = StyleSheet.create({
 });
 
 export default function TabLayout() {
+  const { es } = useLanguage();
   const { count: unreadFeedCount } = useUnreadFeedCount();
   const { count: unreadNotifCount } = useUnreadNotifications();
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: colors.primary,
+        tabBarActiveTintColor: colors.primaryLight,
         tabBarInactiveTintColor: colors.textMuted,
         headerStyle: { backgroundColor: colors.background },
         headerTintColor: colors.white,
@@ -227,7 +229,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
+          title: es ? 'Inicio' : 'Home',
           tabBarAccessibilityLabel: 'Home tab',
           // Branded top bar per home.png: serif wordmark left, bell right.
           headerTitleAlign: 'left',
@@ -266,7 +268,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="train"
         options={{
-          title: 'Train',
+          title: es ? 'Entrenar' : 'Train',
           tabBarAccessibilityLabel: 'Training journal',
           tabBarIcon: ({ color, size, focused }) => (
             <AnimatedTabIcon name="barbell-outline" activeName="barbell" size={size} color={color} focused={focused} />
@@ -276,7 +278,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="feed"
         options={{
-          title: 'Feed',
+          title: es ? 'Comunidad' : 'Feed',
           href: null,
           tabBarAccessibilityLabel: 'Gym feed tab',
           tabBarBadge:
@@ -299,7 +301,7 @@ export default function TabLayout() {
         name="scan"
         options={{
           title: '',
-          tabBarAccessibilityLabel: 'Scan machine QR code',
+          tabBarAccessibilityLabel: es ? 'Escanear el código QR de la máquina' : 'Scan machine QR code',
           tabBarIcon: ({ focused }) => <ScanFab focused={focused} />,
         }}
       />
@@ -309,13 +311,13 @@ export default function TabLayout() {
           // Off the bar to match the design's 5-slot nav — reachable from the
           // feed header trophy button and challenge cards.
           href: null,
-          title: 'Challenges',
+          title: es ? 'Retos' : 'Challenges',
         }}
       />
       <Tabs.Screen
         name="progress"
         options={{
-          title: 'Progress',
+          title: es ? 'Progreso' : 'Progress',
           tabBarAccessibilityLabel: 'Workout progress tab',
           tabBarIcon: ({ color, size, focused }) => (
             <AnimatedTabIcon name="bar-chart-outline" activeName="bar-chart" size={size} color={color} focused={focused} />
@@ -325,7 +327,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="profile"
         options={{
-          title: 'You',
+          title: es ? 'Tú' : 'You',
           tabBarAccessibilityLabel: 'Profile tab',
           tabBarIcon: ({ color, size, focused }) => (
             <AnimatedTabIcon name="person-outline" activeName="person" size={size} color={color} focused={focused} />

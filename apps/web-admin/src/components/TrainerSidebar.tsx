@@ -66,7 +66,7 @@ export function TrainerSidebar() {
         <h1 style={{ margin: 0, fontSize: 18, fontWeight: 600, fontFamily: 'var(--font-serif)', letterSpacing: 3 }}>
           NEXERA
         </h1>
-        <span style={{ fontSize: 10, fontWeight: 600, color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+        <span style={{ fontSize: 10, fontWeight: 600, color: 'var(--accent-hover)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
           Trainer
         </span>
       </div>

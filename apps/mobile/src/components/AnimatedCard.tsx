@@ -1,3 +1,4 @@
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import { useEffect, useRef } from 'react';
 import { Animated, Platform, ViewStyle } from 'react-native';
 import { colors } from '../theme/colors';
@@ -12,6 +13,7 @@ interface AnimatedCardProps {
 }
 
 export function AnimatedCard({ children, index = 0, delay, style }: AnimatedCardProps) {
+  const reduced = useReducedMotion();
   const opacity = useRef(new Animated.Value(0)).current;
   const translateY = useRef(new Animated.Value(50)).current;
   const scale = useRef(new Animated.Value(0.85)).current;
@@ -19,7 +21,11 @@ export function AnimatedCard({ children, index = 0, delay, style }: AnimatedCard
   useEffect(() => {
     const staggerDelay = delay ?? index * 150;
 
-    Animated.parallel([
+    if (reduced) {
+      opacity.setValue(1); translateY.setValue(0); scale.setValue(1);
+      return;
+    }
+    const transition = Animated.parallel([
       Animated.timing(opacity, {
         toValue: 1,
         duration: 600,
@@ -40,8 +46,10 @@ export function AnimatedCard({ children, index = 0, delay, style }: AnimatedCard
         friction: 6,
         useNativeDriver: USE_NATIVE,
       }),
-    ]).start();
-  }, []);
+    ]);
+    transition.start();
+    return () => transition.stop();
+  }, [reduced, opacity, translateY, scale, index, delay]);
 
   return (
     <Animated.View

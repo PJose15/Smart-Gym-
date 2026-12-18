@@ -26,6 +26,7 @@ jest.mock('expo-notifications', () => ({
 jest.mock('expo-device', () => ({ isDevice: true }));
 
 jest.mock('expo-constants', () => ({
+  __esModule: true,
   default: { expoConfig: { extra: { eas: { projectId: 'test-project' } } } },
 }));
 
@@ -57,7 +58,8 @@ jest.mock('../events', () => ({
 
 // ─── Imports (after mocks) ────────────────────────────────────────────────────
 
-import { resolveNotificationRoute } from '../notificationService';
+import * as Notifications from 'expo-notifications';
+import { registerForPushNotifications, resolveNotificationRoute } from '../notificationService';
 import type { NotificationType } from '@nexera/types';
 
 // ─── Canonical 24 types ───────────────────────────────────────────────────────
@@ -153,3 +155,18 @@ describe('resolveNotificationRoute — static routes', () => {
     expect(resolveNotificationRoute('streak_milestone', {})).toBe('/(tabs)/profile');
   });
 });
+
+describe('notification consent',()=>{
+  it('does not prompt when the app starts without permission',async()=>{
+    (Notifications.getPermissionsAsync as jest.Mock).mockResolvedValueOnce({status:'undetermined'})
+    expect(await registerForPushNotifications()).toBeNull()
+    expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled()
+    expect(Notifications.getExpoPushTokenAsync).not.toHaveBeenCalled()
+  })
+  it('registers after an explicit settings action',async()=>{
+    (Notifications.getPermissionsAsync as jest.Mock).mockResolvedValueOnce({status:'undetermined'})
+    expect(await registerForPushNotifications(true)).toBe('ExpoToken[test]')
+    expect(Notifications.requestPermissionsAsync).toHaveBeenCalledTimes(1)
+    expect(Notifications.getExpoPushTokenAsync).toHaveBeenCalledWith({projectId:'test-project'})
+  })
+})

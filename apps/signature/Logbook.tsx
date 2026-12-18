@@ -1,3 +1,4 @@
+import { useLanguage } from './Language';
 import React, { useState, useEffect } from 'react';
 import { convertLoad, type Workout, type Unit } from '../../packages/utils/src/trainingJournal';
 import { display, prescription, type Kit, type ConversationRequest } from './kit';
@@ -182,19 +183,27 @@ export function RestClock({
     </Box>
   );
 }
-export type Pending = { date: string; machine: string; load: number; reps: number };
+export type Pending = { id?: string; date: string; machine: string; load: number; reps: number };
 export function Queue({
   kit,
   read,
   retry,
+  discard,
+  unit,
+  machines,
 }: {
   kit: Kit;
   read: () => Promise<Pending[]>;
   retry: () => Promise<unknown>;
+  discard?: (id: string) => Promise<void>;
+  unit: Unit;
+  machines: { id: string; name: string }[];
 }) {
   const [list, show] = useState<Pending[]>();
   const [error, report] = useState('');
   const [working, wait] = useState(false);
+  const [confirm, ask] = useState('');
+  const { es } = useLanguage();
   const { Box, T, Button } = kit;
   useEffect(() => {
     let active = true;
@@ -203,47 +212,84 @@ export function Queue({
         if (active) show(l);
       })
       .catch(() => {
-        if (active) report('Queue unavailable.');
+        if (active) report(es ? 'Cola no disponible.' : 'Queue unavailable.');
       });
     return () => {
       active = false;
     };
-  }, [read]);
+  }, [read, es]);
+  async function run(action: () => Promise<unknown>) {
+    wait(true);
+    report('');
+    ask('');
+    try {
+      await action();
+      show(await read());
+    } catch {
+      report(
+        es
+          ? 'No se pudo confirmar el cambio. Actualiza la lista.'
+          : 'Could not confirm this change. Refresh the queue.',
+      );
+      await read()
+        .then(show)
+        .catch(() => {});
+    } finally {
+      wait(false);
+    }
+  }
+  const formatted = (load: number) => display(convertLoad(load, 'lbs', unit)) + ' ' + unit;
   return (
     <Box kind="card">
-      <T kind="sub">Machine queue</T>
+      <T kind="sub">{es ? 'Series pendientes' : 'Machine queue'}</T>
       {error ? <T kind="notice">{error}</T> : null}
       {list && (
         <T>
           {list.length
             ? list.length +
-              ' pending · ' +
-              display(list.reduce((n, v) => n + v.load * v.reps, 0)) +
-              ' lbs awaiting confirmation'
-            : 'No pending machine sets'}
+              (es ? ' pendientes · ' : ' pending · ') +
+              formatted(list.reduce((n, v) => n + v.load * v.reps, 0)) +
+              (es ? ' por confirmar' : ' awaiting confirmation')
+            : es
+              ? 'No hay series pendientes'
+              : 'No pending machine sets'}
         </T>
       )}
-      {list?.map((q, i) => (
-        <T key={i}>
-          {q.date} · {display(q.load)} lbs × {q.reps}
-        </T>
-      ))}
-      <Button
-        disabled={working}
-        onPress={async () => {
-          wait(true);
-          report('');
-          try {
-            await retry();
-            show(await read());
-          } catch {
-            report('Retry failed. Local sets are still queued.');
-          } finally {
-            wait(false);
-          }
-        }}
-      >
-        Retry pending sets
+      {list?.map((q, i) => {
+        const id = q.id;
+        const name = machines.find((m) => m.id === q.machine)?.name;
+        return (
+          <Box key={id || i}>
+            {name && <T literal>{name}</T>}
+            <T>
+              {q.date} · {formatted(q.load)} × {q.reps}
+            </T>
+            {!!id &&
+              discard &&
+              (confirm === id ? (
+                <>
+                  <T kind="notice">
+                    {es
+                      ? 'Se eliminará el reintento de este dispositivo. Una serie ya enviada seguirá en tu historial.'
+                      : 'Remove this retry from this device? A set already received by the gym stays in History.'}
+                  </T>
+                  <Button disabled={working} onPress={() => void run(() => discard(id))}>
+                    {es ? 'Confirmar eliminación' : 'Confirm removal'}
+                  </Button>
+                  <Button disabled={working} onPress={() => ask('')}>
+                    Cancel
+                  </Button>
+                </>
+              ) : (
+                <Button disabled={working} onPress={() => ask(id)}>
+                  {es ? 'Quitar reintento' : 'Remove retry'}
+                </Button>
+              ))}
+          </Box>
+        );
+      })}
+      <Button disabled={working} onPress={() => void run(retry)}>
+        {es ? 'Reintentar series pendientes' : 'Retry pending sets'}
       </Button>
     </Box>
   );

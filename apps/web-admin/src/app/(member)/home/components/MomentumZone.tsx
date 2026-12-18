@@ -1,5 +1,6 @@
 'use client';
 
+import { useHeading } from '../../../../../../signature/Language';
 import type { LevelInfoData, WeeklyStatsData } from '@nexera/types';
 import { CSSProperties } from 'react';
 import { StreakFlame } from '@/components/gamification/StreakFlame';
@@ -54,12 +55,13 @@ const tileLabelStyle: CSSProperties = {
 };
 
 export function MomentumZone({ streak, weekSessions, level }: MomentumZoneProps) {
+  const heading = useHeading();
   // Week dots (7 days, filled for sessions this week)
   const dots = Array.from({ length: 7 }, (_, i) => i < weekSessions);
 
   return (
     <div style={{ animation: 'slideUpFade 0.4s ease-out 0.2s both' }}>
-      <div style={sectionLabelStyle}>Momentum</div>
+      <div style={sectionLabelStyle}>{heading("Momentum")}</div>
 
       <div style={{ display: 'flex', gap: 8 }}>
         {/* Streak tile */}
@@ -71,7 +73,7 @@ export function MomentumZone({ streak, weekSessions, level }: MomentumZoneProps)
           <div style={{ ...tileValueStyle, color: 'var(--color-streak, #FF6B35)' }}>
             {streak}
           </div>
-          <div style={tileLabelStyle}>Day Streak</div>
+          <div style={tileLabelStyle}>{heading("Day Streak")}</div>
         </div>
 
         {/* Week dots tile */}
@@ -89,7 +91,7 @@ export function MomentumZone({ streak, weekSessions, level }: MomentumZoneProps)
           <div style={{ ...tileValueStyle, color: 'var(--color-green, #00C896)' }}>
             {weekSessions}
           </div>
-          <div style={tileLabelStyle}>This Week</div>
+          <div style={tileLabelStyle}>{heading("This Week")}</div>
         </div>
 
         {/* Level tile */}

@@ -1,3 +1,5 @@
+import { useReducedMotion } from '../../src/hooks/useReducedMotion';
+import { useHeading } from '../../../signature/Language';
 import { useState, useCallback, useEffect, useRef } from 'react';
 import {
   View,
@@ -7,6 +9,7 @@ import {
   ActivityIndicator,
   Animated,
   Platform,
+  Linking,
 } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { useRouter } from 'expo-router';
@@ -57,9 +60,11 @@ const SCAN_TIPS = [
 ];
 
 export default function ScanScreen() {
+  const heading = useHeading();
   const router = useRouter();
   // Tab screens stay mounted when blurred — without this gate the camera
   // keeps running (battery/privacy) while the user is on another tab.
+  const reduced = useReducedMotion();
   const isFocused = useIsFocused();
   const [permission, requestPermission] = useCameraPermissions();
   const [scanned, setScanned] = useState(false);
@@ -80,6 +85,11 @@ export default function ScanScreen() {
   const laserAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
+    if (reduced || !isFocused || !permission?.granted) {
+      pulseAnim.setValue(1);
+      laserAnim.setValue(0.5);
+      return;
+    }
     const loop = Animated.loop(
       Animated.sequence([
         Animated.timing(pulseAnim, {
@@ -109,7 +119,7 @@ export default function ScanScreen() {
       loop.stop();
       laserLoop.stop();
     };
-  }, [pulseAnim, laserAnim]);
+  }, [pulseAnim, laserAnim, isFocused, reduced, permission?.granted]);
 
   const laserTranslate = laserAnim.interpolate({
     inputRange: [0, 1],
@@ -307,11 +317,18 @@ export default function ScanScreen() {
   }
 
   // ─── Permission: loading ────────────────────────────
+  const manual = (
+    <TouchableOpacity accessibilityRole="button" style={{minHeight:48,alignItems:'center',justifyContent:'center'}}
+      onPress={()=>router.push({pathname:'/(tabs)/train',params:{view:'Equipment'}})}>
+      <Text style={{color:colors.primaryLight}}>{heading('Find by name or QR code')}</Text>
+    </TouchableOpacity>
+  );
+
   if (!permission) {
     return (
       <View style={styles.container}>
         <Text variant="body" color="textSecondary">
-          Requesting camera permission...
+          {heading("Requesting camera permission...")}
         </Text>
       </View>
     );
@@ -327,19 +344,24 @@ export default function ScanScreen() {
         >
           <View style={styles.permissionContainer}>
             <Text variant="heading" style={styles.permissionTitle}>
-              Camera Access Required
+              {heading("Camera Access Required")}
             </Text>
             <Text variant="body" color="textSecondary" style={styles.message}>
-              Nexera needs your camera to scan QR codes on gym machines.
+              {heading("Nexera needs your camera to scan QR codes on gym machines.")}
             </Text>
-            <Button title="Grant Permission" onPress={requestPermission} />
+            {permission.canAskAgain || Platform.OS === 'web' ? (
+              <Button title={heading("Grant Permission")} onPress={requestPermission} />
+            ) : (
+              <Button title={heading("Open settings")} onPress={()=>void Linking.openSettings().catch(()=>setError(heading('Open camera settings manually')))} />
+            )}
+            {manual}
           </View>
 
           {/* Show enrichments even without camera permission */}
           {!loadingContext && recentMachines.length > 0 && (
             <AnimatedCard index={0} style={styles.enrichmentCard}>
               <Text variant="subheading" style={styles.sectionTitle}>
-                Recently Used Machines
+                {heading("Recently Used Machines")}
               </Text>
               <Text variant="caption" color="textSecondary" style={styles.sectionSubtitle}>
                 Tap to go directly — no scan needed
@@ -367,7 +389,7 @@ export default function ScanScreen() {
           {/* Tip */}
           <AnimatedCard index={1} style={styles.enrichmentCard}>
             <Text variant="caption" color="textSecondary" style={styles.tipLabel}>
-              Did you know?
+              {heading("Did you know?")}
             </Text>
             <Text variant="body" style={styles.tipText}>{todayTip}</Text>
           </AnimatedCard>
@@ -393,7 +415,7 @@ export default function ScanScreen() {
               style={styles.topGradient}
               pointerEvents="none"
             />
-            <Text style={styles.scanHeaderLabel}>SCAN MACHINE</Text>
+            <Text style={styles.scanHeaderLabel}>{heading("SCAN MACHINE")}</Text>
 
             {/* Viewfinder: crimson corner brackets + hairline frame + laser sweep */}
             <Animated.View
@@ -413,9 +435,9 @@ export default function ScanScreen() {
               </View>
             </Animated.View>
 
-            <Text style={styles.scanningLabel}>SCANNING…</Text>
+            <Text style={styles.scanningLabel}>{heading("SCANNING…")}</Text>
             <Text variant="body" color="white" style={styles.hint}>
-              Point at a machine QR code
+              {heading("Point at a machine QR code")}
             </Text>
           </View>
         </CameraView>
@@ -439,16 +461,17 @@ export default function ScanScreen() {
             showsVerticalScrollIndicator={false}
             contentContainerStyle={styles.bottomPanelContent}
           >
+          {manual}
           {/* 1. Scan Stats Strip */}
           <View style={styles.statsStrip}>
             <View style={styles.statPill}>
               <Text variant="label" style={styles.statValue}>{scanCountToday}</Text>
-              <Text variant="caption" color="textSecondary" style={styles.statLabel}>scans today</Text>
+              <Text variant="caption" color="textSecondary" style={styles.statLabel}>{heading("scans today")}</Text>
             </View>
             <View style={styles.statDivider} />
             <View style={styles.statPill}>
               <Text variant="label" style={styles.statValue}>{totalUniqueMachines}</Text>
-              <Text variant="caption" color="textSecondary" style={styles.statLabel}>machines used</Text>
+              <Text variant="caption" color="textSecondary" style={styles.statLabel}>{heading("machines used")}</Text>
             </View>
             {loadingContext && (
               <>
@@ -471,7 +494,7 @@ export default function ScanScreen() {
               accessibilityLabel={`Up next in your program: ${programMachine.machine_name}`}
             >
               <Text variant="caption" color="primary" style={styles.programLabel}>
-                Up next in your program
+                {heading("Up next in your program")}
               </Text>
               <Text variant="body" style={styles.programName}>
                 {programMachine.machine_name}
@@ -542,12 +565,12 @@ export default function ScanScreen() {
             <View style={styles.statsStrip}>
               <View style={styles.statPill}>
                 <Text variant="label" style={styles.statValue}>{scanCountToday}</Text>
-                <Text variant="caption" color="textSecondary" style={styles.statLabel}>scans today</Text>
+                <Text variant="caption" color="textSecondary" style={styles.statLabel}>{heading("scans today")}</Text>
               </View>
               <View style={styles.statDivider} />
               <View style={styles.statPill}>
                 <Text variant="label" style={styles.statValue}>{totalUniqueMachines}</Text>
-                <Text variant="caption" color="textSecondary" style={styles.statLabel}>machines used</Text>
+                <Text variant="caption" color="textSecondary" style={styles.statLabel}>{heading("machines used")}</Text>
               </View>
               {loadingContext && (
                 <>
@@ -570,7 +593,7 @@ export default function ScanScreen() {
                 accessibilityLabel={`Up next in your program: ${programMachine.machine_name}`}
               >
                 <Text variant="caption" color="primary" style={styles.programLabel}>
-                  Up next in your program
+                  {heading("Up next in your program")}
                 </Text>
                 <Text variant="body" style={styles.programName}>
                   {programMachine.machine_name}
@@ -632,7 +655,7 @@ export default function ScanScreen() {
             {error}
           </Text>
           <Button
-            title="Scan Again"
+            title={heading("Scan Again")}
             onPress={() => { setScanned(false); setError(null); }}
           />
         </View>

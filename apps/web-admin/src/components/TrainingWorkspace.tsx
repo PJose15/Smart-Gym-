@@ -1,11 +1,11 @@
 'use client';
 
-import {StationScanner} from './StationScanner';
+import { StationScanner } from './StationScanner';
 import { ink } from '../../../signature/community';
 import React, { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useOfflineSync } from '@/lib/hooks/useOfflineSync';
-import { getPendingSets } from '@/lib/stores/offlineQueueStore';
+import { discardPendingSet, getPendingSets } from '@/lib/stores/offlineQueueStore';
 import { useMember } from '@/lib/contexts/MemberContext';
 import { createClient } from '@/lib/supabase/client';
 import { Training } from '../../../signature/Training';
@@ -14,7 +14,7 @@ import { sections, type Kit, type Destination } from '../../../signature/kit';
 import styles from './TrainingWorkspace.module.css';
 
 const kit: Kit = {
-  Scanner:StationScanner,
+  Scanner: StationScanner,
   Brand: ({ club: c, full }) => (
     <div
       style={{
@@ -182,6 +182,7 @@ export function TrainingWorkspace({ view }: { view?: string }) {
           (await getPendingSets())
             .filter((q) => q.member_id === source.who.member && q.gym_id === source.who.gym)
             .map((q) => ({
+              id: q.id,
               machine: q.machine_id,
               date: q.session_date,
               load: q.set.weight_lbs,
@@ -189,6 +190,7 @@ export function TrainingWorkspace({ view }: { view?: string }) {
             }))
         }
         replay={syncPending}
+        discardPending={(id) => discardPendingSet(id, source.who.member, source.who.gym)}
         pending={async (date) =>
           (await getPendingSets()).some(
             (q) =>

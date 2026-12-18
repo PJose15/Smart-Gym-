@@ -1,5 +1,6 @@
 'use client';
 
+import { useLanguage } from '../../../../signature/Language';
 import { usePathname, useRouter } from 'next/navigation';
 import { CSSProperties } from 'react';
 
@@ -120,6 +121,8 @@ interface BottomNavProps {
 }
 
 export function BottomNav({ unreadCheckIn }: BottomNavProps) {
+  const { es } = useLanguage();
+  const labels: Record<string,string> = { Home: 'Inicio', Train: 'Entrenar', Progress: 'Progreso', You: 'Tú' };
   const pathname = usePathname();
   const router = useRouter();
 
@@ -127,6 +130,7 @@ export function BottomNav({ unreadCheckIn }: BottomNavProps) {
     pathname === path || (pathname?.startsWith(path + '/') ?? false);
 
   const renderTab = (tab: NavTab) => {
+    const title = es ? labels[tab.label] : tab.label;
     const active = isActive(tab.path) || (tab.path === '/program/train' && pathname === '/program');
     // Unread check-in gold dot lives on Profile (check-ins moved off the bar
     // with the Program tab — Profile is where the member reads them now).
@@ -136,7 +140,7 @@ export function BottomNav({ unreadCheckIn }: BottomNavProps) {
         key={tab.path}
         role="tab"
         aria-selected={active}
-        aria-label={showGoldDot ? `${tab.label} (unread check-in)` : tab.label}
+        aria-label={showGoldDot ? title + (es ? ' (mensaje sin leer)' : ' (unread check-in)') : title}
         onClick={() => router.push(tab.path)}
         style={tabStyle}
       >
@@ -166,7 +170,7 @@ export function BottomNav({ unreadCheckIn }: BottomNavProps) {
           textTransform: 'uppercase',
           letterSpacing: '0.05em',
         }}>
-          {tab.label}
+          {title}
         </span>
         {active && (
           <div style={{
@@ -182,13 +186,13 @@ export function BottomNav({ unreadCheckIn }: BottomNavProps) {
   };
 
   return (
-    <nav style={navStyle} role="tablist" aria-label="Main navigation">
+    <nav style={navStyle} role="tablist" aria-label={es ? 'Navegación principal' : 'Main navigation'}>
       {LEFT_TABS.map(renderTab)}
       <div style={fabWrapperStyle}>
         <button
           role="tab"
           aria-selected={isActive('/program/equipment')}
-          aria-label="Scan or find equipment"
+          aria-label={es ? 'Escanear o buscar equipo' : 'Scan or find equipment'}
           onClick={() => router.push('/program/equipment')}
           style={isActive('/program/equipment') ? fabActiveStyle : fabStyle}
         >

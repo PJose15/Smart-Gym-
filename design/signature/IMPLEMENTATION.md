@@ -1,6 +1,6 @@
 # Signature in the apps
 
-The [approved designs](README.md) cover all 39 phases. This branch includes the app changes below on top of the stage 6 codebase. Each row distinguishes working paths, including existing features, from the remaining design work. The interactive studies use fictional data. Neither app loads a study as a production screen.
+The [approved designs](README.md) cover all 39 phases. This branch includes the app changes below on top of the stage 6 codebase. Each row distinguishes working paths, including existing features, from the remaining design work. The interactive studies use fictional data. [Release verification](#verification) separates repeatable checks from outstanding live validation. Neither app loads a study as a production screen.
 
 ## Start here
 
@@ -43,15 +43,15 @@ Apply these migrations in order after 043 before releasing the clients. This bra
 | 15 | First visit, returning-member shortcut, phone verification and separate role gateways. Expo opens staff and platform sign-in at the configured HTTPS site. | Member features run in Expo. Staff, owner and platform workspaces use responsive web on phones. |
 | 16 | Home shortcuts connect today’s plan to Agenda, Week, Coach and Community. | Agenda is a personal plan, separate from trainer assignments. |
 | 17 | Recap, reviewed edits, undo, routine saving and opt-in sharing with caption, name and volume controls. Remove shared posts from You. | Gym publishing uses a daily receipt. Copies sent through device sharing cannot be recalled. |
-| 18 | Alerts, read history, push controls, opt-in daily agenda or Monday recap and local quiet hours. | Server delivery needs migration 047, scheduler configuration and push permissions. The digest reads synced visits. |
-| 19 | Local restore, pending sets, retries, durable identifiers, autosync, manual refresh and conflict review. Mobile can reopen a cached gym while offline with a valid local session. | First sign-in needs connectivity. Cross-device conflicts require a choice. |
+| 18 | Alerts, read history, push controls, opt-in daily agenda or Monday recap and local quiet hours. | Server delivery needs migration 047, scheduler configuration, an EAS project and push permissions. Native permission prompts require a settings action. The digest reads synced visits. |
+| 19 | Local restore, member-scoped retries, reviewed queue removal, durable identifiers, autosync, manual refresh and conflict review. Identified mobile sets survive sign-out. Mobile can reopen a cached gym while offline with a valid local session. | First sign-in needs connectivity. Cross-device conflicts require a choice. |
 | 20 | Train reads trainer templates and active generated programs. Members can prepare, schedule and accept personal targets. | Personal edits leave trainer assignments intact. |
 | 21 | Search names, QR codes, areas and muscles. Filter by zone and review setup, recent activity, pins and similar equipment. | The activity window covers unfinished sessions updated in ten minutes. It cannot guarantee availability or indoor directions. |
 | 22 | Trainer desk with reminders, retained portfolio filters and sorting, split preview, keyboard navigation, journal, messaging and schedule proposals. | Reminder changes and proposal acceptance are separate operations. |
-| 23 | Reduced motion, native motion preferences, large text, visible focus, keyboard controls, status feedback and celebrations. | Physical device and screen reader testing remains. |
+| 23 | Reduced motion on sign-in, cards, tabs, scan, progress and profile, large training text, visible focus, keyboard controls, status feedback and celebrations. | Physical device and screen reader testing remains. |
 | 24 | Owner color and headline preview, dual branding on Train, a quiet workout surface and a club home with approved logo, hours and feed options. | Uses the gym’s existing settings. Logo display depends on an allowed HTTPS image source. |
 | 25 | Responsive rails and docks, wrapping tabs and split trainer portfolio with retained selection. | Full records open on their existing routes. |
-| 26 | English and Puerto Rican Spanish training controls, bilingual exercise search, original coaching text, display units and adjacent stack increments. | Some dynamic and older screens remain English. A member verifies the actual setting on each machine. |
+| 26 | Device language detection, saved English and Spanish preferences, bilingual sign-in, core navigation and training controls, bilingual exercise search, original coaching text and adjacent stack increments. | Some dynamic and older screens remain English. A member verifies the actual setting on each machine. |
 | 27 | Independent program, equipment and history reads with retry, local journal fallback and first-use actions. | First sign-in still requires connectivity. |
 | 28 | Inline set edits, guided entry, save review, schedule confirmation and two-step destructive actions. | Existing staff forms keep their own validation. |
 | 29 | Search sections, workouts, routines and equipment. Pin shortcuts and filter staff directories. | Search respects each workspace’s data scope. |
@@ -68,7 +68,26 @@ Apply these migrations in order after 043 before releasing the clients. This bra
 
 ## Verification
 
-* Run workspace type checks and lint, the web production build, Expo exports for iOS and Android, web and mobile Jest, and both Vitest suites.
+Run these from the workspace root on Node 22 with the pinned pnpm version. Install Chrome for the browser checks. Use a fresh checkout or clean build outputs to exclude stale assets. The build and browser jobs use synthetic fixtures.
+
+```sh
+pnpm install --frozen-lockfile
+export NEXT_PUBLIC_SUPABASE_URL=https://placeholder.supabase.co
+export NEXT_PUBLIC_SUPABASE_ANON_KEY=placeholder
+export NEXT_PUBLIC_APP_URL=https://placeholder.vercel.app
+export EXPO_PUBLIC_SUPABASE_URL="$NEXT_PUBLIC_SUPABASE_URL"
+export EXPO_PUBLIC_SUPABASE_ANON_KEY="$NEXT_PUBLIC_SUPABASE_ANON_KEY"
+export EXPO_PUBLIC_API_URL="$NEXT_PUBLIC_APP_URL"
+pnpm preflight
+```
+
+* `pnpm test` runs both packages, web Jest, mobile services, [iOS and Android component tests](../../apps/mobile/native-tests/auth.nativecheck.tsx), and both database suites. `pnpm test:db` runs [transaction checks](../../supabase/tests/signature.mjs) and [all migrations](../../supabase/tests/release.mjs) in separate in-memory PostgreSQL instances. Authentication, file storage and scheduler interfaces are simulated.
+* `pnpm build:web` builds Next. `pnpm build:mobile` exports iOS, Android and Expo web bundles. `pnpm test:browser` runs [Chrome and axe](../../scripts/release-browser.mjs) against both local web builds. The tests exercise public access, permission denials, membership retry, workout completion, saving and reloading routines, language persistence, trainer and owner layouts, and hourly comparisons. Member and staff responses use synthetic records. Never release builds made with the placeholder environment.
 * [Training tests](../../apps/web-admin/src/components/__tests__/Signature.test.tsx) exercise save, restore, sync, conflicts, proposals, reviewed corrections, sharing, QR camera cleanup and kickoff. [Mobile queue tests](../../apps/mobile/src/lib/__tests__/signatureSync.test.ts) cover receipt replay, storage errors and concurrent writes. [Calculation tests](../../packages/utils/src/__tests__/trainingInsights.test.ts) cover mixed units, date boundaries, comparisons, recurrence, QR inputs and proposals.
-* [Database checks](../../supabase/tests/signature.mjs) run against an isolated PostgreSQL fixture. From the repository root run `node supabase/tests/signature.mjs` with `@electric-sql/pglite` 0.3.14 available or set `PGLITE_MODULE` to its local ESM entry. The fixture supplies minimal membership and authentication tables and exercises the new functions. It skips the hosted cron scheduler.
-* Before releasing, verify live test memberships on two devices, offline reconnection, real QR labels, push permissions and quiet hours, staff role transitions, screen readers and sandbox billing. The automated checks do not send messages or trigger real billing.
+
+### Checks requiring release infrastructure
+
+* Use a staging database with migrations through 048 and a test gym. Verify two independent memberships, sign-out and sign-in, overlapping edits, offline reconnection, correction receipts, cross-gym isolation and all staff roles against the hosted policies.
+* Build signed clients with the real API URL, Supabase public keys and public `EAS_PROJECT_ID`. Verify camera denial and recovery, physical QR labels, image selection, app backgrounding, push-token registration and deactivation, and notification routing on iOS and Android. Test text scaling, VoiceOver and TalkBack on actual devices.
+* Verify SMS login, hosted digest scheduling, quiet hours, test-mode subscription checkout and webhooks, and the configured AI provider in staging. No live SMS, billing, push delivery or model calls occur in the automated checks.
+* Keep Phase 40 and production rollout separate until these checks pass.

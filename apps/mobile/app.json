@@ -25,6 +25,9 @@
       "package": "com.nexera.app",
       "permissions": [
         "android.permission.CAMERA"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
       ]
     },
     "web": {
@@ -36,7 +39,17 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Nexera needs camera access to scan QR codes on gym machines."
+          "cameraPermission": "Nexera needs camera access to scan QR codes on gym machines.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Nexera uses a photo you select for your profile.",
+          "cameraPermission": "Nexera needs camera access to scan QR codes on gym machines.",
+          "microphonePermission": false
         }
       ],
       "expo-secure-store",

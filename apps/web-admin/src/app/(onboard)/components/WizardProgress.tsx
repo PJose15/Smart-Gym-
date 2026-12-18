@@ -78,6 +78,7 @@ export function WizardProgress({ currentStep }: WizardProgressProps) {
               <div style={stepWrapStyle}>
                 <div
                   style={dotStyle}
+                  role="img"
                   aria-current={isActive ? 'step' : undefined}
                   aria-label={`Step ${step}: ${label}${isComplete ? ' (completed)' : isActive ? ' (current)' : ''}`}
                 >

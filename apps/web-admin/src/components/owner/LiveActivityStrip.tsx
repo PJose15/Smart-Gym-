@@ -120,7 +120,7 @@ export function LiveActivityStrip() {
             {currentEvent.text}
           </div>
         ) : (
-          <div style={{ ...eventTextStyle, color: 'var(--color-text-disabled)' }}>
+          <div style={{ ...eventTextStyle, color: 'var(--color-text-muted)' }}>
             Waiting for activity...
           </div>
         )}

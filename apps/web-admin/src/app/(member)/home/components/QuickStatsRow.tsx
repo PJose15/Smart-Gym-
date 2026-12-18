@@ -1,5 +1,6 @@
 'use client';
 
+import { useHeading } from '../../../../../../signature/Language';
 import type { WeeklyStatsData } from '@nexera/types';
 import { CSSProperties } from 'react';
 import { useWeightUnit } from '@/lib/contexts/MemberContext';
@@ -26,6 +27,7 @@ const tileStyle: CSSProperties = {
 };
 
 export function QuickStatsRow({ stats }: QuickStatsRowProps) {
+  const heading = useHeading();
   const unit = useWeightUnit();
 
   const tiles: StatTile[] = [
@@ -48,7 +50,7 @@ export function QuickStatsRow({ stats }: QuickStatsRowProps) {
             {tile.value}
           </div>
           <div style={{ fontSize: 9, color: 'var(--color-text-muted)', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            {tile.label}
+            {heading(tile.label)}
           </div>
         </div>
       ))}

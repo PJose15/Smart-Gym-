@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "build:android": "eas build --platform android --profile preview",
     "build:ios": "eas build --platform ios --profile preview",
-    "test": "jest --passWithNoTests"
+    "test": "jest",
+    "test:native": "jest --config jest.native.cjs --runInBand"
   },
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.2",
@@ -40,6 +41,7 @@
     "expo-router": "~4.0.0",
     "expo-secure-store": "~14.0.0",
     "expo-status-bar": "~2.0.0",
+    "expo-system-ui": "~4.0.9",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-native": "0.76.9",

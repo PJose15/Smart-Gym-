@@ -4,6 +4,7 @@
  * card): L2 card, 22px radius, hairline border, crimson kicker, mono
  * set/rep numbers, crimson CTA with glow.
  */
+import { useHeading } from '../../../../signature/Language';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Text } from '../Text';
@@ -51,14 +52,15 @@ function ExerciseRow({ exercise, position }: { exercise: TodayExercise; position
 }
 
 function ViewProgramLink({ onPress }: { onPress: () => void }) {
+  const heading = useHeading();
   return (
     <TouchableOpacity
       onPress={onPress}
       accessibilityRole="link"
-      accessibilityLabel="View full program"
+      accessibilityLabel={heading("View full program")}
       style={linkStyles.container}
     >
-      <Text style={linkStyles.text}>View full program →</Text>
+      <Text style={linkStyles.text}>{heading("View full program →")}</Text>
     </TouchableOpacity>
   );
 }
@@ -73,6 +75,7 @@ export function TodayZone({
   coachingMessage,
   coachingSource,
 }: TodayZoneProps) {
+  const heading = useHeading();
   const router = useRouter();
 
   // Active workout — show continue button
@@ -81,7 +84,7 @@ export function TodayZone({
       <AnimatedCard index={1} style={sectionStyles.card}>
         <View style={sectionStyles.cardHeader}>
           <View style={[sectionStyles.statusDot, { backgroundColor: colors.success }]} />
-          <Text style={sectionStyles.cardTitle}>Workout in Progress</Text>
+          <Text style={sectionStyles.cardTitle}>{heading("Workout in Progress")}</Text>
         </View>
         <TouchableOpacity
           style={[sectionStyles.cta, sectionStyles.ctaSuccess]}
@@ -90,7 +93,7 @@ export function TodayZone({
           accessibilityRole="button"
           accessibilityLabel="Continue workout"
         >
-          <Text style={sectionStyles.ctaText}>Continue Workout →</Text>
+          <Text style={sectionStyles.ctaText}>{heading("Continue Workout →")}</Text>
         </TouchableOpacity>
       </AnimatedCard>
     );
@@ -103,7 +106,7 @@ export function TodayZone({
         <View style={sectionStyles.doneHeader}>
           <Text style={sectionStyles.doneEmoji}>{'✅'}</Text>
           <View>
-            <Text style={sectionStyles.doneTitle}>All done for today!</Text>
+            <Text style={sectionStyles.doneTitle}>{heading("All done for today!")}</Text>
             <Text style={sectionStyles.doneSubtitle}>
               Great work completing {todayWorkout.dayName}. Time to recover.
             </Text>
@@ -112,7 +115,7 @@ export function TodayZone({
 
         {nextDayPreview && (
           <View style={sectionStyles.nextPreview}>
-            <Text style={sectionStyles.nextLabel}>NEXT UP</Text>
+            <Text style={sectionStyles.nextLabel}>{heading("NEXT UP")}</Text>
             <Text style={sectionStyles.nextName}>{nextDayPreview.name}</Text>
             <Text style={sectionStyles.nextMeta}>
               {nextDayPreview.exerciseCount} exercise{nextDayPreview.exerciseCount !== 1 ? 's' : ''}
@@ -154,7 +157,7 @@ export function TodayZone({
       <AnimatedCard index={1} style={sectionStyles.card}>
         <View style={sectionStyles.cardHeader}>
           <View style={sectionStyles.headerText}>
-            <Text style={sectionStyles.kicker}>TODAY</Text>
+            <Text style={sectionStyles.kicker}>{heading("TODAY")}</Text>
             <Text style={sectionStyles.dayName}>{todayWorkout.dayName}</Text>
           </View>
           <View style={sectionStyles.metaChip}>
@@ -177,7 +180,7 @@ export function TodayZone({
           accessibilityRole="button"
           accessibilityLabel="Start today's workout"
         >
-          <Text style={sectionStyles.ctaText}>Start today's workout →</Text>
+          <Text style={sectionStyles.ctaText}>{heading("Start today's workout →")}</Text>
         </TouchableOpacity>
 
         <ViewProgramLink onPress={() => router.push('/program' as any)} />
@@ -190,21 +193,21 @@ export function TodayZone({
     <AnimatedCard index={1} style={sectionStyles.card}>
       <View style={sectionStyles.cardHeader}>
         <View style={sectionStyles.headerText}>
-          <Text style={sectionStyles.kicker}>TODAY</Text>
-          <Text style={sectionStyles.dayName}>Freestyle session</Text>
+          <Text style={sectionStyles.kicker}>{heading("TODAY")}</Text>
+          <Text style={sectionStyles.dayName}>{heading("Freestyle session")}</Text>
         </View>
       </View>
       <Text style={sectionStyles.freeText}>
-        Scan any machine to start logging. No plan needed.
+        {heading("Scan any machine to start logging. No plan needed.")}
       </Text>
       <TouchableOpacity
         style={sectionStyles.cta}
         onPress={() => router.push('/(tabs)/scan')}
         activeOpacity={0.8}
         accessibilityRole="button"
-        accessibilityLabel="Open scanner"
+        accessibilityLabel={heading("Open scanner")}
       >
-        <Text style={sectionStyles.ctaText}>Open Scanner →</Text>
+        <Text style={sectionStyles.ctaText}>{heading("Open Scanner →")}</Text>
       </TouchableOpacity>
     </AnimatedCard>
   );
@@ -235,7 +238,7 @@ const sectionStyles = StyleSheet.create({
   kicker: {
     fontSize: typography.labelSize,
     fontFamily: typography.fontSemiBold,
-    color: colors.primary,
+    color: colors.primaryLight,
     letterSpacing: 1.2,
     textTransform: 'uppercase',
   },
@@ -328,7 +331,7 @@ const sectionStyles = StyleSheet.create({
   nextLabel: {
     fontSize: 10,
     fontFamily: typography.fontSemiBold,
-    color: colors.primary,
+    color: colors.primaryLight,
     letterSpacing: 1.2,
     marginBottom: 4,
   },
@@ -371,7 +374,7 @@ const sectionStyles = StyleSheet.create({
   coachingLabel: {
     fontSize: 11,
     fontFamily: typography.fontSemiBold,
-    color: colors.primary,
+    color: colors.primaryLight,
     textTransform: 'uppercase',
     letterSpacing: 1,
     marginBottom: 4,

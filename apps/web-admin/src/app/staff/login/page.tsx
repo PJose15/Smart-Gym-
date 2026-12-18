@@ -1,5 +1,7 @@
 'use client';
 
+import { useLanguage } from '../../../../../signature/Language';
+
 import { useState, FormEvent, CSSProperties } from 'react';
 import { useRouter } from 'next/navigation';
 
@@ -15,7 +17,8 @@ const pageStyle: CSSProperties = {
 const cardStyle: CSSProperties = {
   width: '100%',
   maxWidth: 400,
-  padding: 32,
+  boxSizing: 'border-box',
+  padding: 'clamp(18px, 6vw, 32px)',
   backgroundColor: 'var(--color-bg-raised)',
   borderRadius: 'var(--radius-lg)',
   boxShadow: 'var(--shadow-lg)',
@@ -46,6 +49,7 @@ const buttonStyle: CSSProperties = {
 };
 
 export default function StaffLoginPage() {
+  const { es, setLanguage } = useLanguage();
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -88,17 +92,54 @@ export default function StaffLoginPage() {
   return (
     <div style={pageStyle}>
       <div style={cardStyle}>
-        <h1 style={{ margin: '0 0 8px', fontSize: 'var(--text-xl)', fontWeight: 600 }}>Staff Login</h1>
-        <p style={{ margin: '0 0 24px', color: 'var(--color-text-muted)', fontSize: 'var(--text-sm)' }}>
-          Sign in with your staff email and password.
-        </p>
+        <button
+          type="button"
+          onClick={() => setLanguage(es ? 'en' : 'es')}
+          style={{
+            display: 'block',
+            marginLeft: 'auto',
+            background: 'none',
+            color: 'var(--color-blue-light)',
+            border: 0,
+            minHeight: 44,
+            cursor: 'pointer',
+          }}
+        >
+          {es ? 'English' : 'Español'}
+        </button>
+        <header className="signature-brand">
+          <h1 style={{ margin: '0 0 8px', fontSize: 'var(--text-xl)', fontWeight: 600 }}>
+            {es ? 'Personal del gimnasio' : 'Staff Login'}
+          </h1>
+          <p
+            style={{
+              margin: '0 0 24px',
+              color: 'var(--color-text-muted)',
+              fontSize: 'var(--text-sm)',
+            }}
+          >
+            {es
+              ? 'Ingresa con tu correo y contraseña de personal.'
+              : 'Sign in with your staff email and password.'}
+          </p>
+        </header>
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div>
-            <label style={{ display: 'block', marginBottom: 6, fontSize: 'var(--text-sm)', color: 'var(--color-text-muted)' }}>
-              Email
+            <label
+              htmlFor="email"
+              style={{
+                display: 'block',
+                marginBottom: 6,
+                fontSize: 'var(--text-sm)',
+                color: 'var(--color-text-muted)',
+              }}
+            >
+              {es ? 'Correo electrónico' : 'Email'}
             </label>
             <input
+              id="email"
+              autoComplete="username"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -109,21 +150,36 @@ export default function StaffLoginPage() {
           </div>
 
           <div>
-            <label style={{ display: 'block', marginBottom: 6, fontSize: 'var(--text-sm)', color: 'var(--color-text-muted)' }}>
-              Password
+            <label
+              htmlFor="password"
+              style={{
+                display: 'block',
+                marginBottom: 6,
+                fontSize: 'var(--text-sm)',
+                color: 'var(--color-text-muted)',
+              }}
+            >
+              {es ? 'Contraseña' : 'Password'}
             </label>
             <input
+              id="password"
+              autoComplete="current-password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter your password"
+              placeholder={es ? 'Ingresa tu contraseña' : 'Enter your password'}
               required
               style={inputStyle}
             />
           </div>
 
           {error && (
-            <p style={{ margin: 0, color: 'var(--color-red-light)', fontSize: 'var(--text-sm)' }}>{error}</p>
+            <p
+              role="alert"
+              style={{ margin: 0, color: 'var(--color-red-light)', fontSize: 'var(--text-sm)' }}
+            >
+              {error}
+            </p>
           )}
 
           <button
@@ -131,7 +187,7 @@ export default function StaffLoginPage() {
             disabled={loading}
             style={{ ...buttonStyle, opacity: loading ? 0.6 : 1 }}
           >
-            {loading ? 'Signing in...' : 'Sign In'}
+            {es ? (loading ? 'Ingresando…' : 'Ingresar') : loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
       </div>

@@ -462,6 +462,7 @@
 .signature-brand { background:linear-gradient(90deg,#0a0a0cf5,#0a0a0c99),url('/signature-training.webp') 50% 38% / cover; padding:26px 18px; border-radius:18px; margin-bottom:18px; }
 .signature-brand h1 { font:700 32px/1.22 var(--font-serif); margin:0; }
 .signature-brand p { font-size:14px; color:#f3f0f4; margin:10px 0 0; }
+.skeleton { box-sizing: border-box; max-width: 100%; }
 :where(button,a,input,textarea,select):focus-visible { outline:3px solid #ff8295 !important; outline-offset:3px; }
 @media(max-width:760px){
  .signature-shell > main { padding:19px 14px calc(96px + env(safe-area-inset-bottom)) !important; width:100%; box-sizing:border-box; }

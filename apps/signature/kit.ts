@@ -73,6 +73,7 @@ export type Props = {
   kit: Kit;
   source: Source;
   queued?: () => Promise<import('./Logbook').Pending[]>;
+  discardPending?: (id: string) => Promise<void>;
   replay?: () => Promise<unknown>;
   pending?: (date: string) => Promise<boolean>;
   initial: Page;

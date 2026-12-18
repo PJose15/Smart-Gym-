@@ -1,4 +1,5 @@
-import { useEffect, useRef, useCallback } from 'react';
+import { useReducedMotion } from '../hooks/useReducedMotion';
+import { useRef, useCallback } from 'react';
 import { Animated, Platform, ViewStyle } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 
@@ -10,16 +11,23 @@ interface AnimatedScreenProps {
 }
 
 export function AnimatedScreen({ children, style }: AnimatedScreenProps) {
+  const reduced = useReducedMotion();
   const opacity = useRef(new Animated.Value(0)).current;
   const translateY = useRef(new Animated.Value(60)).current;
   const scale = useRef(new Animated.Value(0.92)).current;
 
   const animate = useCallback(() => {
+    if (reduced) {
+      opacity.setValue(1);
+      translateY.setValue(0);
+      scale.setValue(1);
+      return;
+    }
     opacity.setValue(0);
     translateY.setValue(60);
     scale.setValue(0.92);
 
-    Animated.parallel([
+    const transition = Animated.parallel([
       Animated.timing(opacity, {
         toValue: 1,
         duration: 500,
@@ -37,18 +45,12 @@ export function AnimatedScreen({ children, style }: AnimatedScreenProps) {
         friction: 7,
         useNativeDriver: USE_NATIVE,
       }),
-    ]).start();
-  }, [opacity, translateY, scale]);
+    ]);
+    transition.start();
+    return () => transition.stop();
+  }, [opacity, translateY, scale, reduced]);
 
-  useFocusEffect(
-    useCallback(() => {
-      animate();
-    }, [animate]),
-  );
-
-  useEffect(() => {
-    animate();
-  }, [animate]);
+  useFocusEffect(animate);
 
   return (
     <Animated.View

@@ -1,5 +1,6 @@
 'use client';
 
+import { useHeading } from '../../../../../../signature/Language';
 import type { ProgramContextData, TodaySessionData } from '@nexera/types';
 import { CSSProperties } from 'react';
 import Link from 'next/link';
@@ -30,7 +31,7 @@ const cardStyle: CSSProperties = {
 const kickerStyle: CSSProperties = {
   fontSize: 11,
   fontWeight: 600,
-  color: 'var(--accent, #E0142F)',
+  color: 'var(--accent-hover, #FF5C75)',
   textTransform: 'uppercase',
   letterSpacing: '0.1em',
 };
@@ -126,6 +127,7 @@ function ExerciseRow({ name, meta, position }: { name: string; meta: string; pos
 }
 
 export function TodayZone({ program, todaySessions }: TodayZoneProps) {
+  const heading = useHeading();
   const unit = useWeightUnit();
 
   // Program mode — mirrors mobile "has program" card
@@ -135,7 +137,7 @@ export function TodayZone({ program, todaySessions }: TodayZoneProps) {
         {/* Header: TODAY kicker + program name, mono meta chip */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8, marginBottom: 12 }}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={kickerStyle}>Today</div>
+            <div style={kickerStyle}>{heading("Today")}</div>
             <div style={dayNameStyle}>{program.program_name}</div>
           </div>
           <div style={metaChipStyle}>
@@ -173,10 +175,10 @@ export function TodayZone({ program, todaySessions }: TodayZoneProps) {
         )}
 
         <Link href="/program/train?view=program" style={{ ...ctaStyle, marginTop: program.today_exercises.length > 0 ? 0 : 16 }}>
-          Review today&apos;s lineup →
+          {heading("Review today's lineup →")}
         </Link>
-        <Link href="/program" style={secondaryLinkStyle} aria-label="View full program">
-          View full program →
+        <Link href="/program" style={secondaryLinkStyle} aria-label={heading("View full program")}>
+          {heading("View full program →")}
         </Link>
       </div>
     );
@@ -187,8 +189,8 @@ export function TodayZone({ program, todaySessions }: TodayZoneProps) {
     return (
       <div style={cardStyle}>
         <div style={{ marginBottom: 4 }}>
-          <div style={kickerStyle}>Today</div>
-          <div style={dayNameStyle}>Today&apos;s Sessions</div>
+          <div style={kickerStyle}>{heading("Today")}</div>
+          <div style={dayNameStyle}>{heading("Today's Sessions")}</div>
         </div>
         <div>
           {todaySessions.map((s, i) => (
@@ -208,8 +210,8 @@ export function TodayZone({ program, todaySessions }: TodayZoneProps) {
   return (
     <div style={cardStyle}>
       <div style={{ marginBottom: 12 }}>
-        <div style={kickerStyle}>Today</div>
-        <div style={dayNameStyle}>Freestyle session</div>
+        <div style={kickerStyle}>{heading("Today")}</div>
+        <div style={dayNameStyle}>{heading("Freestyle session")}</div>
       </div>
       <p style={{
         margin: '0 0 16px',
@@ -217,10 +219,10 @@ export function TodayZone({ program, todaySessions }: TodayZoneProps) {
         color: 'var(--color-text-secondary)',
         lineHeight: 1.4,
       }}>
-        Scan a machine QR code to start your session. No plan needed.
+        {heading("Scan a machine QR code to start your session. No plan needed.")}
       </p>
       <Link href="/program/train" style={ctaStyle}>
-        Start training →
+        {heading("Start training →")}
       </Link>
     </div>
   );

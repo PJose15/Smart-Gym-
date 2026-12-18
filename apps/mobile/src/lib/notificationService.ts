@@ -1,5 +1,5 @@
 ﻿/**
- * Push notification service â€” handles registration, permissions,
+ * Push notification service — handles registration, permissions,
  * local notifications, and push token management.
  * Follows the fire-and-forget pattern for non-blocking operations.
  */
@@ -13,7 +13,7 @@ import { isFeatureEnabled } from './featureFlags';
 import { trackEvent } from './events';
 import type { NotificationType } from '@nexera/types';
 
-// â”€â”€â”€ Configuration â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Notification behavior
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -27,31 +27,20 @@ Notifications.setNotificationHandler({
   }),
 });
 
-// â”€â”€â”€ Token Registration â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Token registration
 
 /**
  * Requests permission and registers the Expo push token with Supabase.
- * Safe to call multiple times â€” upserts the token.
+ * Safe to call multiple times — upserts the token.
  * Returns the token string or null if registration failed.
  */
-export async function registerForPushNotifications(): Promise<string | null> {
+export async function registerForPushNotifications(requestPermission = false): Promise<string | null> {
   if (!isFeatureEnabled('push_notifications')) return null;
-  if (!Device.isDevice) return null;
+  if (!Device.isDevice || Platform.OS === 'web') return null;
+  const projectId = Constants.easConfig?.projectId || Constants.expoConfig?.extra?.eas?.projectId;
+  if (!projectId) return null;
 
   try {
-    const { status: existingStatus } = await Notifications.getPermissionsAsync();
-    let finalStatus = existingStatus;
-
-    if (existingStatus !== 'granted') {
-      const { status } = await Notifications.requestPermissionsAsync();
-      finalStatus = status;
-    }
-
-    if (finalStatus !== 'granted') {
-      trackEvent('push_permission_denied');
-      return null;
-    }
-
     // Android requires a notification channel
     if (Platform.OS === 'android') {
       await Notifications.setNotificationChannelAsync('default', {
@@ -62,22 +51,25 @@ export async function registerForPushNotifications(): Promise<string | null> {
       });
     }
 
-    // getExpoPushTokenAsync throws on device builds without an EAS projectId
-    // (set by `eas init` under expo.extra.eas.projectId). Degrade gracefully:
-    // skip push registration instead of relying on the outer catch.
-    const projectId = Constants.expoConfig?.extra?.eas?.projectId;
-    if (!projectId) {
-      if (__DEV__) {
-        console.warn(
-          '[pushToken] No EAS projectId in app config — push registration skipped. Run `eas init` to enable push notifications.',
-        );
-      }
+
+    const { status: existingStatus } = await Notifications.getPermissionsAsync();
+    let finalStatus = existingStatus;
+
+    if (existingStatus !== 'granted') {
+      if (!requestPermission) return null;
+      const { status } = await Notifications.requestPermissionsAsync();
+      finalStatus = status;
+    }
+
+    if (finalStatus !== 'granted') {
+      trackEvent('push_permission_denied');
       return null;
     }
+
     const tokenData = await Notifications.getExpoPushTokenAsync({ projectId });
     const token = tokenData.data;
 
-    // Save token to Supabase (upsert â€” idempotent)
+    // Save token to Supabase (upsert — idempotent)
     const {
       data: { user },
     } = await supabase.auth.getUser();
@@ -92,11 +84,11 @@ export async function registerForPushNotifications(): Promise<string | null> {
         },
         { onConflict: 'profile_id,expo_push_token' },
       );
-      if (upsertErr && __DEV__) console.warn('[pushToken] upsert failed:', upsertErr.message);
+      if (upsertErr) return null;
       trackEvent('push_token_registered');
+      return token;
     }
-
-    return token;
+    return null;
   } catch {
     return null;
   }
@@ -107,7 +99,7 @@ export async function registerForPushNotifications(): Promise<string | null> {
  */
 export async function unregisterPushToken(): Promise<void> {
   try {
-    const projectId = Constants.expoConfig?.extra?.eas?.projectId;
+    const projectId = Constants.easConfig?.projectId || Constants.expoConfig?.extra?.eas?.projectId;
     if (!projectId) return; // never registered without a projectId — nothing to deactivate
     const tokenData = await Notifications.getExpoPushTokenAsync({ projectId });
     const {
@@ -246,7 +238,7 @@ export async function sendLocalNotification(payload: {
       trigger: null,
     });
   } catch {
-    // Silent â€” local notifications are best-effort
+    // Silent — local notifications are best-effort
   }
 }
 

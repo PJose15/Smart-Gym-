@@ -19,7 +19,7 @@ import { supabase } from '../src/lib/supabase';
 import { getMemberId } from '../src/lib/memberData';
 import { getWeightUnit, saveWeightUnit } from '../src/lib/weightUnit';
 import { isFeatureEnabled, needsRefresh, refreshFeatureFlags } from '../src/lib/featureFlags';
-import { unregisterPushToken } from '../src/lib/notificationService';
+import { registerForPushNotifications, unregisterPushToken } from '../src/lib/notificationService';
 import { clearUserScopedStorage, TRAINING_PROFILE_CACHE_KEY } from '../src/lib/signOutCleanup';
 import { Button, Text, Card } from '../src/components';
 import { AnimatedScreen } from '../src/components/AnimatedScreen';
@@ -90,6 +90,7 @@ export default function SettingsScreen() {
   const [gymId, setGymId] = useState<string | null>(null);
   const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg');
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
+  const [savingPush, setSavingPush] = useState(false);
   const [notificationsLoaded, setNotificationsLoaded] = useState(false);
   // Per-category push toggles (7 booleans — schema columns in notification_preferences)
   const [pushPrs, setPushPrs] = useState(true);
@@ -265,19 +266,25 @@ export default function SettingsScreen() {
   };
 
   const handleToggleNotifications = async (enabled: boolean) => {
-    setNotificationsEnabled(enabled);
-    if (!userId) return;
+    if (!userId || savingPush) return;
+    setSavingPush(true);
     try {
       const memberId = await getMemberId(userId);
-      if (!memberId) return;
-      const { error: upsertErr } = await supabase.from('notification_preferences').upsert(
+      if (!memberId) throw new Error('No member');
+      const { error } = await supabase.from('notification_preferences').upsert(
         { member_id: memberId, enabled, updated_at: new Date().toISOString() },
         { onConflict: 'member_id' },
       );
-      if (upsertErr) throw upsertErr;
-    } catch (err) {
-      console.warn('[settings] notification toggle failed:', err);
-      setNotificationsEnabled(!enabled);
+      if (error) throw error;
+      setNotificationsEnabled(enabled);
+      if (!enabled) await unregisterPushToken();
+      else if (!(await registerForPushNotifications(true))) {
+        Alert.alert('Push unavailable', 'Your preference was saved. Check notification permissions or use the in-app inbox on this device.');
+      }
+    } catch {
+      Alert.alert('Could not save notifications', 'Check your connection and try again.');
+    } finally {
+      setSavingPush(false);
     }
   };
 
@@ -461,7 +468,7 @@ export default function SettingsScreen() {
         text: 'Sign Out',
         style: 'destructive',
         onPress: async () => {
-          // Clears caches, offline queue, weight-unit cache, feed baseline,
+          // Clears caches, unscoped events, weight-unit cache, feed baseline,
           // unseen PRs, training profile + in-memory flag cache.
           await clearUserScopedStorage();
           await unregisterPushToken();
@@ -616,6 +623,7 @@ export default function SettingsScreen() {
                   <View style={styles.toggleContainer}>
                     <TouchableOpacity
                       style={[styles.toggleOption, notificationsEnabled && styles.toggleOptionActive]}
+                      disabled={savingPush}
                       onPress={() => handleToggleNotifications(true)}
                       accessibilityRole="radio"
                       accessibilityState={{ checked: notificationsEnabled }}
@@ -625,6 +633,7 @@ export default function SettingsScreen() {
                     </TouchableOpacity>
                     <TouchableOpacity
                       style={[styles.toggleOption, !notificationsEnabled && styles.toggleOptionActive]}
+                      disabled={savingPush}
                       onPress={() => handleToggleNotifications(false)}
                       accessibilityRole="radio"
                       accessibilityState={{ checked: !notificationsEnabled }}

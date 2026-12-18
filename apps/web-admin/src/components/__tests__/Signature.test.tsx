@@ -321,3 +321,27 @@ it('a stale machine set requires reload and never becomes a personal entry', asy
   await click('Reload session');
   expect(reload).toHaveBeenCalledTimes(1);
 });
+
+it('requires confirmation to remove a local retry without modifying confirmed history', async () => {
+  const { props, view } = setup();
+  const pending = [{ id: 'set-1', date: '2026-12-02', load: 95, reps: 10, machine: 'one' }];
+  const remove = jest.fn(async () => {
+    pending.pop();
+  });
+  view.rerender(
+    <Training
+      {...props}
+      queued={async () => pending.slice()}
+      replay={async () => true}
+      discardPending={remove}
+    />,
+  );
+  await click('Sync');
+  await click('Remove retry');
+  await click('Cancel');
+  expect(remove).not.toHaveBeenCalled();
+  await click('Remove retry');
+  await click('Confirm removal');
+  expect(remove).toHaveBeenCalledWith('set-1');
+  expect(await screen.findByText('No pending machine sets')).toBeInTheDocument();
+});

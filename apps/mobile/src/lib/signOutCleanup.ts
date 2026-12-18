@@ -6,8 +6,7 @@
  *
  * User-scoped AsyncStorage inventory:
  * - `@nexera/cache/*`            — cacheManager (machines, program, challenges…)
- * - `@nexera/offline_queue`      — queued offline set writes (would replay
- *                                   into the wrong account!)
+ * - Generic queued events. Identified sets and journals stay scoped to their original gym and member.
  * - `nexera_weight_unit`         — member weight-unit preference cache
  * - `nexera_feed_last_viewed_at` — feed unread-badge baseline
  * - `@nexera/unseen_prs`         — home-screen PR celebration queue
@@ -15,7 +14,7 @@
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { clearAllCaches } from './cacheManager';
-import { clearQueue } from './offlineQueue';
+import { clearUnscopedEvents } from './offlineQueue';
 import { clearWeightUnitCache } from './weightUnit';
 import { clearFlagCache } from './featureFlags';
 import { FEED_LAST_VIEWED_KEY } from '../hooks/useUnreadFeedCount';
@@ -33,7 +32,7 @@ export const TRAINING_PROFILE_CACHE_KEY = '@nexera:training_profile';
 export async function clearUserScopedStorage(): Promise<void> {
   const tasks: Array<Promise<unknown>> = [
     clearAllCaches().catch(() => {}),
-    clearQueue().catch(() => {}),
+    clearUnscopedEvents().catch(() => {}),
     clearWeightUnitCache().catch(() => {}),
     AsyncStorage.multiRemove([
       FEED_LAST_VIEWED_KEY,

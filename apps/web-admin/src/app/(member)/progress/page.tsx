@@ -1,5 +1,6 @@
 'use client';
 
+import { useHeading } from '../../../../../signature/Language';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useMember } from '@/lib/contexts/MemberContext';
@@ -85,11 +86,12 @@ function ProgressSkeleton() {
 
 /** Simple bar chart for weekly volume */
 function VolumeChart({ data }: { data: WeeklyVolume[] }) {
+  const heading = useHeading();
   const maxVol = Math.max(...data.map((d) => d.volume), 1);
 
   return (
     <div style={cardStyle}>
-      <p style={sectionTitle}>Weekly Volume</p>
+      <p style={sectionTitle}>{heading("Weekly Volume")}</p>
       <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 100 }}>
         {data.map((d, i) => {
           const pct = (d.volume / maxVol) * 100;
@@ -123,6 +125,7 @@ function VolumeChart({ data }: { data: WeeklyVolume[] }) {
 
 /** 30-day dot calendar (period-independent, like mobile's 4-week grid) */
 function WorkoutCalendar({ dates }: { dates: string[] }) {
+  const heading = useHeading();
   const dateSet = new Set(dates);
   const days: { date: string; active: boolean; label: string }[] = [];
   const today = new Date();
@@ -139,7 +142,7 @@ function WorkoutCalendar({ dates }: { dates: string[] }) {
 
   return (
     <div style={cardStyle}>
-      <p style={sectionTitle}>Last 30 Days</p>
+      <p style={sectionTitle}>{heading("Last 30 Days")}</p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
         {days.map((d) => (
           <div
@@ -172,6 +175,7 @@ function WorkoutCalendar({ dates }: { dates: string[] }) {
 const MEDAL_COLORS = ['var(--gold, #E8B339)', '#C0C0C0', '#CD7F32'];
 
 export default function ProgressPage() {
+  const heading = useHeading();
   const { member, weightUnit, loading: memberLoading } = useMember();
   const [data, setData] = useState<ProgressData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -190,6 +194,7 @@ export default function ProgressPage() {
         const res = await fetch(`/api/member/${member.id}/progress`);
         if (!res.ok) throw new Error('Failed to load');
         const json = await res.json();
+        if (!json?.stats || !Array.isArray(json.weekly_volume) || !Array.isArray(json.personal_records) || !Array.isArray(json.recent_workouts) || !Array.isArray(json.workout_dates)) throw new Error('Incomplete progress response');
         if (!cancelled) setData(json);
       } catch {
         if (!cancelled) setError('Something went wrong. Please try again.');
@@ -234,7 +239,7 @@ export default function ProgressPage() {
   if (!member) {
     return (
       <div style={{ padding: 16, paddingTop: 24 }}>
-        <p style={{ color: 'var(--color-text-secondary)', fontSize: 14 }}>Not signed in.</p>
+        <p style={{ color: 'var(--color-text-secondary)', fontSize: 14 }}>{heading("Not signed in.")}</p>
       </div>
     );
   }
@@ -256,7 +261,7 @@ export default function ProgressPage() {
             cursor: 'pointer',
           }}
         >
-          Retry
+          {heading("Retry")}
         </button>
       </div>
     );
@@ -265,11 +270,11 @@ export default function ProgressPage() {
   return (
     <SkeletonGate loading={loading} skeleton={<ProgressSkeleton />}>
       <nav className="signature-shortcuts" aria-label="Personal training">
-        <Link href="/readiness">Recovery</Link>
-        <Link href="/program/train?view=Trends">All training</Link>
-        <Link href="/program/train?view=Week">Week</Link>
-        <Link href="/program/train?view=History">History</Link>
-        <Link href="/program/train?view=Coach">Coach</Link>
+        <Link href="/readiness">{heading("Recovery")}</Link>
+        <Link href="/program/train?view=Trends">{heading("All training")}</Link>
+        <Link href="/program/train?view=Week">{heading("Week")}</Link>
+        <Link href="/program/train?view=History">{heading("History")}</Link>
+        <Link href="/program/train?view=Coach">{heading("Coach")}</Link>
       </nav>
       {data && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16, padding: 16, paddingTop: 24 }}>
@@ -285,7 +290,7 @@ export default function ProgressPage() {
                 color: 'var(--accent-hover, #FF2740)',
                 marginBottom: 4,
               }}>
-                Performance
+                {heading("Performance")}
               </div>
               <h1 style={{
                 fontSize: 28,
@@ -295,7 +300,7 @@ export default function ProgressPage() {
                 fontFamily: 'var(--font-serif)',
                 letterSpacing: '0.02em',
               }}>
-                Your Progress
+                {heading("Your Progress")}
               </h1>
             </div>
             <Link
@@ -309,7 +314,7 @@ export default function ProgressPage() {
                 padding: '6px 0',
               }}
             >
-              LEADERBOARD →
+              {heading("LEADERBOARD →")}
             </Link>
           </div>
 
@@ -337,13 +342,13 @@ export default function ProgressPage() {
                     cursor: 'pointer',
                   }}
                 >
-                  {opt.label}
+                  {heading(opt.label)}
                 </button>
               );
             })}
           </div>
 
-          <span style={{fontSize:12,color:'var(--text-secondary)'}}>All-time machine totals · date filters apply to trends and recent results</span>
+          <span style={{fontSize:12,color:'var(--text-secondary)'}}>{heading("All-time machine totals · date filters apply to trends and recent results")}</span>
           {/* Stats overview — 4-across mono stat pills (mobile statsRow) */}
           <div style={{ display: 'flex', gap: 8 }}>
             {[
@@ -353,7 +358,7 @@ export default function ProgressPage() {
               { label: 'Streak', value: `${data.stats.current_streak}d` },
             ].map((s) => (
               <div
-                key={s.label}
+                key={heading(s.label)}
                 style={{
                   flex: 1,
                   minWidth: 0,
@@ -386,7 +391,7 @@ export default function ProgressPage() {
                   fontWeight: 600,
                   whiteSpace: 'nowrap',
                 }}>
-                  {s.label}
+                  {heading(s.label)}
                 </p>
               </div>
             ))}
@@ -395,7 +400,7 @@ export default function ProgressPage() {
           {/* Trends — volume trend chart card */}
           {filteredWeeklyVolume.length > 0 && (
             <div>
-              <p style={sectionTitle}>Trends</p>
+              <p style={sectionTitle}>{heading("Trends")}</p>
               <VolumeChart data={filteredWeeklyVolume} />
             </div>
           )}
@@ -403,7 +408,7 @@ export default function ProgressPage() {
           {/* Personal records — showcase with rank medals (mobile Top Performers) */}
           {filteredPRs.length > 0 && (
             <div>
-              <p style={sectionTitle}>Personal Records</p>
+              <p style={sectionTitle}>{heading("Personal Records")}</p>
               <div style={{ ...cardStyle, padding: '4px 16px' }}>
                 {filteredPRs.map((pr, i) => (
                   <div
@@ -470,7 +475,7 @@ export default function ProgressPage() {
           {/* Recent workouts — session breakdown list (mobile exercise breakdown slot) */}
           {filteredWorkouts.length > 0 && (
             <div>
-              <p style={sectionTitle}>Recent Workouts</p>
+              <p style={sectionTitle}>{heading("Recent Workouts")}</p>
               <div style={{ ...cardStyle, padding: '4px 16px' }}>
                 {filteredWorkouts.map((w, i) => (
                   <div

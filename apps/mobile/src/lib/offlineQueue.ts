@@ -70,7 +70,8 @@ export async function enqueueEvent(table: string, payload: Record<string, unknow
         (q) =>
           q.table === table &&
           q.payload.request_id === payload.request_id &&
-          q.payload.member_id === payload.member_id,
+          q.payload.member_id === payload.member_id &&
+          q.payload.gym_id === payload.gym_id,
       )
     )
       return;
@@ -124,6 +125,54 @@ export async function flushQueue(
   });
 }
 
+/** The only replay path for a signed-in member. Unknown sets must stay on this device. */
+export function flushMemberQueue(
+  member: string,
+  gym: string,
+  insert: (table: string, payload: Record<string, unknown>) => Promise<ReplayResult>,
+  includeEvents = false,
+) {
+  return flushQueue(async (table, payload) => {
+    if (table === 'api:log-set') {
+      if (member !== payload.member_id || gym !== payload.gym_id) return false;
+    } else if (!includeEvents) return false;
+    return insert(table, payload);
+  });
+}
+
+export async function removePendingSet(member: string, gym: string, id: string) {
+  if (!id) throw Error('Missing set identifier');
+  await runExclusive(async () => {
+    const items = await readQueue();
+    const index = items.findIndex(
+      (q) =>
+        q.table === 'api:log-set' &&
+        q.payload.request_id === id &&
+        q.payload.member_id === member &&
+        q.payload.gym_id === gym,
+    );
+    if (index < 0) throw Error('Set already processed');
+    items.splice(index, 1);
+    await writeQueue(items);
+  });
+}
+
+/** Preserve retry receipts across sign-out. Generic events have no reliable owner. */
+export async function clearUnscopedEvents() {
+  await runExclusive(async () => {
+    const items = await readQueue();
+    await writeQueue(
+      items.filter(
+        (q) =>
+          q.table === 'api:log-set' &&
+          q.payload.request_id &&
+          q.payload.member_id &&
+          q.payload.gym_id,
+      ),
+    );
+  });
+}
+
 /** Get the number of queued items. */
 export async function getQueueSize(): Promise<number> {
   const queue = await readQueue();
@@ -159,6 +208,7 @@ export async function pendingTrainingSets(member: string, gym: string) {
         q.table === 'api:log-set' && q.payload.member_id === member && q.payload.gym_id === gym,
     )
     .map(({ payload: p }) => ({
+      id: typeof p.request_id === 'string' ? p.request_id : undefined,
       date: String(p.session_date),
       machine: String(p.machine_id),
       load: Number((p.set as { weight_lbs: number }).weight_lbs),

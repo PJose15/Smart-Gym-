@@ -1,5 +1,7 @@
 'use client';
 
+import { useHeading, useLanguage } from '../../../../../signature/Language';
+
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useMember } from '@/lib/contexts/MemberContext';
@@ -40,14 +42,16 @@ function getTodayTrainingTip(): string {
 }
 
 export default function HomePage() {
-  const { member, gym } = useMember();
+  const heading = useHeading();
+  const { es } = useLanguage();
+  const { member } = useMember();
   const [data, setData] = useState<HomeScreenData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
-    if (!member || !gym) return;
+    if (!member) return;
 
     setLoading(true);
     setError(null);
@@ -55,9 +59,10 @@ export default function HomePage() {
 
     (async () => {
       try {
-        const res = await fetch(`/api/member/home?member_id=${member.id}&gym_id=${gym.id}`);
+        const res = await fetch(`/api/member/home?member_id=${member.id}&gym_id=${member.gym_id}`);
         if (!res.ok) throw new Error('Failed to load');
         const json = await res.json();
+        if (!json?.stats || !json.hero || !json.level || !Array.isArray(json.today_sessions) || !Array.isArray(json.feed)) throw new Error('Incomplete home response');
         if (!cancelled) setData(json);
       } catch {
         if (!cancelled) setError('Something went wrong. Please try again.');
@@ -67,7 +72,7 @@ export default function HomePage() {
     })();
 
     return () => { cancelled = true; };
-  }, [member, gym, retryCount]);
+  }, [member, retryCount]);
 
   if (error) {
     return (
@@ -106,12 +111,12 @@ export default function HomePage() {
             streak={member?.current_streak || 0}
           />
 
-          <nav className="signature-shortcuts" aria-label="Training shortcuts">
+          <nav className="signature-shortcuts" aria-label={es ? 'Atajos de entrenamiento' : 'Training shortcuts'}>
             <Link href="/program/train?view=Agenda">Agenda</Link>
-            <Link href="/program/train?view=Week">Week</Link>
-            <Link href="/program/train?view=Community">Community</Link>
-            <Link href="/program/train?view=Coach">Coach</Link>
-            <Link href="/check-ins/alerts">Alerts</Link>
+            <Link href="/program/train?view=Week">{es ? 'Semana' : 'Week'}</Link>
+            <Link href="/program/train?view=Community">{es ? 'Comunidad' : 'Community'}</Link>
+            <Link href="/program/train?view=Coach">{es ? 'Entrenador' : 'Coach'}</Link>
+            <Link href="/check-ins/alerts">{es ? 'Avisos' : 'Alerts'}</Link>
           </nav>
           {/* 2. TODAY — what to do today */}
           <TodayZone
@@ -132,7 +137,7 @@ export default function HomePage() {
 
           {/* Quick links — Readiness + Check-Ins + My Gym (web-only, kept in
               the activity rhythm between stats and the community pulse) */}
-          <div style={{ display: 'flex', gap: 8 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             {[
               { href: '/readiness', label: 'Readiness', dot: 'var(--readiness-peak, #00C896)' },
               { href: '/check-ins', label: 'Check-Ins', dot: 'var(--gold, #E8B339)' },
@@ -158,7 +163,7 @@ export default function HomePage() {
                 }}
               >
                 <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: l.dot }} />
-                {l.label}
+                {heading(l.label)}
               </Link>
             ))}
           </div>

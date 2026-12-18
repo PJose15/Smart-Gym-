@@ -1,5 +1,6 @@
 'use client';
 
+import { useLanguage } from '../../../../signature/Language';
 import { useEffect, useState, CSSProperties, FormEvent } from 'react';
 
 const containerStyle: CSSProperties = {
@@ -7,7 +8,8 @@ const containerStyle: CSSProperties = {
   maxWidth: 400,
   backgroundColor: 'var(--color-bg-raised)',
   borderRadius: 'var(--radius-lg)',
-  padding: '40px 36px',
+  boxSizing: 'border-box',
+  padding: 'clamp(18px, 6vw, 36px)',
   border: '1px solid var(--color-border-subtle)',
 };
 
@@ -86,7 +88,7 @@ const toggleStyle: CSSProperties = {
 };
 
 const toggleLinkStyle: CSSProperties = {
-  color: 'var(--color-blue)',
+  color: 'var(--color-blue-light)',
   fontWeight: 600,
   cursor: 'pointer',
   background: 'none',
@@ -98,7 +100,7 @@ const toggleLinkStyle: CSSProperties = {
 
 const footerStyle: CSSProperties = {
   textAlign: 'center',
-  color: 'var(--color-text-disabled)',
+  color: 'var(--color-text-muted)',
   fontSize: 'var(--text-xs)',
   marginTop: 24,
   marginBottom: 0,
@@ -112,9 +114,16 @@ export default function AuthPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
+  const { es, setLanguage } = useLanguage();
   // Phone sign-in
-  const [returning,setReturning]=useState(false);
-  useEffect(()=>{try { setReturning(localStorage.getItem('nexera:visited')==='yes') } catch { /* private browsing */ }},[]);
+  const [returning, setReturning] = useState(false);
+  useEffect(() => {
+    try {
+      setReturning(localStorage.getItem('nexera:visited') === 'yes');
+    } catch {
+      /* private browsing */
+    }
+  }, []);
   const [phoneStep, setPhoneStep] = useState<PhoneStep>('enter');
   const [phone, setPhone] = useState('');
   const [code, setCode] = useState('');
@@ -143,13 +152,15 @@ export default function AuthPage() {
       });
       const data = await res.json().catch(() => null);
       if (!res.ok) {
-        setError(data?.error ?? "We couldn't send a code. Make sure you're registered at your gym.");
+        setError(
+          data?.error ?? "We couldn't send a code. Make sure you're registered at your gym.",
+        );
         setLoading(false);
         return;
       }
       setPhoneStep('code');
     } catch {
-      setError('Network error. Please try again.');
+      setError(es ? 'Error de conexión. Inténtalo de nuevo.' : 'Network error. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -174,10 +185,14 @@ export default function AuthPage() {
         return;
       }
       // Cookie session is set by the response; full nav so MemberContext hydrates.
-      try { localStorage.setItem('nexera:visited','yes') } catch { /* optional */ }
+      try {
+        localStorage.setItem('nexera:visited', 'yes');
+      } catch {
+        /* optional */
+      }
       window.location.href = '/home';
     } catch {
-      setError('Network error. Please try again.');
+      setError(es ? 'Error de conexión. Inténtalo de nuevo.' : 'Network error. Please try again.');
       setLoading(false);
     }
   }
@@ -203,7 +218,7 @@ export default function AuthPage() {
       // Members land on /home; staff/owner accounts (no member row) on the dashboard.
       window.location.href = data.member_id ? '/home' : '/';
     } catch {
-      setError('Network error. Please try again.');
+      setError(es ? 'Error de conexión. Inténtalo de nuevo.' : 'Network error. Please try again.');
       setLoading(false);
     }
   }
@@ -212,18 +227,45 @@ export default function AuthPage() {
 
   return (
     <div style={containerStyle} className="auth-card-enter">
+      <div style={{ textAlign: 'right', marginBottom: 12 }}>
+        <button
+          type="button"
+          style={{ ...toggleLinkStyle, minHeight: 36 }}
+          onClick={() => setLanguage(es ? 'en' : 'es')}
+        >
+          {es ? 'English' : 'Español'}
+        </button>
+      </div>
       <header className="signature-brand">
         <h1 style={logoStyle}>NEXERA</h1>
-        <p style={subtitleStyle}>{mode==='phone'?(returning?'Welcome back':'Your training starts here'):'Staff access'}</p>
+        <p style={subtitleStyle}>
+          {es
+            ? mode === 'phone'
+              ? returning
+                ? 'Qué bueno verte'
+                : 'Tu entrenamiento comienza aquí'
+              : 'Acceso del personal'
+            : mode === 'phone'
+              ? returning
+                ? 'Welcome back'
+                : 'Your training starts here'
+              : 'Staff access'}
+        </p>
       </header>
 
-      {error && <div style={errorStyle} className="error-shake">{error}</div>}
+      {error && (
+        <div role="alert" style={errorStyle} className="error-shake">
+          {error}
+        </div>
+      )}
 
       {mode === 'phone' ? (
         phoneStep === 'enter' ? (
           <form onSubmit={handleSendCode}>
             <div style={{ marginBottom: 24 }}>
-              <label style={labelStyle} htmlFor="phone">Phone number</label>
+              <label style={labelStyle} htmlFor="phone">
+                {es ? 'Número de teléfono' : 'Phone number'}
+              </label>
               <input
                 id="phone"
                 type="tel"
@@ -236,18 +278,31 @@ export default function AuthPage() {
                 autoComplete="tel"
               />
             </div>
-            <button type="submit" disabled={loading} className="btn-primary" style={loading ? buttonDisabledStyle : buttonStyle}>
-              {loading ? 'Sending code...' : 'Send code'}
+            <button
+              type="submit"
+              disabled={loading}
+              className="btn-primary"
+              style={loading ? buttonDisabledStyle : buttonStyle}
+            >
+              {es
+                ? loading
+                  ? 'Enviando…'
+                  : 'Enviar código'
+                : loading
+                  ? 'Sending code...'
+                  : 'Send code'}
             </button>
           </form>
         ) : (
           <form onSubmit={handleVerifyCode}>
             <p style={{ ...subtitleStyle, margin: '0 0 20px' }}>
-              We sent a 6-digit code to{' '}
+              {es ? 'Enviamos un código de 6 dígitos a' : 'We sent a 6-digit code to'}{' '}
               <span style={{ color: 'var(--color-text-secondary)' }}>{maskedPhone}</span>
             </p>
             <div style={{ marginBottom: 24 }}>
-              <label style={labelStyle} htmlFor="code">Verification code</label>
+              <label style={labelStyle} htmlFor="code">
+                {es ? 'Código de verificación' : 'Verification code'}
+              </label>
               <input
                 id="code"
                 type="text"
@@ -262,12 +317,31 @@ export default function AuthPage() {
                 maxLength={6}
               />
             </div>
-            <button type="submit" disabled={loading || code.length !== 6} className="btn-primary" style={loading || code.length !== 6 ? buttonDisabledStyle : buttonStyle}>
-              {loading ? 'Verifying...' : 'Verify & sign in'}
+            <button
+              type="submit"
+              disabled={loading || code.length !== 6}
+              className="btn-primary"
+              style={loading || code.length !== 6 ? buttonDisabledStyle : buttonStyle}
+            >
+              {es
+                ? loading
+                  ? 'Verificando…'
+                  : 'Verificar e ingresar'
+                : loading
+                  ? 'Verifying...'
+                  : 'Verify & sign in'}
             </button>
             <div style={toggleStyle}>
-              <button type="button" style={toggleLinkStyle} onClick={() => { setPhoneStep('enter'); setCode(''); setError(null); }}>
-                ← Use a different number
+              <button
+                type="button"
+                style={toggleLinkStyle}
+                onClick={() => {
+                  setPhoneStep('enter');
+                  setCode('');
+                  setError(null);
+                }}
+              >
+                {es ? '← Usar otro número' : '← Use a different number'}
               </button>
             </div>
           </form>
@@ -275,7 +349,9 @@ export default function AuthPage() {
       ) : (
         <form onSubmit={handleEmailSignIn}>
           <div style={{ marginBottom: 20 }}>
-            <label style={labelStyle} htmlFor="email">Email</label>
+            <label style={labelStyle} htmlFor="email">
+              {es ? 'Correo electrónico' : 'Email'}
+            </label>
             <input
               id="email"
               type="email"
@@ -289,7 +365,9 @@ export default function AuthPage() {
             />
           </div>
           <div style={{ marginBottom: 24 }}>
-            <label style={labelStyle} htmlFor="password">Password</label>
+            <label style={labelStyle} htmlFor="password">
+              {es ? 'Contraseña' : 'Password'}
+            </label>
             <input
               id="password"
               type="password"
@@ -297,13 +375,18 @@ export default function AuthPage() {
               onChange={(e) => setPassword(e.target.value)}
               style={inputStyle}
               className="input-animate"
-              placeholder="Enter your password"
+              placeholder={es ? 'Ingresa tu contraseña' : 'Enter your password'}
               required
               autoComplete="current-password"
             />
           </div>
-          <button type="submit" disabled={loading} className="btn-primary" style={loading ? buttonDisabledStyle : buttonStyle}>
-            {loading ? 'Signing in...' : 'Sign In'}
+          <button
+            type="submit"
+            disabled={loading}
+            className="btn-primary"
+            style={loading ? buttonDisabledStyle : buttonStyle}
+          >
+            {es ? (loading ? 'Ingresando…' : 'Ingresar') : loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
       )}
@@ -311,23 +394,32 @@ export default function AuthPage() {
       <div style={toggleStyle}>
         {mode === 'phone' ? (
           <>
-            Staff or gym owner?{' '}
+            {es ? '¿Trabajas en el gimnasio?' : 'Staff or gym owner?'}{' '}
             <button type="button" style={toggleLinkStyle} onClick={() => switchMode('email')}>
-              Sign in with email
+              {es ? 'Ingresar con correo' : 'Sign in with email'}
             </button>
           </>
         ) : (
           <>
-            Member?{' '}
+            {es ? '¿Eres miembro?' : 'Member?'}{' '}
             <button type="button" style={toggleLinkStyle} onClick={() => switchMode('phone')}>
-              Sign in with phone
+              {es ? 'Ingresar con teléfono' : 'Sign in with phone'}
             </button>
           </>
         )}
       </div>
 
-      <nav style={footerStyle} aria-label="Other sign-in options">
-        <a href="/staff/login" style={toggleLinkStyle}>Trainer or gym owner</a> · <a style={toggleLinkStyle} href="/admin/login">Platform admin</a>
+      <nav
+        style={footerStyle}
+        aria-label={es ? 'Otras opciones de acceso' : 'Other sign-in options'}
+      >
+        <a href="/staff/login" style={toggleLinkStyle}>
+          {es ? 'Entrenador o propietario' : 'Trainer or gym owner'}
+        </a>{' '}
+        ·{' '}
+        <a style={toggleLinkStyle} href="/admin/login">
+          {es ? 'Administrador de la plataforma' : 'Platform admin'}
+        </a>
       </nav>
     </div>
   );

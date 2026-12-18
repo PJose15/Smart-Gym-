@@ -1,6 +1,6 @@
 import NetInfo from '@react-native-community/netinfo';
 import { ink } from '../../../signature/community';
-import { pendingTrainingSets, flushQueue } from '../../src/lib/offlineQueue';
+import { pendingTrainingSets, flushMemberQueue, removePendingSet } from '../../src/lib/offlineQueue';
 import { replayQueuedSet } from '../../src/lib/sessionApi';
 import { apiFetch } from '../../src/lib/api';
 import React, { useEffect, useRef, useState } from 'react';
@@ -232,7 +232,8 @@ export default function Train() {
           source={source}
           conversation={(url, body) => apiFetch(url, body ? { method: 'POST', body } : {})}
           queued={() => pendingTrainingSets(source.who.member, source.who.gym)}
-          replay={() => flushQueue(replayQueuedSet)}
+          replay={() => flushMemberQueue(source.who.member, source.who.gym, replayQueuedSet)}
+          discardPending={(id) => removePendingSet(source.who.member, source.who.gym, id)}
           pending={(date) => hasPendingWorkout(source.who.member, source.who.gym, date)}
           unit={unit}
           kit={kit}

@@ -39,8 +39,8 @@ export function PeakHoursGrid({ data }: Props) {
   });
 
   return (
-    <div style={{ overflowX: 'auto' }}>
-      <table style={{ borderCollapse: 'separate', borderSpacing: 2, fontSize: 11 }}>
+    <div role="region" aria-label="Sessions by day and hour" tabIndex={0} style={{ overflowX: 'auto' }}>
+      <table aria-label="Session starts by weekday and local hour" style={{ borderCollapse: 'separate', borderSpacing: 2, fontSize: 11 }}>
         <thead>
           <tr>
             <th style={{ padding: '4px 8px', color: 'var(--color-text-muted)', fontSize: 10 }}></th>
@@ -54,7 +54,7 @@ export function PeakHoursGrid({ data }: Props) {
         <tbody>
           {days.map((day, di) => (
             <tr key={day}>
-              <td style={{ padding: '2px 8px', color: 'var(--color-text-secondary)', fontSize: 11, fontWeight: 500 }}>{day}</td>
+              <th scope="row" style={{ padding: '2px 8px', color: 'var(--color-text-secondary)', fontSize: 11, fontWeight: 500 }}>{day}</th>
               {hours.map((h) => {
                 const count = cellMap.get(`${di}-${h}`) ?? 0;
                 return (

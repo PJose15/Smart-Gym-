@@ -43,7 +43,8 @@ const nextConfig = {
         ],
       },
       {
-        source: '/program/:section(equipment|train)',
+        // The document's policy survives client-side navigation to the scanner.
+        source: '/:area(home|feed|program|progress|gym|profile|check-ins|readiness)/:path*',
         headers: [{ key: 'Permissions-Policy', value: 'camera=(self), microphone=(), geolocation=(self), payment=()' }],
       },
     ];

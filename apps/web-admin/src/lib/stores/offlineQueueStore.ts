@@ -41,7 +41,9 @@ function openDB(): Promise<IDBDatabase> {
   });
 }
 
-export async function enqueueSet(data: Omit<QueuedSet, 'id' | 'queued_at' | 'synced'>): Promise<string> {
+export async function enqueueSet(
+  data: Omit<QueuedSet, 'id' | 'queued_at' | 'synced'>,
+): Promise<string> {
   const db = await openDB();
   const id = data.request_id || `set_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   const entry: QueuedSet = {
@@ -56,6 +58,8 @@ export async function enqueueSet(data: Omit<QueuedSet, 'id' | 'queued_at' | 'syn
     tx.objectStore(STORE_NAME).add(entry);
     tx.oncomplete = () => resolve(id);
     tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error);
+    db.close();
   });
 }
 
@@ -72,6 +76,8 @@ export async function markSynced(id: string): Promise<void> {
     };
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error);
+    db.close();
   });
 }
 
@@ -83,6 +89,8 @@ export async function getPendingSets(): Promise<QueuedSet[]> {
     const request = index.getAll(IDBKeyRange.only(0));
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
+    tx.onabort = () => reject(tx.error);
+    db.close();
   });
 }
 
@@ -102,5 +110,29 @@ export async function clearSyncedSets(): Promise<void> {
     };
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error);
+    db.close();
+  });
+}
+
+// Check ownership and delete in a single transaction. A receipt may already have
+// arrived between showing the confirmation and the member pressing Remove.
+export async function discardPendingSet(id: string, member: string, gym: string): Promise<void> {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readwrite');
+    const store = tx.objectStore(STORE_NAME);
+    const read = store.get(id);
+    read.onsuccess = () => {
+      const row: QueuedSet | undefined = read.result;
+      if (!row || row.member_id !== member || row.gym_id !== gym || row.synced) {
+        tx.abort();
+        return;
+      }
+      store.delete(id);
+    };
+    tx.oncomplete = () => resolve();
+    tx.onabort = () => reject(tx.error || Error('Set already processed'));
+    db.close();
   });
 }

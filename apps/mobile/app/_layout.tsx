@@ -1,3 +1,5 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { LanguageProvider, useLanguage } from '../../signature/Language';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
 import { Stack, Redirect, useSegments } from 'expo-router';
@@ -66,7 +68,14 @@ const frameStyles = StyleSheet.create({
 });
 
 export default function RootLayout() {
-  useOfflineSync();
+  return <LanguageProvider storage={AsyncStorage}><RootNavigation /></LanguageProvider>;
+}
+
+function RootNavigation() {
+  const { es } = useLanguage();
+  useEffect(() => {
+    if (Platform.OS === 'web' && typeof document !== 'undefined') document.documentElement.lang = es ? 'es' : 'en';
+  }, [es]);
   // Cold-start notification dedupe — keyed by the notification identifier so
   // the same tap is never handled twice, even if the effect re-runs.
   const handledNotificationIdRef = useRef<string | null>(null);
@@ -105,16 +114,18 @@ export default function RootLayout() {
   // Keyed on the user id (not the session object) — token refreshes produce a
   // new session object for the same user and must not tear down the listeners.
   const sessionUserId = session?.user?.id;
+  useOfflineSync(sessionUserId);
   useEffect(() => {
     if (!sessionUserId) return;
 
+    let active = true;
     let cleanup: (() => void) | undefined;
 
     (async () => {
       if (needsRefresh()) await refreshFeatureFlags();
-      if (!isFeatureEnabled('push_notifications')) return;
+      if (!active || !isFeatureEnabled('push_notifications')) return;
 
-      registerForPushNotifications();
+      void Promise.resolve(registerForPushNotifications()).catch(() => {});
 
       cleanup = setupNotificationListeners();
 
@@ -123,14 +134,18 @@ export default function RootLayout() {
       // keeps returning the same response on subsequent calls.
       const lastResponse =
         await Notifications.getLastNotificationResponseAsync();
+      if (!active) return;
       const identifier = lastResponse?.notification.request.identifier;
       if (lastResponse && identifier && handledNotificationIdRef.current !== identifier) {
         handledNotificationIdRef.current = identifier;
         handleNotificationResponse(lastResponse);
       }
-    })();
+    })().catch(() => { /* Push is optional and must not block navigation. */ });
 
-    return () => cleanup?.();
+    return () => {
+      active = false;
+      cleanup?.();
+    };
   }, [sessionUserId]);
 
   // Loading state — wait for auth AND fonts (proceed anyway if fonts error)
@@ -152,8 +167,7 @@ export default function RootLayout() {
       <OfflineBanner />
       {/* Redirect unauthenticated users to auth */}
       {!session && !inAuthGroup && <Redirect href="/auth" />}
-      {/* Redirect authenticated users away from auth */}
-      {session && inAuthGroup && <Redirect href="/(tabs)" />}
+      {/* Auth owns the post-verification route so new members can complete intake. */}
       <Stack
         screenOptions={{
           headerStyle: { backgroundColor: colors.dark },
@@ -164,43 +178,43 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen
           name="auth"
-          options={{ title: 'Sign In', headerShown: false }}
+          options={{ title: es ? 'Ingresar' : 'Sign In', headerShown: false }}
         />
         <Stack.Screen
           name="machine/[slug]"
-          options={{ title: 'Machine Details' }}
+          options={{ title: es ? 'Detalles de la máquina' : 'Machine Details' }}
         />
         <Stack.Screen
           name="workout/[id]"
-          options={{ title: 'Workout' }}
+          options={{ title: es ? 'Entrenamiento' : 'Workout' }}
         />
         <Stack.Screen
           name="workout/complete/[id]"
-          options={{ title: 'Workout Complete', headerShown: false }}
+          options={{ title: es ? 'Entrenamiento completado' : 'Workout Complete', headerShown: false }}
         />
         <Stack.Screen
           name="exercise/[name]"
-          options={{ title: 'Exercise Details' }}
+          options={{ title: es ? 'Detalles del ejercicio' : 'Exercise Details' }}
         />
         <Stack.Screen
           name="coach-notes/index"
-          options={{ title: 'Coach Notes' }}
+          options={{ title: es ? 'Mensajes del entrenador' : 'Coach Notes' }}
         />
         <Stack.Screen
           name="coach-notes/[id]"
-          options={{ title: 'Coach Note' }}
+          options={{ title: es ? 'Mensaje del entrenador' : 'Coach Note' }}
         />
         <Stack.Screen
           name="challenges/[id]"
-          options={{ title: 'Challenge', headerShown: true }}
+          options={{ title: es ? 'Reto' : 'Challenge', headerShown: true }}
         />
         <Stack.Screen
           name="program/index"
-          options={{ title: 'Your Program' }}
+          options={{ title: es ? 'Tu programa' : 'Your Program' }}
         />
         <Stack.Screen
           name="notifications/index"
-          options={{ title: 'Notifications' }}
+          options={{ title: es ? 'Notificaciones' : 'Notifications' }}
         />
       </Stack>
       </PhoneFrame>

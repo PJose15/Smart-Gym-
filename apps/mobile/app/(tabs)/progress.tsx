@@ -1,3 +1,5 @@
+import { useReducedMotion } from '../../src/hooks/useReducedMotion';
+import { useHeading } from '../../../signature/Language';
 import { useState, useCallback, useRef, useEffect, useMemo } from 'react';
 import {
   View,
@@ -110,6 +112,7 @@ const PERIOD_OPTIONS: Array<{ label: string; value: PeriodDays }> = [
 // ─── Component ──────────────────────────────────────────
 
 export default function ProgressScreen() {
+  const heading = useHeading();
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [userId, setUserId] = useState<string | null>(null);
@@ -405,7 +408,7 @@ export default function ProgressScreen() {
       <View style={styles.statsRow}>
         <View style={styles.statPill}>
           <Text style={styles.statPillValue}>{overallStats.totalWorkouts}</Text>
-          <Text style={styles.statPillLabel}>Workouts</Text>
+          <Text style={styles.statPillLabel}>{heading("Workouts")}</Text>
         </View>
         <View style={styles.statPill}>
           <Text style={styles.statPillValue}>{formatVolumeShort(overallStats.totalVolume, unit)}</Text>
@@ -430,14 +433,14 @@ export default function ProgressScreen() {
         accessibilityLabel={trendsExpanded ? 'Collapse trends' : 'Expand trends'}
         accessibilityState={{ expanded: trendsExpanded }}
       >
-        <Text style={styles.sectionTitle}>Trends</Text>
+        <Text style={styles.sectionTitle}>{heading("Trends")}</Text>
         <Text style={styles.trendsToggle}>{trendsExpanded ? '▼' : '▶'}</Text>
       </TouchableOpacity>
       {trendsExpanded && (
         <View style={styles.trendsContent}>
           <View style={styles.trendCard}>
             <View style={styles.trendHeader}>
-              <Text style={styles.trendLabel}>Weekly Volume</Text>
+              <Text style={styles.trendLabel}>{heading("Weekly Volume")}</Text>
               <View
                 style={[
                   styles.trendBadge,
@@ -479,7 +482,7 @@ export default function ProgressScreen() {
       {/* 3. Streak Visualization */}
       {streak && streak.currentStreak > 0 && (
         <View style={styles.streakCard}>
-          <Text style={styles.sectionTitle}>Streak</Text>
+          <Text style={styles.sectionTitle}>{heading("Streak")}</Text>
           <View style={styles.streakRow}>
             <View style={styles.streakItem}>
               <Text style={styles.streakValue}>{streak.currentStreak}</Text>
@@ -604,7 +607,7 @@ export default function ProgressScreen() {
           accessibilityRole="button"
           accessibilityLabel="Retry loading progress"
         >
-          <Text style={styles.retryButtonText}>Retry</Text>
+          <Text style={styles.retryButtonText}>{heading("Retry")}</Text>
         </TouchableOpacity>
       </View>
     );
@@ -646,13 +649,13 @@ export default function ProgressScreen() {
         {hasPR && (
           <View style={styles.prRow}>
             <View style={styles.prItem}>
-              <Text style={styles.prLabel}>Best</Text>
+              <Text style={styles.prLabel}>{heading("Best")}</Text>
               <Text style={styles.prValue}>
                 {formatWeight(item.bestWeight, unit)} x {item.bestRepsAtWeight}
               </Text>
             </View>
             <View style={styles.prItem}>
-              <Text style={styles.prLabel}>Volume</Text>
+              <Text style={styles.prLabel}>{heading("Volume")}</Text>
               <Text style={styles.prValue}>
                 {formatWeight(item.bestVolumeSet, unit)}
               </Text>
@@ -673,7 +676,7 @@ export default function ProgressScreen() {
           accessibilityRole="button"
           accessibilityLabel={`View full history for ${item.exerciseName}`}
         >
-          <Text style={styles.drillDownText}>View full history ›</Text>
+          <Text style={styles.drillDownText}>{heading("View full history ›")}</Text>
         </TouchableOpacity>
 
         {/* Expand indicator */}
@@ -735,13 +738,13 @@ export default function ProgressScreen() {
                   {formatSessionDate(session.date)}
                 </Text>
                 {session.sets.length === 0 ? (
-                  <Text style={styles.noSetsText}>No sets recorded</Text>
+                  <Text style={styles.noSetsText}>{heading("No sets recorded")}</Text>
                 ) : (
                   <View style={styles.setsTable}>
                     <View style={styles.setsTableHeader}>
-                      <Text style={styles.setsTableHeaderText}>Set</Text>
-                      <Text style={styles.setsTableHeaderText}>Weight</Text>
-                      <Text style={styles.setsTableHeaderText}>Reps</Text>
+                      <Text style={styles.setsTableHeaderText}>{heading("Set")}</Text>
+                      <Text style={styles.setsTableHeaderText}>{heading("Weight")}</Text>
+                      <Text style={styles.setsTableHeaderText}>{heading("Reps")}</Text>
                     </View>
                     {session.sets.map((set) => (
                       <View key={set.set_number} style={styles.setRow}>
@@ -771,8 +774,8 @@ export default function ProgressScreen() {
     <View style={styles.container}>
       <View style={styles.headingRow}>
         <View>
-          <Text style={styles.headingKicker}>PERFORMANCE</Text>
-          <Text style={styles.heading}>Your Progress</Text>
+          <Text style={styles.headingKicker}>{heading("PERFORMANCE")}</Text>
+          <Text style={styles.heading}>{heading("Your Progress")}</Text>
         </View>
         <TouchableOpacity
           onPress={() => router.push('/leaderboard')}
@@ -780,12 +783,12 @@ export default function ProgressScreen() {
           accessibilityRole="button"
           accessibilityLabel="Open leaderboard"
         >
-          <Text style={styles.leaderboardLinkText}>LEADERBOARD →</Text>
+          <Text style={styles.leaderboardLinkText}>{heading("LEADERBOARD →")}</Text>
         </TouchableOpacity>
       </View>
       <View style={{flexDirection:'row',justifyContent:'space-around',paddingVertical:10}}>
-        {['Trends','Week','History'].map(view=><TouchableOpacity key={view} accessibilityRole="button" style={{minHeight:44,justifyContent:'center'}} onPress={()=>router.push({pathname:'/(tabs)/train',params:{view}})}><Text style={styles.leaderboardLinkText}>{view==='Trends'?'All training':view}</Text></TouchableOpacity>)}
-        <TouchableOpacity accessibilityRole="button" style={{minHeight:44,justifyContent:'center'}} onPress={()=>router.push('/recovery')}><Text style={styles.leaderboardLinkText}>Recovery</Text></TouchableOpacity></View>
+        {['Trends','Week','History'].map(view=><TouchableOpacity key={view} accessibilityRole="button" style={{minHeight:44,justifyContent:'center'}} onPress={()=>router.push({pathname:'/(tabs)/train',params:{view}})}><Text style={styles.leaderboardLinkText}>{heading(view==='Trends'?'All training':view)}</Text></TouchableOpacity>)}
+        <TouchableOpacity accessibilityRole="button" style={{minHeight:44,justifyContent:'center'}} onPress={()=>router.push('/recovery')}><Text style={styles.leaderboardLinkText}>{heading("Recovery")}</Text></TouchableOpacity></View>
       <View style={styles.periodRow}>
         {PERIOD_OPTIONS.map((opt) => (
           <TouchableOpacity
@@ -793,11 +796,11 @@ export default function ProgressScreen() {
             style={[styles.periodBtn, period === opt.value && styles.periodBtnActive]}
             onPress={() => setPeriod(opt.value)}
             accessibilityRole="button"
-            accessibilityLabel={`Show ${opt.label} period`}
+            accessibilityLabel={`Show ${heading(opt.label)} period`}
             accessibilityState={{ selected: period === opt.value }}
           >
             <Text style={[styles.periodBtnText, period === opt.value && styles.periodBtnTextActive]}>
-              {opt.label}
+              {heading(opt.label)}
             </Text>
           </TouchableOpacity>
         ))}
@@ -812,9 +815,9 @@ export default function ProgressScreen() {
         ListHeaderComponent={renderListHeader}
         ListEmptyComponent={
           <View style={styles.emptyListMsg}>
-            <Text style={styles.emptyTitle}>No Workouts Yet</Text>
+            <Text style={styles.emptyTitle}>{heading("No Workouts Yet")}</Text>
             <Text style={styles.emptySubtitle}>
-              Complete your first workout to see progress
+              {heading("Complete your first workout to see progress")}
             </Text>
           </View>
         }
@@ -838,18 +841,25 @@ export default function ProgressScreen() {
 // ─── StaggeredCard helper ─────────────────────────────────
 
 function StaggeredCard({ children, index }: { children: React.ReactNode; index: number }) {
+  const reduced = useReducedMotion();
   const opacity = useRef(new Animated.Value(0)).current;
   const translateX = useRef(new Animated.Value(-60)).current;
   const scale = useRef(new Animated.Value(0.9)).current;
 
   useEffect(() => {
     const delay = index * 120;
-    Animated.parallel([
+    if (reduced) {
+      opacity.setValue(1); translateX.setValue(0); scale.setValue(1);
+      return;
+    }
+    const transition = Animated.parallel([
       Animated.timing(opacity, { toValue: 1, duration: 500, delay, useNativeDriver: Platform.OS !== 'web' }),
       Animated.spring(translateX, { toValue: 0, delay, tension: 45, friction: 7, useNativeDriver: Platform.OS !== 'web' }),
       Animated.spring(scale, { toValue: 1, delay, tension: 45, friction: 6, useNativeDriver: Platform.OS !== 'web' }),
-    ]).start();
-  }, []);
+    ]);
+    transition.start();
+    return () => transition.stop();
+  }, [reduced, opacity, translateX, scale, index]);
 
   return (
     <Animated.View style={{ opacity, transform: [{ translateX }, { scale }] }}>

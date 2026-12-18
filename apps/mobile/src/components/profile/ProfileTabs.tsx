@@ -1,3 +1,5 @@
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useHeading } from '../../../../signature/Language';
 import { useRef, useEffect } from 'react';
 import {
   View,
@@ -26,6 +28,8 @@ interface ProfileTabsProps {
 }
 
 export function ProfileTabs({ activeTab, onTabChange }: ProfileTabsProps) {
+  const heading = useHeading();
+  const reduced = useReducedMotion();
   const tabWidths = useRef<Record<string, { x: number; width: number }>>({});
   const indicatorX = useRef(new Animated.Value(0)).current;
   const indicatorW = useRef(new Animated.Value(60)).current;
@@ -42,7 +46,12 @@ export function ProfileTabs({ activeTab, onTabChange }: ProfileTabsProps) {
   useEffect(() => {
     const layout = tabWidths.current[activeTab];
     if (layout) {
-      Animated.parallel([
+      if (reduced) {
+        indicatorX.setValue(layout.x);
+        indicatorW.setValue(layout.width);
+        return;
+      }
+      const transition = Animated.parallel([
         Animated.spring(indicatorX, {
           toValue: layout.x,
           tension: 300,
@@ -55,9 +64,11 @@ export function ProfileTabs({ activeTab, onTabChange }: ProfileTabsProps) {
           friction: 30,
           useNativeDriver: false,
         }),
-      ]).start();
+      ]);
+      transition.start();
+      return () => transition.stop();
     }
-  }, [activeTab]);
+  }, [activeTab, indicatorX, indicatorW, reduced]);
 
   return (
     <View style={styles.container}>
@@ -77,7 +88,7 @@ export function ProfileTabs({ activeTab, onTabChange }: ProfileTabsProps) {
                 activeTab === tab.key && styles.tabTextActive,
               ]}
             >
-              {tab.label}
+              {heading(tab.label)}
             </Text>
           </TouchableOpacity>
         ))}

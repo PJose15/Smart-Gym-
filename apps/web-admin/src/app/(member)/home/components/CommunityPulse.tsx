@@ -1,5 +1,6 @@
 'use client';
 
+import { useHeading } from '../../../../../../signature/Language';
 import type { FeedEventData } from '@nexera/types';
 import { CSSProperties } from 'react';
 import { useWeightUnit } from '@/lib/contexts/MemberContext';
@@ -56,12 +57,13 @@ function timeAgo(dateStr: string): string {
 }
 
 export function CommunityPulse({ feed }: CommunityPulseProps) {
+  const heading = useHeading();
   const unit = useWeightUnit();
   if (feed.length === 0) return null;
 
   return (
     <div style={{ animation: 'slideUpFade 0.4s ease-out 0.35s both' }}>
-      <div style={sectionLabelStyle}>Activity</div>
+      <div style={sectionLabelStyle}>{heading("Activity")}</div>
 
       <div style={cardStyle}>
         {feed.map((event, i) => (
